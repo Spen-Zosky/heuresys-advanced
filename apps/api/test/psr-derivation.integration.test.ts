@@ -39,9 +39,35 @@ describe("② Fase 3 PSR derivation invariants", () => {
          FROM sys.sys_position_skill_requirements r`,
       [MARKERS],
     );
-    expect(Number(rows[0]!.derived)).toBeGreaterThan(0);
+    // [2026-12-13] Dopo l'onda 2c del giro 2 nessuna riga porta più derived_by (RTL segue il modello
+    // della banca, l'altro tenant non ha gruppi di pari): si pretende che i requisiti esistano, non che
+    // siano derivati. Prima dell'onda i derivati ci sono, e la loro forma la controllano le prove sotto.
+    expect(Number(rows[0]!.total)).toBeGreaterThan(0);
+    if (rows[0]!.derived === "0") {
+      const segno = await pool.query<{ c: string | null }>(
+        `SELECT to_regclass('staging.rtl_giro2_requisiti')::text AS c`);
+      expect(segno.rows[0]?.c).toBeTruthy();
+    }
     // every row must declare where it comes from (no silently-unprovenanced rows).
     expect(Number(rows[0]!.total)).toBe(Number(rows[0]!.declared));
+  });
+
+  it("giro 2 onda 2c: where the marker exists, RTL requirements follow the bank model and none is derived", async () => {
+    // Prova del ramo con il segno della 000096 (staging.rtl_giro2_requisiti, db/scripts/rtl-giro2).
+    // Senza il segno (copia precedente all'onda) non c'è niente da controllare.
+    const segno = await pool.query<{ c: string | null }>(
+      `SELECT to_regclass('staging.rtl_giro2_requisiti')::text AS c`);
+    if (!segno.rows[0]?.c) return;
+    const { rows } = await pool.query<{ modello: string; derivati: string }>(
+      `SELECT count(*) FILTER (WHERE r.position_skill_requirement_metadata ? 'giro2')::text AS modello,
+              count(*) FILTER (WHERE r.position_skill_requirement_metadata ? 'derived_by')::text AS derivati
+         FROM sys.sys_position_skill_requirements r
+         JOIN sys.sys_positions p ON p.position_id = r.position_id
+        WHERE r.position_skill_requirement_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+          AND p.position_is_active`,
+    );
+    expect(Number(rows[0]!.modello)).toBeGreaterThan(0);
+    expect(Number(rows[0]!.derivati)).toBe(0);
   });
 
   it("every derived row has a valid proficiency, criticality, weight and (peer-group) >=2 holders", async () => {

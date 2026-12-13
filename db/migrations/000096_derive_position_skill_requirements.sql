@@ -32,7 +32,10 @@
 --    RTL Bank (giro 2 del ragionamento, onda 2c, decisione 3 di Enzo dell'8/12/2026): dove esiste
 --    staging.rtl_giro2_requisiti i requisiti delle posizioni di RTL sono quelli del modello della banca
 --    (da 5 a 8 essenziali per titolo, db/scripts/rtl-giro2/genera_2c.py) e la derivazione dai pari non li
---    tocca e non li rigonfia; altrove, e prima dell'onda, tutto come sempre.
+--    tocca e non li rigonfia; altrove, e prima dell'onda, tutto come sempre. Conseguenze volute, col segno:
+--    i derivati rimasti su posizioni RTL spente non si puliscono più qui (lo script 2c cancella quelli
+--    fuori modello), e una posizione RTL creata dopo l'onda non riceve requisiti dalla derivazione: li
+--    riceve rigenerando l'onda 2c (python3 genera_2c.py con una fotografia nuova).
 DELETE FROM sys.sys_position_skill_requirements
  WHERE position_skill_requirement_metadata ->> 'derived_by' = 'peer-group-prevalence-v1'
    AND NOT (position_skill_requirement_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
@@ -154,5 +157,5 @@ BEGIN
   IF n_dups <> 0 THEN
     RAISE EXCEPTION '② Fase 3 PSR: % duplicate (position,skill) pairs (UQ violated)', n_dups;
   END IF;
-  RAISE NOTICE '② Fase 3 PSR-population: % derived requirement rows (peer-group-prevalence-v1).', n_derived;
+  RAISE NOTICE '② Fase 3 PSR-population: % derived requirement rows (peer-group-prevalence-v1; RTL escluso se esiste staging.rtl_giro2_requisiti).', n_derived;
 END $$;

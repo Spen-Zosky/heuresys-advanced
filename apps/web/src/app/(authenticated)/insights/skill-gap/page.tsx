@@ -37,7 +37,7 @@ const SEGMENT_TEXT: Record<SkillGapSegment, string> = {
 
 const positionLabel = (r: SkillGapScore, senzaNome: string) => r.positionTitle ?? r.positionCode ?? senzaNome;
 
-export default function SkillGapPage() {
+function DivarioCompetenze() {
   const { t } = useTranslation("admin");
   const fmt = useFormat();
   const qc = useQueryClient();
@@ -190,4 +190,14 @@ export default function SkillGapPage() {
       )}
     </div>
   );
+}
+
+/**
+ * Il divario di competenze per posizione. Spento per tutti dall'8/12/2026 (giro 1 del ragionamento,
+ * `GIUDIZI_SPENTI`): il layout della cartella mostra lo stato spento al posto di questa vista. Le
+ * lacune formative delle persone (la vecchia /gaps), che non sono spente, stanno nella sezione
+ * «Lacune formative» del Catalogo competenze (/skills).
+ */
+export default function SkillGapPage() {
+  return <DivarioCompetenze />;
 }

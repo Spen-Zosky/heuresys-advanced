@@ -19,8 +19,9 @@
  * non può fare. Il dettaglio completo resta nella pagina, raggiungibile da «Apri la pagina».
  */
 import { MODALE } from "@/lib/modale";
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { Building2, Briefcase, ChevronRight, User, X } from "lucide-react";
 import { daRubrica, sottoalbero, type UnitaBlocco } from "@/lib/organigramma-blocchi";
@@ -149,7 +150,18 @@ function Corpo({ passo, ix, blocchi }: { passo: Passo; ix: Indici; blocchi: Unit
 
   if (passo.tipo === "posizione") {
     const p = ix.posizioni.get(passo.id);
-    if (!p) return <p className="text-sm text-muted-foreground">{t("schedaRapida.posizioneFuori")}</p>;
+    // Fuori dalla rubrica del perimetro la scheda non ha la sintesi, ma la pagina resta raggiungibile: la guardia
+    // e l'API decidono lì (navigazione A + C: la scheda rapida è il modo di ispezionare una posizione da un'altra pagina).
+    if (!p) {
+      return (
+        <>
+          <p className="text-sm text-muted-foreground">{t("schedaRapida.posizioneFuori")}</p>
+          <div className="mt-4 text-right">
+            <Link href={`/positions/${passo.id}`} className="text-sm font-medium text-primary hover:underline">{t("schedaRapida.apriPosizione")}</Link>
+          </div>
+        </>
+      );
+    }
     const riporti = [...ix.posizioni.values()].filter((x) => x.riportaAId === p.id);
     return (
       <>
@@ -250,6 +262,22 @@ export function SchedeProvider({ children }: { children: ReactNode }) {
   const valore = useMemo(() => ({ apri }), [apri]);
   const cima = pila[pila.length - 1];
   const Icona = cima ? ICONA[cima.tipo] : User;
+  // Il fornitore vive nel layout e sopravvive al cambio di pagina: seguire un collegamento della
+  // scheda («Apri la pagina della posizione», Unità, Riporta a) deve chiudere la cascata, o la
+  // finestra resta aperta sopra la pagina nuova e ne prende i clic (A-019, 9/12/2026).
+  // Si azzera durante il disegno, come raccomanda React per lo stato che dipende da un valore che cambia.
+  const pathname = usePathname();
+  const [percorso, setPercorso] = useState(pathname);
+  if (percorso !== pathname) {
+    setPercorso(pathname);
+    setPila([]);
+  }
+  const chiudiSuCollegamento = useCallback((e: MouseEvent<HTMLDivElement>) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as HTMLElement).closest("a[href]");
+    // Dopo l'evento, non durante: il collegamento (e il ritorno automatico) devono ancora riceverlo.
+    if (a && a.getAttribute("target") !== "_blank") window.setTimeout(() => setPila([]), 0);
+  }, []);
   return (
     <Ctx.Provider value={valore}>
       {children}
@@ -260,6 +288,7 @@ export function SchedeProvider({ children }: { children: ReactNode }) {
             // La scheda ha già «Chiudi» / «Chiudi cascata»: la X di serie sarebbe un secondo pulsante uguale.
             showCloseButton={false}
             data-testid="scheda-rapida"
+            onClickCapture={chiudiSuCollegamento}
             // Come nel banco: Esc chiude solo l'ultima scheda della cascata.
             onEscapeKeyDown={(e) => { if (pila.length > 1) { e.preventDefault(); indietro(); } }}
           >

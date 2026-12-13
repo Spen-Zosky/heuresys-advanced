@@ -39,6 +39,11 @@ set -euo pipefail
 QUI="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$QUI/../../.." && pwd)"
 ENV_FILE="${ENV_FILE:-$ROOT/.env}"
+# In un worktree (.claude/worktrees/<nome>) il .env non c'è: si legge quello del checkout principale,
+# che sta accanto alla cartella .git comune. Il file non si copia e non si stampa.
+if [ ! -f "$ENV_FILE" ] && COMUNE="$(git -C "$ROOT" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)"; then
+  [ -f "$(dirname "$COMUNE")/.env" ] && ENV_FILE="$(dirname "$COMUNE")/.env"
+fi
 PGPORT_LOCAL="${REHEARSAL_PGPORT:-5432}"
 MODO="prova"; KEEP=0; ONDE="2a0,2a,2b,2c,2d,2e"
 

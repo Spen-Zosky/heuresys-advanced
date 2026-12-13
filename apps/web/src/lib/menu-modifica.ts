@@ -160,3 +160,111 @@ export function bozzaDaCodice(pagine: readonly UiStructureInterface[], it: Tradu
   });
   return nodi;
 }
+
+/** Cambia l'icona di un nodo (nome lucide in forma PascalCase; vuoto = nessuna icona propria). */
+export const cambiaIcona = (nodi: readonly Nodo[], nodeKey: string, icona: string): Nodo[] =>
+  nodi.map((x) => (x.nodeKey === nodeKey ? { ...x, icon: icona.trim() ? icona.trim().slice(0, 64) : null } : x));
+
+/** Aggiunge un gruppo di primo livello in fondo alla barra. */
+export function aggiungiGruppo(nodi: readonly Nodo[], labelIt: string, labelEn: string): Nodo[] {
+  const usate = new Set(nodi.map((x) => x.nodeKey));
+  const nodeKey = chiaveLibera(usate, "g:nuovo");
+  return [...nodi, { nodeKey, kind: "GROUP", parentKey: null, position: fratelli(nodi, null).length, labelIt, labelEn, icon: null, hidden: false, interfaceCode: null }];
+}
+
+/** Il nome di una chiave valida per lo schema condiviso (lettere, cifre e . _ : -). */
+const chiaveSicura = (k: string) => {
+  const s = k.replace(/[^A-Za-z0-9._:-]/g, "_").replace(/^[^A-Za-z0-9]+/, "").slice(0, 80);
+  return s || "n";
+};
+
+export interface EsitoImportazione {
+  nodi: Nodo[];
+  /** Rotte citate dal file che non corrispondono a una pagina attiva: restano fuori. */
+  senzaPagina: string[];
+  /** Pagine attive che il file non cita: entrano nascoste, perché nessuna pagina può sparire. */
+  aggiunteNascoste: string[];
+}
+
+interface NodoPrototipo { id: string; kids?: NodoPrototipo[]; hidden?: boolean }
+
+/**
+ * Importa una struttura intera da un file JSON. Due formati:
+ *  · quello dell'API e di «Esporta» (`{ nodes: [...] }` o direttamente l'elenco dei nodi);
+ *  · quello della pagina di prova della barra (`{ ver, tree, names }`, esportazioni di Enzo v6/v7):
+ *    `g:<gruppo>`, `b:<ramo>`, `l:<rotta>`, nomi propri in `names`.
+ * Le voci che puntano a una pagina non attiva restano fuori (il server le rifiuterebbe); le pagine attive
+ * che il file non cita entrano nascoste nel loro gruppo di sempre, così la bozza è valida e niente sparisce.
+ */
+export function importaStruttura(json: unknown, pagine: readonly UiStructureInterface[], it: Traduci, en: Traduci): EsitoImportazione {
+  const perRotta = new Map(pagine.map((p) => [p.route, p]));
+  const perCodice = new Map(pagine.map((p) => [p.code, p]));
+  const senzaPagina: string[] = [];
+  let nodi: Nodo[] = [];
+  const o = json as Record<string, unknown> | unknown[] | null;
+  const elenco = Array.isArray(o) ? o : o && Array.isArray((o as { nodes?: unknown }).nodes) ? (o as { nodes: unknown[] }).nodes : null;
+  if (elenco) {
+    for (const r of elenco as Nodo[]) {
+      if (r.kind === "ITEM" && (!r.interfaceCode || !perCodice.has(r.interfaceCode))) { senzaPagina.push(r.interfaceCode ?? r.nodeKey); continue; }
+      nodi.push({ ...r, icon: r.icon ?? null, hidden: Boolean(r.hidden), interfaceCode: r.kind === "ITEM" ? r.interfaceCode : null });
+    }
+  } else if (o && !Array.isArray(o) && Array.isArray((o as { tree?: unknown }).tree)) {
+    const names = ((o as { names?: Record<string, { it?: string; en?: string }> }).names) ?? {};
+    const usate = new Set<string>();
+    const unica = (base: string) => { let k = chiaveSicura(base); for (let i = 2; usate.has(k); i += 1) k = `${chiaveSicura(base)}.c${i}`; usate.add(k); return k; };
+    const scendi = (n: NodoPrototipo, padre: string | null, posizione: number) => {
+      const proprio = names[n.id];
+      if (n.id.startsWith("l:")) {
+        const rotta = n.id.slice(2);
+        const p = perRotta.get(rotta);
+        if (!p) { senzaPagina.push(rotta); return false; }
+        const chiaveVoce = `nav.voci.${rotta.replace(/^\//, "").replace(/\//g, "_")}`;
+        nodi.push({
+          nodeKey: unica(`i:${p.code}`), kind: "ITEM", parentKey: padre, position: posizione,
+          labelIt: proprio?.it ?? it(chiaveVoce, p.label), labelEn: proprio?.en ?? en(chiaveVoce, p.label),
+          icon: ICONA_VOCE[rotta] ?? p.icon, hidden: Boolean(n.hidden), interfaceCode: p.code,
+        });
+        return true;
+      }
+      const gruppo = n.id.startsWith("g:");
+      const chiave = n.id.slice(2);
+      const k = unica(n.id);
+      const tChiave = gruppo ? `nav.groups.${chiave === "me" ? "me_area" : chiave}` : `nav.rami.${chiave}`;
+      nodi.push({
+        nodeKey: k, kind: gruppo ? "GROUP" : "BRANCH", parentKey: gruppo ? null : padre, position: posizione,
+        labelIt: proprio?.it ?? it(tChiave, chiave), labelEn: proprio?.en ?? en(tChiave, chiave),
+        icon: gruppo ? ICONA_GRUPPO[chiave] ?? null : ICONA_RAMO[chiave] ?? null, hidden: Boolean(n.hidden), interfaceCode: null,
+      });
+      let pos = 0;
+      for (const f of n.kids ?? []) if (scendi(f, k, pos)) pos += 1;
+      return true;
+    };
+    let g = 0;
+    for (const n of (o as { tree: NodoPrototipo[] }).tree) if (scendi(n, null, g)) g += 1;
+  } else {
+    throw new Error("formato non riconosciuto");
+  }
+  // Le pagine attive che il file non cita entrano nascoste, nel gruppo che il codice dà loro.
+  const citate = new Set(nodi.filter((n) => n.kind === "ITEM").map((n) => n.interfaceCode));
+  const aggiunteNascoste: string[] = [];
+  const standard = bozzaDaCodice(pagine, it, en);
+  for (const p of pagine) {
+    if (citate.has(p.code)) continue;
+    const { gruppo } = ramoDi(p.route, p.sidebarGroup);
+    let padre = nodi.find((n) => n.kind === "GROUP" && n.nodeKey === `g:${gruppo}`)?.nodeKey;
+    if (!padre) {
+      const s = standard.find((n) => n.kind === "GROUP" && n.nodeKey === `g:${gruppo}`);
+      nodi = aggiungiGruppo(nodi, s?.labelIt ?? gruppo, s?.labelEn ?? gruppo);
+      padre = nodi[nodi.length - 1]!.nodeKey;
+    }
+    nodi = aggiungiVoce(nodi, padre, p);
+    const ultimo = nodi[nodi.length - 1]!;
+    nodi[nodi.length - 1] = { ...ultimo, hidden: true, labelEn: en(`nav.voci.${p.route.replace(/^\//, "").replace(/\//g, "_")}`, p.label) };
+    aggiunteNascoste.push(p.route);
+  }
+  return { nodi: rinumera(nodi), senzaPagina, aggiunteNascoste };
+}
+
+/** Il file di «Esporta»: lo stesso formato che «Importa» rilegge. */
+export const esportaStruttura = (nodi: readonly Nodo[]): string =>
+  JSON.stringify({ formato: "heuresys-ui-structure", esportatoIl: new Date().toISOString(), nodes: nodi }, null, 1);

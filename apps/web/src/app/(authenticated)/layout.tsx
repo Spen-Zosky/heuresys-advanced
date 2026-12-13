@@ -161,6 +161,27 @@ import {
   ArrowLeftRight,
   RefreshCw,
   KeySquare,
+  Boxes,
+  Columns3,
+  LifeBuoy,
+  Joystick,
+  FolderOpenDot,
+  LibraryBig,
+  Cog,
+  RefreshCcwDot,
+  SlidersHorizontal,
+  Footprints,
+  FolderTree,
+  Orbit,
+  AlarmClock,
+  BadgeEuro,
+  LayoutList,
+  ChartBarStacked,
+  Scale,
+  Hourglass,
+  ClipboardPen,
+  ScanSearch,
+  ScanEye,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { PAGINA_SCELTA_PROFILO, useCurrentUser, useCurrentUserPermissions, useLogout, useMyInterfaces, useMyPreferences, useUpdateMyPreferences } from "../../lib/api/auth";
@@ -267,6 +288,28 @@ const ICON_MAP: Record<string, ReactNode> = {
   Users: <Users className={ICON} />,
   UsersRound: <UsersRound className={ICON} />,
   Workflow: <Workflow className={ICON} />,
+  /* Sidebar v6 (2026-12-06): le voci nuove o riaccese hanno un'icona propria. */
+  Boxes: <Boxes className={ICON} />,
+  Columns3: <Columns3 className={ICON} />,
+  LifeBuoy: <LifeBuoy className={ICON} />,
+  Joystick: <Joystick className={ICON} />,
+  FolderOpenDot: <FolderOpenDot className={ICON} />,
+  LibraryBig: <LibraryBig className={ICON} />,
+  Cog: <Cog className={ICON} />,
+  RefreshCcwDot: <RefreshCcwDot className={ICON} />,
+  SlidersHorizontal: <SlidersHorizontal className={ICON} />,
+  Footprints: <Footprints className={ICON} />,
+  FolderTree: <FolderTree className={ICON} />,
+  Orbit: <Orbit className={ICON} />,
+  AlarmClock: <AlarmClock className={ICON} />,
+  BadgeEuro: <BadgeEuro className={ICON} />,
+  LayoutList: <LayoutList className={ICON} />,
+  ChartBarStacked: <ChartBarStacked className={ICON} />,
+  Scale: <Scale className={ICON} />,
+  Hourglass: <Hourglass className={ICON} />,
+  ClipboardPen: <ClipboardPen className={ICON} />,
+  ScanSearch: <ScanSearch className={ICON} />,
+  ScanEye: <ScanEye className={ICON} />,
   AppWindow: <AppWindow className={ICON} />,
   Armchair: <Armchair className={ICON} />,
   BookCopy: <BookCopy className={ICON} />,
@@ -340,6 +383,9 @@ const ICON_MAP: Record<string, ReactNode> = {
 
 /** Shown when an entry declares no icon, or one this map does not know yet. */
 const FALLBACK_ICON = <Circle className={ICON} />;
+
+/** Voci entrate nella Panoramica (6/12/2026): non compaiono nel menu di chi ha la Panoramica. */
+const VOCI_ASSORBITE_DALLA_PANORAMICA: ReadonlySet<string> = new Set(["/dashboard/company"]);
 
 /** The 4 nav items the E2E suite targets by stable test-id. */
 const NAV_TESTID: Record<string, string> = {
@@ -475,7 +521,14 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   // order: groups are sorted by the smallest `order` of their entries, which the registry
   // declares in blocks of 100 per group. Every group is collapsible (DashboardSidebar keeps
   // the open/closed state per group id).
-  const sections = ifaces.data?.perspectives ?? [];
+  // 6/12/2026 (Enzo): «Panoramica azienda» è entrata nella Panoramica. Chi apre la Panoramica non ha
+  // più la voce dell'azienda; chi ha solo il cruscotto Azienda (nessun permesso sulla Panoramica) la tiene.
+  // (Calcolo semplice e non un hook: sopra ci sono uscite anticipate.)
+  const tutteLeSezioni = ifaces.data?.perspectives ?? [];
+  const conPanoramica = tutteLeSezioni.some((s) => s.interfaces.some((i) => i.route === "/dashboard"));
+  const sections = conPanoramica
+    ? tutteLeSezioni.map((s) => ({ ...s, interfaces: s.interfaces.filter((i) => !VOCI_ASSORBITE_DALLA_PANORAMICA.has(i.route)) }))
+    : tutteLeSezioni;
   // Una voce sola accesa: la rotta più lunga che contiene la pagina. Con la sola regola del
   // prefisso «/dashboard» restava accesa anche su «/dashboard/company», insieme alla sua voce.
   const allRoutes = sections.flatMap((s) => s.interfaces.map((i) => i.route));

@@ -23,3 +23,27 @@ Le regole R1-R5 sono scritte in testa a `genera_2a.py`. Il modello che ne esce, 
 ## Prova su copia
 
 Su una copia fresca della produzione: 2a0, 2a, verifica; poi ancora 2a0 e 2a, che devono dire «persone riportate 0» e non aggiungere righe al giornale; poi la custodia storia36 (`bash db/scripts/storia36.sh custodia`) sulla copia. In produzione solo dopo un backup verificato da meno di 24 ore e al turno del governatore.
+
+### Passi della prova su copia (sulla VM; la produzione non si scrive)
+
+Provata il 13/12/2026 in locale su uno schema ridotto caricato dalla fotografia: prima corsa 48 persone riportate, 46 buste rifatte, giornale 142 + 1.001 righe, verifica tutta a 0; seconda corsa identica alla prima (impronta md5 delle tabelle toccate uguale, giornale invariato); ritorno dal giornale allo stato iniziale esatto (impronta uguale).
+
+```
+cd ~/heuresys-advanced && git fetch origin claude/giro2-ragionamento-1797176566261
+git worktree add --detach .claude/worktrees/giro2-2a FETCH_HEAD
+cd .claude/worktrees/giro2-2a
+COPIA=heuresys_prova_giro2a_20261213
+# copia fresca della produzione, stesso metodo di ci-rehearsal.sh --from-prod (pg_dump -Fc + pg_restore come postgres)
+sed "s/^POSTGRES_DB=.*/POSTGRES_DB=$COPIA/" ~/heuresys-advanced/.env > .env   # resta nel worktree, gitignorato
+P="sudo -n -u postgres psql -X -d $COPIA"
+cd db/scripts/rtl-giro2
+$P -At -f verifica_2a.sql > ~/giro2a-prima.txt
+$P -f 2a0_nessuno_scende.sql > ~/giro2a-corsa1.txt 2>&1
+$P -f 2a_carriera_fasce.sql >> ~/giro2a-corsa1.txt 2>&1
+$P -At -f verifica_2a.sql > ~/giro2a-dopo.txt          # atteso: ogni riga a 0, V10 non sopra la riga di prima
+$P -f 2a0_nessuno_scende.sql > ~/giro2a-corsa2.txt 2>&1  # atteso: «persone riportate 0, buste di novembre rifatte 0»
+$P -f 2a_carriera_fasce.sql >> ~/giro2a-corsa2.txt 2>&1  # atteso: stesso numero di righe del giornale della corsa 1
+cd ../../.. && bash db/scripts/storia36.sh custodia > ~/giro2a-custodia.txt 2>&1   # sulla copia, per il .env del worktree
+```
+
+Alla fine: copia eliminata (`sudo -u postgres dropdb $COPIA`) e worktree chiuso con il rito di CLAUDE.md.

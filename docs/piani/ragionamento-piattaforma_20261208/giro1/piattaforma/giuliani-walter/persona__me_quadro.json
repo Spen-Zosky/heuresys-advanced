@@ -1,0 +1,55 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Giuliani, Walter",
+ "metodo": "GET",
+ "path": "/v1/me/quadro",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T06:25:40.177Z",
+ "corpo": {
+  "insight": [
+   {
+    "chiave": "miei-obiettivi",
+    "area": "personale",
+    "tono": "attenzione",
+    "titolo": "4 dei tuoi 9 obiettivi aperti chiedono attenzione",
+    "valore": 4,
+    "dettaglio": "Sono a rischio, bloccati o oltre la scadenza.",
+    "andamento": null,
+    "azione": {
+     "etichetta": "I miei obiettivi",
+     "href": "/me/performance"
+    }
+   },
+   {
+    "chiave": "mia-formazione",
+    "area": "personale",
+    "tono": "attenzione",
+    "titolo": "Hai 4 percorsi di formazione da completare",
+    "valore": 1,
+    "dettaglio": "1 scade entro 30 giorni.",
+    "andamento": null,
+    "azione": {
+     "etichetta": "La mia formazione",
+     "href": "/me/learning"
+    }
+   },
+   {
+    "chiave": "mie-ferie",
+    "area": "mie-assenze",
+    "tono": "informazione",
+    "titolo": "Hai 19 giorni di ferie e permessi da godere quest'anno",
+    "valore": 19,
+    "dettaglio": "È la spettanza dell'anno, con riporto e rettifiche, meno i giorni già goduti.",
+    "andamento": null,
+    "azione": {
+     "etichetta": "Le mie assenze",
+     "href": "/me/time-off"
+    }
+   }
+  ],
+  "nonCalcolate": [],
+  "verifiche": 5
+ }
+}

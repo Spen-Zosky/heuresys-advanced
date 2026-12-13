@@ -94,7 +94,7 @@ test.describe("Processi del tenant — dati vivi", () => {
     await page.getByRole("tab", { name: /Classificazione/ }).click();
     await expect(page.getByTestId("classificazione-riga")).toHaveCount(7);
     await expect(page.getByTestId("classificazione-valore")).toHaveCount(faccette.items.length);
-    // Le proposte dell'agente si approvano anche in blocco: il pulsante c'è solo se ce ne sono.
+    // Le proposte della regola automatica si approvano anche in blocco: il pulsante c'è solo se ce ne sono.
     const conProposte = faccette.canEdit && faccette.items.some((x) => x.status === "PROPOSTA");
     await expect(page.getByTestId("classificazione-approva-tutte")).toHaveCount(conProposte ? 1 : 0);
   });
@@ -110,6 +110,13 @@ test.describe("Processi del tenant — dati vivi", () => {
     await expect(page.getByTestId("pubblicabilita-criterio")).toHaveCount(8);
     await expect(page.getByTestId("pubblicabilita-criterio").nth(1)).toHaveAttribute("data-soddisfatto", "no");
   });
+});
+
+// Dichiarare la corrispondenza APQC è di chi disegna i processi su tutto il tenant (mandato HR o
+// ruolo di disegno, `haMandatoDisegnoProcessi`). TENANT_ADMIN è un mandato tecnico (ADR-0067) e
+// non ha `canEdit`: il passo 4 si prova con il mandato HR, che il pulsante lo vede.
+test.describe("Processi del tenant — chi li disegna", () => {
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("ADR-0061, passo 4: le attività dicono la voce APQC e il tipo di corrispondenza", async ({ page, request }) => {
     const body = (await (await request.get("/api/v1/processes?level=1")).json()) as { items: Sintesi[] };

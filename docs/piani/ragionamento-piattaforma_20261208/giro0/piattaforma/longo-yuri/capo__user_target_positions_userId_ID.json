@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fabbri, Daniela",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions?userId=ff58929e-7740-4529-b82d-8f3a36ad95cb",
+ "stato": 403,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T04:06:10.324Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "4355d89d-df56-4684-ace0-c7e1304c81a4"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fiore, Tommaso",
+ "metodo": "GET",
+ "path": "/v1/talent-review/nine-box",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:22:48.331Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: talent:read",
+   "requestId": "ffce7a2a-c6d6-467d-9882-6f8d455bcc84"
+  }
+ }
+}

@@ -80,6 +80,14 @@
     "ragione": "struttura del tenant, non una singola persona"
    }
   },
+  "advisor": {
+   "post_suggestions_record": {
+    "fuori": "governo-agenti",
+    "metodo": "POST",
+    "percorso": "/suggestions/record",
+    "ragione": "registra la traccia delle raccomandazioni di regola fissa che la persona ha visto: è il diario del consigliere, e un agente non scrive il proprio diario (giro 1 del ragionamento, G1-8)"
+   }
+  },
   "agent-capabilities": {
    "post": {
     "fuori": "governo-agenti",

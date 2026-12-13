@@ -1,0 +1,44 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Bruno, Noemi",
+ "metodo": "GET",
+ "path": "/v1/me/risk",
+ "stato": 200,
+ "ms": 27,
+ "raccolto_il": "2026-12-08T03:58:37.376Z",
+ "corpo": {
+  "flightRisk": {
+   "value": 24.95,
+   "band": "LOW",
+   "modelVersion": "flight-risk-v1",
+   "computedAt": "2026-12-08T02:17:05.758Z"
+  },
+  "succession": [
+   {
+    "positionId": "3c4f333f-174f-4ed0-8eca-158bf5dcafd7",
+    "positionTitle": "Responsabile della Divisione Finanza e Amministrazione",
+    "value": 79.44,
+    "horizon": "READY_6_MONTHS",
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "positionId": "3cbdf10f-c4fd-4063-b20e-88ede2d2a3af",
+    "positionTitle": "Gestore Piccole Imprese",
+    "value": 79.35,
+    "horizon": "READY_6_MONTHS",
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   },
+   {
+    "positionId": "ac64f13a-8709-4764-a867-3ba95d6ddcd3",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "value": 79.37,
+    "horizon": "READY_6_MONTHS",
+    "modelVersion": "succession-readiness-v1",
+    "computedAt": "2026-12-08T02:17:06.040Z"
+   }
+  ]
+ }
+}

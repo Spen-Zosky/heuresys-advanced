@@ -1,0 +1,103 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/me/skills",
+ "stato": 200,
+ "ms": 13,
+ "raccolto_il": "2026-12-08T04:13:53.611Z",
+ "corpo": {
+  "items": [
+   {
+    "userSkillEvidenceId": "a8a86212-62bf-45a2-b602-a77e4a28378f",
+    "skillId": "5c9a6827-c5f1-4456-bd79-d61e05eb770c",
+    "skillCode": "ESCO::86f35916-3e21-4cba-82a7-993c59aa6925",
+    "skillName": "gestione progetti",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2026-04-21T15:53:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "592044a0-485c-479c-8215-5590c0b46955",
+    "skillId": "9d9eecca-de01-43cc-8e1f-774ee70a8dc3",
+    "skillCode": "ESCO::b1493ec0-cb42-407d-9ad6-96c34f77438b",
+    "skillName": "pensare in modo analitico",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2025-11-12T10:48:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "85e64716-c1c4-4913-b37a-61dbaa0e197c",
+    "skillId": "c45b708d-ae53-420f-b770-aa430ac90ef6",
+    "skillCode": "ESCO::54113357-7c20-46ab-9503-9c8ab3e2291d",
+    "skillName": "gestire il cambiamento",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2025-07-10T13:10:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "97151666-1f6f-4b82-9014-0c28ab980698",
+    "skillId": "a6b3b9a1-7174-453b-acce-3d23b593129a",
+    "skillCode": "ESCO::b97ba676-0a19-423c-a511-304e8ee95810",
+    "skillName": "applicare le competenze tecniche di comunicazione",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2024-12-27T09:22:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "892ddebb-5607-4471-b0d5-979f35b5356b",
+    "skillId": "529690d9-b4c4-4205-9e5d-50d2f0e367ed",
+    "skillCode": "ESCO::4add525a-ea16-4146-b237-8f4dba8a5f31",
+    "skillName": "capacità di negoziazione",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2024-03-15T16:36:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "a75f2121-500e-42a0-8276-fe3386b8a4ff",
+    "skillId": "e7b19c3a-a0fd-4416-b950-49da6164b0b5",
+    "skillCode": "ESCO::23db7b95-0123-48da-97ed-83246abfc65f",
+    "skillName": "principi di leadership",
+    "declaredProficiency": "EXPERT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2024-03-04T11:57:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "4856996d-727b-450c-b5e0-32079bdee1bd",
+    "skillId": "0b7c15b5-b628-4279-b53a-e8ccfe171038",
+    "skillCode": "ESCO::d5ec3844-f23c-4f10-a923-0af4cd60428f",
+    "skillName": "gestione dei fornitori",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2024-01-29T09:08:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "7486e3e0-86b3-4a30-869d-49c049d0898e",
+    "skillId": "fa1322bb-3924-40ed-b517-13d37c6bed1b",
+    "skillCode": "ESCO::872e7e8f-3214-42a2-b81e-bfba53e6ab8b",
+    "skillName": "gestione del personale",
+    "declaredProficiency": "EXPERT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2024-01-18T17:16:00.000Z",
+    "score": 1,
+    "comment": null
+   }
+  ],
+  "total": 8
+ }
+}

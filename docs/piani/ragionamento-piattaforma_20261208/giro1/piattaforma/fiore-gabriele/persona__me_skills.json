@@ -1,0 +1,70 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Fiore, Gabriele",
+ "metodo": "GET",
+ "path": "/v1/me/skills",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T06:22:08.483Z",
+ "corpo": {
+  "items": [
+   {
+    "userSkillEvidenceId": "125d5375-c488-45e1-bf08-297aa986abb5",
+    "skillId": "5aa34a3b-fb5b-4fb8-a44d-c2f73452416a",
+    "skillCode": "ESCO::77c1e7e0-0942-46eb-8eac-961cd3523a75",
+    "skillName": "preparare le relazioni di audit finanziario",
+    "declaredProficiency": "EXPERT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2026-05-08T14:21:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "683825b5-ea32-4df5-ab52-2590410c2a10",
+    "skillId": "9d9eecca-de01-43cc-8e1f-774ee70a8dc3",
+    "skillCode": "ESCO::b1493ec0-cb42-407d-9ad6-96c34f77438b",
+    "skillName": "pensare in modo analitico",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2026-01-07T15:45:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "ca14f007-986d-4194-9527-53f1d317fe1b",
+    "skillId": "31a0241d-377e-4351-bfd6-fe4f684dc08c",
+    "skillCode": "ESCO::9c12dba5-36e2-4fb7-90cc-d071aa9355b9",
+    "skillName": "analisi finanziaria",
+    "declaredProficiency": "EXPERT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2024-07-31T12:01:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "f36bc8a9-bc80-4e98-b819-6fa15617b44b",
+    "skillId": "3308671b-f188-4d7a-8cec-b1a3aa2d6752",
+    "skillCode": "ESCO::74f66ecc-9d17-46ea-83ab-acd4cd1f9848",
+    "skillName": "software di visualizzazione dei dati",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2024-07-19T10:39:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "84128970-3430-4f33-bc45-b0f43aa34771",
+    "skillId": "16038789-6a0b-49b5-8076-c087e7445af3",
+    "skillCode": "ESCO::187f608c-134a-4d01-894a-571f166b2c5a",
+    "skillName": "gestire i bilanci",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2024-06-17T14:44:00.000Z",
+    "score": 1,
+    "comment": null
+   }
+  ],
+  "total": 5
+ }
+}

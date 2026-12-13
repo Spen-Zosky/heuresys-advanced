@@ -1,0 +1,260 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Serra, Claudia",
+ "metodo": "GET",
+ "path": "/v1/analytics/overtime",
+ "stato": 200,
+ "ms": 37,
+ "raccolto_il": "2026-12-08T06:30:23.394Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "totalRequests": 676,
+  "totalHours": 680.6,
+  "totalCompensationEur": 1083.68,
+  "byStatus": [
+   {
+    "status": "APPROVED",
+    "count": 668,
+    "hours": 653.5,
+    "compensationEur": null
+   },
+   {
+    "status": "PAID",
+    "count": 8,
+    "hours": 27.1,
+    "compensationEur": 1083.68
+   }
+  ],
+  "byType": [
+   {
+    "type": "WEEKDAY",
+    "count": 675,
+    "hours": 677.3
+   },
+   {
+    "type": "WEEKEND",
+    "count": 1,
+    "hours": 3.3
+   }
+  ],
+  "monthly": [
+   {
+    "month": "2023-08",
+    "count": 9,
+    "hours": 8.5
+   },
+   {
+    "month": "2023-09",
+    "count": 16,
+    "hours": 17
+   },
+   {
+    "month": "2023-10",
+    "count": 22,
+    "hours": 20.5
+   },
+   {
+    "month": "2023-11",
+    "count": 15,
+    "hours": 14
+   },
+   {
+    "month": "2023-12",
+    "count": 11,
+    "hours": 12.5
+   },
+   {
+    "month": "2024-01",
+    "count": 12,
+    "hours": 10.5
+   },
+   {
+    "month": "2024-02",
+    "count": 7,
+    "hours": 7
+   },
+   {
+    "month": "2024-03",
+    "count": 13,
+    "hours": 13
+   },
+   {
+    "month": "2024-04",
+    "count": 9,
+    "hours": 9
+   },
+   {
+    "month": "2024-05",
+    "count": 13,
+    "hours": 14
+   },
+   {
+    "month": "2024-06",
+    "count": 15,
+    "hours": 13.5
+   },
+   {
+    "month": "2024-07",
+    "count": 19,
+    "hours": 22.5
+   },
+   {
+    "month": "2024-08",
+    "count": 7,
+    "hours": 6.5
+   },
+   {
+    "month": "2024-09",
+    "count": 21,
+    "hours": 19.5
+   },
+   {
+    "month": "2024-10",
+    "count": 14,
+    "hours": 12.5
+   },
+   {
+    "month": "2024-11",
+    "count": 16,
+    "hours": 17
+   },
+   {
+    "month": "2024-12",
+    "count": 12,
+    "hours": 12.5
+   },
+   {
+    "month": "2025-01",
+    "count": 20,
+    "hours": 17
+   },
+   {
+    "month": "2025-02",
+    "count": 12,
+    "hours": 10
+   },
+   {
+    "month": "2025-03",
+    "count": 14,
+    "hours": 12.5
+   },
+   {
+    "month": "2025-04",
+    "count": 18,
+    "hours": 20
+   },
+   {
+    "month": "2025-05",
+    "count": 16,
+    "hours": 18.5
+   },
+   {
+    "month": "2025-06",
+    "count": 16,
+    "hours": 14
+   },
+   {
+    "month": "2025-07",
+    "count": 10,
+    "hours": 11
+   },
+   {
+    "month": "2025-08",
+    "count": 12,
+    "hours": 14
+   },
+   {
+    "month": "2025-09",
+    "count": 15,
+    "hours": 19.9
+   },
+   {
+    "month": "2025-10",
+    "count": 18,
+    "hours": 26.5
+   },
+   {
+    "month": "2025-11",
+    "count": 94,
+    "hours": 96.4
+   },
+   {
+    "month": "2025-12",
+    "count": 39,
+    "hours": 41.3
+   },
+   {
+    "month": "2026-01",
+    "count": 11,
+    "hours": 11
+   },
+   {
+    "month": "2026-02",
+    "count": 18,
+    "hours": 16.5
+   },
+   {
+    "month": "2026-03",
+    "count": 22,
+    "hours": 19
+   },
+   {
+    "month": "2026-04",
+    "count": 12,
+    "hours": 9.5
+   },
+   {
+    "month": "2026-05",
+    "count": 11,
+    "hours": 12
+   },
+   {
+    "month": "2026-06",
+    "count": 20,
+    "hours": 18.5
+   },
+   {
+    "month": "2026-07",
+    "count": 11,
+    "hours": 9
+   },
+   {
+    "month": "2026-08",
+    "count": 13,
+    "hours": 10.5
+   },
+   {
+    "month": "2026-09",
+    "count": 20,
+    "hours": 19
+   },
+   {
+    "month": "2026-10",
+    "count": 11,
+    "hours": 11.5
+   },
+   {
+    "month": "2026-11",
+    "count": 12,
+    "hours": 13
+   }
+  ],
+  "byOrgUnit": [
+   {
+    "dimension": "Ufficio Crediti PMI",
+    "count": 420,
+    "hours": 422.5
+   },
+   {
+    "dimension": "Ufficio Crediti Retail",
+    "count": 256,
+    "hours": 258.1
+   }
+  ],
+  "generatedAt": "2026-12-08T06:30:23.391Z"
+ }
+}

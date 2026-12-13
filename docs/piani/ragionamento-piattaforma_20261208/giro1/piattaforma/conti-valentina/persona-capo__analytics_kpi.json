@@ -1,0 +1,120 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/analytics/kpi",
+ "stato": 200,
+ "ms": 17,
+ "raccolto_il": "2026-12-08T06:19:20.975Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "totalTargets": 14,
+  "distinctKpis": 14,
+  "datoAl": "2025-12-31",
+  "byKpi": [
+   {
+    "kpiCode": "TJB-M241",
+    "kpiName": "Net Promoter Score (NPS) per il servizio di supporto clienti HR",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "AML-ALERTS",
+    "kpiName": "Tasso di risoluzione alert AML",
+    "targetsCount": 1,
+    "measuredCount": 1,
+    "avgAchievementPct": 98.25510204081633
+   },
+   {
+    "kpiCode": "KPI2",
+    "kpiName": "Qualità",
+    "targetsCount": 1,
+    "measuredCount": 1,
+    "avgAchievementPct": 83.27058823529411
+   },
+   {
+    "kpiCode": "TJB-M246",
+    "kpiName": "Tasso di soddisfazione dei nuovi assunti per il processo di recruiting",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "KPI4",
+    "kpiName": "Clienti",
+    "targetsCount": 1,
+    "measuredCount": 1,
+    "avgAchievementPct": 82.36470588235294
+   },
+   {
+    "kpiCode": "KPI-001",
+    "kpiName": "Tasso di turnover",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "KPI-013",
+    "kpiName": "Tempo di assunzione",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "KPI3",
+    "kpiName": "Scadenze",
+    "targetsCount": 1,
+    "measuredCount": 1,
+    "avgAchievementPct": 83.41176470588235
+   },
+   {
+    "kpiCode": "TJB-M291",
+    "kpiName": "Tempo di ciclo in giorni lavorativi per elaborare la busta paga",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "BP-010-KPI-03",
+    "kpiName": "Scostamento del conto economico della negoziazione in cambi",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "REPORT-ACCURACY",
+    "kpiName": "Accuratezza della reportistica",
+    "targetsCount": 1,
+    "measuredCount": 1,
+    "avgAchievementPct": 99.84444444444445
+   },
+   {
+    "kpiCode": "TJB-M292",
+    "kpiName": "Tasso di risoluzione al primo contatto per le richieste payroll",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "KPI1",
+    "kpiName": "Produttività",
+    "targetsCount": 1,
+    "measuredCount": 1,
+    "avgAchievementPct": 82.50588235294117
+   },
+   {
+    "kpiCode": "TJB-M239",
+    "kpiName": "Copertura del piano di succession planning per i ruoli critici",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   }
+  ],
+  "generatedAt": "2026-12-08T06:19:20.973Z"
+ }
+}

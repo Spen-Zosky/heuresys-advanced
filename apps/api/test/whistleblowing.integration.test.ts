@@ -72,11 +72,14 @@ describe("#51 E1 — whistleblowing (D.Lgs 24/2023)", () => {
     await closePool();
   });
 
+  // Giro 1 (G1-12, 8/12/2026): ogni segnalazione appartiene a un'azienda, quella del codice che
+  // arriva con il modulo. Qui il canale è quello di RTL; i codici mancanti o sconosciuti e il
+  // perimetro del custode sono provati in whistleblowing-azienda.integration.test.ts.
   async function submit(payload: Record<string, unknown>) {
     return suite.app.inject({
       method: "POST", url: "/v1/whistleblowing",
       headers: { "content-type": "application/json" }, // NO auth — public channel
-      payload,
+      payload: { tenantCode: "RTL_BANK", ...payload },
     });
   }
 
@@ -87,14 +90,18 @@ describe("#51 E1 — whistleblowing (D.Lgs 24/2023)", () => {
     expect(code).toMatch(/^WB-/);
 
     // Stored row carries no user id (anonymity is structural).
-    const row = await pool.query<{ contact: string | null; assignee: string | null }>(
-      `SELECT whistleblowing_report_contact AS contact, whistleblowing_report_assignee_user_id AS assignee
+    const row = await pool.query<{ contact: string | null; assignee: string | null; tenant: string | null }>(
+      `SELECT whistleblowing_report_contact AS contact, whistleblowing_report_assignee_user_id AS assignee,
+              whistleblowing_report_tenant_id AS tenant
          FROM sys.sys_whistleblowing_reports WHERE whistleblowing_report_tracking_code = $1`,
       [code],
     );
     expect(row.rows).toHaveLength(1);
     expect(row.rows[0]!.contact).toBeNull();
     expect(row.rows[0]!.assignee).toBeNull();
+    // G1-12: la segnalazione appartiene all'azienda del codice, non a nessuno.
+    const rtl = await pool.query<{ id: string }>(`SELECT tenant_id AS id FROM sys.sys_tenancies WHERE tenant_code = 'RTL_BANK'`);
+    expect(row.rows[0]!.tenant).toBe(rtl.rows[0]!.id);
   });
 
   it("the reporter follows the case by code — public, and public-safe fields only", async () => {

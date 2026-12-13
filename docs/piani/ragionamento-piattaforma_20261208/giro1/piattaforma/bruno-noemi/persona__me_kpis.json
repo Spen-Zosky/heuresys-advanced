@@ -1,0 +1,61 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Bruno, Noemi",
+ "metodo": "GET",
+ "path": "/v1/me/kpis",
+ "stato": 200,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T06:16:56.464Z",
+ "corpo": {
+  "items": [
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "7df4588d-d836-42d8-bdc0-f90660290790",
+    "kpiCode": "KPI2",
+    "kpiName": "Qualità",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": "70.7400",
+    "latestTargetValue": "85.0000",
+    "latestRecordedAt": "2025-01-07T15:10:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "1ae83548-fb24-45b0-9208-56640cfd3564",
+     "periodStart": "2024-01-01",
+     "periodEnd": "2024-12-31",
+     "targetValue": "85.0000",
+     "minimumValue": "70.0000",
+     "stretchValue": "100.0000",
+     "unit": null
+    }
+   },
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "c21a28ca-9aae-49f0-92a9-bd4e5713e028",
+    "kpiCode": "AUM-GROWTH",
+    "kpiName": "Tasso di crescita AUM",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": "7.2400",
+    "latestTargetValue": "8.0000",
+    "latestRecordedAt": "2026-01-05T15:10:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "8cf28c82-1ae9-4eab-b7d1-83e94b17e4d1",
+     "periodStart": "2025-01-01",
+     "periodEnd": "2025-12-31",
+     "targetValue": "8.0000",
+     "minimumValue": null,
+     "stretchValue": null,
+     "unit": null
+    }
+   }
+  ],
+  "total": 2
+ }
+}

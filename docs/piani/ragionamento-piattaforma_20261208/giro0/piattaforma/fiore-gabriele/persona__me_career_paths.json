@@ -1,0 +1,54 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Fiore, Gabriele",
+ "metodo": "GET",
+ "path": "/v1/me/career-paths",
+ "stato": 200,
+ "ms": 14,
+ "raccolto_il": "2026-12-08T04:03:45.168Z",
+ "corpo": {
+  "fromPositionTitle": "Consulente di Filiale",
+  "paths": [
+   {
+    "careerPathId": "0d0bdb44-1f0d-4302-99fe-2abeba8c3b38",
+    "code": "LEGACY_CP::aa6b90a6-b011-42c8-88e5-c2a93b5efbf4",
+    "name": "Percorso Corporate Banking",
+    "kind": "VERTICAL",
+    "steps": [
+     {
+      "ordinal": 1,
+      "originPositionTitle": null,
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 2,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Analista Finanziario",
+      "typicalDurationMonths": 30
+     },
+     {
+      "ordinal": 3,
+      "originPositionTitle": "Analista Finanziario",
+      "targetPositionTitle": "Consulente Investimenti",
+      "typicalDurationMonths": 36
+     },
+     {
+      "ordinal": 4,
+      "originPositionTitle": "Consulente Investimenti",
+      "targetPositionTitle": "Analista Finanziario",
+      "typicalDurationMonths": 42
+     },
+     {
+      "ordinal": 5,
+      "originPositionTitle": "Analista Finanziario",
+      "targetPositionTitle": "Responsabile della Divisione Finanza e Amministrazione",
+      "typicalDurationMonths": 48
+     }
+    ]
+   }
+  ],
+  "plans": []
+ }
+}

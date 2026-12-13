@@ -27,15 +27,6 @@ Ritorno: `2b_ritorno.sql`, dal giornale (onda '2b'); non tocca 2a e 2a0.
 
 Provata il 13/12/2026 in locale sullo stesso schema ridotto (fotografia `dati/valutazioni.psv`, `obiettivi.psv`, `talento.psv`, `sessioni.psv`; mentoring e avanzamento degli OKR simulati, perché non sono nella fotografia): prima della corsa W1 570, W2 146, W3 40, W4 20, W5 37, W6 153, W7 620, W8 254, W9 420, W10 44, W11 15, W12 35 (2.354 rilievi in tutto; il messaggio del commit 48bd5e6 dice 1.802 per un errore di somma); dopo la prima corsa tutte a 0 con 2.915 righe di giornale; seconda corsa identica (impronta md5 delle otto tabelle e del giornale uguali); ritorno allo stato iniziale esatto. Provata anche la catena intera 2a0, 2a, 2b: V1-V10 e W1-W12 a 0, poi i due ritorni e l'impronta di partenza.
 
-Sulla copia fresca, dopo i passi dell'onda 2a:
-
-```
-$P -At -f verifica_2b.sql > ~/giro2b-prima.txt
-$P -f 2b_valutazioni_obiettivi.sql > ~/giro2b-corsa1.txt 2>&1
-$P -At -f verifica_2b.sql > ~/giro2b-dopo.txt            # atteso: ogni riga a 0
-$P -f 2b_valutazioni_obiettivi.sql > ~/giro2b-corsa2.txt 2>&1   # atteso: stesso numero di righe del giornale della corsa 1
-```
-
 ## Onda 2c: mansioni, requisiti delle posizioni, competenze delle persone
 
 Prima di questa onda deve essere in produzione l'emendamento della migrazione `000096_derive_position_skill_requirements.sql` (PR a parte, perché tocca una migrazione): dove esiste `staging.rtl_giro2_requisiti` la 000096 non cancella e non rideriva più i requisiti di RTL a ogni deploy. Lo script controlla l'impronta della 000096 registrata in `sys.sys_schema_migrations` e si ferma se non è quella emendata.
@@ -47,43 +38,29 @@ Ritorno: `2c_ritorno.sql`, dal giornale (onda '2c'), storia dei requisiti compre
 
 Provata il 13/12/2026 in locale sullo schema ridotto (fotografia `dati/ruoli.psv`, `requisiti.psv`, `competenze.psv`): prima Y1 167, Y2 146, Y3 25, Y4 0, Y5 2.880, Y6 154, Y7 146, Y8 341, Y9 0; dopo la prima corsa tutte a 0 con 4.623 righe di giornale; seconda corsa identica; ritorno allo stato iniziale esatto, storia compresa. La 000096 emendata è provata su uno schema minimo con due tenant: col segno dell'onda non tocca i requisiti di RTL e continua a derivare quelli dell'altro tenant; tolto il segno torna a derivare anche per RTL.
 
-Sulla copia fresca, dopo le onde 2a e 2b e con la 000096 emendata applicata alla copia:
-
-```
-$P -At -f verifica_2c.sql > ~/giro2c-prima.txt
-$P -f 2c_requisiti_competenze.sql > ~/giro2c-corsa1.txt 2>&1
-$P -At -f verifica_2c.sql > ~/giro2c-dopo.txt            # atteso: ogni riga a 0
-$P -f 2c_requisiti_competenze.sql > ~/giro2c-corsa2.txt 2>&1   # atteso: stesso numero di righe del giornale della corsa 1
-```
-
 ## Rifare la fotografia
 
-`dati/*.psv` è la produzione letta in sola lettura il 13/12/2026 con le query di `fotografia/` (separatore `|`, senza intestazione). Se la produzione cambia (posizioni nuove, incarichi nuovi) lo script si ferma con il messaggio «rifare la fotografia»: si rilanciano le query, si sostituiscono i file e si rigenera con `python3 genera_2a.py`, `python3 genera_2b.py` e `python3 genera_2c.py`.
+`dati/*.psv` è la produzione letta in sola lettura il 13/12/2026 con le query di `fotografia/` (separatore `|`, senza intestazione). Se la produzione cambia (posizioni nuove, incarichi nuovi) lo script si ferma con il messaggio «rifare la fotografia»: si rilanciano le query, si sostituiscono i file e si rigenera con `python3 genera_2a.py`, `python3 genera_2b.py` e `python3 genera_2c.py`. Finché la PR #821 non è su main, il ramo ha la 000096 vecchia e `genera_2c.py` va lanciato con il file emendato: `G2_000096=<000096 di #821> python3 genera_2c.py` (altrimenti la guardia dell'impronta si rovescia); dopo l'unione di #821 vale il file del repo.
 
-## Prova su copia
+## Prova su copia e scrittura in produzione: `prova-su-copia.sh`
 
-Su una copia fresca della produzione: 2a0, 2a, verifica; poi ancora 2a0 e 2a, che devono dire «persone riportate 0» e non aggiungere righe al giornale; poi la custodia storia36 (`bash db/scripts/storia36.sh custodia`) sulla copia. In produzione solo dopo un backup verificato da meno di 24 ore e al turno del governatore.
-
-### Passi della prova su copia (sulla VM; la produzione non si scrive)
-
-Provata il 13/12/2026 in locale su uno schema ridotto caricato dalla fotografia: prima corsa 48 persone riportate, 46 buste rifatte, giornale 142 + 1.001 righe, verifica tutta a 0; seconda corsa identica alla prima (impronta md5 delle tabelle toccate uguale, giornale invariato); ritorno dal giornale allo stato iniziale esatto (impronta uguale).
+Uno strumento solo, sul modello di `db/scripts/ci-rehearsal.sh` (stessi meccanismi: postgres via `sudo -n -u postgres`, copia con `pg_dump`/`pg_restore`, credenziali dal `.env` della macchina e da `deploy/postgres/env-proprietario.sh`, mai stampate). Gira sulla VM, da un worktree che contiene sia gli script di #820 sia la 000096 di #821 (finché #821 non è su main: il merge dei due rami nel worktree di prova).
 
 ```
-cd ~/heuresys-advanced && git fetch origin claude/giro2-ragionamento-1797176566261
-git worktree add --detach .claude/worktrees/giro2-2a FETCH_HEAD
-cd .claude/worktrees/giro2-2a
-COPIA=heuresys_prova_giro2a_20261213
-# copia fresca della produzione, stesso metodo di ci-rehearsal.sh --from-prod (pg_dump -Fc + pg_restore come postgres)
-sed "s/^POSTGRES_DB=.*/POSTGRES_DB=$COPIA/" ~/heuresys-advanced/.env > .env   # resta nel worktree, gitignorato
-P="sudo -n -u postgres psql -X -d $COPIA"
-cd db/scripts/rtl-giro2
-$P -At -f verifica_2a.sql > ~/giro2a-prima.txt
-$P -f 2a0_nessuno_scende.sql > ~/giro2a-corsa1.txt 2>&1
-$P -f 2a_carriera_fasce.sql >> ~/giro2a-corsa1.txt 2>&1
-$P -At -f verifica_2a.sql > ~/giro2a-dopo.txt          # atteso: ogni riga a 0, V10 non sopra la riga di prima
-$P -f 2a0_nessuno_scende.sql > ~/giro2a-corsa2.txt 2>&1  # atteso: «persone riportate 0, buste di novembre rifatte 0»
-$P -f 2a_carriera_fasce.sql >> ~/giro2a-corsa2.txt 2>&1  # atteso: stesso numero di righe del giornale della corsa 1
-cd ../../.. && bash db/scripts/storia36.sh custodia > ~/giro2a-custodia.txt 2>&1   # sulla copia, per il .env del worktree
+cd ~/heuresys-advanced/.claude/worktrees/<worktree con #820 e #821>
+bash db/scripts/rtl-giro2/prova-su-copia.sh                # prova completa su una copia fresca, poi la copia si elimina
+bash db/scripts/rtl-giro2/prova-su-copia.sh --keep         # idem, la copia resta per guardarla
 ```
 
-Alla fine: copia eliminata (`sudo -u postgres dropdb $COPIA`) e worktree chiuso con il rito di CLAUDE.md.
+La prova fa da sola: copia fresca della produzione (`heuresys_rehearsal_giro2_<ora>_<pid>`), catena delle migrazioni dell'albero di lavoro sulla copia (porta la 000096 emendata, come farà il deploy), guardie prima, onde 2a0, 2a, 2b, 2c, guardie dopo (ogni riga a 0, la V10 non sopra il prima), seconda corsa con il giornale che non deve cambiare, custodia storia36 sulla copia, ritorno (2c, 2b, 2a) con le guardie che tornano ai numeri di prima e il giornale vuoto. Esce 0 se tutto è verde. Le uscite stanno in `~/.local/state/heuresys-giro2/<ora>-prova/`.
+
+Provata il 13/12/2026 in locale sullo schema ridotto (con una catena finta che registra la 000096): guardie prima 767 + 2.354 + 3.859 rilievi, dopo tutte a 0, giornale 8.681 righe identico alla seconda corsa, ritorno uguale al prima e giornale vuoto; la custodia lì non gira (schema ridotto), sulla VM sì.
+
+In produzione, dopo #821 rilasciata, la prova su copia verde e al turno del governatore (`python3 ~/.claude/tools/governo.py prenota prendi migrazione-advanced <chi> "giro 2"`):
+
+```
+cd ~/heuresys-advanced && bash db/scripts/rtl-giro2/prova-su-copia.sh --produzione
+```
+
+Scrive `POSTGRES_DB` del `.env` solo se `~/.claude/tools/backup-verificato.sh` di quel database risponde 0 e, con l'onda 2c, se la 000096 registrata è quella emendata. Per ogni onda guardie prima, corsa, guardie dopo; al primo rosso si ferma e dice quale ritorno usare. Niente ritorno automatico in produzione. `--onde 2a0,2a` per farne solo alcune. Provato in locale: rifiuta una 000096 non emendata, poi scrive le quattro onde con le guardie a 0; una seconda corsa lascia il giornale com'era.
+

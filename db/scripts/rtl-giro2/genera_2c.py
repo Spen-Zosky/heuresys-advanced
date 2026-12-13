@@ -31,6 +31,7 @@ Regole:
 from __future__ import annotations
 
 import hashlib
+import os
 import json
 import sys
 from collections import Counter, defaultdict
@@ -38,6 +39,12 @@ from datetime import date
 from pathlib import Path
 
 QUI = Path(__file__).resolve().parent
+
+# Impronta della 000096 che l'onda 2c richiede in produzione: quella emendata dalla PR #821 (la 000096
+# non rideriva RTL dove esiste staging.rtl_giro2_requisiti). Finché #821 non è su main questo ramo ha la
+# 000096 vecchia: si passa il file emendato con G2_000096=<percorso>; dopo, vale il file del repo.
+_F096 = os.environ.get("G2_000096") or str(QUI.parent.parent / "migrations" / "000096_derive_position_skill_requirements.sql")
+SHA_000096 = hashlib.sha256(open(_F096, "rb").read()).hexdigest()
 DATI = QUI / "dati"
 OGGI = date(2026, 12, 13)
 VERIFICA_IL = "2026-07-31"
@@ -308,7 +315,7 @@ def main() -> int:
                  "@@VERIFICHE@@": r_ver or "  (NULL::uuid, NULL::boolean, NULL::uuid)", "@@N_ATTIVE@@": str(len(attive)),
                  "@@N_RILEGATE@@": str(len(rilegate)), "@@N_PERSONE@@": str(len(persone_c3)),
                  "@@VERIFICA_IL@@": VERIFICA_IL,
-                 "@@SHA096@@": hashlib.sha256((QUI.parent.parent / "migrations" / "000096_derive_position_skill_requirements.sql").read_bytes()).hexdigest()}.items():
+                 "@@SHA096@@": SHA_000096}.items():
         t = t.replace(a, b)
     (QUI / "2c_requisiti_competenze.sql").write_text(t, encoding="utf-8")
     ness = Counter(len(m["essenziali"]) for m in modello_titolo.values())

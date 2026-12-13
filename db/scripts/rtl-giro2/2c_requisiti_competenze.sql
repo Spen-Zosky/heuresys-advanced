@@ -3467,9 +3467,9 @@ DO $g$ DECLARE n int; BEGIN
   SELECT count(*) INTO n FROM g2c_mans m WHERE NOT EXISTS (SELECT 1 FROM sys.sys_job_families f WHERE f.job_family_code = m.famiglia);
   IF n > 0 THEN RAISE EXCEPTION '2c: % famiglie di mansioni mancanti', n; END IF;
   SELECT count(*) INTO n FROM sys.sys_schema_migrations
-   WHERE file_name = '000096_derive_position_skill_requirements.sql' AND sha256 = 'c2dcc2c82279aba75c183661e5f74340e241e22dbfbae658623c126ddad0c178';
+   WHERE file_name = '000096_derive_position_skill_requirements.sql' AND sha256 = 'ee5ed2efe377685000eafcd4a4b545da5fe241d72a87c975cd21ad2b5da3e167';
   IF n <> 1 THEN
-    RAISE EXCEPTION '2c: in questo database la 000096 non è quella che lascia stare i requisiti di RTL (impronta c2dcc2c82279aba75c183661e5f74340e241e22dbfbae658623c126ddad0c178): rilasciarla prima';
+    RAISE EXCEPTION '2c: in questo database la 000096 non è quella che lascia stare i requisiti di RTL (impronta ee5ed2efe377685000eafcd4a4b545da5fe241d72a87c975cd21ad2b5da3e167): rilasciarla prima';
   END IF;
 END $g$;
 

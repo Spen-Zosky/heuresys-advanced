@@ -19,6 +19,8 @@
  */
 import type { ApprovalRegistry } from "./approval-bridge.js";
 import { redact } from "./redact.js";
+import { kpiDurevoleAcceso, richiestaKpiDaChiamata } from "./kpi-durevole.js";
+import { bareToolName } from "./mcp-tool-names.js";
 import { rifiutoNelTesto } from "./omissis.js";
 import type { ContatorePersone } from "./persone-distinte.js";
 import type { ApprovalRequest, ApproveFn } from "./write-gate.js";
@@ -89,6 +91,12 @@ export interface GiroDeps {
   /** Il posto della conversazione (limiti.ts): si sospende mentre il giro aspetta la persona. */
   attesa?: { sospendi: () => void; riprendi: () => void };
   /**
+   * HEURESYS-AI-20261212, O1 (revisione, rilievo 3): la versione di un indicatore letta quando la richiesta di
+   * modificarlo si apre, così la persona consente su quella e una modifica d'altri prima del clic dà 409 invece di
+   * essere sovrascritta. Solo con il percorso durevole acceso; `undefined` se non si legge.
+   */
+  versioneKpi?: (kpiDefinitionId: string) => Promise<string | undefined>;
+  /**
    * A fine giro, la riga di costo e durata per il registro delle chiamate dell'agente
    * (`POST /v1/agent-requests/calls`). Best effort: se non si scrive, il giro non cambia esito.
    */
@@ -133,7 +141,24 @@ export async function eseguiGiro(d: GiroDeps): Promise<EsitoGiro> {
   }, tempo);
 
   const approve: ApproveFn = async (req: ApprovalRequest) => {
-    const { approvalId, decided } = d.approvals.create(d.owner);
+    // Il contesto non redatto resta solo in memoria, legato alla richiesta in attesa: serve al percorso durevole
+    // (kpi-durevole.ts) per sapere quale modifica la persona ha consentito.
+    const richiestaKpi = kpiDurevoleAcceso() ? richiestaKpiDaChiamata(bareToolName(req.tool), req.input) : null;
+    const versioneVista = richiestaKpi && d.versioneKpi
+      ? await d.versioneKpi(richiestaKpi.kpiDefinitionId).catch(() => undefined)
+      : undefined;
+    // Seconda revisione, nota A: con il percorso durevole acceso una modifica senza la versione letta non si propone
+    // nemmeno alla persona (fail-closed): senza versione una modifica altrui fatta prima del clic verrebbe sovrascritta.
+    if (richiestaKpi && versioneVista === undefined) {
+      registro.aggiungi([{ kind: "ERRORE", payload: { messaggio: "versione dell'indicatore non letta: modifica negata" } }]);
+      return {
+        applicataAltrove: "Non sono riuscito a leggere la versione attuale dell'indicatore, quindi la modifica non è stata proposta né scritta. Rileggilo e riprova.",
+        scritta: false,
+      };
+    }
+    const { approvalId, decided } = d.approvals.create(d.owner, {
+      tool: req.tool, input: req.input, ...(versioneVista !== undefined ? { versioneVista } : {}),
+    });
     const scade = Math.min(now() + d.approvalTimeoutMs, d.scadenzaGettone);
     // Redatti una volta, per la finestra e per il registro: la proposta salvata non porta ciò che
     // la finestra non deve vedere (redact.ts, M-2).

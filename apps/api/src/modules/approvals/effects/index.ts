@@ -18,6 +18,7 @@ import {
 import { TIME_OFF_REQUEST, applyTimeOffRequest } from "./time-off-request.js";
 import { TENANT_IMPORT_RUN, applyTenantImportRun } from "./tenant-import-run.js";
 import { USER_POSITION_ASSIGNMENT, applyPositionAssignment } from "./position-assignment.js";
+import { KPI_DEFINITION, applyKpiDefinition } from "./kpi-definition.js";
 
 registerApplyEffect(TENANT_ACTIVATION, applyTenantActivation);
 registerApplyEffect(TENANT_MATERIALIZATION, applyTenantMaterialization);
@@ -32,6 +33,9 @@ registerApplyEffect(TENANT_IMPORT_RUN, async (client, request) => { await applyT
 // Mandato K, G-1 (D4=B) — assegna/termina/trasferisci: la riga nasce/si chiude SOLO
 // all'approvazione, mai da una rotta diretta (nessuna DELETE mai, I1).
 registerApplyEffect(USER_POSITION_ASSIGNMENT, applyPositionAssignment);
+// HEURESYS-AI-20261212, O1 — la modifica di un indicatore proposta (anche dall'assistente) e decisa dalla persona:
+// versione, impronta, scadenza e decisore ricontrollati qui, scrittura condizionata, rilettura e ricevuta.
+registerApplyEffect(KPI_DEFINITION, applyKpiDefinition);
 
 export { getApplyEffect, registerApplyEffect } from "./registry.js";
 export type { ApplyEffectHandler } from "./registry.js";

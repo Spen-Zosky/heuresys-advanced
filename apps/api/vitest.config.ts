@@ -36,7 +36,8 @@ export default defineConfig({
     // previsioni). Le loro rotte rispondono 410, provato in giudizi-spenti.integration.test.ts.
     // Restano nel deposito, compilati da `typecheck:test`, e tornano qui quando il giudizio si
     // riaccende dopo la prova sui dati (giro 5): si spostano indietro e si toglie questa riga.
-    exclude: ["test/unit/**", "test/_spenti/**", "**/node_modules/**"],
+    // HEURESYS-AI-20261212: le prove `heuresys-ai-*` girano solo sul banco isolato, con vitest.heuresys-ai.config.ts.
+    exclude: ["test/unit/**", "test/_spenti/**", "**/node_modules/**", "test/heuresys-ai-*"],
     environment: "node",
     // [Z-251 F3, 2026-08-19] RIPORTATO a 20s, il valore di prima degli aggiramenti.
     //

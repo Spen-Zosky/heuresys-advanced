@@ -19,8 +19,22 @@ import { randomUUID } from "node:crypto";
 
 export type ApprovalDecision = "allow" | "deny";
 
+/**
+ * HEURESYS-AI-20261212, O1 (kpi-durevole.ts): oltre a sì/no, una decisione può dire che la scrittura l'ha già fatta
+ * l'API per un'altra strada (l'approvazione durevole): il cancello allora non lascia scrivere il modello e gli passa
+ * il messaggio.
+ */
+export type Decisione = boolean | { applicataAltrove: string; scritta: boolean };
+
+/**
+ * Che cosa il giro aveva chiesto, tenuto solo in memoria e solo finché la richiesta è in attesa. `versioneVista` è la
+ * versione dell'oggetto letta quando la richiesta si è aperta (O1: la persona consente su quella).
+ */
+export interface ContestoRichiesta { tool: string; input: unknown; versioneVista?: string }
+
 interface Pending {
-  resolve: (allowed: boolean) => void;
+  resolve: (allowed: Decisione) => void;
+  contesto: ContestoRichiesta | undefined;
   /** La persona che ha chiesto (ADR-0056, cancello): solo lei può decidere. */
   owner: string | undefined;
   expiresAt: number;
@@ -49,8 +63,8 @@ export type ResolveOutcome = "resolved" | "unknown" | "not-owner";
 export interface PendingApproval {
   /** Opaque id the SSE event carries and /agent/approve resolves against. */
   approvalId: string;
-  /** Resolves true when a human allows, false on deny / timeout / unknown id. */
-  decided: Promise<boolean>;
+  /** Resolves true when a human allows, false on deny / timeout / unknown id (or the durable outcome, O1). */
+  decided: Promise<Decisione>;
 }
 
 /**
@@ -78,11 +92,11 @@ export class ApprovalRegistry {
    * Registers a new pending approval. Returns the id (for the SSE event) and a promise
    * that resolves to the human's decision (or false on timeout). The promise NEVER rejects.
    */
-  create(owner?: string): PendingApproval {
+  create(owner?: string, contesto?: ContestoRichiesta): PendingApproval {
     const approvalId = this.genId();
     const expiresAt = this.now() + this.timeoutMs;
-    const decided = new Promise<boolean>((resolve) => {
-      const finalize = (allowed: boolean) => {
+    const decided = new Promise<Decisione>((resolve) => {
+      const finalize = (allowed: Decisione) => {
         const entry = this.pending.get(approvalId);
         if (!entry) return; // already resolved → idempotent no-op
         clearTimeout(entry.timer);
@@ -94,7 +108,7 @@ export class ApprovalRegistry {
       if (typeof timer === "object" && typeof (timer as { unref?: () => void }).unref === "function") {
         (timer as { unref: () => void }).unref();
       }
-      this.pending.set(approvalId, { resolve: finalize, owner, expiresAt, timer });
+      this.pending.set(approvalId, { resolve: finalize, contesto, owner, expiresAt, timer });
     });
     return { approvalId, decided };
   }
@@ -128,11 +142,38 @@ export class ApprovalRegistry {
    * persona (`create()` senza argomento) non si può decidere da qui: chi la apre senza dire per
    * conto di chi non ottiene una richiesta che chiunque può chiudere.
    */
-  resolveAs(approvalId: string, decision: ApprovalDecision, caller: string | undefined): ResolveOutcome {
+  resolveAs(
+    approvalId: string,
+    decision: ApprovalDecision,
+    caller: string | undefined,
+    altrove?: { messaggio: string; scritta: boolean },
+  ): ResolveOutcome {
     const entry = this.pending.get(approvalId);
     if (!entry) return "unknown";
     if (!caller || !entry.owner || entry.owner !== caller) return "not-owner";
-    entry.resolve(decision === "allow");
+    entry.resolve(decision === "allow" && altrove !== undefined
+      ? { applicataAltrove: altrove.messaggio, scritta: altrove.scritta }
+      : decision === "allow");
     return "resolved";
+  }
+
+  /**
+   * O1 (revisione, rilievo 1): ferma la scadenza di una richiesta in attesa mentre il server fa la catena durevole, così
+   * la voce non scade a metà e l'esito si consegna sempre con `resolveAs`. Restituisce i millisecondi che restavano
+   * prima della scadenza (il tetto della catena), o `undefined` se la richiesta non è in attesa o non è di chi chiama.
+   * Chi trattiene DEVE poi risolvere.
+   */
+  trattieni(approvalId: string, caller: string | undefined): number | undefined {
+    const entry = this.pending.get(approvalId);
+    if (!entry || !caller || !entry.owner || entry.owner !== caller) return undefined;
+    clearTimeout(entry.timer);
+    return Math.max(0, entry.expiresAt - this.now());
+  }
+
+  /** Che cosa aveva chiesto il giro (O1): solo per chi ha aperto la richiesta, solo finché è in attesa. */
+  contesto(approvalId: string, caller: string | undefined): ContestoRichiesta | undefined {
+    const entry = this.pending.get(approvalId);
+    if (!entry || !caller || entry.owner !== caller) return undefined;
+    return entry.contesto;
   }
 }

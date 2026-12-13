@@ -216,6 +216,12 @@
     "metodo": "POST",
     "percorso": "/:id/steps/:stepId/decide",
     "ragione": "decisione su una richiesta di approvazione: impegna e tocca singole persone"
+   },
+   "post_kpi_proposals": {
+    "fuori": "atto-personale",
+    "metodo": "POST",
+    "percorso": "/kpi-proposals",
+    "ragione": "la proposta di modifica di un indicatore la crea solo la persona collegata, con il clic «Consenti» nella finestra dell'assistente (ADR-0063 D3, decisione D-8 del 2026-12-12): l'API rifiuta il gettone d'agente (KPI_PROPOSAL_PERSON_ONLY), e la scrittura parte solo dall'apply della richiesta che la persona decide"
    }
   },
   "assessment-results": {

@@ -37,12 +37,15 @@ import type {
 } from "@heuresys/shared";
 import * as repo from "./repository.js";
 import { getApplyEffect } from "./effects/index.js";
+import { KPI_DEFINITION } from "./effects/kpi-definition.js";
 import { resolveActivityScope } from "../../lib/scope/resolver.js";
 import { isInFunctionalScope } from "../../lib/scope/functional.js";
 
 export type { ActorContext };
 
 const DEFAULT_LIST_LIMIT = 50;
+/** Tipi di richiesta che nascono solo dal loro modulo (HEURESYS-AI-20261212, D-8): oggi la modifica di un indicatore. */
+const TIPI_RISERVATI: ReadonlySet<string> = new Set([KPI_DEFINITION]);
 
 function buildScope(a: ActorContext): repo.ScopeFilter {
   const platform = isPlatform(a);
@@ -150,7 +153,18 @@ function deriveChain(requestPolicy: string, steps: repo.ApprovalStepRow[]): Chai
 }
 
 export const approvalService = {
-  async createRequest(a: ActorContext, body: CreateApprovalRequestBody): Promise<ApprovalRequest> {
+  async createRequest(
+    a: ActorContext,
+    body: CreateApprovalRequestBody,
+    /** Solo per i moduli che possiedono un tipo riservato (oggi `kpi-proposals.ts`): mai dalla rotta generica. */
+    interno: { tipoRiservato?: true } = {},
+  ): Promise<ApprovalRequest> {
+    // HEURESYS-AI-20261212, D-8: una richiesta di un tipo riservato nasce solo dal modulo che ne controlla la forma e
+    // chi la crea; dalla rotta generica `POST /v1/approvals` chiunque abbia approval:create potrebbe fabbricarne una
+    // che poi l'effetto applicherebbe.
+    if (body.resourceType && TIPI_RISERVATI.has(body.resourceType) && !interno.tipoRiservato) {
+      throw new ForbiddenError(`resourceType ${body.resourceType} si crea solo dalla sua rotta dedicata`, "RESOURCE_TYPE_RESERVED");
+    }
     // Normalize to canonical ordered levels (slice-1 flat approverUserIds = a single level).
     const rawLevels = body.levels ?? [{ approverUserIds: body.approverUserIds!, policy: undefined }];
     const levels = rawLevels.map((l) => ({ approverUserIds: [...new Set(l.approverUserIds)], policy: l.policy }));

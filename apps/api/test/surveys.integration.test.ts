@@ -3,6 +3,7 @@ import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { pool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
+import { mandatoHr } from "./helpers/actors.js";
 
 // S971 #2·m2 — surveys / engagement API module (/v1/surveys/*). Real login + live DB (SSH tunnel).
 // Reads need surveys:read (6 HRMS roles); writes need surveys:{create,update,delete} (admins+HR).
@@ -22,6 +23,9 @@ let suite: TestApp;
 let admin: S;        // PLATFORM_ADMIN — sees all
 let tenantAdmin: S;  // TENANT_ADMIN RTL — read + write in tenant
 let plainUser: S;    // USER — no surveys perms
+// Giro 2 (13/12/2026): chi ha detto che cosa lo legge solo il mandato HR; la piattaforma vede i
+// sondaggi del tenant ma delle risposte solo le proprie (surveys-scope.integration.test.ts).
+let hr: S;           // HRMS_MANAGER RTL — reads the nominative responses
 const createdTemplateIds: string[] = [];
 
 beforeAll(async () => {
@@ -29,6 +33,7 @@ beforeAll(async () => {
   admin = await login(suite, "platform-test-admin@collaudo.invalid");
   tenantAdmin = await login(suite, "governo@collaudo.invalid");
   plainUser = await login(suite, "tommaso.fiore@rtl-bank.org");
+  hr = await login(suite, (await mandatoHr()).email);
 });
 
 afterAll(async () => {
@@ -69,7 +74,7 @@ describe("surveys API", () => {
     const surveys = (list.json() as { items: { surveyId: string; totalResponses: number }[] }).items;
     // pick the survey with the most responses to assert against a real, non-empty event log
     const target = surveys.reduce((a, b) => (b.totalResponses > a.totalResponses ? b : a), surveys[0]!);
-    const r = await suite.app.inject({ method: "GET", url: `/v1/surveys/${target.surveyId}/responses?limit=500`, headers: { cookie: ch(admin.cookies) } });
+    const r = await suite.app.inject({ method: "GET", url: `/v1/surveys/${target.surveyId}/responses?limit=500`, headers: { cookie: ch(hr.cookies) } });
     expect(r.statusCode).toBe(200);
     const body = r.json() as { items: { responseId: string; subjectUserId: string | null }[]; total: number };
     expect(body.total).toBeGreaterThan(0);
@@ -82,7 +87,7 @@ describe("surveys API", () => {
     const surveys = (list.json() as { items: { surveyId: string }[] }).items;
     let total = 0;
     for (const s of surveys) {
-      const r = await suite.app.inject({ method: "GET", url: `/v1/surveys/${s.surveyId}/responses?limit=1`, headers: { cookie: ch(admin.cookies) } });
+      const r = await suite.app.inject({ method: "GET", url: `/v1/surveys/${s.surveyId}/responses?limit=1`, headers: { cookie: ch(hr.cookies) } });
       total += (r.json() as { total: number }).total;
     }
     expect(total).toBe(862);

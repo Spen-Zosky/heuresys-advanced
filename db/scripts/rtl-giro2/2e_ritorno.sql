@@ -44,6 +44,8 @@ BEGIN
   RETURN esito;
 END $f$;
 DO $guardie$ DECLARE n bigint; r text; BEGIN
+  SELECT count(*) INTO n FROM staging.rtl_giro2_undo WHERE onda = '3d';
+  IF n > 0 THEN RAISE EXCEPTION 'ritorno 2e: il giornale ha ancora % righe dell''onda 3d, che si appoggia a questa: prima il ritorno di 3d', n; END IF;
   n := pg_temp.rtl_giro2_diversi('sys.sys_successor_candidates', 'c', $e$u.onda = '2e' AND u.tabella = 'sys_successor_candidates' AND u.campo = 'successor_candidate_readiness_level' AND c.successor_candidate_id = u.chiave$e$,
          ARRAY['successor_candidate_readiness_level'],
          ARRAY[$e$u.dopo #>> '{}'$e$]);

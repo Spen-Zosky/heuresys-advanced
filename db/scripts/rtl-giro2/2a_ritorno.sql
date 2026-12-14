@@ -45,6 +45,8 @@ END $f$;
 DO $guardie$ DECLARE n bigint; r text; BEGIN
   SELECT count(*) INTO n FROM staging.rtl_giro2_undo WHERE onda = '2f';
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2a: il giornale ha ancora % righe dell''onda 2f, che si appoggia a questa: prima il ritorno di 2f', n; END IF;
+  SELECT count(*) INTO n FROM staging.rtl_giro2_undo WHERE onda = '3d';
+  IF n > 0 THEN RAISE EXCEPTION 'ritorno 2a: il giornale ha ancora % righe dell''onda 3d, che si appoggia a questa: prima il ritorno di 3d', n; END IF;
   n := pg_temp.rtl_giro2_diversi('sys.sys_user_timeline_events', 't', $e$u.onda = '2a' AND u.tabella = 'sys_user_timeline_events' AND u.campo = 'user_timeline_event_occurred_at' AND t.user_timeline_event_id = u.chiave$e$,
          ARRAY['user_timeline_event_occurred_at'],
          ARRAY[$e$(u.dopo #>> '{}')::timestamptz$e$]);

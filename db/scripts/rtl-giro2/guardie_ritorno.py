@@ -10,7 +10,8 @@ transazione e si annulla per intero):
 
 1. ordine (rilievo 5 della revisione di #820): il ritorno di 2a non parte se il giornale ha ancora righe di 2f
    (il seed della selezione si appoggia alle carriere di 2a), quello di 2b non parte se ha ancora righe di 2e
-   (i testi delle valutazioni sono scritti sulle valutazioni di 2b);
+   (i testi delle valutazioni sono scritti sulle valutazioni di 2b); nessun ritorno del giro 2 parte se c'è
+   ancora l'onda 3d del giro 3;
 2. il «dopo»: per ogni UPDATE del ritorno, il valore attuale di ogni colonna deve essere quello che l'onda ha
    scritto. La guardia è la stessa assegnazione del ritorno letta sul «dopo» del giornale invece che sul «prima»:
    ROW(colonne) IS DISTINCT FROM ROW(espressioni con u.dopo, convertite al tipo della colonna). Se qualcuno ha cambiato il dato dopo l'onda, il
@@ -33,7 +34,9 @@ QUI = Path(__file__).resolve().parent
 INIZIO, FINE = "-- >>> guardie (generate da guardie_ritorno.py, non scrivere a mano)", "-- <<< guardie"
 
 # Un ritorno non parte finché il giornale ha righe dell'onda che si appoggia alla sua.
-ORDINE = {"2a": ["2f"], "2b": ["2e"]}
+# L'onda 3d del giro 3 tocca tabelle che i ritorni del giro 2 riportano indietro (check-in, valutazioni, obiettivi
+# di carriera, contratti): ogni ritorno del giro 2 aspetta quello di 3d.
+ORDINE = {"2a": ["2f", "3d"], "2b": ["2e", "3d"], "2c": ["3d"], "2d": ["3d"], "2e": ["3d"], "2f": ["3d"]}
 
 RE_UPDATE = re.compile(
     r"UPDATE\s+(?P<tab>sys\.\w+)\s+(?P<al>\w+)\s+SET\s+(?P<set>.*?)\s+FROM\s+staging\.rtl_giro2_undo\s+u\s+WHERE\s+(?P<dove>.*)",
@@ -214,7 +217,7 @@ def applica(percorso: Path, controlla: bool) -> bool:
 def main() -> int:
     controlla = "--check" in sys.argv
     ok = True
-    for p in sorted(QUI.glob("2*_ritorno.sql")):
+    for p in sorted(QUI.glob("[23]*_ritorno.sql")):
         if p.name.startswith("2c_traduzioni"):
             continue  # ritorno della sola correzione del 14/12: cancella per elenco esplicito, senza giornale
         ok = applica(p, controlla) and ok

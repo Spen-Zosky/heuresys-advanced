@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================================
-# db/scripts/rtl-giro2/prova-su-copia.sh — giro 2 del ragionamento, onde 2a0, 2a, 2b, 2c, 2d, 2e, 2f
+# db/scripts/rtl-giro2/prova-su-copia.sh — giro 2 del ragionamento, onde 2a0, 2a, 2b, 2c, 2d, 2e, 2f, e onda 3d del giro 3
 #
 # Uno strumento solo per le due cose che il giro 2 deve fare sulla VM, con gli stessi meccanismi
 # di db/scripts/ci-rehearsal.sh (postgres via `sudo -n -u postgres`, copia con pg_dump/pg_restore,
@@ -22,7 +22,7 @@
 #      tabelle che i ritorni toccano (idempotenza);
 #   5. custodia della storia RTL a 36 mesi (db/scripts/storia36.sh custodia) sulla copia, con il rapporto nel
 #      registro della corsa e non fra quelli della produzione;
-#   6. ritorno (2f, 2e, 2d, 2c, 2b, 2a in quest'ordine): subito dopo il ritorno di ogni onda le sue guardie
+#   6. ritorno (3d, 2f, 2e, 2d, 2c, 2b, 2a in quest'ordine): subito dopo il ritorno di ogni onda le sue guardie
 #      tornano ai numeri di prima di quell'onda; alla fine il giornale è vuoto e ogni tabella che i ritorni
 #      toccano ha la stessa impronta md5 di prima delle onde (giro 3, G3-6). L'impronta lascia fuori le colonne
 #      *updated_at e *updated_by: il giornale non le conserva e il ritorno non le rimette;
@@ -54,7 +54,7 @@ if [ ! -f "$ENV_FILE" ] && COMUNE="$(git -C "$ROOT" rev-parse --path-format=abso
   [ -f "$(dirname "$COMUNE")/.env" ] && ENV_FILE="$(dirname "$COMUNE")/.env"
 fi
 PGPORT_LOCAL="${REHEARSAL_PGPORT:-5432}"
-MODO="prova"; KEEP=0; ONDE="2a0,2a,2b,2c,2d,2e,2f"
+MODO="prova"; KEEP=0; ONDE="2a0,2a,2b,2c,2d,2e,2f,3d"
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -80,16 +80,17 @@ file_onda() {
     2d)  echo 2d_vigilanza_formazione.sql ;;
     2e)  echo 2e_voce_successione_uscite.sql ;;
     2f)  echo 2f_selezione_assunti.sql ;;
+    3d)  echo 3d_dati_giro3.sql ;;
     *)   return 1 ;;
   esac
 }
-verifica_onda() { case "$1" in 2a0|2a) echo verifica_2a.sql ;; 2b) echo verifica_2b.sql ;; 2c) echo verifica_2c.sql ;; 2d) echo verifica_2d.sql ;; 2e) echo verifica_2e.sql ;; 2f) echo verifica_2f.sql ;; esac; }
+verifica_onda() { case "$1" in 2a0|2a) echo verifica_2a.sql ;; 2b) echo verifica_2b.sql ;; 2c) echo verifica_2c.sql ;; 2d) echo verifica_2d.sql ;; 2e) echo verifica_2e.sql ;; 2f) echo verifica_2f.sql ;; 3d) echo verifica_3d.sql ;; esac; }
 
 IFS=',' read -r -a RICHIESTE <<< "$ONDE"
-for o in "${RICHIESTE[@]}"; do file_onda "$o" >/dev/null || die "onda sconosciuta: $o (ammesse 2a0, 2a, 2b, 2c, 2d, 2e, 2f)"; done
+for o in "${RICHIESTE[@]}"; do file_onda "$o" >/dev/null || die "onda sconosciuta: $o (ammesse 2a0, 2a, 2b, 2c, 2d, 2e, 2f, 3d)"; done
 # Le onde girano sempre nell'ordine canonico, qualunque sia l'ordine di --onde.
 ELENCO=()
-for o in 2a0 2a 2b 2c 2d 2e 2f; do case ",$ONDE," in *",$o,"*) ELENCO+=("$o") ;; esac; done
+for o in 2a0 2a 2b 2c 2d 2e 2f 3d; do case ",$ONDE," in *",$o,"*) ELENCO+=("$o") ;; esac; done
 ONDE="$(IFS=,; echo "${ELENCO[*]}")"
 # Si esegue solo ciò che è committato: niente modifiche locali agli script del giro 2 e ai seed della storia.
 # Se git non risponde lo stato non si sa, e non si parte (giro 3, G3-6: prima un errore di git passava per «pulito»).
@@ -175,7 +176,7 @@ giornale() {
 # ritorni stessi, così una tabella nuova in un ritorno entra da sola.
 impronte() {
   local t
-  for t in $(grep -ho 'sys\.sys_[a-z_]*' "$QUI"/2*_ritorno.sql | sort -u); do
+  for t in $(grep -ho 'sys\.sys_[a-z_]*' "$QUI"/[23]*_ritorno.sql | sort -u); do
     PSQL -At -c "SELECT '$t|' || count(*) || '|' || coalesce(md5(string_agg(r, E'\n' ORDER BY r)), '-')
                    FROM (SELECT (SELECT jsonb_object_agg(k, v) FROM jsonb_each(to_jsonb(x)) e(k, v)
                                   WHERE k !~ '(^|_)updated_(at|by)\$')::text AS r FROM $t x) s" || echo "$t|?|?"
@@ -309,7 +310,7 @@ case "$G0" in
   0\|*) ;;
   *)
     log "2b. la copia ha già le onde (giornale $G0): si tolgono con i ritorni, così il «prima» è lo stato senza onde"
-    for r in 2f 2e 2d 2c 2b 2a; do
+    for r in 3d 2f 2e 2d 2c 2b 2a; do
       n="$(PSQL -At -c "SELECT count(*) FROM staging.rtl_giro2_undo WHERE onda IN ('$r', '${r}0')")"
       [ "$n" = 0 ] && continue
       PSQL -f - < "$QUI/${r}_ritorno.sql" > "$REG/ritorno-ereditato-$r.out" 2>&1 \
@@ -368,7 +369,7 @@ log "6. ritorno, onda per onda dall'ultima"
 # Le guardie di un'onda si leggono subito dopo il suo ritorno, quando le onde successive sono già
 # tornate indietro e quelle precedenti sono ancora applicate: è lo stato in cui si era letto il «prima».
 # (Leggerle tutte alla fine confronta il prima di 2e, letto dopo 2a-2d, con la copia senza 2a-2d.)
-for r in 2f 2e 2d 2c 2b 2a; do
+for r in 3d 2f 2e 2d 2c 2b 2a; do
   case ",$ONDE," in *",$r,"*|*",${r}0,"*) ;; *) continue ;; esac
   PSQL -f - < "$QUI/${r}_ritorno.sql" > "$REG/ritorno-$r.out" 2>&1 || { say "ROSSO: ${r}_ritorno.sql (vedi $REG/ritorno-$r.out)"; ROSSO=1; continue; }
   v="$(verifica_onda "$r")"

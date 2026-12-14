@@ -906,6 +906,26 @@ BEGIN
     END;
   END IF;
 
+  -- (v) giro 3 del ragionamento, onda 3d (14/12/2026): un obiettivo chiuso non ha
+  -- check-in con una data dopo la sua chiusura. Il seed 02_performance datava
+  -- l'ultimo check-in sulla scadenza e non sulla chiusura: 378 obiettivi in
+  -- produzione lo avevano, da 1 a 30 giorni dopo. Il giorno è quello di Roma.
+  SELECT count(*) INTO v_cnt
+  FROM sys.sys_goals g
+  WHERE g.goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+    AND g.goal_status = 'COMPLETED' AND g.goal_completed_at IS NOT NULL
+    AND EXISTS (SELECT 1 FROM sys.sys_goal_check_ins c
+                 WHERE c.check_in_goal_id = g.goal_id
+                   AND c.check_in_date > (g.goal_completed_at AT TIME ZONE 'Europe/Rome')::date);
+  IF v_cnt > 0 THEN
+    BEGIN
+      RAISE EXCEPTION 'C2e: % goal COMPLETED con un check-in dopo la data di chiusura', v_cnt;
+    EXCEPTION WHEN OTHERS THEN
+      GET STACKED DIAGNOSTICS v_g = MESSAGE_TEXT;
+      v_guasti := array_append(v_guasti, v_g);
+    END;
+  END IF;
+
   SELECT avg((review_performance_box = 1)::int) INTO v_share
   FROM sys.sys_performance_reviews
   WHERE review_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
@@ -5712,6 +5732,27 @@ BEGIN
     RAISE EXCEPTION 'SELFTEST C2e(iv) FALLITO: violazione iniettata non rilevata';
   END IF;
   RAISE NOTICE '[OK] SELFTEST C2e(iv) (violazione iniettata rilevata, rollback)';
+
+  -- ST-C2e(v): l'ultimo check-in di un obiettivo chiuso spostato a 10 giorni dopo la chiusura (giro 3, onda 3d)
+  v_fired := false;
+  BEGIN
+    UPDATE sys.sys_goal_check_ins
+       SET check_in_date = (SELECT (g.goal_completed_at AT TIME ZONE 'Europe/Rome')::date + 10 FROM sys.sys_goals g WHERE g.goal_id = check_in_goal_id)
+     WHERE ctid = (SELECT c.ctid FROM sys.sys_goal_check_ins c JOIN sys.sys_goals g ON g.goal_id = c.check_in_goal_id
+                   WHERE g.goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+                     AND g.goal_status = 'COMPLETED' AND g.goal_completed_at IS NOT NULL
+                   LIMIT 1);
+    PERFORM staging.storia36_check_c2e();
+    RAISE EXCEPTION 'ST_NOT_FIRED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLERRM LIKE '%C2e:%check-in dopo la data di chiusura%' THEN v_fired := true;
+    ELSIF SQLERRM <> 'ST_NOT_FIRED' THEN RAISE;
+    END IF;
+  END;
+  IF NOT v_fired THEN
+    RAISE EXCEPTION 'SELFTEST C2e(v) FALLITO: violazione iniettata non rilevata';
+  END IF;
+  RAISE NOTICE '[OK] SELFTEST C2e(v) (violazione iniettata rilevata, rollback)';
 
   -- ST-C2f: una review spostata su un soggetto dell'altro tenant
   v_fired := false;

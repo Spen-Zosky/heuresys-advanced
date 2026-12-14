@@ -44,6 +44,8 @@ BEGIN
   RETURN esito;
 END $f$;
 DO $guardie$ DECLARE n bigint; r text; BEGIN
+  SELECT count(*) INTO n FROM staging.rtl_giro2_undo WHERE onda = '3d';
+  IF n > 0 THEN RAISE EXCEPTION 'ritorno 2c: il giornale ha ancora % righe dell''onda 3d, che si appoggia a questa: prima il ritorno di 3d', n; END IF;
   n := pg_temp.rtl_giro2_diversi('sys.sys_user_skills', 's', $e$u.onda = '2c' AND u.tabella = 'sys_user_skills' AND u.campo = 'livello_verifica' AND s.user_skill_id = u.chiave$e$,
          ARRAY['user_skill_proficiency', 'user_skill_source', 'user_skill_is_verified', 'user_skill_verified_by_user_id', 'user_skill_verified_at', 'user_skill_years_experience'],
          ARRAY[$e$u.dopo ->> 'livello'$e$, $e$u.dopo ->> 'fonte'$e$, $e$(u.dopo ->> 'verificata')::boolean$e$, $e$(u.dopo ->> 'verificatore')::uuid$e$, $e$(u.dopo ->> 'verificata_il')::timestamptz$e$, $e$(u.dopo ->> 'anni')::numeric$e$]);

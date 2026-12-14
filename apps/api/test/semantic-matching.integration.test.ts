@@ -89,8 +89,9 @@ let skillA: string, skillB: string, skillC: string; // throwaway skills: A=input
 let jrNear: string;                                  // throwaway job_role w/ embedding @ dim0 (near uHas)
 let jrXtenant: string;                               // job_role referenced ONLY by a cross-tenant position (I5-hidden)
 let posRtl: string, posHeu: string, posXtenant: string; // RTL (visible) + Heuresys (cross-tenant) + the Heuresys-only ref for jrXtenant
-const POS_CODES = ["IT_MATCH_POS_RTL", "IT_MATCH_POS_HEU", "IT_MATCH_POS_XT"];
-const JR_CODES = ["IT_MATCH_JR_NEAR", "IT_MATCH_JR_XT"];
+let jrStart: string, posStart: string;                // la posizione di partenza di uHas (giro 3, G3-11)
+const POS_CODES = ["IT_MATCH_POS_RTL", "IT_MATCH_POS_HEU", "IT_MATCH_POS_XT", "IT_MATCH_POS_START"];
+const JR_CODES = ["IT_MATCH_JR_NEAR", "IT_MATCH_JR_XT", "IT_MATCH_JR_START"];
 
 // La preparazione inserisce vettori in tabelle con indice HNSW su un database appena copiato dal modello.
 // Misurato sulla mule il 2026-11-29 (corsa 46283798298): i due INSERT hanno richiesto 29,2 s e 8,0 s
@@ -115,6 +116,9 @@ beforeAll(async () => {
   const heuTenant = by("platform-test-admin@collaudo.invalid").user_tenant_id;
 
   // Defensive pre-clean (in case a prior run crashed before afterAll).
+  await pool.query(
+    `DELETE FROM sys.sys_user_position_assignments a USING sys.sys_users u
+      WHERE u.user_id = a.user_position_assignment_user_id AND u.user_email = ANY($1)`, [SYNTH]);
   await pool.query(`DELETE FROM sys.sys_users WHERE user_email = ANY($1)`, [SYNTH]);
   await pool.query(`DELETE FROM sys.sys_skills WHERE skill_code IN ('IT_MATCH_A','IT_MATCH_B','IT_MATCH_C')`);
   await pool.query(`DELETE FROM sys.sys_esco_occupation_embeddings WHERE esco_uri IN ($1,$2)`, [URI_FIN, URI_COOK]);
@@ -164,13 +168,14 @@ beforeAll(async () => {
   // ── AI ②·Fase 3: throwaway job_role @ dim0 (near uHas profile) + its embedding, then two
   // positions pointing to it — one RTL (in-tenant), one Heuresys (cross-tenant). Positions are
   // not embedded; they inherit the role's match score via position_job_role_id (option C).
-  const mkJobRole = async (code: string): Promise<string> => {
+  const mkJobRole = async (code: string, livello = "SENIOR"): Promise<string> => {
     const r = await pool.query<{ job_role_id: string }>(
-      `INSERT INTO sys.sys_job_roles (job_role_code, job_role_name, job_role_seniority_level) VALUES ($1,$1,'SENIOR') RETURNING job_role_id`, [code]);
+      `INSERT INTO sys.sys_job_roles (job_role_code, job_role_name, job_role_seniority_level) VALUES ($1,$1,$2) RETURNING job_role_id`, [code, livello]);
     return r.rows[0]!.job_role_id;
   };
   jrNear = await mkJobRole(JR_CODES[0]!);
   jrXtenant = await mkJobRole(JR_CODES[1]!);
+  jrStart = await mkJobRole(JR_CODES[2]!, "ENTRY");
 
   // ⚠ C4 (2026-09-10) — IL CRITERIO DI VISIBILITA' E' CAMBIATO, e la fixture deve dirlo.
   // Prima bastava che una posizione del cliente usasse il ruolo; ora il motore di somiglianza
@@ -201,13 +206,25 @@ beforeAll(async () => {
   posRtl = await mkPos(POS_CODES[0]!, rtlTenant, jrNear);
   posHeu = await mkPos(POS_CODES[1]!, heuTenant, jrNear);
   posXtenant = await mkPos(POS_CODES[2]!, heuTenant, jrXtenant); // jrXtenant referenced ONLY cross-tenant → I5-hidden from RTL
+
+  // Giro 3, G3-11: per capo e HR le compatibilità di una persona sono solo le sue crescite
+  // (crescita.ts). uHas parte da una posizione ENTRY senza fascia, così le posizioni SENIOR della
+  // banca sono una crescita per lei e l'ordine, il perimetro e i clienti restano da provare.
+  posStart = await mkPos(POS_CODES[3]!, rtlTenant, jrStart);
+  await pool.query(
+    `INSERT INTO sys.sys_user_position_assignments
+       (user_position_assignment_tenant_id, user_position_assignment_user_id, user_position_assignment_position_id,
+        user_position_assignment_kind, user_position_assignment_start_date, user_position_assignment_status, origine_dato)
+     VALUES ($1, $2, $3, 'PRIMARY', current_date - 10, 'ACTIVE', 'NATIVO')`,
+    [rtlTenant, uHas, posStart]);
 }, TIMEOUT_PREPARAZIONE_VETTORI);
 
 afterAll(async () => {
   await pool.query(`DELETE FROM sys.sys_esco_occupation_embeddings WHERE esco_uri IN ($1,$2)`, [URI_FIN, URI_COOK]);
   await pool.query(`DELETE FROM sys.sys_skills WHERE skill_id IN ($1,$2,$3)`, [skillA, skillB, skillC]);    // cascades skill embeddings
-  await pool.query(`DELETE FROM sys.sys_positions WHERE position_id IN ($1,$2,$3)`, [posRtl, posHeu, posXtenant]);
-  await pool.query(`DELETE FROM sys.sys_job_roles WHERE job_role_id IN ($1,$2)`, [jrNear, jrXtenant]);       // cascades job_role embeddings
+  await pool.query(`DELETE FROM sys.sys_user_position_assignments WHERE user_position_assignment_user_id = $1`, [uHas]);
+  await pool.query(`DELETE FROM sys.sys_positions WHERE position_id IN ($1,$2,$3,$4)`, [posRtl, posHeu, posXtenant, posStart]);
+  await pool.query(`DELETE FROM sys.sys_job_roles WHERE job_role_id IN ($1,$2,$3)`, [jrNear, jrXtenant, jrStart]); // cascades job_role embeddings
   await pool.query(`DELETE FROM sys.sys_users WHERE user_id IN ($1,$2,$3,$4,$5)`, [uHas, uNone, uOther, uPeerRtl, uPeerHeu]); // cascades profile embeddings
   await suite.app.close();
 });

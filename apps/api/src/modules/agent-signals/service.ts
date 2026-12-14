@@ -207,8 +207,12 @@ export async function giroDentro(db: repo.Db): Promise<EsitoGiro> {
     const avviso = await emitNotification(db, {
       tenantId: r.tenantId, userId: d.userId, type: "SYSTEM",
       subject: r.testo.subject, body: r.testo.body,
+      // La risorsa dell'avviso è la POSIZIONE segnalata, non la segnalazione: la sentinella
+      // v_inbox_resource_consistency (e la pulizia 000170 a ogni deploy) cerca resource_id in
+      // sys_positions. Con l'id della segnalazione gli avvisi risultavano orfani e il deploy
+      // li cancellava (14/12/2026). Il legame con la segnalazione resta in agent_signal_notification_id.
       priority: r.severity, resourceType: r.subjectType === "POSITION" ? "POSITION" : null,
-      resourceId: id, actionUrl: r.sourceUrl,
+      resourceId: r.subjectType === "POSITION" ? r.subjectId : null, actionUrl: r.sourceUrl,
     });
     if (avviso) {
       await repo.collegaAvviso(db, id, avviso);

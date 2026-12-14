@@ -1,18 +1,18 @@
 # ATLAS — mappa cross-layer heuresys-advanced (GENERATO)
 
-> Generato da `docs/kb/tools/build_atlas.py` @ commit `c7d91dd15` (2026-12-14T22:35:34+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
+> Generato da `docs/kb/tools/build_atlas.py` @ commit `94c7227` (2026-12-14T23:09:30+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
 
 ## Conteggi
 
 | Layer | Valore |
 |---|---|
 | Moduli API | 139 |
-| Route API | 814 |
+| Route API | 816 |
 | Pagine web | 190 |
 | Schemi shared | 157 |
 | Tabelle DB | 489 (vuote: 43) |
 | Viste / matview | 102 / 0 |
-| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 376 |
+| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 378 |
 
 ## Moduli API
 
@@ -25,7 +25,7 @@
 | agent-capabilities | /v1/agent-capabilities | 7 | 0 | 5 | 1 |
 | agent-conversations | /v1/agent-conversations | 11 | 0 | 4 | 1 |
 | agent-requests | /v1/agent-requests | 5 | 0 | 3 | 1 |
-| agent-signals | /v1/agent-signals | 1 | 1 | 10 | 1 |
+| agent-signals | /v1/agent-signals | 3 | 2 | 13 | 1 |
 | agent-tokens | /v1/auth/agent-tokens | 1 | 0 | 2 | 0 |
 | agent-weekly-summary | /v1/agent-weekly-summary | 1 | 1 | 8 | 1 |
 | analytics | /v1/analytics | 10 | 1 | 15 | 6 |

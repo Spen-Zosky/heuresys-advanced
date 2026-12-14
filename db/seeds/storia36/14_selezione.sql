@@ -741,10 +741,10 @@ BEGIN
    -- un candidato ritirato o archiviato da una persona resta com'è
    WHERE sys.sys_candidates.candidate_metadata ->> 'storia36' = 'C13'
      AND sys.sys_candidates.candidate_status IN ('ACTIVE', 'HIRED')
-     -- e che nessuno ha mai aggiornato: la piattaforma scrive updated_at a ogni modifica, quindi un
-     -- candidato ACTIVE il cui consenso è stato corretto da una persona non si riscrive (giro 3, G3-6,
-     -- rilievo 7 della revisione di #820). Anche la riga aggiornata qui esce dal perimetro.
-     AND sys.sys_candidates.updated_at = sys.sys_candidates.created_at
+     -- Niente condizione su updated_at: il seed porta il candidato allo stato dichiarato (CLAUDE.md). La
+     -- condizione «mai aggiornato» del giro 3 (G3-6, rilievo 7 di #820) toglieva dal perimetro anche il
+     -- candidato che l'onda 2f stessa aveva corretto: dopo il ritorno di 2f il consenso tornava al valore
+     -- vecchio e la nuova corsa non lo riscriveva più (C13c rossa, prova su copia del 14/12/2026).
      AND (sys.sys_candidates.candidate_consent_given_on > EXCLUDED.candidate_consent_given_on
           OR (EXCLUDED.candidate_status = 'HIRED' AND sys.sys_candidates.candidate_status <> 'HIRED')
           OR (sys.sys_candidates.candidate_hired_user_id IS NULL AND EXCLUDED.candidate_hired_user_id IS NOT NULL));

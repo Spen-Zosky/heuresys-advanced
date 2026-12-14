@@ -121,6 +121,36 @@ describe("Il mio spazio, scelta 2B: elenchi solo per la persona collegata", () =
     }
   });
 
+  // Giro 3 (ONDA3D, regole di lettura): un requisito senza la rilevazione sulla persona non è un
+  // divario. Si conta a parte, non entra fra le coperte e non diventa il primo passo.
+  it("GET /v1/me/career/target-candidates: le competenze non rilevate non sono un divario", async () => {
+    for (const s of [paolo, alessio]) {
+      const body = await get<{
+        items: Array<{ positionId: string; skillsCovered: number; skillsRequired: number; skillsNotAssessed: number;
+          firstStepSkill: string | null }>;
+      }>(s, "/v1/me/career/target-candidates");
+      for (const i of body.items) {
+        const atteso = await pool.query<{ richieste: number; coperte: number; non_rilevate: number; sotto: string[] }>(
+          `SELECT count(*)::int AS richieste,
+                  count(*) FILTER (WHERE lu.skill_proficiency_level_rank >= lr.skill_proficiency_level_rank)::int AS coperte,
+                  count(*) FILTER (WHERE us.user_skill_id IS NULL OR lu.skill_proficiency_level_rank IS NULL)::int AS non_rilevate,
+                  COALESCE(array_agg(sk.skill_name) FILTER (WHERE lu.skill_proficiency_level_rank < lr.skill_proficiency_level_rank), '{}') AS sotto
+             FROM sys.sys_position_skill_requirements psr
+             JOIN sys.sys_skills sk ON sk.skill_id = psr.skill_id
+             LEFT JOIN sys.sys_user_skills us ON us.user_skill_skill_id = psr.skill_id AND us.user_skill_user_id = $1
+             LEFT JOIN sys.sys_skill_proficiency_levels lu ON lu.skill_proficiency_level_code = us.user_skill_proficiency
+             LEFT JOIN sys.sys_skill_proficiency_levels lr ON lr.skill_proficiency_level_code = psr.required_proficiency
+            WHERE psr.position_id = $2`, [s.userId, i.positionId]);
+        const a = atteso.rows[0]!;
+        expect(i.skillsRequired).toBe(a.richieste);
+        expect(i.skillsCovered).toBe(a.coperte);
+        expect(i.skillsNotAssessed).toBe(a.non_rilevate);
+        if (i.firstStepSkill !== null) expect(a.sotto).toContain(i.firstStepSkill);
+        else expect(a.sotto).toEqual([]);
+      }
+    }
+  });
+
   // Giro 3, G3-11 (ADR-0069 D6): chi sta in una funzione di controllo non riceve come crescita
   // una posizione fuori dalle funzioni di controllo. La prova discrimina: le proposte di prima ci
   // sono, spariscono quando la sua posizione diventa di controllo, e torna solo quella che

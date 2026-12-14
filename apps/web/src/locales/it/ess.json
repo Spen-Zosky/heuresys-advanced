@@ -200,7 +200,10 @@
     "distanceDesc": "competenze al livello richiesto",
     "distanceNone": "competenze non dichiarate",
     "firstStep": "{{competenza}} ({{livello}})",
-    "firstStepNone": "hai già tutte le competenze"
+    "firstStepNone": "hai già tutte le competenze",
+    "notAssessed_one": "{{n}} non ancora rilevata su di te",
+    "notAssessed_other": "{{n}} non ancora rilevate su di te",
+    "firstStepNotAssessed": "nessun divario fra le competenze rilevate; le altre sono da rilevare"
   },
   "certifications": {
     "title": "Le mie certificazioni",

@@ -174,7 +174,10 @@
     "distanceDesc": "skills at the required level",
     "distanceNone": "skills not declared",
     "firstStep": "{{competenza}} ({{livello}})",
-    "firstStepNone": "you already have all the skills"
+    "firstStepNone": "you already have all the skills",
+    "notAssessed_one": "{{n}} not yet assessed on you",
+    "notAssessed_other": "{{n}} not yet assessed on you",
+    "firstStepNotAssessed": "no gap among the assessed skills; the others are still to be assessed"
   },
   "certifications": {
     "title": "My certifications",

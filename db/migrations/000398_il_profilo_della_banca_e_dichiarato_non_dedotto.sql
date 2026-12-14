@@ -216,7 +216,8 @@ BEGIN
      AND a.blueprint_activation_status = 'ACTIVE'
      AND vv.blueprint_variant_version_number = 1;
 
-  SELECT count(*) INTO n_catalogo FROM sys.sys_job_roles;
+  -- Solo il catalogo (cliente NULL): le voci proprie dei clienti non lo rimpiazzano (14/12/2026).
+  SELECT count(*) INTO n_catalogo FROM sys.sys_job_roles WHERE job_role_tenant_id IS NULL;
   IF n_catalogo < 176 THEN
     RAISE EXCEPTION '000398: il catalogo e'' sceso a % ruoli — non si svuota MAI (ADR-0039, '
       'condizione posta da Enzo per iscritto)', n_catalogo;
@@ -246,6 +247,17 @@ BEGIN
         AND r.blueprint_content_job_role_code = jr.job_role_code);
   IF n_scoperti <> 0 THEN
     RAISE EXCEPTION '000398: % ruoli usati da posizioni di RTL non sono nel suo profilo', n_scoperti;
+  END IF;
+
+  -- E nessuna posizione della banca usa la voce propria di un ALTRO cliente (14/12/2026): con
+  -- l'esenzione qui sopra sarebbe passata in silenzio se il suo codice stesse nel profilo.
+  SELECT count(*) INTO n_scoperti
+    FROM sys.sys_positions p
+    JOIN sys.sys_tenancies t ON t.tenant_id = p.position_tenant_id AND t.tenant_code = 'RTL_BANK'
+    JOIN sys.sys_job_roles jr ON jr.job_role_id = p.position_job_role_id
+   WHERE jr.job_role_tenant_id IS NOT NULL AND jr.job_role_tenant_id <> p.position_tenant_id;
+  IF n_scoperti <> 0 THEN
+    RAISE EXCEPTION '000398: % posizioni di RTL usano la voce propria di un altro cliente', n_scoperti;
   END IF;
 
   -- E i 34 di un altro settore NON devono essere entrati: e' il senso stesso di B21.

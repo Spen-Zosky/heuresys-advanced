@@ -77,6 +77,15 @@ WITH roles AS (
     END) AS search_term
   FROM sys.sys_job_roles
   WHERE job_role_code LIKE 'RTL-ROLE-%'
+    -- ⚠ EMENDATO il 2026-12-14 (giro 2, onda 2c): solo il CATALOGO. Questa migrazione si
+    -- riapplica a ogni deploy, e senza il filtro legava per trigrammi a un'occupazione ESCO
+    -- anche le voci proprie di un cliente (ADR-0039 regola 3), con confidenza bassa: sulla copia
+    -- della produzione del 14/12 le 10 mansioni di responsabilita' di RTL_BANK finivano su
+    -- «sport official» o «software analyst» e accendevano la sentinella delle mappature
+    -- inaffidabili. Una voce propria si lega alla sua occupazione da chi la crea, non qui.
+    -- La colonna nasce con la 000397, di numero maggiore: la si legge da to_jsonb, che su un
+    -- database dove non c'e' ancora risponde NULL invece di fermare la catena.
+    AND (to_jsonb(sys_job_roles) ->> 'job_role_tenant_id') IS NULL
     AND NOT EXISTS (
       SELECT 1 FROM sys.sys_esco_occupation_mappings e
        WHERE e.esco_occupation_mapping_job_role_id = sys.sys_job_roles.job_role_id)

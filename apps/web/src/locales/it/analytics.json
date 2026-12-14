@@ -190,7 +190,7 @@
       "compLabel": "Compenso totale",
       "compDesc": "Compenso stimato delle richieste, escluse quelle respinte o annullate",
       "compUnavailable": "Non disponibile",
-      "compUnavailableDesc": "Nessuna richiesta nel tuo ambito porta un importo."
+      "compUnavailableDesc": "Non tutte le richieste nel tuo ambito portano un importo: il totale non si sa."
     },
     "statusTitle": "Richieste per stato",
     "statusAria": "Distribuzione delle richieste di straordinario per stato",

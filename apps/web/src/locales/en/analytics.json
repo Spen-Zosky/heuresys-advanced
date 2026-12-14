@@ -190,7 +190,7 @@
       "compLabel": "Total compensation",
       "compDesc": "Estimated pay of the requests, excluding rejected or cancelled ones",
       "compUnavailable": "Not available",
-      "compUnavailableDesc": "No request in your scope carries an amount."
+      "compUnavailableDesc": "Not every request in your scope carries an amount, so the total is unknown."
     },
     "statusTitle": "Requests by status",
     "statusAria": "Overtime requests distribution by status",

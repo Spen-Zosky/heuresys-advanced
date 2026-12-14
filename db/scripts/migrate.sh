@@ -109,9 +109,13 @@ for f in "${files[@]}"; do
   fname=$(basename "$f")
   SHA["$fname"]=$(sha256sum "$f" | awk '{print $1}')
   # Il marcatore si cerca solo nella TESTATA: piu' avanti sarebbe prosa, e una
-  # migrazione che PARLA di `@migrate: once` non deve auto-marcarsi.
+  # migrazione che PARLA di `@migrate: once` non deve auto-marcarsi. La testata e'
+  # il blocco di commenti e righe vuote prima della prima istruzione, non le prime
+  # 20 righe: con la finestra fissa 13 migrazioni (000370-000413) avevano il
+  # marcatore alla riga 33-73, sempre subito prima della prima istruzione, e si
+  # rieseguivano a ogni deploy (giro 3 del ragionamento, voce G3-4).
   if [[ "$FORCE_ALL" != "1" ]] \
-     && head -20 "$f" | grep -qE '^--[[:space:]]*@migrate:[[:space:]]*once[[:space:]]*$' \
+     && awk '!/^[[:space:]]*(--.*)?$/{exit} {print}' "$f" | grep -qE '^--[[:space:]]*@migrate:[[:space:]]*once[[:space:]]*$' \
      && [[ "${LEDGER[$fname]:-}" == "${SHA[$fname]}" ]]; then
     SKIP["$fname"]=1
   fi

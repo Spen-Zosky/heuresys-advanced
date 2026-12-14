@@ -63,14 +63,18 @@ DO $guardie$ DECLARE n bigint; r text; BEGIN
          ARRAY['review_overall_rating'],
          ARRAY[$e$(u.dopo #>> '{}')::numeric$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 3d, guardia D5: % righe di sys.sys_performance_reviews non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
+  n := pg_temp.rtl_giro2_diversi('sys.sys_performance_reviews', 'r', $e$u.onda = '3d' AND u.tabella = 'sys_performance_reviews' AND u.campo = 'casella' AND r.review_id = u.chiave$e$,
+         ARRAY['review_performance_box'],
+         ARRAY[$e$(u.dopo #>> '{}')::integer$e$]);
+  IF n > 0 THEN RAISE EXCEPTION 'ritorno 3d, guardia D6: % righe di sys.sys_performance_reviews non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
   n := pg_temp.rtl_giro2_diversi('sys.sys_kpi_measurements', 'm', $e$u.onda = '3d' AND u.tabella = 'sys_kpi_measurements' AND m.kpi_measurement_id = u.chiave$e$,
          ARRAY['kpi_measurement_unit'],
          ARRAY[$e$u.dopo #>> '{}'$e$]);
-  IF n > 0 THEN RAISE EXCEPTION 'ritorno 3d, guardia D6: % righe di sys.sys_kpi_measurements non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
+  IF n > 0 THEN RAISE EXCEPTION 'ritorno 3d, guardia D7: % righe di sys.sys_kpi_measurements non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
   n := pg_temp.rtl_giro2_diversi('sys.sys_kpi_definitions', 'd', $e$u.onda = '3d' AND u.tabella = 'sys_kpi_definitions' AND d.kpi_definition_id = u.chiave$e$,
          ARRAY['kpi_definition_unit'],
          ARRAY[$e$u.dopo #>> '{}'$e$]);
-  IF n > 0 THEN RAISE EXCEPTION 'ritorno 3d, guardia D7: % righe di sys.sys_kpi_definitions non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
+  IF n > 0 THEN RAISE EXCEPTION 'ritorno 3d, guardia D8: % righe di sys.sys_kpi_definitions non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
 END $guardie$;
 -- <<< guardie
 SET LOCAL TimeZone = 'Europe/Rome';
@@ -95,6 +99,10 @@ UPDATE sys.sys_review_cycles y
 UPDATE sys.sys_performance_reviews r
    SET review_overall_rating = (u.prima #>> '{}')::numeric
   FROM staging.rtl_giro2_undo u WHERE u.onda = '3d' AND u.tabella = 'sys_performance_reviews' AND u.campo = 'voto' AND r.review_id = u.chiave;
+
+UPDATE sys.sys_performance_reviews r
+   SET review_performance_box = (u.prima #>> '{}')::integer
+  FROM staging.rtl_giro2_undo u WHERE u.onda = '3d' AND u.tabella = 'sys_performance_reviews' AND u.campo = 'casella' AND r.review_id = u.chiave;
 
 -- >>> guardia dei riferimenti (generata da guardie_ritorno.py)
 DO $guardia$ DECLARE r text; BEGIN

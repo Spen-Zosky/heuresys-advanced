@@ -1,5 +1,5 @@
 -- Giro 3, onda 3d: guardie di merito, sola lettura. Ogni riga è «nome|conteggio»; verde quando ogni conteggio è 0.
--- Prima dell'onda (produzione, 14/12/2026): K1 378, K3 11, K4 108, K5 1, K6 1, K8 248; K2 e K7 a 0.
+-- Prima dell'onda (produzione, 14/12/2026): K1 378, K3 11, K4 108, K5 1, K6 1, K8 248; K2, K7 e K9 a 0 (K9 sale a 1 se si toglie il voto senza la casella).
 \set rtl '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
 SELECT 'K1 obiettivi chiusi con un check-in dopo la chiusura', count(*) FROM sys.sys_goals g
  WHERE g.goal_tenant_id = :'rtl' AND g.goal_status = 'COMPLETED' AND g.goal_completed_at IS NOT NULL
@@ -41,4 +41,10 @@ SELECT 'K7 persone in organico assunte entro il 1/10 senza la valutazione del ci
    AND NOT EXISTS (SELECT 1 FROM sys.sys_performance_reviews r WHERE r.review_cycle_id = y.review_cycle_id AND r.review_subject_user_id = u.user_id)
 UNION ALL
 SELECT 'K8 misure KPI senza unità', count(*) FROM sys.sys_kpi_measurements m
- WHERE m.kpi_measurement_tenant_id = :'rtl' AND m.kpi_measurement_unit IS NULL;
+ WHERE m.kpi_measurement_tenant_id = :'rtl' AND m.kpi_measurement_unit IS NULL
+UNION ALL
+SELECT 'K9 casella del nine box diversa dal voto (regola di W2 dell''onda 2b)', count(*) FROM sys.sys_performance_reviews r
+ WHERE r.review_tenant_id = :'rtl'
+   AND r.review_performance_box IS DISTINCT FROM CASE WHEN coalesce(r.review_calibrated_rating, r.review_overall_rating) IS NULL THEN NULL
+                                                      WHEN coalesce(r.review_calibrated_rating, r.review_overall_rating) < 2.5 THEN 1
+                                                      WHEN coalesce(r.review_calibrated_rating, r.review_overall_rating) < 3.75 THEN 2 ELSE 3 END;

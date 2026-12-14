@@ -135,6 +135,18 @@ INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
 SELECT '3d', 'sys_performance_reviews', id, 'voto', to_jsonb(prima), 'null'::jsonb FROM g3d_voto
 ON CONFLICT DO NOTHING;
 UPDATE sys.sys_performance_reviews r SET review_overall_rating = NULL FROM g3d_voto g WHERE r.review_id = g.id;
+-- La casella del nine box segue il voto (la stessa regola che controlla W2 dell'onda 2b): senza voto complessivo
+-- e senza voto calibrato la casella è vuota. Rilievo della prova su copia del 14/12 su f82353d (W2 = 1).
+CREATE TEMP TABLE g3d_casella ON COMMIT DROP AS
+SELECT r.review_id AS id, r.review_performance_box AS prima,
+       CASE WHEN r.review_calibrated_rating IS NULL THEN NULL
+            WHEN r.review_calibrated_rating < 2.5 THEN 1 WHEN r.review_calibrated_rating < 3.75 THEN 2 ELSE 3 END AS dopo
+  FROM sys.sys_performance_reviews r JOIN g3d_voto g ON g.id = r.review_id;
+DELETE FROM g3d_casella WHERE prima IS NOT DISTINCT FROM dopo;
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '3d', 'sys_performance_reviews', id, 'casella', to_jsonb(prima), to_jsonb(dopo) FROM g3d_casella
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_performance_reviews r SET review_performance_box = g.dopo FROM g3d_casella g WHERE r.review_id = g.id;
 
 -- Le valutazioni che mancano: chi è in organico oggi, assunto entro il 1/10/2026 (come per gli anni prima nel seed).
 -- Valutatore: chi occupa il posto a cui riporta il posto principale della persona (4 persone al vertice non ne hanno).
@@ -202,6 +214,7 @@ SELECT (SELECT count(*) FROM g3d_chk WHERE prima IS DISTINCT FROM dopo) AS check
        (SELECT count(*) FROM g3d_con) AS titoli_di_contratto,
        (SELECT count(*) FROM g3d_rev) AS valutazioni_2026_aggiunte,
        (SELECT count(*) FROM g3d_voto) AS voti_tolti,
+       (SELECT count(*) FROM g3d_casella) AS caselle_ricalcolate,
        (SELECT count(*) FROM g3d_def) AS definizioni_kpi,
        (SELECT count(*) FROM g3d_mis) AS misure_kpi,
        (SELECT count(*) FROM staging.rtl_giro2_undo WHERE onda = '3d') AS giornale_3d;

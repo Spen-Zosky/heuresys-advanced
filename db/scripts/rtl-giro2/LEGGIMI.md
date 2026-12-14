@@ -85,7 +85,7 @@ La prova fa da sola: copia fresca della produzione (`heuresys_rehearsal_giro2_<o
 
 Provata il 13/12/2026 in locale sullo schema ridotto (con una catena finta che registra la 000096): guardie prima 767 + 2.354 + 3.859 rilievi, dopo tutte a 0, giornale 8.681 righe identico alla seconda corsa, ritorno uguale al prima e giornale vuoto; la custodia lì non gira (schema ridotto), sulla VM sì.
 
-In produzione, dopo #821 rilasciata, la prova su copia verde e al turno del governatore (`python3 ~/.claude/tools/governo.py prenota prendi migrazione-advanced <chi> "giro 2"`):
+In produzione, dopo #821 rilasciata e la prova su copia verde (la prenotazione `migrazione-advanced` del governo la prende lo script da sé, a nome di `GIRO2_CHI`, e la rilascia all'uscita; se è occupata non scrive):
 
 ```
 cd ~/heuresys-advanced && bash db/scripts/rtl-giro2/prova-su-copia.sh --produzione
@@ -93,3 +93,21 @@ cd ~/heuresys-advanced && bash db/scripts/rtl-giro2/prova-su-copia.sh --produzio
 
 Scrive `POSTGRES_DB` del `.env` solo se `~/.claude/tools/backup-verificato.sh` di quel database risponde 0 e, con l'onda 2c, se la 000096 registrata è quella emendata. Per ogni onda guardie prima, corsa, guardie dopo; al primo rosso si ferma e dice quale ritorno usare. Niente ritorno automatico in produzione. `--onde 2a0,2a` per farne solo alcune. Provato in locale: rifiuta una 000096 non emendata, poi scrive le quattro onde con le guardie a 0; una seconda corsa lascia il giornale com'era.
 
+
+## Rinforzi del giro 3 (voce G3-6, 14/12/2026)
+
+Dai rilievi della revisione di #820 rimasti fuori dal giro 2.
+
+- I ritorni hanno guardie generate da `guardie_ritorno.py` (rigenerare con `python3 guardie_ritorno.py` dopo ogni modifica di un ritorno; `--check` lo controlla, e `prova-su-copia.sh` non parte se il blocco non è quello generato). Ogni ritorno si ferma, senza toccare niente, se una riga ha un valore diverso da quello che l'onda ha scritto (guardie D: il ritorno cancellerebbe il lavoro di altri), se righe di altri riferiscono con una cascata le righe da togliere (guardie R), o se c'è ancora l'onda che si appoggia alla sua (2f prima di 2a, 2e prima di 2b). Provate in locale sul ritorno di 2a: verde sul dato intatto; rosso su un contratto cambiato dopo l'onda, su una riga di 2f nel giornale e su una tabella che riferisce a cascata un profilo di fascia da togliere.
+- `prova-su-copia.sh` prende un'impronta md5 di ogni tabella che i ritorni toccano prima delle onde e dopo il ritorno, e le pretende identiche. L'impronta lascia fuori le colonne `*updated_at` e `*updated_by`: il giornale non le conserva e il ritorno non le rimette (rilievo N3, dichiarato e non corretto, perché il giornale della produzione è già scritto). Controlla l'uscita di `git status` e, con `\ir_senza_transazione`, che il file incluso perda esattamente un BEGIN e un COMMIT.
+- Le guardie D confrontano il valore attuale con il «dopo» del giornale convertito al tipo della colonna (`pg_temp.rtl_giro2_diversi`): il giornale conserva il valore passato all'UPDATE, e la colonna lo arrotonda. Senza la conversione la D8 di 2b scattava su 32 valutazioni che nessuno aveva toccato, con il «pre-calibrazione» a due decimali in una colonna `numeric(3,1)` (prova su copia del governatore, 14/12/2026). Provata in locale: verde sul valore arrotondato, rossa su un valore cambiato davvero; la versione di prima era rossa anche sull'arrotondamento.
+- Su una copia della produzione che ha già le onde, `prova-su-copia.sh` le toglie prima con i ritorni committati (passo 2b): il «prima» delle impronte è lo stato senza onde, e i ritorni si provano anche sui dati di oggi.
+- 2a0 legge solo il contratto in vigore, si ferma con due contratti o due impieghi per persona, e si ferma se chi deve riportare ha già buste dopo novembre 2026 (rifà solo novembre).
+- `verifica_2b.sql` legge il giorno del modello (13/12/2026) e non l'orologio; W13 conta anche gli obiettivi chiusi senza check-in, come la custodia C2e.
+- 2f misura prima la custodia C13a e dopo il seed la pretende verde; si ferma se compare una selezione conclusa nuova fuori dal perimetro del seed (C13). La prima versione confrontava il numero delle selezioni del seed (5, quello che il seed dichiara) con quello che C13a contava prima (3), e si fermava a torto (prova su copia del 14/12). Il seed della selezione porta il candidato allo stato dichiarato anche se è stato aggiornato (la condizione «mai modificato» provata nel giro 3 rendeva 2f non rieseguibile dopo il suo ritorno: C13c rossa nella prova su copia del 14/12), e copia il profilo del posto modello solo in un posto che non ne ha nessuna parte.
+- Le onde in produzione girano come postgres, che è proprietario di `staging.rtl_giro2_undo` e `staging.rtl_giro2_requisiti`: i ritorni si lanciano come postgres (`sudo -n -u postgres psql -d <database> -f <ritorno>`), non con il ruolo dell'applicazione (rilievo 15).
+- Restano dichiarati e non corretti: righe C13 scritte da un'altra corsa del seed mentre gira 2f finirebbero nel giornale di 2f (rilievo N2; la prenotazione del governo ora tiene lontane le altre scritture pianificate); la custodia con la C2e nuova misurata prima delle onde (rilievo 17) non si può più fare, perché le onde sono in produzione dal 13/12 e la custodia è verde.
+
+## Onda 3d del giro 3 (voce G3-8, 14/12/2026)
+
+`3d_dati_giro3.sql`, `verifica_3d.sql` (guardie K1-K8) e `3d_ritorno.sql`: check-in degli obiettivi chiusi ridatati entro la chiusura, obiettivi di carriera doppi ritirati, titolo del contratto uguale al posto occupato, ciclo annuale 2026 aperto nell'autovalutazione con una valutazione per persona, unità dei KPI. Regole e misure in `docs/piani/ragionamento-piattaforma_20261208/giro3/ONDA3D.md`. Usa lo stesso giornale (onda `3d`) e gli stessi strumenti del giro 2: `prova-su-copia.sh` la fa girare dopo 2f e la riporta indietro prima di tutte; ogni ritorno del giro 2 si ferma finché il giornale ha righe di 3d. Va in produzione insieme al ramo che porta la custodia C2e(v) e la correzione del seed `02_performance`: prima che l'onda scriva, C2e(v) è rossa sui 378 obiettivi.

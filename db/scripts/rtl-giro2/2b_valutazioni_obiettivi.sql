@@ -3045,7 +3045,11 @@ SELECT (SELECT count(*) FROM sys.sys_performance_reviews WHERE review_tenant_id 
 DO $g$ DECLARE n int; BEGIN
   SELECT count(*) INTO n FROM g2b_rev g JOIN sys.sys_performance_reviews r ON r.review_id = g.id AND r.review_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0';
   IF n <> 570 THEN RAISE EXCEPTION '2b: valutazioni del modello trovate % su 570', n; END IF;
-  SELECT count(*) INTO n FROM sys.sys_performance_reviews WHERE review_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0';
+  -- Le valutazioni del ciclo 2026 aggiunte dall'onda 3d del giro 3 (giornale, campo 'ins') non sono della fotografia:
+  -- senza questa esclusione una seconda corsa dopo la 3d si fermava qui (prova su copia del 14/12, 727 su 570).
+  SELECT count(*) INTO n FROM sys.sys_performance_reviews r WHERE r.review_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+     AND NOT EXISTS (SELECT 1 FROM staging.rtl_giro2_undo u WHERE u.onda = '3d' AND u.tabella = 'sys_performance_reviews'
+                      AND u.campo = 'ins' AND u.chiave = r.review_id);
   IF n <> 570 THEN RAISE EXCEPTION '2b: RTL ha % valutazioni, il modello 570: rifare la fotografia', n; END IF;
   SELECT count(*) INTO n FROM g2b_cal g JOIN sys.sys_calibration_discussions c ON c.calibration_discussion_id = g.id;
   IF n <> 40 THEN RAISE EXCEPTION '2b: calibrazioni trovate % su 40', n; END IF;
@@ -3087,7 +3091,12 @@ SELECT r.review_id,
                           'calibrato_il', CASE WHEN g.calibrato_il IS NULL THEN r.review_calibrated_at ELSE (g.calibrato_il + time '18:00') AT TIME ZONE 'Europe/Rome' END) AS dopo
   FROM g2b_rev g
   JOIN sys.sys_performance_reviews r ON r.review_id = g.id
-  LEFT JOIN sys.sys_review_cycles y ON y.review_cycle_tenant_id = :'rtl' AND y.review_cycle_code = g.ciclo;
+  LEFT JOIN sys.sys_review_cycles y ON y.review_cycle_tenant_id = :'rtl' AND y.review_cycle_code = g.ciclo
+ -- Una valutazione che l'onda 3d del giro 3 ha già corretto (voto tolto e casella ricalcolata nel ciclo 2026) non si
+ -- riscrive: una seconda corsa della 2b dopo la 3d rimetteva la casella del modello fuori dal giornale (prova su copia
+ -- del 14/12 su 3f8130e, W2 e K9 a 1).
+ WHERE NOT EXISTS (SELECT 1 FROM staging.rtl_giro2_undo u WHERE u.onda = '3d' AND u.tabella = 'sys_performance_reviews'
+                    AND u.chiave = r.review_id);
 INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
 SELECT '2b', 'sys_performance_reviews', review_id, 'ciclo_stato_caselle_calibrazione', prima, dopo FROM g2b_rev_t WHERE prima IS DISTINCT FROM dopo
 ON CONFLICT DO NOTHING;

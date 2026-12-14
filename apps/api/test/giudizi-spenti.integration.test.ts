@@ -41,6 +41,8 @@ const PERMESSO: Readonly<Record<string, string>> = {
   "GET /v1/me/risk": "career_succession:read:self",
   "GET /v1/insights/succession-readiness": "insights:view",
   "POST /v1/insights/succession-readiness/recompute": "insights:admin",
+  "GET /v1/talent-review/readiness": "talent:read",
+  "GET /v1/talent-review/succession": "talent:read",
   "GET /v1/predictions/models": "predictions:read",
   "GET /v1/predictions/models/:id": "predictions:read",
   "GET /v1/predictions": "predictions:read",

@@ -639,7 +639,10 @@ export const MeCareerCandidateSchema = z.object({
   /** Competenze della posizione che ho già al livello richiesto, sul totale richiesto. */
   skillsCovered: z.number().int().min(0),
   skillsRequired: z.number().int().min(0),
-  /** La prima competenza da sviluppare, la più critica che mi manca. */
+  /** Giro 3: competenze richieste che su di me non sono mai state rilevate. Non sono un divario
+   *  («non si sa») e non entrano né in skillsCovered né nel primo passo. */
+  skillsNotAssessed: z.number().int().min(0),
+  /** La prima competenza da sviluppare: la più critica fra quelle rilevate sotto il livello richiesto. */
   firstStepSkill: z.string().nullable(),
   firstStepProficiency: z.string().nullable(),
 });
@@ -651,6 +654,10 @@ export const MeCareerCandidatesResponseSchema = z.object({
   /** true se guido una divisione, una direzione o sto nello staff della Direzione Generale:
    *  allora si propongono solo il ruolo superiore, la successione e i passi verso l'alto. */
   leadership: z.boolean(),
+  /** Giro 3, G3-11 (ADR-0069 D6): la funzione di controllo della mia posizione
+   *  (COMPLIANCE, RISK_MANAGEMENT, INTERNAL_AUDIT, ANTIRICICLAGGIO), oppure null. Se c'è, le
+   *  crescite proposte restano dentro le funzioni di controllo, e la pagina dice perché. */
+  controlFunction: z.string().nullable(),
   items: z.array(MeCareerCandidateSchema),
   total: z.number().int().min(0),
 });

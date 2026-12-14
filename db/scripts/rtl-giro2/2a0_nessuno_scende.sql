@@ -42,7 +42,8 @@ SELECT c.user_contract_id, c.user_contract_user_id AS user_id,
        coalesce(j.impiego_livello_prima, j.contratto_livello_prima) AS imp_livello_dopo,
        greatest(coalesce(j.impiego_salario_prima, j.contratto_salario_prima), coalesce(e.user_employment_salary, 0)) AS imp_ral_dopo
   FROM staging.rtl_allinea_livelli_undo j
-  JOIN sys.sys_user_contracts c ON c.user_contract_user_id = j.user_id AND c.user_contract_tenant_id = :'rtl'
+  -- solo il contratto in vigore, come A1 (giro 3, G3-6, rilievo 11 della revisione di #820)
+  JOIN sys.sys_user_contracts c ON c.user_contract_user_id = j.user_id AND c.user_contract_tenant_id = :'rtl' AND c.user_contract_status = 'ACTIVE'
   JOIN g2a0_scala sp ON sp.livello = j.contratto_livello_prima
   JOIN g2a0_scala so ON so.livello = c.user_contract_ccnl_level
   LEFT JOIN sys.sys_user_employment e ON e.user_employment_user_id = j.user_id
@@ -58,6 +59,14 @@ SELECT n.user_pay_slip_id AS id, n.user_pay_slip_gross_pay AS lordo_ora, n.user_
  WHERE h.ral_dopo <> h.ral_ora;
 
 DO $g$ DECLARE n int; m int; BEGIN
+  -- Una riga per persona: con due contratti in vigore o due impieghi l'UPDATE ... FROM non sarebbe determinato (G3-6, rilievo 11).
+  SELECT count(*) INTO m FROM (SELECT user_id FROM g2a0_chi GROUP BY user_id HAVING count(*) > 1) d;
+  IF m > 0 THEN RAISE EXCEPTION '2a0: % persone con più di un contratto in vigore o più di un impiego: la regola non sa quale riportare', m; END IF;
+  -- La busta rifatta è solo quella di novembre 2026: se chi cambia retribuzione ha già buste dei mesi dopo, quelle porterebbero
+  -- ancora il taglio e la guardia «altri mesi intatti» le proteggerebbe (G3-6, rilievo 12). Si rifà la misura invece di scrivere.
+  SELECT count(*) INTO m FROM g2a0_chi h JOIN sys.sys_user_pay_slips s ON s.user_pay_slip_user_id = h.user_id
+   WHERE h.ral_dopo <> h.ral_ora AND s.user_pay_slip_period > '2026-11';
+  IF m > 0 THEN RAISE EXCEPTION '2a0: % buste dopo novembre 2026 di persone da riportare: la regola rifà solo novembre, rifare la misura', m; END IF;
   SELECT count(*) INTO n FROM g2a0_chi;
   IF n > 48 THEN RAISE EXCEPTION '2a0: % persone da riportare, la misura del 13/12 ne contava 48: rifare la misura', n; END IF;
   SELECT count(*) INTO m FROM g2a0_buste WHERE abs(lordo_dopo * 13 - ral_dopo) >= 2;

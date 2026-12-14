@@ -185,6 +185,7 @@
     "emptyDesc": "Nella tua azienda non ci sono ancora posizioni di fascia o di ruolo più alto collegate alla tua: né un ruolo superiore, né un piano di successione, né un percorso.",
     "caption": "Posizioni che per te sono una crescita",
     "leadership": "Guidi una struttura: ti proponiamo solo il ruolo superiore, i piani di successione e i passi che portano più in alto.",
+    "funzioneControllo": "Lavori in una funzione di controllo: per l'indipendenza che la vigilanza richiede, ti proponiamo solo crescite dentro le funzioni di controllo. Un passaggio a un'area che oggi controlli si valuta con l'HR, dopo il periodo di raffreddamento.",
     "colJump": "Salto di fascia",
     "colDistance": "Distanza",
     "colFirstStep": "Primo passo",
@@ -199,7 +200,10 @@
     "distanceDesc": "competenze al livello richiesto",
     "distanceNone": "competenze non dichiarate",
     "firstStep": "{{competenza}} ({{livello}})",
-    "firstStepNone": "hai già tutte le competenze"
+    "firstStepNone": "hai già tutte le competenze",
+    "notAssessed_one": "{{n}} non ancora rilevata su di te",
+    "notAssessed_other": "{{n}} non ancora rilevate su di te",
+    "firstStepNotAssessed": "nessun divario fra le competenze rilevate; le altre sono da rilevare"
   },
   "certifications": {
     "title": "Le mie certificazioni",

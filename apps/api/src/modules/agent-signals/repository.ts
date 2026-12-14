@@ -7,6 +7,7 @@
  */
 import { nelRegistroCritiche } from "../../lib/posizioni-critiche.js";
 import type { Pool, PoolClient } from "pg";
+import { SOGGETTO_PERSONA, type AgentSignalSubjectType } from "@heuresys/shared";
 import { HR_MANDATED_ROLES } from "../../lib/scope/resolver.js";
 
 export type Db = Pool | PoolClient;
@@ -354,7 +355,7 @@ export interface NuovaSegnalazione {
   tenantId: string;
   signalerCode: string;
   domain: string;
-  subjectType: "POSITION" | "ORGANIZATION_UNIT" | "USER";
+  subjectType: AgentSignalSubjectType;
   subjectId: string;
   recipientUserId: string;
   recipientBasis: "CATENA" | "MANDATO_HR";
@@ -425,7 +426,7 @@ export async function diUnaPersona(db: Db, userId: string, stato: string): Promi
             CASE WHEN su.user_id IS NOT NULL THEN su.user_last_name || ', ' || su.user_first_name END AS person_name,
             s.agent_signal_outcome, s.agent_signal_outcome_reason, s.agent_signal_outcome_at::text AS outcome_at
        FROM sys.sys_agent_signals s
-       LEFT JOIN sys.sys_users su ON s.agent_signal_subject_type = 'USER' AND su.user_id = s.agent_signal_subject_id
+       LEFT JOIN sys.sys_users su ON s.agent_signal_subject_type = $3 AND su.user_id = s.agent_signal_subject_id
        LEFT JOIN sys.sys_positions p ON s.agent_signal_subject_type = 'POSITION' AND p.position_id = s.agent_signal_subject_id
        LEFT JOIN sys.sys_organization_units ou ON ou.organization_unit_id = p.position_organization_unit_id
        LEFT JOIN sys.sys_organization_units ou2
@@ -434,7 +435,7 @@ export async function diUnaPersona(db: Db, userId: string, stato: string): Promi
       ORDER BY CASE s.agent_signal_severity WHEN 'CRITICAL' THEN 0 WHEN 'HIGH' THEN 1 WHEN 'MEDIUM' THEN 2 ELSE 3 END,
                s.agent_signal_first_seen_at DESC
       LIMIT 200`,
-    [userId, stato],
+    [userId, stato, SOGGETTO_PERSONA],
   );
   return r.rows;
 }

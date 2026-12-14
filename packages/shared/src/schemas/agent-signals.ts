@@ -34,6 +34,12 @@ export type AgentSignalsQuery = z.infer<typeof AgentSignalsQuerySchema>;
 export const AgentSignalOutcomeSchema = z.enum(["ACCETTATA", "SCARTATA", "CORRETTA"]);
 export type AgentSignalOutcome = z.infer<typeof AgentSignalOutcomeSchema>;
 
+/** Su che cosa cade una segnalazione: un posto, un'unità o una persona (G3-14). */
+export const AgentSignalSubjectTypeSchema = z.enum(["POSITION", "ORGANIZATION_UNIT", "USER"]);
+export type AgentSignalSubjectType = z.infer<typeof AgentSignalSubjectTypeSchema>;
+/** Il soggetto «persona»: un nome solo, così il codice dell'API non ripete la stringa (cricchetto S-5). */
+export const SOGGETTO_PERSONA: AgentSignalSubjectType = AgentSignalSubjectTypeSchema.enum.USER;
+
 export const AgentSignalSchema = z.object({
   id: z.uuid(),
   signalerCode: AgentSignalerCodeSchema,
@@ -42,7 +48,7 @@ export const AgentSignalSchema = z.object({
   status: AgentSignalStatusSchema,
   /** CATENA: dirigi l'unità del soggetto o una che le sta sopra; MANDATO_HR: hai il mandato HR sul tenant. */
   recipientBasis: z.enum(["CATENA", "MANDATO_HR"]),
-  subjectType: z.enum(["POSITION", "ORGANIZATION_UNIT", "USER"]),
+  subjectType: AgentSignalSubjectTypeSchema,
   subjectId: z.uuid(),
   /** Con soggetto USER: la persona, «Cognome, Nome». */
   subjectPersonName: z.string().nullable(),

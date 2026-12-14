@@ -40,8 +40,9 @@
  */
 import type {
   AgentAgenda, AgentSignal, AgentSignalList, AgentSignalOutcome, AgentSignalOutcomeBody, AgentSignalStatus,
-  AgentSignalerCode,
+  AgentSignalerCode, AgentSignalSubjectType,
 } from "@heuresys/shared";
+import { SOGGETTO_PERSONA } from "@heuresys/shared";
 import { pool, withTransaction } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
 import { emitNotification } from "../../lib/notifications/emit.js";
@@ -88,7 +89,7 @@ const CODICI = Object.keys(SEGNALATORI) as AgentSignalerCode[];
 export interface Rilevazione {
   tenantId: string;
   signalerCode: AgentSignalerCode;
-  subjectType: "POSITION" | "ORGANIZATION_UNIT" | "USER";
+  subjectType: AgentSignalSubjectType;
   subjectId: string;
   unitId: string | null;
   severity: "INFO" | "MEDIUM" | "HIGH" | "CRITICAL";
@@ -144,7 +145,7 @@ export async function rileva(db: repo.Db): Promise<Rilevazione[]> {
   for (const r of await repo.competenzeNonRilevate(db)) {
     out.push({
       tenantId: r.tenant_id, signalerCode: "COMPETENZE_NON_RILEVATE",
-      subjectType: "USER", subjectId: r.user_id, unitId: r.unit_id,
+      subjectType: SOGGETTO_PERSONA, subjectId: r.user_id, unitId: r.unit_id,
       severity: r.not_assessed_critical > 0 ? "HIGH" : "MEDIUM",
       evidence: { notAssessed: r.not_assessed, notAssessedCritical: r.not_assessed_critical, required: r.required, position: r.position_title, unit: r.unit_name },
       sourceUrl: `/users/${r.user_id}`,
@@ -156,7 +157,7 @@ export async function rileva(db: repo.Db): Promise<Rilevazione[]> {
   for (const r of await repo.obiettiviDiCarrieraInAttesa(db, att.thresholdDays)) {
     out.push({
       tenantId: r.tenant_id, signalerCode: "OBIETTIVO_DI_CARRIERA_IN_ATTESA",
-      subjectType: "USER", subjectId: r.user_id, unitId: r.unit_id,
+      subjectType: SOGGETTO_PERSONA, subjectId: r.user_id, unitId: r.unit_id,
       severity: r.days > att.highDays ? "HIGH" : "MEDIUM",
       evidence: { pending: r.pending, pendingSince: r.pending_since, days: r.days, thresholdDays: att.thresholdDays, unit: r.unit_name },
       sourceUrl: `/users/${r.user_id}`,
@@ -297,7 +298,7 @@ const comeSegnalazione = (r: repo.RigaSegnalazione): AgentSignal => ({
   severity: r.agent_signal_severity as "INFO" | "MEDIUM" | "HIGH" | "CRITICAL",
   status: r.agent_signal_status as AgentSignalStatus,
   recipientBasis: r.agent_signal_recipient_basis as "CATENA" | "MANDATO_HR",
-  subjectType: r.agent_signal_subject_type as "POSITION" | "ORGANIZATION_UNIT" | "USER",
+  subjectType: r.agent_signal_subject_type as AgentSignalSubjectType,
   subjectId: r.agent_signal_subject_id,
   subjectPersonName: r.person_name,
   positionTitle: r.position_title,

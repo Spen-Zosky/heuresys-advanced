@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS staging.rtl_giro2_undo (
   PRIMARY KEY (onda, tabella, chiave, campo)
 );
 
-CREATE TEMP TABLE g2c_mans(codice text PRIMARY KEY, nome text, seniorita text, famiglia text) ON COMMIT DROP;
+CREATE TEMP TABLE g2c_mans(codice text PRIMARY KEY, nome text, seniorita text, famiglia text, nome_en text, descrizione_en text) ON COMMIT DROP;
 INSERT INTO g2c_mans VALUES
 @@MANSIONI@@;
 CREATE TEMP TABLE g2c_rileg(posizione uuid PRIMARY KEY, prima text, dopo text) ON COMMIT DROP;
@@ -84,6 +84,18 @@ WITH nuove AS (
    WHERE NOT EXISTS (SELECT 1 FROM sys.sys_job_roles j WHERE j.job_role_code = m.codice AND j.job_role_tenant_id = :'rtl')
   RETURNING job_role_id)
 INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo) SELECT '2c', 'sys_job_roles', job_role_id, 'ins' FROM nuove
+ON CONFLICT DO NOTHING;
+
+-- 1b. Nome e descrizione in inglese delle mansioni nuove: senza, la 000255 ferma la catena delle migrazioni
+-- («Copertura EN: restano N traduzioni mancanti»). Una traduzione già presente non si tocca.
+WITH tradotte AS (
+  INSERT INTO sys.sys_reference_translations(entity_table, entity_id, field, locale, text, source)
+  SELECT 'sys_job_roles', j.job_role_id, x.campo, 'en', x.testo, 'LLM'
+    FROM g2c_mans m JOIN sys.sys_job_roles j ON j.job_role_code = m.codice AND j.job_role_tenant_id = :'rtl'
+   CROSS JOIN LATERAL (VALUES ('name', m.nome_en), ('description', m.descrizione_en)) x(campo, testo)
+  ON CONFLICT (entity_table, entity_id, field, locale) DO NOTHING
+  RETURNING reference_translation_id)
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo) SELECT '2c', 'sys_reference_translations', reference_translation_id, 'ins' FROM tradotte
 ON CONFLICT DO NOTHING;
 
 -- 2. Posizioni sulla mansione giusta (C1).

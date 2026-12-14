@@ -38,4 +38,10 @@ SELECT 'Y8 competenze verificate senza chi o senza quando', count(*) FROM sys.sy
  WHERE user_skill_tenant_id = :'rtl' AND user_skill_is_verified AND (user_skill_verified_by_user_id IS NULL OR user_skill_verified_at IS NULL)
 UNION ALL
 SELECT 'Y9 verificate da sé stessi', count(*) FROM sys.sys_user_skills
- WHERE user_skill_tenant_id = :'rtl' AND user_skill_verified_by_user_id = user_skill_user_id;
+ WHERE user_skill_tenant_id = :'rtl' AND user_skill_verified_by_user_id = user_skill_user_id
+UNION ALL
+SELECT 'Y10 mansioni di RTL senza nome o descrizione in inglese', count(*) FROM sys.sys_job_roles j
+ CROSS JOIN (VALUES ('name'), ('description')) f(campo)
+ WHERE j.job_role_tenant_id = :'rtl'
+   AND NOT EXISTS (SELECT 1 FROM sys.sys_reference_translations t
+                    WHERE t.entity_table = 'sys_job_roles' AND t.entity_id = j.job_role_id AND t.field = f.campo AND t.locale = 'en');

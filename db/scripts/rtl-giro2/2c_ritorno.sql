@@ -36,6 +36,8 @@ ON CONFLICT DO NOTHING;
 
 UPDATE sys.sys_positions p SET position_job_role_id = (u.prima #>> '{}')::uuid
   FROM staging.rtl_giro2_undo u WHERE u.onda = '2c' AND u.tabella = 'sys_positions' AND u.campo = 'position_job_role_id' AND p.position_id = u.chiave;
+DELETE FROM sys.sys_reference_translations t USING staging.rtl_giro2_undo u
+ WHERE u.onda = '2c' AND u.tabella = 'sys_reference_translations' AND u.campo = 'ins' AND t.reference_translation_id = u.chiave;
 DELETE FROM sys.sys_job_roles j USING staging.rtl_giro2_undo u
  WHERE u.onda = '2c' AND u.tabella = 'sys_job_roles' AND u.campo = 'ins' AND j.job_role_id = u.chiave;
 

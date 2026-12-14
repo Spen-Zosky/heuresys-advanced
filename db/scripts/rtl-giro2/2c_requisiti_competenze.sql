@@ -20,18 +20,18 @@ CREATE TABLE IF NOT EXISTS staging.rtl_giro2_undo (
   PRIMARY KEY (onda, tabella, chiave, campo)
 );
 
-CREATE TEMP TABLE g2c_mans(codice text PRIMARY KEY, nome text, seniorita text, famiglia text) ON COMMIT DROP;
+CREATE TEMP TABLE g2c_mans(codice text PRIMARY KEY, nome text, seniorita text, famiglia text, nome_en text, descrizione_en text) ON COMMIT DROP;
 INSERT INTO g2c_mans VALUES
-  ('RTL-ROLE-RESP-SPORTELLO-CASSA', 'Responsabile Ufficio Sportello e Cassa', 'SENIOR', 'RETAIL'),
-  ('RTL-ROLE-RESP-CONSULENZA-FIDI', 'Responsabile Ufficio Consulenza Clienti e Fidi', 'SENIOR', 'RETAIL'),
-  ('RTL-ROLE-RESP-CASSA-PAGAMENTI', 'Responsabile Gestione Cassa e Pagamenti', 'LEAD', 'OPS'),
-  ('RTL-ROLE-RESP-SVILUPPO-FORMAZIONE', 'Responsabile Ufficio Sviluppo e Formazione', 'LEAD', 'HR'),
-  ('RTL-ROLE-RESP-INFRASTRUTTURE', 'Responsabile Direzione Infrastrutture', 'LEAD', 'IT'),
-  ('RTL-ROLE-RESP-SVILUPPO-SOFTWARE', 'Responsabile Direzione Sviluppo Software e Canali Digitali', 'LEAD', 'IT'),
-  ('RTL-ROLE-RESP-TESORERIA', 'Responsabile Direzione Tesoreria e Mercati', 'LEAD', 'TREAS'),
-  ('RTL-ROLE-RESP-MARKETING', 'Responsabile Direzione Marketing e Comunicazione', 'LEAD', 'MKT'),
-  ('RTL-ROLE-RESP-COMPLIANCE', 'Responsabile Funzione Compliance', 'LEAD', 'LEGAL'),
-  ('RTL-ROLE-RESP-INTERNAL-AUDIT', 'Responsabile Funzione Internal Audit', 'LEAD', 'AUDIT');
+  ('RTL-ROLE-RESP-SPORTELLO-CASSA', 'Responsabile Ufficio Sportello e Cassa', 'SENIOR', 'RETAIL', 'Head of Counter and Cash Office', 'RTL Bank management role: leads the unit, does not perform its operational work.'),
+  ('RTL-ROLE-RESP-CONSULENZA-FIDI', 'Responsabile Ufficio Consulenza Clienti e Fidi', 'SENIOR', 'RETAIL', 'Head of Customer Advisory and Lending Office', 'RTL Bank management role: leads the unit, does not perform its operational work.'),
+  ('RTL-ROLE-RESP-CASSA-PAGAMENTI', 'Responsabile Gestione Cassa e Pagamenti', 'LEAD', 'OPS', 'Head of Cash and Payments Management', 'RTL Bank management role: leads the unit, does not perform its operational work.'),
+  ('RTL-ROLE-RESP-SVILUPPO-FORMAZIONE', 'Responsabile Ufficio Sviluppo e Formazione', 'LEAD', 'HR', 'Head of Development and Training Office', 'RTL Bank management role: leads the unit, does not perform its operational work.'),
+  ('RTL-ROLE-RESP-INFRASTRUTTURE', 'Responsabile Direzione Infrastrutture', 'LEAD', 'IT', 'Head of Infrastructure Directorate', 'RTL Bank management role: leads the unit, does not perform its operational work.'),
+  ('RTL-ROLE-RESP-SVILUPPO-SOFTWARE', 'Responsabile Direzione Sviluppo Software e Canali Digitali', 'LEAD', 'IT', 'Head of Software Development and Digital Channels Directorate', 'RTL Bank management role: leads the unit, does not perform its operational work.'),
+  ('RTL-ROLE-RESP-TESORERIA', 'Responsabile Direzione Tesoreria e Mercati', 'LEAD', 'TREAS', 'Head of Treasury and Markets Directorate', 'RTL Bank management role: leads the unit, does not perform its operational work.'),
+  ('RTL-ROLE-RESP-MARKETING', 'Responsabile Direzione Marketing e Comunicazione', 'LEAD', 'MKT', 'Head of Marketing and Communication Directorate', 'RTL Bank management role: leads the unit, does not perform its operational work.'),
+  ('RTL-ROLE-RESP-COMPLIANCE', 'Responsabile Funzione Compliance', 'LEAD', 'LEGAL', 'Head of Compliance Function', 'RTL Bank management role: leads the unit, does not perform its operational work.'),
+  ('RTL-ROLE-RESP-INTERNAL-AUDIT', 'Responsabile Funzione Internal Audit', 'LEAD', 'AUDIT', 'Head of Internal Audit Function', 'RTL Bank management role: leads the unit, does not perform its operational work.');
 CREATE TEMP TABLE g2c_rileg(posizione uuid PRIMARY KEY, prima text, dopo text) ON COMMIT DROP;
 INSERT INTO g2c_rileg VALUES
   ('0088c2f9-2c13-5a7a-af68-9a2d062c2c9d'::uuid, 'RTL-AUDIT', 'RTL-ROLE-RESP-INTERNAL-AUDIT'),
@@ -3491,6 +3491,18 @@ WITH nuove AS (
    WHERE NOT EXISTS (SELECT 1 FROM sys.sys_job_roles j WHERE j.job_role_code = m.codice AND j.job_role_tenant_id = :'rtl')
   RETURNING job_role_id)
 INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo) SELECT '2c', 'sys_job_roles', job_role_id, 'ins' FROM nuove
+ON CONFLICT DO NOTHING;
+
+-- 1b. Nome e descrizione in inglese delle mansioni nuove: senza, la 000255 ferma la catena delle migrazioni
+-- («Copertura EN: restano N traduzioni mancanti»). Una traduzione già presente non si tocca.
+WITH tradotte AS (
+  INSERT INTO sys.sys_reference_translations(entity_table, entity_id, field, locale, text, source)
+  SELECT 'sys_job_roles', j.job_role_id, x.campo, 'en', x.testo, 'LLM'
+    FROM g2c_mans m JOIN sys.sys_job_roles j ON j.job_role_code = m.codice AND j.job_role_tenant_id = :'rtl'
+   CROSS JOIN LATERAL (VALUES ('name', m.nome_en), ('description', m.descrizione_en)) x(campo, testo)
+  ON CONFLICT (entity_table, entity_id, field, locale) DO NOTHING
+  RETURNING reference_translation_id)
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo) SELECT '2c', 'sys_reference_translations', reference_translation_id, 'ins' FROM tradotte
 ON CONFLICT DO NOTHING;
 
 -- 2. Posizioni sulla mansione giusta (C1).

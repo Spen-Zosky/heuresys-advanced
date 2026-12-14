@@ -2483,14 +2483,14 @@ export async function listMyCareerCandidates(
   q: DbConnector, userId: string, tenantId: string, limiteCompatibili: number,
 ): Promise<MeCareerCandidatesResponse> {
   const guida = await q.query<{
-    titolo: string | null; fascia: string | null; leadership: boolean;
+    titolo: string | null; fascia: string | null; leadership: boolean; cf: string | null;
   }>(
     `${GUIDA_CARRIERA_SQL}
-     SELECT titolo, fascia, leadership FROM guida`,
+     SELECT titolo, fascia, leadership, cf FROM guida`,
     [userId],
   );
   const io = guida.rows[0];
-  if (!io) return { fromPositionTitle: null, fromBandName: null, leadership: false, items: [], total: 0 };
+  if (!io) return { fromPositionTitle: null, fromBandName: null, leadership: false, controlFunction: null, items: [], total: 0 };
   const res = await q.query<{
     position_id: string; position_title: string | null; position_code: string; unit_name: string | null;
     motivo: CareerCandidateReason; passo: number | null; percorso: string | null; prontezza: string | null;
@@ -2616,7 +2616,7 @@ export async function listMyCareerCandidates(
       firstStepProficiency: r.primo_livello,
     });
   }
-  return { fromPositionTitle: io.titolo, fromBandName: io.fascia, leadership: io.leadership, items, total: items.length };
+  return { fromPositionTitle: io.titolo, fromBandName: io.fascia, leadership: io.leadership, controlFunction: io.cf, items, total: items.length };
 }
 
 /** Catalogo dei percorsi: quelli che la mia posizione richiede (obbligatori o consigliati) e

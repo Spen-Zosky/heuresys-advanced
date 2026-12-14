@@ -159,6 +159,7 @@
     "emptyDesc": "Your company has no position in a higher band or role linked to yours yet: no role above, no succession plan, no path.",
     "caption": "Positions that mean growth for you",
     "leadership": "You lead a unit: we only propose the role above, the succession plans and the steps that lead higher.",
+    "funzioneControllo": "You work in a control function: for the independence that supervisors require, we only propose growth within the control functions. A move to an area you control today is assessed with HR, after the cooling-off period.",
     "colJump": "Band step",
     "colDistance": "Distance",
     "colFirstStep": "First step",

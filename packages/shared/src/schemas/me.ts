@@ -651,6 +651,10 @@ export const MeCareerCandidatesResponseSchema = z.object({
   /** true se guido una divisione, una direzione o sto nello staff della Direzione Generale:
    *  allora si propongono solo il ruolo superiore, la successione e i passi verso l'alto. */
   leadership: z.boolean(),
+  /** Giro 3, G3-11 (ADR-0069 D6): la funzione di controllo della mia posizione
+   *  (COMPLIANCE, RISK_MANAGEMENT, INTERNAL_AUDIT, ANTIRICICLAGGIO), oppure null. Se c'è, le
+   *  crescite proposte restano dentro le funzioni di controllo, e la pagina dice perché. */
+  controlFunction: z.string().nullable(),
   items: z.array(MeCareerCandidateSchema),
   total: z.number().int().min(0),
 });

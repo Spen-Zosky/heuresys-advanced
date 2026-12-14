@@ -199,6 +199,11 @@ export default function MeCareerTargetPage() {
                   {t("careerTarget.leadership")}
                 </p>
               ) : null}
+              {candidati.data?.controlFunction ? (
+                <p className="text-sm text-muted-foreground" data-testid="career-target-controllo">
+                  {t("careerTarget.funzioneControllo")}
+                </p>
+              ) : null}
               <EntityTable<MeCareerCandidate>
                 isLoading={candidati.isLoading}
                 isError={candidati.isError}

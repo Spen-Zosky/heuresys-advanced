@@ -121,6 +121,43 @@ describe("Il mio spazio, scelta 2B: elenchi solo per la persona collegata", () =
     }
   });
 
+  // Giro 3, G3-11 (ADR-0069 D6): chi sta in una funzione di controllo non riceve come crescita
+  // una posizione fuori dalle funzioni di controllo. La prova discrimina: le proposte di prima ci
+  // sono, spariscono quando la sua posizione diventa di controllo, e torna solo quella che
+  // diventa di controllo anche lei.
+  it("G3-11 — una funzione di controllo riceve solo crescite dentro le funzioni di controllo", async () => {
+    type Corpo = { items: Array<{ positionId: string }> };
+    const prima = await get<Corpo>(paolo, "/v1/me/career/target-candidates");
+    expect(prima.items.length, "senza proposte la prova non discrimina").toBeGreaterThan(0);
+    const mia = await pool.query<{ pid: string }>(MIA_POSIZIONE, [paolo.userId]);
+    const pid = mia.rows[0]!.pid;
+    const marca = (id: string, cf: string) => pool.query(
+      `UPDATE sys.sys_positions
+          SET position_metadata = coalesce(position_metadata, '{}'::jsonb)
+              || jsonb_build_object('giro2_regolamentare',
+                   coalesce(position_metadata -> 'giro2_regolamentare', '{}'::jsonb)
+                   || jsonb_build_object('funzione_controllo', $2::text))
+        WHERE position_id = $1`, [id, cf]);
+    const controllo = async (ids: string[]) => (await pool.query<{ id: string }>(
+      `SELECT p.position_id AS id FROM sys.sys_positions p
+         LEFT JOIN sys.sys_organization_units u ON u.organization_unit_id = p.position_organization_unit_id
+        WHERE p.position_id = ANY($1::uuid[])
+          AND COALESCE(NULLIF(p.position_metadata -> 'giro2_regolamentare' ->> 'funzione_controllo', ''),
+                       u.organization_unit_control_function) IS NOT NULL`, [ids])).rows.map((r) => r.id);
+
+    await marca(pid, "COMPLIANCE");
+    const dopo = await get<Corpo>(paolo, "/v1/me/career/target-candidates");
+    const ids = dopo.items.map((i) => i.positionId);
+    expect((await controllo(ids)).length, "una proposta fuori dalle funzioni di controllo").toBe(ids.length);
+    const fuori = prima.items.map((i) => i.positionId).filter((id) => !ids.includes(id));
+    expect(fuori.length, "il vincolo non ha tolto niente: la prova non discrimina").toBeGreaterThan(0);
+
+    const torna = fuori[0]!;
+    await marca(torna, "COMPLIANCE");
+    const ancora = await get<Corpo>(paolo, "/v1/me/career/target-candidates");
+    expect(ancora.items.map((i) => i.positionId)).toContain(torna);
+  });
+
   it("GET /v1/me/career-paths: i passi mostrati sono solo crescite, gli stessi dell'obiettivo (PC-12)", async () => {
     for (const s of [paolo, alessio]) {
       const percorsi = await get<{ paths: Array<{ steps: Array<{ targetPositionTitle: string | null }> }> }>(

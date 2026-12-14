@@ -120,7 +120,10 @@ export const semanticMatchingService = {
     if (!isPlatform(a) && (a.tenantId === null || tenant !== a.tenantId)) throw new NotFoundError("User");
     if (!(await canReadOrgTarget(pool, a, userId, tenant))) throw new NotFoundError("User");
     const tenantId = isPlatform(a) ? undefined : tenant;
-    return repo.knnPositionsForUser(pool, userId, tenantId, q.limit);
+    // Giro 3, G3-11: la crescita è una funzione del soggetto (crescita.ts), quindi anche capo e HR
+    // ricevono per una persona solo le posizioni che per LEI sono una crescita, con i vincoli di
+    // indipendenza. La rotta resta spenta (COMPATIBILI_DI_ALTRI) finché non passa il confronto cieco.
+    return repo.knnPositionsForUser(pool, userId, tenantId, q.limit, true);
   },
 
   // ── AI ②·Fase 2 ──────────────────────────────────────────────────────────
@@ -158,7 +161,8 @@ export const semanticMatchingService = {
     const perimetro = isPlatform(a)
       ? ({ tipo: "tutto" } as const)
       : await perimetroDiCatalogo(pool, { ...a, tenantId: tenant }, "job_roles");
-    return repo.knnJobRolesForUser(pool, userId, perimetro, q.limit);
+    // Giro 3, G3-11: come per le posizioni, solo i ruoli che portano a una crescita del soggetto.
+    return repo.knnJobRolesForUser(pool, userId, perimetro, q.limit, true);
   },
 
   /**

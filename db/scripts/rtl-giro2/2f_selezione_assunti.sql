@@ -53,6 +53,22 @@ SELECT candidate_id AS id,
        jsonb_build_object('consenso', candidate_consent_given_on, 'stato', candidate_status, 'assunto', candidate_hired_user_id) AS prima
   FROM sys.sys_candidates WHERE candidate_tenant_id = :'rtl';
 
+-- Misura prima dell'effetto (giro 3, G3-6, rilievo 16 della revisione di #820): quante persone assunte nella finestra non
+-- hanno ancora la selezione da cui sono entrate, cioè quanti rossi conta la custodia C13a. Il seed ne può chiudere al più
+-- altrettante: se scrive più selezioni concluse di così, sta riscrivendo la storia e non coprendo le assunzioni.
+CREATE TEMP TABLE g2f_attese(n int NOT NULL) ON COMMIT DROP;
+DO $g$ DECLARE n int := 0; BEGIN
+  IF to_regprocedure('staging.storia36_check_c13a()') IS NULL THEN
+    RAISE EXCEPTION 'giro 2, onda 2f: manca la custodia C13a (staging.storia36_check_c13a): lanciare prima db/scripts/storia36.sh custodia';
+  END IF;
+  BEGIN
+    PERFORM staging.storia36_check_c13a();
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLERRM LIKE 'C13a:%' THEN n := substring(SQLERRM FROM 'C13a: ([0-9]+)')::int; ELSE RAISE; END IF;
+  END;
+  INSERT INTO g2f_attese VALUES (n);
+END $g$;
+
 \ir_senza_transazione ../../seeds/storia36/14_selezione.sql
 
 INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
@@ -88,6 +104,16 @@ SELECT '2f', 'sys_candidates', c.candidate_id, 'consenso_stato', p.prima,
   FROM sys.sys_candidates c JOIN g2f_cand p ON p.id = c.candidate_id
  WHERE c.candidate_metadata ->> 'storia36' = 'C13' AND p.prima IS DISTINCT FROM jsonb_build_object('consenso', c.candidate_consent_given_on, 'stato', c.candidate_status, 'assunto', c.candidate_hired_user_id)
 ON CONFLICT DO NOTHING;
-SELECT ' ok 2f: giornale ' || count(*) || ' righe nuove della selezione' AS esito
+DO $g$ DECLARE n int; a int; BEGIN
+  SELECT count(*) INTO n FROM sys.sys_job_requisitions r
+   WHERE r.requisition_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0' AND r.requisition_status = 'FILLED'
+     AND NOT EXISTS (SELECT 1 FROM g2f_prima p WHERE p.t = 'sys_job_requisitions' AND p.id = r.requisition_id);
+  SELECT g.n INTO a FROM g2f_attese g;
+  IF n > a THEN
+    RAISE EXCEPTION 'giro 2, onda 2f: % selezioni concluse nuove, la custodia C13a ne chiedeva % prima del seed: ci si ferma', n, a;
+  END IF;
+END $g$;
+SELECT ' ok 2f: giornale ' || count(*) || ' righe nuove della selezione, selezioni concluse attese '
+       || (SELECT n FROM g2f_attese) AS esito
   FROM staging.rtl_giro2_undo WHERE onda = '2f';
 COMMIT;

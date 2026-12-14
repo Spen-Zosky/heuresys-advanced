@@ -85,7 +85,7 @@ La prova fa da sola: copia fresca della produzione (`heuresys_rehearsal_giro2_<o
 
 Provata il 13/12/2026 in locale sullo schema ridotto (con una catena finta che registra la 000096): guardie prima 767 + 2.354 + 3.859 rilievi, dopo tutte a 0, giornale 8.681 righe identico alla seconda corsa, ritorno uguale al prima e giornale vuoto; la custodia lì non gira (schema ridotto), sulla VM sì.
 
-In produzione, dopo #821 rilasciata, la prova su copia verde e al turno del governatore (`python3 ~/.claude/tools/governo.py prenota prendi migrazione-advanced <chi> "giro 2"`):
+In produzione, dopo #821 rilasciata e la prova su copia verde (la prenotazione `migrazione-advanced` del governo la prende lo script da sé, a nome di `GIRO2_CHI`, e la rilascia all'uscita; se è occupata non scrive):
 
 ```
 cd ~/heuresys-advanced && bash db/scripts/rtl-giro2/prova-su-copia.sh --produzione
@@ -93,3 +93,15 @@ cd ~/heuresys-advanced && bash db/scripts/rtl-giro2/prova-su-copia.sh --produzio
 
 Scrive `POSTGRES_DB` del `.env` solo se `~/.claude/tools/backup-verificato.sh` di quel database risponde 0 e, con l'onda 2c, se la 000096 registrata è quella emendata. Per ogni onda guardie prima, corsa, guardie dopo; al primo rosso si ferma e dice quale ritorno usare. Niente ritorno automatico in produzione. `--onde 2a0,2a` per farne solo alcune. Provato in locale: rifiuta una 000096 non emendata, poi scrive le quattro onde con le guardie a 0; una seconda corsa lascia il giornale com'era.
 
+
+## Rinforzi del giro 3 (voce G3-6, 14/12/2026)
+
+Dai rilievi della revisione di #820 rimasti fuori dal giro 2.
+
+- I ritorni hanno guardie generate da `guardie_ritorno.py` (rigenerare con `python3 guardie_ritorno.py` dopo ogni modifica di un ritorno; `--check` lo controlla, e `prova-su-copia.sh` non parte se il blocco non è quello generato). Ogni ritorno si ferma, senza toccare niente, se una riga ha un valore diverso da quello che l'onda ha scritto (guardie D: il ritorno cancellerebbe il lavoro di altri), se righe di altri riferiscono con una cascata le righe da togliere (guardie R), o se c'è ancora l'onda che si appoggia alla sua (2f prima di 2a, 2e prima di 2b). Provate in locale sul ritorno di 2a: verde sul dato intatto; rosso su un contratto cambiato dopo l'onda, su una riga di 2f nel giornale e su una tabella che riferisce a cascata un profilo di fascia da togliere.
+- `prova-su-copia.sh` prende un'impronta md5 di ogni tabella che i ritorni toccano prima delle onde e dopo il ritorno, e le pretende identiche. L'impronta lascia fuori le colonne `*updated_at` e `*updated_by`: il giornale non le conserva e il ritorno non le rimette (rilievo N3, dichiarato e non corretto, perché il giornale della produzione è già scritto). Controlla l'uscita di `git status` e, con `\ir_senza_transazione`, che il file incluso perda esattamente un BEGIN e un COMMIT.
+- 2a0 legge solo il contratto in vigore, si ferma con due contratti o due impieghi per persona, e si ferma se chi deve riportare ha già buste dopo novembre 2026 (rifà solo novembre).
+- `verifica_2b.sql` legge il giorno del modello (13/12/2026) e non l'orologio; W13 conta anche gli obiettivi chiusi senza check-in, come la custodia C2e.
+- 2f misura prima quante selezioni concluse chiede la custodia C13a e si ferma se il seed ne scrive di più. Il seed della selezione aggiorna un candidato che c'era già solo se nessuno l'ha mai modificato (`updated_at = created_at`), e copia il profilo del posto modello solo in un posto che non ne ha nessuna parte.
+- Le onde in produzione girano come postgres, che è proprietario di `staging.rtl_giro2_undo` e `staging.rtl_giro2_requisiti`: i ritorni si lanciano come postgres (`sudo -n -u postgres psql -d <database> -f <ritorno>`), non con il ruolo dell'applicazione (rilievo 15).
+- Restano dichiarati e non corretti: righe C13 scritte da un'altra corsa del seed mentre gira 2f finirebbero nel giornale di 2f (rilievo N2; la prenotazione del governo ora tiene lontane le altre scritture pianificate); la custodia con la C2e nuova misurata prima delle onde (rilievo 17) non si può più fare, perché le onde sono in produzione dal 13/12 e la custodia è verde.

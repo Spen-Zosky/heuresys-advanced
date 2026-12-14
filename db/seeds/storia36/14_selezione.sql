@@ -264,11 +264,23 @@ BEGIN
   -- il profilo nasce dal modello, poi vive per conto suo (il giro 2 del 13/12/2026
   -- rifà i requisiti di tutte le posizioni, e ricopiare dal modello a ogni corsa
   -- avrebbe sommato i requisiti nuovi del modello a quelli del posto).
+  -- Il profilo si copia solo in un posto che non ne ha nessuna parte, misurato una
+  -- volta prima della copia: un posto con le competenze ma senza KPI ha già un
+  -- profilo suo, e una riparazione non deve completarlo dal modello tabella per
+  -- tabella (giro 3, G3-6, rilievo 19 della revisione di #820; in produzione il
+  -- 14/12/2026 due posti C13 su quattro non hanno KPI).
   DECLARE
     t     text;
     pk    text;
     cols  text;
   BEGIN
+    CREATE TEMP TABLE _posti_senza_profilo ON COMMIT DROP AS
+    SELECT p.position_id
+      FROM sys.sys_positions p
+     WHERE p.position_tenant_id = c_rtl AND p.position_metadata->>'storia36' = 'C13'
+       AND NOT EXISTS (SELECT 1 FROM sys.sys_position_skill_requirements x WHERE x.position_id = p.position_id)
+       AND NOT EXISTS (SELECT 1 FROM sys.sys_position_kpi_requirements x WHERE x.position_id = p.position_id)
+       AND NOT EXISTS (SELECT 1 FROM sys.sys_position_learning_requirements x WHERE x.position_id = p.position_id);
     FOREACH t IN ARRAY ARRAY['sys_position_skill_requirements',
                              'sys_position_kpi_requirements',
                              'sys_position_learning_requirements'] LOOP
@@ -284,7 +296,7 @@ BEGIN
            FROM sys.sys_positions p
            JOIN sys.%1$I r ON r.position_id = (p.position_metadata->>''modello_position_id'')::uuid
           WHERE p.position_tenant_id = $2 AND p.position_metadata->>''storia36'' = ''C13''
-            AND NOT EXISTS (SELECT 1 FROM sys.%1$I x WHERE x.position_id = p.position_id)
+            AND p.position_id IN (SELECT position_id FROM _posti_senza_profilo)
          ON CONFLICT DO NOTHING',
         t, pk, cols, (SELECT string_agg('r.' || x, ', ') FROM unnest(string_to_array(cols, ', ')) x))
       USING c_ns, c_rtl;
@@ -729,6 +741,10 @@ BEGIN
    -- un candidato ritirato o archiviato da una persona resta com'è
    WHERE sys.sys_candidates.candidate_metadata ->> 'storia36' = 'C13'
      AND sys.sys_candidates.candidate_status IN ('ACTIVE', 'HIRED')
+     -- e che nessuno ha mai aggiornato: la piattaforma scrive updated_at a ogni modifica, quindi un
+     -- candidato ACTIVE il cui consenso è stato corretto da una persona non si riscrive (giro 3, G3-6,
+     -- rilievo 7 della revisione di #820). Anche la riga aggiornata qui esce dal perimetro.
+     AND sys.sys_candidates.updated_at = sys.sys_candidates.created_at
      AND (sys.sys_candidates.candidate_consent_given_on > EXCLUDED.candidate_consent_given_on
           OR (EXCLUDED.candidate_status = 'HIRED' AND sys.sys_candidates.candidate_status <> 'HIRED')
           OR (sys.sys_candidates.candidate_hired_user_id IS NULL AND EXCLUDED.candidate_hired_user_id IS NOT NULL));

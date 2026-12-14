@@ -20,7 +20,10 @@ export interface MessaggioAvviso {
     | "AGENT_WEEKLY_SUMMARY"
     | "AGENT_SIGNAL_POSIZIONE_CRITICA_SENZA_SUCCESSORE"
     | "AGENT_SIGNAL_AMPIEZZA_DI_CONTROLLO"
-    | "AGENT_SIGNAL_POSIZIONE_SCOPERTA";
+    | "AGENT_SIGNAL_POSIZIONE_SCOPERTA"
+    | "AGENT_SIGNAL_COMPETENZE_NON_RILEVATE"
+    | "AGENT_SIGNAL_OBIETTIVO_DI_CARRIERA_IN_ATTESA"
+    | "AGENT_SIGNAL_BUCO_A_CATENA";
   params: Record<string, string | number>;
 }
 
@@ -103,7 +106,57 @@ export function testoSegnalazioneScoperta(posizione: string, unita: string, gior
   };
 }
 
+// Giro 3 del ragionamento (G3-14): l'agenda del Capo HR ghost sulle domande D01, D02 e D07.
+const OGGETTO_NON_RILEVATE = "Segnalazione: competenze richieste mai rilevate";
+const OGGETTO_IN_ATTESA = "Segnalazione: obiettivo di carriera in attesa di risposta";
+const OGGETTO_BUCO = "Segnalazione: buco a catena nella successione";
+const CORPO_NON_RILEVATE = /^Di «(.+)» \(posizione «(.+)»\) non sono mai state rilevate (\d+) delle (\d+) competenze richieste: prima di parlare di divario, vanno rilevate\.$/;
+const CORPO_IN_ATTESA = /^«(.+)» ha dichiarato (\d+) obiettiv[oi] di carriera che aspetta(?:no)? una risposta da (\d+) giorni\.$/;
+const CORPO_BUCO = /^Chi occupa «(.+)» dell'unità «(.+)» è candidato alla posizione critica «(.+)», ma per «\1» non c'è nessun candidato: se sale, il posto resta scoperto\.$/;
+
+export function testoSegnalazioneNonRilevate(
+  persona: string, posizione: string, mancanti: number, richieste: number,
+): { subject: string; body: string } {
+  return {
+    subject: OGGETTO_NON_RILEVATE,
+    body: `Di «${persona}» (posizione «${posizione}») non sono mai state rilevate ${mancanti} delle ${richieste} competenze richieste: prima di parlare di divario, vanno rilevate.`,
+  };
+}
+
+export function testoSegnalazioneInAttesa(persona: string, quanti: number, giorni: number): { subject: string; body: string } {
+  return {
+    subject: OGGETTO_IN_ATTESA,
+    body: `«${persona}» ha dichiarato ${quanti} ${quanti === 1 ? "obiettivo di carriera che aspetta" : "obiettivi di carriera che aspettano"} una risposta da ${giorni} giorni.`,
+  };
+}
+
+export function testoSegnalazioneBuco(posizione: string, unita: string, critica: string): { subject: string; body: string } {
+  return {
+    subject: OGGETTO_BUCO,
+    body: `Chi occupa «${posizione}» dell'unità «${unita}» è candidato alla posizione critica «${critica}», ma per «${posizione}» non c'è nessun candidato: se sale, il posto resta scoperto.`,
+  };
+}
+
 function messaggioSegnalazione(subject: string, body: string): MessaggioAvviso | null {
+  if (subject === OGGETTO_NON_RILEVATE) {
+    const m = CORPO_NON_RILEVATE.exec(body);
+    return m
+      ? { code: "AGENT_SIGNAL_COMPETENZE_NON_RILEVATE",
+          params: { person: m[1]!, position: m[2]!, count: Number(m[3]), required: Number(m[4]) } }
+      : null;
+  }
+  if (subject === OGGETTO_IN_ATTESA) {
+    const m = CORPO_IN_ATTESA.exec(body);
+    return m
+      ? { code: "AGENT_SIGNAL_OBIETTIVO_DI_CARRIERA_IN_ATTESA", params: { person: m[1]!, count: Number(m[2]), days: Number(m[3]) } }
+      : null;
+  }
+  if (subject === OGGETTO_BUCO) {
+    const m = CORPO_BUCO.exec(body);
+    return m
+      ? { code: "AGENT_SIGNAL_BUCO_A_CATENA", params: { position: m[1]!, unit: m[2]!, target: m[3]! } }
+      : null;
+  }
   if (subject === OGGETTO_SUCCESSIONE) {
     const m = CORPO_SUCCESSIONE.exec(body);
     return m

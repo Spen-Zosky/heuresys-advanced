@@ -852,6 +852,9 @@ export const MeInboxNotificationSchema = z.object({
         "AGENT_SIGNAL_POSIZIONE_CRITICA_SENZA_SUCCESSORE",
         "AGENT_SIGNAL_AMPIEZZA_DI_CONTROLLO",
         "AGENT_SIGNAL_POSIZIONE_SCOPERTA",
+        "AGENT_SIGNAL_COMPETENZE_NON_RILEVATE",
+        "AGENT_SIGNAL_OBIETTIVO_DI_CARRIERA_IN_ATTESA",
+        "AGENT_SIGNAL_BUCO_A_CATENA",
       ]),
       params: z.record(z.string(), z.union([z.string(), z.number()])),
     })

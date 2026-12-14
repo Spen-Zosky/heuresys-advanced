@@ -2017,7 +2017,10 @@
     "signaler": {
       "POSIZIONE_CRITICA_SENZA_SUCCESSORE": "Posizione critica senza successore",
       "AMPIEZZA_DI_CONTROLLO": "Ampiezza di controllo oltre la soglia",
-      "POSIZIONE_SCOPERTA": "Posizione senza titolare"
+      "POSIZIONE_SCOPERTA": "Posizione senza titolare",
+      "COMPETENZE_NON_RILEVATE": "Competenze richieste mai rilevate",
+      "OBIETTIVO_DI_CARRIERA_IN_ATTESA": "Obiettivo di carriera in attesa",
+      "BUCO_A_CATENA": "Buco a catena nella successione"
     },
     "basis": {
       "CATENA": "Dirigi l'unità o una sopra",

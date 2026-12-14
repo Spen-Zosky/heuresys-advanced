@@ -98,9 +98,9 @@ export default function AgentSignalsPage() {
                       <td className="px-4 py-2">
                         {s.sourceUrl ? (
                           <Link href={s.sourceUrl} className="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:decoration-primary">
-                            {s.positionTitle ?? s.unitName ?? "—"}
+                            {s.subjectPersonName ?? s.positionTitle ?? s.unitName ?? "—"}
                           </Link>
-                        ) : (s.positionTitle ?? s.unitName ?? "—")}
+                        ) : (s.subjectPersonName ?? s.positionTitle ?? s.unitName ?? "—")}
                         {s.positionTitle && s.unitName && <div className="text-xs text-muted-foreground">{s.unitName}</div>}
                       </td>
                       <td className="px-4 py-2 text-muted-foreground"><Perche s={s} /></td>
@@ -139,5 +139,11 @@ function Perche({ s }: { s: AgentSignal }) {
       return <>{t("inbox.messages.AGENT_SIGNAL_AMPIEZZA_DI_CONTROLLO.body", { ...base, reports: num(e.directReports), threshold: num(e.threshold) })}</>;
     case "POSIZIONE_SCOPERTA":
       return <>{t("inbox.messages.AGENT_SIGNAL_POSIZIONE_SCOPERTA.body", { ...base, count: typeof e.days === "number" ? e.days : 0 })}</>;
+    case "COMPETENZE_NON_RILEVATE":
+      return <>{t("inbox.messages.AGENT_SIGNAL_COMPETENZE_NON_RILEVATE.body", { person: s.subjectPersonName ?? "—", position: typeof e.position === "string" ? e.position : "—", count: typeof e.notAssessed === "number" ? e.notAssessed : 0, required: num(e.required) })}</>;
+    case "OBIETTIVO_DI_CARRIERA_IN_ATTESA":
+      return <>{t("inbox.messages.AGENT_SIGNAL_OBIETTIVO_DI_CARRIERA_IN_ATTESA.body", { person: s.subjectPersonName ?? "—", count: typeof e.pending === "number" ? e.pending : 0, days: num(e.days) })}</>;
+    case "BUCO_A_CATENA":
+      return <>{t("inbox.messages.AGENT_SIGNAL_BUCO_A_CATENA.body", { ...base, target: typeof e.target === "string" ? e.target : "—" })}</>;
   }
 }

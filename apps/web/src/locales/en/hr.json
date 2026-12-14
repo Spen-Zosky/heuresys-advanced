@@ -2017,7 +2017,10 @@
     "signaler": {
       "POSIZIONE_CRITICA_SENZA_SUCCESSORE": "Critical position without a successor",
       "AMPIEZZA_DI_CONTROLLO": "Span of control over the threshold",
-      "POSIZIONE_SCOPERTA": "Position without a holder"
+      "POSIZIONE_SCOPERTA": "Position without a holder",
+      "COMPETENZE_NON_RILEVATE": "Required skills never assessed",
+      "OBIETTIVO_DI_CARRIERA_IN_ATTESA": "Career goal awaiting an answer",
+      "BUCO_A_CATENA": "Chain gap in succession"
     },
     "basis": {
       "CATENA": "You run the unit or one above it",

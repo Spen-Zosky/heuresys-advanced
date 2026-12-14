@@ -1,6 +1,6 @@
 ---
 dominio: qualita-verifica
-natura: misura
+natura: riferimento
 stato: vivo
 aggiornato_il: 2026-12-14
 sintesi: Giro 3, voce G3-9 - i sei modi in cui il codice di advanced decide chi è il capo di una persona, con i file e gli usi; base dell'ADR del punto di vista.

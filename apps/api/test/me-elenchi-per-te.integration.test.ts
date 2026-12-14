@@ -121,6 +121,107 @@ describe("Il mio spazio, scelta 2B: elenchi solo per la persona collegata", () =
     }
   });
 
+  // Giro 3 (ONDA3D, regole di lettura): un requisito senza la rilevazione sulla persona non è un
+  // divario. Si conta a parte, non entra fra le coperte e non diventa il primo passo.
+  it("GET /v1/me/career/target-candidates: le competenze non rilevate non sono un divario", async () => {
+    for (const s of [paolo, alessio]) {
+      const body = await get<{
+        items: Array<{ positionId: string; skillsCovered: number; skillsRequired: number; skillsNotAssessed: number;
+          firstStepSkill: string | null }>;
+      }>(s, "/v1/me/career/target-candidates");
+      for (const i of body.items) {
+        const atteso = await pool.query<{ richieste: number; coperte: number; non_rilevate: number; sotto: string[] }>(
+          `SELECT count(*)::int AS richieste,
+                  count(*) FILTER (WHERE lu.skill_proficiency_level_rank >= lr.skill_proficiency_level_rank)::int AS coperte,
+                  count(*) FILTER (WHERE us.user_skill_id IS NULL OR lu.skill_proficiency_level_rank IS NULL)::int AS non_rilevate,
+                  COALESCE(array_agg(sk.skill_name) FILTER (WHERE lu.skill_proficiency_level_rank < lr.skill_proficiency_level_rank), '{}') AS sotto
+             FROM sys.sys_position_skill_requirements psr
+             JOIN sys.sys_skills sk ON sk.skill_id = psr.skill_id
+             LEFT JOIN sys.sys_user_skills us ON us.user_skill_skill_id = psr.skill_id AND us.user_skill_user_id = $1
+             LEFT JOIN sys.sys_skill_proficiency_levels lu ON lu.skill_proficiency_level_code = us.user_skill_proficiency
+             LEFT JOIN sys.sys_skill_proficiency_levels lr ON lr.skill_proficiency_level_code = psr.required_proficiency
+            WHERE psr.position_id = $2`, [s.userId, i.positionId]);
+        const a = atteso.rows[0]!;
+        expect(i.skillsRequired).toBe(a.richieste);
+        expect(i.skillsCovered).toBe(a.coperte);
+        expect(i.skillsNotAssessed).toBe(a.non_rilevate);
+        if (i.firstStepSkill !== null) expect(a.sotto).toContain(i.firstStepSkill);
+        else expect(a.sotto).toEqual([]);
+      }
+    }
+  });
+
+  // Giro 3, G3-12: il contesto della persona. Ogni sezione dichiara quanto dato ha e di che età;
+  // le valutazioni sono solo quelle comunicate; un requisito non rilevato non è un divario; il
+  // «da quando» non si ferma al riordino del 4/8/2026 se il lavoro è lo stesso.
+  it("GET /v1/me/contesto: quanto dato, di che età, e solo ciò che la persona può leggere", async () => {
+    for (const s of [paolo, alessio]) {
+      type Sez<T> = { dati: T; al: string | null; quanti: number };
+      const body = await get<{
+        dove: Sez<{ positionSince: string | null }>;
+        valutazioni: Sez<Array<{ periodEnd: string | null }>>;
+        competenze: Sez<{ required: number; covered: number; below: number; notAssessed: number }>;
+        obiettivi: Sez<unknown>; dichiarato: Sez<unknown[]>; obblighi: Sez<unknown>; successione: Sez<unknown[]>;
+      }>(s, "/v1/me/contesto");
+      for (const sez of Object.values(body)) {
+        if (sez.quanti === 0) expect(sez.al).toBeNull();
+      }
+      const comunicate = await pool.query<{ n: number }>(
+        `SELECT count(*)::int AS n FROM sys.sys_performance_reviews
+          WHERE review_subject_user_id = $1 AND (review_shared_at IS NOT NULL OR review_acknowledged_at IS NOT NULL)`, [s.userId]);
+      expect(body.valutazioni.quanti).toBe(comunicate.rows[0]!.n);
+      expect(body.valutazioni.dati.length).toBe(Math.min(4, comunicate.rows[0]!.n));
+      const c = body.competenze.dati;
+      expect(c.covered + c.below + c.notAssessed).toBe(c.required);
+      expect(body.competenze.quanti).toBe(c.required - c.notAssessed);
+      const attivo = await pool.query<{ inizio: string }>(
+        `SELECT to_char(min(user_position_assignment_start_date), 'YYYY-MM-DD') AS inizio
+           FROM sys.sys_user_position_assignments
+          WHERE user_position_assignment_user_id = $1 AND user_position_assignment_kind = 'PRIMARY'
+            AND user_position_assignment_status = 'ACTIVE'`, [s.userId]);
+      if (body.dove.quanti > 0 && attivo.rows[0]?.inizio) {
+        expect(body.dove.dati.positionSince! <= attivo.rows[0].inizio).toBe(true);
+      }
+    }
+  });
+
+  // Giro 3, G3-11 (ADR-0069 D6): chi sta in una funzione di controllo non riceve come crescita
+  // una posizione fuori dalle funzioni di controllo. La prova discrimina: le proposte di prima ci
+  // sono, spariscono quando la sua posizione diventa di controllo, e torna solo quella che
+  // diventa di controllo anche lei.
+  it("G3-11 — una funzione di controllo riceve solo crescite dentro le funzioni di controllo", async () => {
+    type Corpo = { items: Array<{ positionId: string }> };
+    const prima = await get<Corpo>(paolo, "/v1/me/career/target-candidates");
+    expect(prima.items.length, "senza proposte la prova non discrimina").toBeGreaterThan(0);
+    const mia = await pool.query<{ pid: string }>(MIA_POSIZIONE, [paolo.userId]);
+    const pid = mia.rows[0]!.pid;
+    const marca = (id: string, cf: string) => pool.query(
+      `UPDATE sys.sys_positions
+          SET position_metadata = coalesce(position_metadata, '{}'::jsonb)
+              || jsonb_build_object('giro2_regolamentare',
+                   coalesce(position_metadata -> 'giro2_regolamentare', '{}'::jsonb)
+                   || jsonb_build_object('funzione_controllo', $2::text))
+        WHERE position_id = $1`, [id, cf]);
+    const controllo = async (ids: string[]) => (await pool.query<{ id: string }>(
+      `SELECT p.position_id AS id FROM sys.sys_positions p
+         LEFT JOIN sys.sys_organization_units u ON u.organization_unit_id = p.position_organization_unit_id
+        WHERE p.position_id = ANY($1::uuid[])
+          AND COALESCE(NULLIF(p.position_metadata -> 'giro2_regolamentare' ->> 'funzione_controllo', ''),
+                       u.organization_unit_control_function) IS NOT NULL`, [ids])).rows.map((r) => r.id);
+
+    await marca(pid, "COMPLIANCE");
+    const dopo = await get<Corpo>(paolo, "/v1/me/career/target-candidates");
+    const ids = dopo.items.map((i) => i.positionId);
+    expect((await controllo(ids)).length, "una proposta fuori dalle funzioni di controllo").toBe(ids.length);
+    const fuori = prima.items.map((i) => i.positionId).filter((id) => !ids.includes(id));
+    expect(fuori.length, "il vincolo non ha tolto niente: la prova non discrimina").toBeGreaterThan(0);
+
+    const torna = fuori[0]!;
+    await marca(torna, "COMPLIANCE");
+    const ancora = await get<Corpo>(paolo, "/v1/me/career/target-candidates");
+    expect(ancora.items.map((i) => i.positionId)).toContain(torna);
+  });
+
   it("GET /v1/me/career-paths: i passi mostrati sono solo crescite, gli stessi dell'obiettivo (PC-12)", async () => {
     for (const s of [paolo, alessio]) {
       const percorsi = await get<{ paths: Array<{ steps: Array<{ targetPositionTitle: string | null }> }> }>(

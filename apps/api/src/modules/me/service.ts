@@ -22,6 +22,7 @@ import type {
 import { PAGINE_SPENTE } from "@heuresys/shared";
 import { NotificationTypeSchema } from "@heuresys/shared";
 import * as repo from "./repository.js";
+import { contestoPersona } from "../contesti/persona.js";
 import * as goalsRepo from "../goals/repository.js";
 import { buildGoalTimeline } from "../goals/service.js";
 import * as gapsRepo from "../learning-gaps/repository.js";
@@ -476,6 +477,12 @@ export const meService = {
    *  anche per un mandato di piattaforma (che qui guarda sé stesso). */
   async listCareerCandidates(actor: SelfActor) {
     return repo.listMyCareerCandidates(pool, actor.userId, await casaDi(actor), 10);
+  },
+
+  /** Giro 3, G3-12: il mio contesto (dove sto, valutazioni comunicate, obiettivi, competenze,
+   *  dichiarato, obblighi, successione), ogni sezione con quanto dato ha e di che età. */
+  async getContesto(actor: SelfActor) {
+    return contestoPersona(pool, actor.userId, await casaDi(actor));
   },
 
   async listLearningCandidates(actor: SelfActor) {

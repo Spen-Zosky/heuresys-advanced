@@ -81,6 +81,13 @@ describe("segnalatori F4a: il giro", () => {
       expect(a.type).toBe("SYSTEM");
       expect(messaggioDellAvviso(a.type, a.subject, a.body)?.code).toMatch(/^AGENT_SIGNAL_/);
     }
+    // nessun avviso nato da una segnalazione è orfano per la sentinella: la risorsa è la posizione,
+    // non la segnalazione (altrimenti la pulizia 000170 lo cancella al deploy)
+    const orfani = await pool.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM sys.sys_agent_signals s
+         JOIN sys.v_inbox_resource_consistency v ON v.notification_id = s.agent_signal_notification_id`,
+    );
+    expect(orfani.rows[0]!.n).toBe(0);
 
     const dopoIlPrimo = await apertePerId();
     const due = await giro();

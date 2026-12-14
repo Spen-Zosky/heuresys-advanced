@@ -82,6 +82,23 @@ describe("goals API", () => {
     expect(gone.statusCode).toBe(200);
   });
 
+  it("G3-6 — chiudere un obiettivo senza la data di chiusura la mette adesso, e non sposta una data già scritta", async () => {
+    const hdrW = { cookie: ch(tenantAdmin.cookies), "x-csrf-token": tenantAdmin.csrfToken, "content-type": "application/json" };
+    const c = await suite.app.inject({ method: "POST", url: "/v1/goals", headers: hdrW,
+      payload: { title: "IT_GOAL_Chiusura", type: "OBJECTIVE", dueDate: "2026-12-31" } });
+    expect(c.statusCode).toBe(201);
+    const id = (c.json() as { goalId: string }).goalId;
+    createdGoalIds.push(id);
+    const prima = await suite.app.inject({ method: "PATCH", url: `/v1/goals/${id}`, headers: hdrW, payload: { status: "IN_PROGRESS" } });
+    expect((prima.json() as { completedAt: string | null }).completedAt).toBeNull();
+    const chiuso = await suite.app.inject({ method: "PATCH", url: `/v1/goals/${id}`, headers: hdrW, payload: { status: "COMPLETED", progressPercent: 70 } });
+    expect(chiuso.statusCode).toBe(200);
+    const data = (chiuso.json() as { completedAt: string | null }).completedAt;
+    expect(data).not.toBeNull();
+    const ancora = await suite.app.inject({ method: "PATCH", url: `/v1/goals/${id}`, headers: hdrW, payload: { status: "COMPLETED" } });
+    expect((ancora.json() as { completedAt: string | null }).completedAt).toBe(data);
+  });
+
   it("POST / without CSRF -> rejected", async () => {
     const r = await suite.app.inject({ method: "POST", url: "/v1/goals",
       headers: { cookie: ch(tenantAdmin.cookies), "content-type": "application/json" }, payload: { title: "IT_GOAL_NoCsrf" } });

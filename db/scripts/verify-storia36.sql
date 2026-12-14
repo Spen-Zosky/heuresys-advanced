@@ -853,6 +853,79 @@ BEGIN
     END;
   END IF;
 
+  -- (ii) seconda parte, giro 3 del ragionamento (voce G3-7, 14/12/2026): l'ultimo
+  -- check-in di un obiettivo chiuso dice COMPLETED. Senza, un obiettivo può
+  -- risultare chiuso mentre il suo ultimo check-in lo dice ancora in corso.
+  SELECT count(*) INTO v_cnt
+  FROM sys.sys_goals g
+  JOIN LATERAL (
+    SELECT c.check_in_status_update AS st
+    FROM sys.sys_goal_check_ins c
+    WHERE c.check_in_goal_id = g.goal_id
+    ORDER BY c.check_in_date DESC, c.created_at DESC, c.check_in_id DESC LIMIT 1
+  ) lc ON true
+  WHERE g.goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+    AND g.goal_status = 'COMPLETED'
+    AND lc.st IS DISTINCT FROM 'COMPLETED';
+  IF v_cnt > 0 THEN
+    BEGIN
+      RAISE EXCEPTION 'C2e: % goal COMPLETED con l''ultimo check-in in uno stato diverso da COMPLETED', v_cnt;
+    EXCEPTION WHEN OTHERS THEN
+      GET STACKED DIAGNOSTICS v_g = MESSAGE_TEXT;
+      v_guasti := array_append(v_guasti, v_g);
+    END;
+  END IF;
+
+  -- (iv) regola B5 del giro 2 (guardia W9 di rtl-giro2/verifica_2b.sql, portata
+  -- qui dalla voce G3-7 del giro 3): nelle annuali 2023-2025 il voto «obiettivi»
+  -- sta entro 0,25 dal raggiungimento pesato degli obiettivi dell'anno, letto
+  -- sulla scala 1-5 (1 + 4 x raggiungimento). Il ramo (ii) pretende che il
+  -- raggiungimento sia quello dell'ultimo check-in; questo ramo pretende che
+  -- sia anche quello che la valutazione ha giudicato.
+  SELECT count(*) INTO v_cnt
+  FROM sys.sys_performance_reviews r
+  JOIN LATERAL (
+    SELECT sum(g.goal_weight * g.goal_progress_percent) / nullif(sum(g.goal_weight), 0) AS p
+    FROM sys.sys_goals g
+    WHERE g.goal_tenant_id = r.review_tenant_id
+      AND g.goal_subject_user_id = r.review_subject_user_id
+      AND g.goal_status <> 'CANCELLED'
+      AND extract(year FROM g.goal_due_date) = extract(year FROM r.review_period_start)
+  ) x ON x.p IS NOT NULL
+  WHERE r.review_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+    AND r.review_type = 'ANNUAL'
+    AND r.review_period_start >= DATE '2023-01-01' AND r.review_period_start < DATE '2026-01-01'
+    AND r.review_goal_achievement_rating IS NOT NULL
+    AND abs(r.review_goal_achievement_rating - (1 + 4 * x.p / 100)) > 0.25;
+  IF v_cnt > 0 THEN
+    BEGIN
+      RAISE EXCEPTION 'C2e: % annuali 2023-2025 con il voto «obiettivi» oltre 0,25 dal raggiungimento pesato', v_cnt;
+    EXCEPTION WHEN OTHERS THEN
+      GET STACKED DIAGNOSTICS v_g = MESSAGE_TEXT;
+      v_guasti := array_append(v_guasti, v_g);
+    END;
+  END IF;
+
+  -- (v) giro 3 del ragionamento, onda 3d (14/12/2026): un obiettivo chiuso non ha
+  -- check-in con una data dopo la sua chiusura. Il seed 02_performance datava
+  -- l'ultimo check-in sulla scadenza e non sulla chiusura: 378 obiettivi in
+  -- produzione lo avevano, da 1 a 30 giorni dopo. Il giorno è quello di Roma.
+  SELECT count(*) INTO v_cnt
+  FROM sys.sys_goals g
+  WHERE g.goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+    AND g.goal_status = 'COMPLETED' AND g.goal_completed_at IS NOT NULL
+    AND EXISTS (SELECT 1 FROM sys.sys_goal_check_ins c
+                 WHERE c.check_in_goal_id = g.goal_id
+                   AND c.check_in_date > (g.goal_completed_at AT TIME ZONE 'Europe/Rome')::date);
+  IF v_cnt > 0 THEN
+    BEGIN
+      RAISE EXCEPTION 'C2e: % goal COMPLETED con un check-in dopo la data di chiusura', v_cnt;
+    EXCEPTION WHEN OTHERS THEN
+      GET STACKED DIAGNOSTICS v_g = MESSAGE_TEXT;
+      v_guasti := array_append(v_guasti, v_g);
+    END;
+  END IF;
+
   SELECT avg((review_performance_box = 1)::int) INTO v_share
   FROM sys.sys_performance_reviews
   WHERE review_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
@@ -5611,6 +5684,75 @@ BEGIN
     RAISE EXCEPTION 'SELFTEST C2e(ii)b FALLITO: violazione iniettata non rilevata';
   END IF;
   RAISE NOTICE '[OK] SELFTEST C2e(ii)b (violazione iniettata rilevata, rollback)';
+
+  -- ST-C2e(ii)c: un goal COMPLETED il cui ultimo check-in torna ON_TRACK (giro 3, G3-7)
+  v_fired := false;
+  BEGIN
+    UPDATE sys.sys_goal_check_ins SET check_in_status_update = 'ON_TRACK'
+     WHERE check_in_id = (SELECT lc.check_in_id FROM sys.sys_goals g
+                          JOIN LATERAL (SELECT c.check_in_id FROM sys.sys_goal_check_ins c WHERE c.check_in_goal_id = g.goal_id
+                                         ORDER BY c.check_in_date DESC, c.created_at DESC, c.check_in_id DESC LIMIT 1) lc ON true
+                          WHERE g.goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+                            AND g.goal_status = 'COMPLETED' LIMIT 1);
+    PERFORM staging.storia36_check_c2e();
+    RAISE EXCEPTION 'ST_NOT_FIRED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLERRM LIKE '%C2e:%ultimo check-in in uno stato diverso da COMPLETED%' THEN v_fired := true;
+    ELSIF SQLERRM <> 'ST_NOT_FIRED' THEN RAISE;
+    END IF;
+  END;
+  IF NOT v_fired THEN
+    RAISE EXCEPTION 'SELFTEST C2e(ii)c FALLITO: violazione iniettata non rilevata';
+  END IF;
+  RAISE NOTICE '[OK] SELFTEST C2e(ii)c (violazione iniettata rilevata, rollback)';
+
+  -- ST-C2e(iv): il voto «obiettivi» di un'annuale 2023-2025 spostato di 2 punti dal raggiungimento (giro 3, G3-7)
+  v_fired := false;
+  BEGIN
+    UPDATE sys.sys_performance_reviews
+       SET review_goal_achievement_rating = CASE WHEN review_goal_achievement_rating >= 3 THEN review_goal_achievement_rating - 2
+                                                 ELSE review_goal_achievement_rating + 2 END
+     WHERE ctid = (SELECT r.ctid FROM sys.sys_performance_reviews r
+                   WHERE r.review_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+                     AND r.review_type = 'ANNUAL' AND r.review_goal_achievement_rating IS NOT NULL
+                     AND r.review_period_start >= DATE '2023-01-01' AND r.review_period_start < DATE '2026-01-01'
+                     AND EXISTS (SELECT 1 FROM sys.sys_goals g
+                                  WHERE g.goal_subject_user_id = r.review_subject_user_id AND g.goal_status <> 'CANCELLED'
+                                    AND g.goal_weight > 0
+                                    AND extract(year FROM g.goal_due_date) = extract(year FROM r.review_period_start))
+                   LIMIT 1);
+    PERFORM staging.storia36_check_c2e();
+    RAISE EXCEPTION 'ST_NOT_FIRED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLERRM LIKE '%C2e:%voto «obiettivi» oltre 0,25 dal raggiungimento pesato%' THEN v_fired := true;
+    ELSIF SQLERRM <> 'ST_NOT_FIRED' THEN RAISE;
+    END IF;
+  END;
+  IF NOT v_fired THEN
+    RAISE EXCEPTION 'SELFTEST C2e(iv) FALLITO: violazione iniettata non rilevata';
+  END IF;
+  RAISE NOTICE '[OK] SELFTEST C2e(iv) (violazione iniettata rilevata, rollback)';
+
+  -- ST-C2e(v): l'ultimo check-in di un obiettivo chiuso spostato a 10 giorni dopo la chiusura (giro 3, onda 3d)
+  v_fired := false;
+  BEGIN
+    UPDATE sys.sys_goal_check_ins
+       SET check_in_date = (SELECT (g.goal_completed_at AT TIME ZONE 'Europe/Rome')::date + 10 FROM sys.sys_goals g WHERE g.goal_id = check_in_goal_id)
+     WHERE ctid = (SELECT c.ctid FROM sys.sys_goal_check_ins c JOIN sys.sys_goals g ON g.goal_id = c.check_in_goal_id
+                   WHERE g.goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+                     AND g.goal_status = 'COMPLETED' AND g.goal_completed_at IS NOT NULL
+                   LIMIT 1);
+    PERFORM staging.storia36_check_c2e();
+    RAISE EXCEPTION 'ST_NOT_FIRED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLERRM LIKE '%C2e:%check-in dopo la data di chiusura%' THEN v_fired := true;
+    ELSIF SQLERRM <> 'ST_NOT_FIRED' THEN RAISE;
+    END IF;
+  END;
+  IF NOT v_fired THEN
+    RAISE EXCEPTION 'SELFTEST C2e(v) FALLITO: violazione iniettata non rilevata';
+  END IF;
+  RAISE NOTICE '[OK] SELFTEST C2e(v) (violazione iniettata rilevata, rollback)';
 
   -- ST-C2f: una review spostata su un soggetto dell'altro tenant
   v_fired := false;

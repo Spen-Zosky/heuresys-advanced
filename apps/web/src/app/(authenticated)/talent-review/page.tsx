@@ -8,13 +8,13 @@ import { PageHeader } from "@/components/intestazione-pagina";
 import { KPIStrip } from "@/components/indicatori-leggibili";
 import { SchedePagina } from "@/components/schede-pagina";
 import type {
-  NineBoxRow, TalentBand, FitScore, ReadinessScore, SuccessionScore,
+  NineBoxRow, TalentBand, FitScore,
   CriticalPosition, CriticalCoverage, EquitaDichiarazione,
 } from "@heuresys/shared";
 import { DichiarazioneEquita } from "@/components/dichiarazione-equita";
 import { EntityTable, type DataColumn } from "@/components/data-table-panel";
 import { usePaginatedList } from "@/lib/hooks/use-paginated-list";
-import { StatoErrore } from "@/components/stato-pagina";
+import { StatoErrore, StatoSpento } from "@/components/stato-pagina";
 import { useEnumLabel, type EnumLabelFn } from "@/lib/enum-labels";
 import { useFormat, type Formati } from "@/lib/format";
 import { NomeOppure } from "@/components/senza-nome";
@@ -42,26 +42,6 @@ function buildFitColumns(t: TFunction, f: Formati, enumLabel: EnumLabelFn): Data
     { header: t("talentReview.cols.position"), cell: (r) => <NomeOppure nome={r.positionTitle} id={r.positionId} /> },
     { header: t("talentReview.cols.dimension"), cell: (r) => <span className="text-xs text-muted-foreground">{enumLabel("fitDimension", r.dimension)}</span> },
     { header: t("talentReview.cols.score"), align: "right", cell: (r) => <span className="tabular-nums">{r.score}</span> },
-    { header: t("talentReview.cols.computedAt"), cell: (r) => <span className="tabular-nums text-xs">{f.data(r.computedAt)}</span> },
-  ];
-}
-
-function buildReadinessColumns(t: TFunction, enumLabel: EnumLabelFn, f: Formati): DataColumn<ReadinessScore>[] {
-  return [
-    { header: t("talentReview.cols.employee"), cell: (r) => <span><NomePersona nome={r.subjectUserName} id={r.userId} /></span> },
-    { header: t("talentReview.cols.position"), cell: (r) => <NomeOppure nome={r.positionTitle} id={r.positionId} /> },
-    { header: t("talentReview.cols.horizon"), cell: (r) => <span className="text-xs text-muted-foreground">{enumLabel("horizon", r.horizon)}</span> },
-    { header: t("talentReview.cols.value"), align: "right", cell: (r) => <span className="tabular-nums">{r.value ?? "—"}</span> },
-    { header: t("talentReview.cols.computedAt"), cell: (r) => <span className="tabular-nums text-xs">{f.data(r.computedAt)}</span> },
-  ];
-}
-
-function buildSuccessionColumns(t: TFunction, enumLabel: EnumLabelFn, f: Formati): DataColumn<SuccessionScore>[] {
-  return [
-    { header: t("talentReview.cols.employee"), cell: (r) => <span><NomePersona nome={r.subjectUserName} id={r.userId} /></span> },
-    { header: t("talentReview.cols.position"), cell: (r) => <NomeOppure nome={r.positionTitle} id={r.positionId} /> },
-    { header: t("talentReview.cols.value"), align: "right", cell: (r) => <span className="tabular-nums">{r.value ?? "—"}</span> },
-    { header: t("talentReview.cols.horizon"), cell: (r) => <span className="text-xs text-muted-foreground">{enumLabel("horizon", r.horizon)}</span> },
     { header: t("talentReview.cols.computedAt"), cell: (r) => <span className="tabular-nums text-xs">{f.data(r.computedAt)}</span> },
   ];
 }
@@ -105,20 +85,17 @@ export default function TalentReviewPage() {
   });
 
   const fit = usePaginatedList<FitScore>({ queryKey: ["talent-review", "fit"], path: "/v1/talent-review/fit" });
-  const readiness = usePaginatedList<ReadinessScore>({ queryKey: ["talent-review", "readiness"], path: "/v1/talent-review/readiness" });
-  const succession = usePaginatedList<SuccessionScore>({ queryKey: ["talent-review", "succession"], path: "/v1/talent-review/succession" });
+  // Giro 3, G3-1: prontezza e successione «calcolate» di questa pagina erano righe importate dal
+  // sistema vecchio con valori di comodo (db/seeds/reconciliation/22-23). Sono spente con la
+  // prontezza calcolata (giudizi-spenti.ts): la verità è la tavola di successione dichiarata.
   const criticalPositions = usePaginatedList<CriticalPosition>({ queryKey: ["talent-review", "critical-positions"], path: "/v1/talent-review/critical-positions" });
   const coverage = usePaginatedList<CriticalCoverage>({ queryKey: ["talent-review", "critical-coverage"], path: "/v1/talent-review/critical-coverage" });
   // E12 (F6b): ogni elenco che si pronuncia sulle persone porta la sua dichiarazione di equità,
   // calcolata dall'API sull'intera popolazione del perimetro (non sulla pagina).
   const equitaDi = (d: unknown): EquitaDichiarazione | undefined => (d as { equita?: EquitaDichiarazione } | undefined)?.equita;
   const equitaNineBox = equitaDi(nineBox.query.data);
-  const equitaReadiness = equitaDi(readiness.query.data);
-  const equitaSuccession = equitaDi(succession.query.data);
 
   const fitColumns = useMemo(() => buildFitColumns(t, f, enumLabel), [t, f, enumLabel]);
-  const readinessColumns = useMemo(() => buildReadinessColumns(t, enumLabel, f), [t, enumLabel, f]);
-  const successionColumns = useMemo(() => buildSuccessionColumns(t, enumLabel, f), [t, enumLabel, f]);
   const criticalPositionColumns = useMemo(() => buildCriticalPositionColumns(t, f), [t, f]);
   const coverageColumns = useMemo(() => buildCoverageColumns(t), [t]);
 
@@ -153,8 +130,6 @@ export default function TalentReviewPage() {
   const kpis: KpiCardData[] = [
     { label: t("talentReview.kpi.assessed"), value: num(nineBox) },
     { label: t("talentReview.kpi.fit"), value: num(fit) },
-    { label: t("talentReview.kpi.readiness"), value: num(readiness) },
-    { label: t("talentReview.kpi.succession"), value: num(succession) },
     { label: t("talentReview.kpi.criticalPositions"), value: num(criticalPositions) },
   ];
 
@@ -264,40 +239,10 @@ export default function TalentReviewPage() {
             </div>
           ) },
           { id: "prontezza", titolo: t("talentReview.sections.readiness"), contenuto: (
-            <div className="space-y-3">
-            {equitaReadiness && <DichiarazioneEquita equita={equitaReadiness} />}
-            <EntityTable<ReadinessScore>
-              isLoading={readiness.query.isLoading}
-              isError={readiness.query.isError}
-              error={readiness.query.error}
-              errorMessage={t("talentReview.error")}
-              rows={readiness.rows}
-              server={readiness.server}
-              rowKey={(r) => r.readinessScoreId}
-              rowTestId="talent-readiness-row"
-              columns={readinessColumns}
-              emptyTitle={t("talentReview.empty")}
-              caption={t("talentReview.sections.readiness")}
-            />
-            </div>
+            <StatoSpento giudizio="PRONTEZZA_CALCOLATA" livelloTitolo="h2" testId="talent-readiness-spento" />
           ) },
           { id: "successione", titolo: t("talentReview.sections.succession"), contenuto: (
-            <div className="space-y-3">
-            {equitaSuccession && <DichiarazioneEquita equita={equitaSuccession} />}
-            <EntityTable<SuccessionScore>
-              isLoading={succession.query.isLoading}
-              isError={succession.query.isError}
-              error={succession.query.error}
-              errorMessage={t("talentReview.error")}
-              rows={succession.rows}
-              server={succession.server}
-              rowKey={(r) => r.successionScoreId}
-              rowTestId="talent-succession-row"
-              columns={successionColumns}
-              emptyTitle={t("talentReview.empty")}
-              caption={t("talentReview.sections.succession")}
-            />
-            </div>
+            <StatoSpento giudizio="PRONTEZZA_CALCOLATA" livelloTitolo="h2" testId="talent-succession-spento" />
           ) },
           { id: "critiche", titolo: t("talentReview.sections.criticalPositions"), contenuto: (
             <div className="space-y-3">

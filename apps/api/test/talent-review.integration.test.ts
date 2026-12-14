@@ -136,11 +136,12 @@ describe("#29 A/L3 talent-review 9-box read", () => {
 
   // ── fit / readiness / succession: org axis (PLATFORM_ADMIN == whole live table) ──
 
-  it("fit/readiness/succession PLATFORM_ADMIN totals match the live tables", async () => {
+  // Giro 3, G3-1: readiness e succession sono spente con la prontezza calcolata (righe importate
+  // dal sistema vecchio); il 410 lo prova giudizi-spenti.integration.test.ts. I loro casi di prima
+  // si recuperano con `git show` da questo file prima del giro 3.
+  it("fit PLATFORM_ADMIN total matches the live table", async () => {
     const cases: [string, string][] = [
       ["/v1/talent-review/fit", "sys.sys_employee_position_fit_scores"],
-      ["/v1/talent-review/readiness", "sys.sys_readiness_scores"],
-      ["/v1/talent-review/succession", "sys.sys_succession_scores"],
     ];
     for (const [url, table] of cases) {
       const live = await liveCount(`SELECT count(*)::text AS n FROM ${table}`);
@@ -150,19 +151,6 @@ describe("#29 A/L3 talent-review 9-box read", () => {
       expect(r.statusCode, url).toBe(200);
       expect((r.json() as { total: number }).total, url).toBe(live);
     }
-  });
-
-  it("readiness MANAGER is org-scoped to sub-tree subjects (I18)", async () => {
-    const expected = await liveCount(
-      `SELECT count(*)::text AS n FROM sys.sys_readiness_scores WHERE readiness_score_user_id = ANY($1::uuid[])`,
-      [paoloSubtree]);
-    const r = await suite.app.inject({
-      method: "GET", url: "/v1/talent-review/readiness?limit=200", headers: { cookie: ch(paolo.cookies) },
-    });
-    expect(r.statusCode).toBe(200);
-    const body = r.json() as { items: { userId: string }[]; total: number };
-    expect(body.total).toBe(expected);
-    expect(body.items.every((i) => paoloSubtree.includes(i.userId))).toBe(true);
   });
 
   // ── critical positions / coverage: catalog (tenant-only, no org gate) ───────
@@ -239,11 +227,9 @@ describe("#29 A/L3 talent-review 9-box read", () => {
     }
   });
 
-  it("E12: 9-box, prontezza e successione dichiarano l'equità sull'intera popolazione del perimetro, non sulla pagina", async () => {
+  it("E12: il 9-box dichiara l'equità sull'intera popolazione del perimetro, non sulla pagina", async () => {
     const casi = [
       { url: "/v1/talent-review/nine-box?limit=1", tabella: "sys_talent_scores", prefisso: "talent_score", favorevole: "POTENZIALE_ALTO", ingressi: ["latest_overall_rating", "latest_potential_rating"] },
-      { url: "/v1/talent-review/readiness?limit=1&horizon=READY_NOW", tabella: "sys_readiness_scores", prefisso: "readiness_score", favorevole: "PRONTO_ENTRO_6_MESI", ingressi: ["readiness_level"] },
-      { url: "/v1/talent-review/succession?limit=1", tabella: "sys_succession_scores", prefisso: "succession_score", favorevole: "PRONTO_ENTRO_6_MESI", ingressi: ["readiness_level", "rank_order"] },
     ];
     for (const c of casi) {
       const persone = await liveCount(

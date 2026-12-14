@@ -108,6 +108,9 @@ export async function updateGoalPartial(q: DbConnector, id: string, patch: Updat
   if (patch.startDate !== undefined) { params.push(patch.startDate); sets.push(`goal_start_date = $${params.length}::date`); }
   if (patch.dueDate !== undefined) { params.push(patch.dueDate); sets.push(`goal_due_date = $${params.length}::date`); }
   if (patch.completedAt !== undefined) add("goal_completed_at", patch.completedAt);
+  // Un obiettivo chiuso ha la sua data di chiusura (custodia storia36 C2e, ramo ii): se il corpo porta lo stato
+  // COMPLETED senza la data, la data è adesso, salvo che la riga ne abbia già una (giro 3, G3-6, rilievo 18).
+  else if (patch.status === "COMPLETED") sets.push("goal_completed_at = coalesce(goal_completed_at, now())");
   if (patch.metadata !== undefined) { params.push(JSON.stringify(patch.metadata)); sets.push(`goal_metadata = $${params.length}::jsonb`); }
   if (sets.length === 0) return findGoalById(q, id);
   params.push(id);

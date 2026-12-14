@@ -104,16 +104,25 @@ SELECT '2f', 'sys_candidates', c.candidate_id, 'consenso_stato', p.prima,
   FROM sys.sys_candidates c JOIN g2f_cand p ON p.id = c.candidate_id
  WHERE c.candidate_metadata ->> 'storia36' = 'C13' AND p.prima IS DISTINCT FROM jsonb_build_object('consenso', c.candidate_consent_given_on, 'stato', c.candidate_status, 'assunto', c.candidate_hired_user_id)
 ON CONFLICT DO NOTHING;
-DO $g$ DECLARE n int; a int; BEGIN
+-- Dopo il seed: nessuna selezione conclusa nuova fuori dal perimetro del seed (C13), e la custodia C13a verde.
+-- Il numero delle selezioni del seed è quello che il seed dichiara (5 il 13/12/2026), non quello che C13a
+-- contava prima (3): due delle cinque coprono assunti che C13a non segnalava, e la prova su copia del 14/12
+-- si era fermata su una guardia che confrontava i due numeri.
+DO $g$ DECLARE n int; BEGIN
   SELECT count(*) INTO n FROM sys.sys_job_requisitions r
    WHERE r.requisition_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0' AND r.requisition_status = 'FILLED'
+     AND coalesce(r.requisition_metadata ->> 'storia36', '') <> 'C13'
      AND NOT EXISTS (SELECT 1 FROM g2f_prima p WHERE p.t = 'sys_job_requisitions' AND p.id = r.requisition_id);
-  SELECT g.n INTO a FROM g2f_attese g;
-  IF n > a THEN
-    RAISE EXCEPTION 'giro 2, onda 2f: % selezioni concluse nuove, la custodia C13a ne chiedeva % prima del seed: ci si ferma', n, a;
+  IF n > 0 THEN
+    RAISE EXCEPTION 'giro 2, onda 2f: % selezioni concluse nuove fuori dal seed della selezione: ci si ferma', n;
   END IF;
+  BEGIN
+    PERFORM staging.storia36_check_c13a();
+  EXCEPTION WHEN OTHERS THEN
+    RAISE EXCEPTION 'giro 2, onda 2f: dopo il seed la custodia C13a è ancora rossa (%): ci si ferma', SQLERRM;
+  END;
 END $g$;
-SELECT ' ok 2f: giornale ' || count(*) || ' righe nuove della selezione, selezioni concluse attese '
-       || (SELECT n FROM g2f_attese) AS esito
+SELECT ' ok 2f: giornale ' || count(*) || ' righe nuove della selezione; C13a prima del seed '
+       || (SELECT n FROM g2f_attese) || ', dopo 0' AS esito
   FROM staging.rtl_giro2_undo WHERE onda = '2f';
 COMMIT;

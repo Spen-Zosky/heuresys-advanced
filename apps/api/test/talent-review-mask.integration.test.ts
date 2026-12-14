@@ -123,22 +123,6 @@ describe("#124 D4 — talent-review è mascherato al solo mandato piattaforma", 
     );
   });
 
-  it("readiness: via il valore, resta l'orizzonte", async () => {
-    await provaFamiglia(
-      "/v1/talent-review/readiness?limit=200",
-      ["payload", "value"],
-      ["userId", "positionId", "horizon", "computedAt"],
-    );
-  });
-
-  it("succession: via il valore, resta la posizione a cui si riferisce", async () => {
-    await provaFamiglia(
-      "/v1/talent-review/succession?limit=200",
-      ["payload", "value"],
-      ["userId", "positionId", "computedAt"],
-    );
-  });
-
   it("le posizioni critiche giudicano un RUOLO, non una persona: non si mascherano", async () => {
     const p = await listAs(platform, "/v1/talent-review/critical-positions?limit=50");
     for (const row of p.items) expect(row["masked"]).toBeUndefined();

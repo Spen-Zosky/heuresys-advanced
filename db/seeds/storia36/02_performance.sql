@@ -276,7 +276,9 @@ BEGIN
                AND c2.cal_date <= LEAST(
                      g.goal_start_date + 14
                        + ((LEAST(COALESCE(g.goal_due_date, c_to), c_to,
-                                 make_date(extract(year FROM g.goal_start_date)::int, 12, 20))
+                                 make_date(extract(year FROM g.goal_start_date)::int, 12, 20),
+                                 -- un obiettivo chiuso non ha check-in dopo la chiusura (giro 3, onda 3d; custodia C2e(v))
+                                 COALESCE((g.goal_completed_at AT TIME ZONE 'Europe/Rome')::date, c_to))
                            - g.goal_start_date - 14) * i.i / 3),
                      c_to)
                AND c2.cal_date >= g.goal_start_date

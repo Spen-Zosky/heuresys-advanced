@@ -307,11 +307,11 @@ export async function knnJobRolesForUser(
     params.push(perimetro.codici);
     const codici = params.length;
     if (perimetro.tenantId === null) {
-      vis = ` AND jr.job_role_code = ANY($${codici}::text[])`;
+      vis = ` AND jr.job_role_tenant_id IS NULL AND jr.job_role_code = ANY($${codici}::text[])`;
     } else {
       params.push(perimetro.tenantId);
       const tenant = params.length;
-      vis = ` AND (jr.job_role_code = ANY($${codici}::text[]) OR jr.job_role_tenant_id = $${tenant})`;
+      vis = ` AND ((jr.job_role_tenant_id IS NULL AND jr.job_role_code = ANY($${codici}::text[])) OR jr.job_role_tenant_id = $${tenant})`;
     }
   }
   // Nel mio spazio (PC-12) un ruolo è proponibile solo se nella mia azienda porta a una posizione

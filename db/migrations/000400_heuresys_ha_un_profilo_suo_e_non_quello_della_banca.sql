@@ -210,11 +210,29 @@ BEGIN
     FROM sys.sys_positions p
     JOIN sys.sys_tenancies t ON t.tenant_id = p.position_tenant_id AND t.tenant_code = 'HEURESYS'
     JOIN sys.sys_job_roles jr ON jr.job_role_id = p.position_job_role_id
-   WHERE NOT EXISTS (SELECT 1 FROM sys.sys_blueprint_content_job_roles c
+   -- ⚠ EMENDATO il 2026-12-14 (giro 3 del ragionamento, voce G3-5), come la 000398: una voce
+   -- PROPRIA di HEURESYS non sta nel profilo, che dice quali voci del CATALOGO usa (ADR-0039,
+   -- regole 2 e 3). Resta fuori, e ferma la catena, solo un ruolo di catalogo o di un ALTRO
+   -- cliente.
+   WHERE jr.job_role_tenant_id IS DISTINCT FROM p.position_tenant_id
+     AND NOT EXISTS (SELECT 1 FROM sys.sys_blueprint_content_job_roles c
                       WHERE c.blueprint_content_job_role_version_id = v_versione
                         AND c.blueprint_content_job_role_code = jr.job_role_code);
   IF n_scoperti <> 0 THEN
     RAISE EXCEPTION '000400: % ruoli usati da posizioni di HEURESYS non sono nel suo profilo',
+      n_scoperti;
+  END IF;
+
+  -- E nessuna posizione di HEURESYS usa la voce propria di un ALTRO cliente: con l'esenzione
+  -- qui sopra sarebbe passata in silenzio se il suo codice stesse nel profilo.
+  SELECT count(*) INTO n_scoperti
+    FROM sys.sys_positions p
+    JOIN sys.sys_tenancies t ON t.tenant_id = p.position_tenant_id AND t.tenant_code = 'HEURESYS'
+    JOIN sys.sys_job_roles jr ON jr.job_role_id = p.position_job_role_id
+   WHERE jr.job_role_tenant_id IS NOT NULL
+     AND jr.job_role_tenant_id <> p.position_tenant_id;
+  IF n_scoperti <> 0 THEN
+    RAISE EXCEPTION '000400: % posizioni di HEURESYS usano la voce propria di un altro cliente',
       n_scoperti;
   END IF;
 

@@ -1067,7 +1067,13 @@ export async function getOvertimeRollups(
   const totals = await q.query<{ requests: string; hours: string; comp: string | null }>(
     `SELECT count(*)::text AS requests,
             COALESCE(round(sum(ot.overtime_hours), 2), 0)::text AS hours,
-            round(sum(ot.overtime_total_compensation) FILTER (WHERE ot.overtime_status NOT IN ('REJECTED', 'CANCELLED')), 2)::text AS comp
+            -- Il totale vale solo se ogni richiesta che conta ha il suo importo: una somma su righe in parte
+            -- vuote si leggerebbe come il costo intero (giro 3 del ragionamento, onda 3d: 178 importi su
+            -- 12.820 richieste in RTL il 14/12/2026). Altrimenti NULL, «non si sa».
+            CASE WHEN count(*) FILTER (WHERE ot.overtime_status NOT IN ('REJECTED', 'CANCELLED')
+                                         AND ot.overtime_total_compensation IS NULL) = 0
+                 THEN round(sum(ot.overtime_total_compensation) FILTER (WHERE ot.overtime_status NOT IN ('REJECTED', 'CANCELLED')), 2)::text
+            END AS comp
        FROM sys.sys_overtime ot
       WHERE ${sc.sql}`,
     sc.params,
@@ -1082,7 +1088,8 @@ export async function getOvertimeRollups(
     `SELECT ot.overtime_status AS status,
             count(*)::text AS cnt,
             round(sum(ot.overtime_hours), 2)::text AS hours,
-            round(sum(ot.overtime_total_compensation), 2)::text AS comp
+            CASE WHEN count(*) FILTER (WHERE ot.overtime_total_compensation IS NULL) = 0
+                 THEN round(sum(ot.overtime_total_compensation), 2)::text END AS comp
        FROM sys.sys_overtime ot
       WHERE ${sc.sql}
       GROUP BY 1

@@ -18,8 +18,8 @@ test.describe("talent review 9-box page (#29 A/L3)", () => {
     // The board-ready 3×3 grid (154 live talent scores bucketed into 9 cells).
     await expect(page.getByTestId("talent-nine-box")).toBeVisible({ timeout: 20_000 });
     await expect(page.getByTestId("talent-nine-box-cell").first()).toBeVisible();
-    // A supporting live panel (readiness by horizon).
+    // Giro 3, G3-1: la prontezza importata è spenta e la scheda lo dice, invece dei numeri.
     await page.getByTestId("scheda-prontezza").click();
-    await expect(page.getByTestId("talent-readiness-row").first()).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByTestId("talent-readiness-spento")).toBeVisible({ timeout: 20_000 });
   });
 });

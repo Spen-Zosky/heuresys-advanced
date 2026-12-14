@@ -83,7 +83,9 @@ export const VERSIONE_IN_VIGORE_SQL = `vv.blueprint_variant_version_variant_id =
  * Cosa un attore può vedere di un catalogo.
  *
  * `tutto` — il catalogo intero (chi amministra la piattaforma, o chi costruisce un cliente).
- * `codici` — l'elenco dei codici del profilo; le voci proprie del cliente si aggiungono a
+ * `codici` — l'elenco dei codici del profilo, che vale SOLO per le voci di catalogo
+ *            (`job_role_tenant_id IS NULL`): una voce propria di un altro cliente con lo stesso
+ *            codice non passa (I5, giro 3 G3-2). Le voci proprie del cliente si aggiungono a
  *            parte, per colonna del cliente, e NON passano da qui.
  */
 export type PerimetroDiCatalogo =

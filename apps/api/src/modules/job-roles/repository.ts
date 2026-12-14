@@ -68,11 +68,11 @@ export async function listJobRoles(
     params.push(perimetro.codici);
     const codici = params.length;
     if (perimetro.tenantId === null) {
-      where.push(`job_role_code = ANY($${codici}::text[])`);
+      where.push(`(job_role_tenant_id IS NULL AND job_role_code = ANY($${codici}::text[]))`);
     } else {
       params.push(perimetro.tenantId);
       const tenant = params.length;
-      where.push(`(job_role_code = ANY($${codici}::text[]) OR job_role_tenant_id = $${tenant})`);
+      where.push(`((job_role_tenant_id IS NULL AND job_role_code = ANY($${codici}::text[])) OR job_role_tenant_id = $${tenant})`);
     }
   }
   if (query.jobFamilyId) {
@@ -124,7 +124,7 @@ export async function findJobRoleInPerimeter(
 ): Promise<JobRole | null> {
   if (perimetro.tipo === "tutto") return findJobRoleById(q, id);
   const params: unknown[] = [id, perimetro.codici];
-  let clausola = `job_role_code = ANY($2::text[])`;
+  let clausola = `(job_role_tenant_id IS NULL AND job_role_code = ANY($2::text[]))`;
   if (perimetro.tenantId !== null) {
     params.push(perimetro.tenantId);
     clausola = `(${clausola} OR job_role_tenant_id = $3)`;

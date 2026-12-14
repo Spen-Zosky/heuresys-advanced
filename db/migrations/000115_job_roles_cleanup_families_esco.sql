@@ -142,10 +142,18 @@ BEGIN
   -- `RTL-ROLE-*` resta senza famiglia o senza seniority. E' piu' forte (vale su
   -- tutti, non su 25) e non invecchia. Stesso trattamento gia' dato in S1042 alle
   -- quattro asserzioni che codificavano la cardinalita' del catalogo formativo.
+  --
+  -- [14/12/2026, giro 3 del ragionamento, voce G3-5] L'invariante vale per il CATALOGO.
+  -- Una voce propria di un cliente (ADR-0039 regola 3, colonna creata dalla 000397) si
+  -- crea dall'API anche senza famiglia e senza seniority: contarla qui farebbe cadere la
+  -- catena al deploy dopo che un cliente l'ha creata. Si legge con to_jsonb perche' la
+  -- colonna, a questo punto della catena su un database nuovo, non esiste ancora.
   SELECT count(*) INTO n_fam FROM sys.sys_job_roles
-   WHERE job_role_code LIKE 'RTL-ROLE-%' AND job_role_family_id IS NULL;
+   WHERE job_role_code LIKE 'RTL-ROLE-%' AND job_role_family_id IS NULL
+     AND (to_jsonb(sys_job_roles) ->> 'job_role_tenant_id') IS NULL;
   SELECT count(*) INTO n_sen FROM sys.sys_job_roles
-   WHERE job_role_code LIKE 'RTL-ROLE-%' AND job_role_seniority_level IS NULL;
+   WHERE job_role_code LIKE 'RTL-ROLE-%' AND job_role_seniority_level IS NULL
+     AND (to_jsonb(sys_job_roles) ->> 'job_role_tenant_id') IS NULL;
   IF n_fam <> 0 OR n_sen <> 0 THEN
     RAISE EXCEPTION '000115: RTL roles without family/seniority (senza-famiglia=% senza-seniority=%)', n_fam, n_sen;
   END IF;

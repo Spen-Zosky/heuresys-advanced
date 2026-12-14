@@ -1,6 +1,6 @@
 # ATLAS — mappa cross-layer heuresys-advanced (GENERATO)
 
-> Generato da `docs/kb/tools/build_atlas.py` @ commit `fc5befb63` (2026-12-13T20:37:48+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
+> Generato da `docs/kb/tools/build_atlas.py` @ commit `6c5fcb39f` (2026-12-14T00:39:19+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
 
 ## Conteggi
 
@@ -10,7 +10,7 @@
 | Route API | 813 |
 | Pagine web | 190 |
 | Schemi shared | 156 |
-| Tabelle DB | 489 (vuote: 44) |
+| Tabelle DB | 489 (vuote: 43) |
 | Viste / matview | 102 / 0 |
 | Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 375 |
 
@@ -202,7 +202,6 @@
 - `sys.sys_cockpit_interventions`
 - `sys.sys_conflitti_ibridi`
 - `sys.sys_content_blueprint_links`
-- `sys.sys_employment_exit_assessments`
 - `sys.sys_generated_record_origins`
 - `sys.sys_headcount_plans`
 - `sys.sys_notification_preferences`
@@ -217,6 +216,8 @@
 - `staging.catalogo_processi_dubbi`
 - `staging.catalogo_processi_undo`
 - `staging.rtl_direzione_organizzazione_undo`
+- `staging.rtl_giro2_requisiti`
+- `staging.rtl_giro2_undo`
 - `staging.rtl_nomenclatura_titoli_undo`
 
 ## Key counts live

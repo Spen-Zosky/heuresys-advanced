@@ -175,11 +175,24 @@ DECLARE
   n_indice       bigint;
 BEGIN
   SELECT count(*) INTO n_ruoli FROM sys.sys_job_roles;
-  SELECT count(*) INTO n_non_catalogo FROM sys.sys_job_roles WHERE job_role_tenant_id IS NOT NULL;
+  -- ⚠ EMENDATO il 2026-12-14 (giro 2 del ragionamento, onda 2c). La prima stesura pretendeva
+  -- ZERO righe con il cliente: era vero il giorno in cui la colonna e' nata, ma questo stesso
+  -- file la apre per le voci PROPRIE del cliente (regola 3 dell'ADR-0039), e la catena si
+  -- riapplica a ogni deploy: il giorno in cui un cliente se ne da' una, la post-condizione
+  -- fermava tutta la catena (copia fresca della produzione del 14/12: 10 mansioni di
+  -- responsabilita' di RTL_BANK). Cio' che questo file deve proteggere non e' l'assenza delle
+  -- voci proprie ma la loro forma: un cliente che esiste e nessun codice che ricopra una voce
+  -- del catalogo (la voce propria vive ACCANTO al catalogo, non al suo posto).
+  SELECT count(*) INTO n_non_catalogo
+    FROM sys.sys_job_roles j
+   WHERE j.job_role_tenant_id IS NOT NULL
+     AND (NOT EXISTS (SELECT 1 FROM sys.sys_tenancies t WHERE t.tenant_id = j.job_role_tenant_id)
+          OR EXISTS (SELECT 1 FROM sys.sys_job_roles c
+                      WHERE c.job_role_tenant_id IS NULL AND c.job_role_code = j.job_role_code));
 
   IF n_non_catalogo <> 0 THEN
-    RAISE EXCEPTION '000397: % righe di sys_job_roles hanno un cliente: la migrazione non '
-      'doveva toccarne nessuna', n_non_catalogo;
+    RAISE EXCEPTION '000397: % voci proprie di un cliente in sys_job_roles hanno un cliente che '
+      'non esiste o ricoprono il codice di una voce del catalogo', n_non_catalogo;
   END IF;
 
   IF n_ruoli = 0 THEN

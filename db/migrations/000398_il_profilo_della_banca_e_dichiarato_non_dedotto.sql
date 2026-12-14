@@ -235,7 +235,12 @@ BEGIN
     FROM sys.sys_positions p
     JOIN sys.sys_tenancies t ON t.tenant_id = p.position_tenant_id AND t.tenant_code = 'RTL_BANK'
     JOIN sys.sys_job_roles jr ON jr.job_role_id = p.position_job_role_id
-   WHERE NOT EXISTS (
+   -- ⚠ EMENDATO il 2026-12-14 (giro 2, onda 2c): una voce PROPRIA della banca non sta nel
+   -- profilo, che dice quali voci del CATALOGO usa (ADR-0039, regole 2 e 3); la vede gia'
+   -- perche' e' sua (job-roles/repository.ts: codici del profilo OR job_role_tenant_id).
+   -- Resta fuori, e ferma la catena, solo un ruolo di catalogo o di un ALTRO cliente.
+   WHERE jr.job_role_tenant_id IS DISTINCT FROM p.position_tenant_id
+     AND NOT EXISTS (
      SELECT 1 FROM sys.sys_blueprint_content_job_roles r
       WHERE r.blueprint_content_job_role_version_id = v_banca
         AND r.blueprint_content_job_role_code = jr.job_role_code);

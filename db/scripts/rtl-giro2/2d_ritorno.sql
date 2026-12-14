@@ -5,6 +5,22 @@
 \set ON_ERROR_STOP on
 BEGIN;
 -- >>> guardie (generate da guardie_ritorno.py, non scrivere a mano)
+CREATE FUNCTION pg_temp.rtl_giro2_diversi(tab regclass, al text, dove text, colonne text[], espressioni text[]) RETURNS bigint
+LANGUAGE plpgsql AS $f$
+DECLARE n bigint; sinistra text; destra text;
+BEGIN
+  SELECT string_agg(format('%I.%I', al, c.col), ', ' ORDER BY c.i),
+         string_agg(format('(%s)::%s', espressioni[c.i], format_type(a.atttypid, a.atttypmod)), ', ' ORDER BY c.i)
+    INTO sinistra, destra
+    FROM unnest(colonne) WITH ORDINALITY AS c(col, i)
+    JOIN pg_attribute a ON a.attrelid = tab AND a.attname = c.col AND NOT a.attisdropped;
+  IF sinistra IS NULL OR array_length(colonne, 1) <> (SELECT count(*) FROM pg_attribute a WHERE a.attrelid = tab AND a.attname = ANY(colonne) AND NOT a.attisdropped) THEN
+    RAISE EXCEPTION 'guardia del ritorno: % non ha tutte le colonne %', tab, colonne;
+  END IF;
+  EXECUTE format('SELECT count(*) FROM %s %I JOIN staging.rtl_giro2_undo u ON %s WHERE ROW(%s) IS DISTINCT FROM ROW(%s)',
+                 tab, al, dove, sinistra, destra) INTO n;
+  RETURN n;
+END $f$;
 CREATE FUNCTION pg_temp.rtl_giro2_riferimenti(tab regclass, col text, chiavi uuid[]) RETURNS text
 LANGUAGE plpgsql AS $f$
 DECLARE k record; n bigint; esito text;
@@ -28,15 +44,18 @@ BEGIN
   RETURN esito;
 END $f$;
 DO $guardie$ DECLARE n bigint; r text; BEGIN
-  SELECT count(*) INTO n FROM sys.sys_user_learning_assignments a JOIN staging.rtl_giro2_undo u ON u.onda = '2d' AND u.tabella = 'sys_user_learning_assignments' AND u.campo = 'user_learning_assignment_is_mandatory' AND a.user_learning_assignment_id = u.chiave
-   WHERE ROW(user_learning_assignment_is_mandatory) IS DISTINCT FROM ROW((u.dopo #>> '{}')::boolean);
+  n := pg_temp.rtl_giro2_diversi('sys.sys_user_learning_assignments', 'a', $e$u.onda = '2d' AND u.tabella = 'sys_user_learning_assignments' AND u.campo = 'user_learning_assignment_is_mandatory' AND a.user_learning_assignment_id = u.chiave$e$,
+         ARRAY['user_learning_assignment_is_mandatory'],
+         ARRAY[$e$(u.dopo #>> '{}')::boolean$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2d, guardia D1: % righe di sys.sys_user_learning_assignments non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
-  SELECT count(*) INTO n FROM sys.sys_position_learning_requirements r JOIN staging.rtl_giro2_undo u ON u.onda = '2d' AND u.tabella = 'sys_position_learning_requirements' AND u.campo = 'is_mandatory' AND r.position_learning_requirement_id = u.chiave
-   WHERE ROW(is_mandatory) IS DISTINCT FROM ROW((u.dopo #>> '{}')::boolean);
+  n := pg_temp.rtl_giro2_diversi('sys.sys_position_learning_requirements', 'r', $e$u.onda = '2d' AND u.tabella = 'sys_position_learning_requirements' AND u.campo = 'is_mandatory' AND r.position_learning_requirement_id = u.chiave$e$,
+         ARRAY['is_mandatory'],
+         ARRAY[$e$(u.dopo #>> '{}')::boolean$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2d, guardia D2: % righe di sys.sys_position_learning_requirements non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
-  SELECT count(*) INTO n FROM sys.sys_positions p JOIN staging.rtl_giro2_undo u ON u.onda = '2d' AND u.tabella = 'sys_positions' AND u.campo = 'position_metadata.giro2_regolamentare' AND p.position_id = u.chiave
-   WHERE ROW(position_metadata) IS DISTINCT FROM ROW(CASE WHEN u.dopo IS NULL OR u.dopo = 'null'::jsonb THEN p.position_metadata - 'giro2_regolamentare'
-                                ELSE p.position_metadata || jsonb_build_object('giro2_regolamentare', u.dopo) END);
+  n := pg_temp.rtl_giro2_diversi('sys.sys_positions', 'p', $e$u.onda = '2d' AND u.tabella = 'sys_positions' AND u.campo = 'position_metadata.giro2_regolamentare' AND p.position_id = u.chiave$e$,
+         ARRAY['position_metadata'],
+         ARRAY[$e$CASE WHEN u.dopo IS NULL OR u.dopo = 'null'::jsonb THEN p.position_metadata - 'giro2_regolamentare'
+                                ELSE p.position_metadata || jsonb_build_object('giro2_regolamentare', u.dopo) END$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2d, guardia D3: % righe di sys.sys_positions non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
 END $guardie$;
 -- <<< guardie

@@ -4,6 +4,22 @@
 \set ON_ERROR_STOP on
 BEGIN;
 -- >>> guardie (generate da guardie_ritorno.py, non scrivere a mano)
+CREATE FUNCTION pg_temp.rtl_giro2_diversi(tab regclass, al text, dove text, colonne text[], espressioni text[]) RETURNS bigint
+LANGUAGE plpgsql AS $f$
+DECLARE n bigint; sinistra text; destra text;
+BEGIN
+  SELECT string_agg(format('%I.%I', al, c.col), ', ' ORDER BY c.i),
+         string_agg(format('(%s)::%s', espressioni[c.i], format_type(a.atttypid, a.atttypmod)), ', ' ORDER BY c.i)
+    INTO sinistra, destra
+    FROM unnest(colonne) WITH ORDINALITY AS c(col, i)
+    JOIN pg_attribute a ON a.attrelid = tab AND a.attname = c.col AND NOT a.attisdropped;
+  IF sinistra IS NULL OR array_length(colonne, 1) <> (SELECT count(*) FROM pg_attribute a WHERE a.attrelid = tab AND a.attname = ANY(colonne) AND NOT a.attisdropped) THEN
+    RAISE EXCEPTION 'guardia del ritorno: % non ha tutte le colonne %', tab, colonne;
+  END IF;
+  EXECUTE format('SELECT count(*) FROM %s %I JOIN staging.rtl_giro2_undo u ON %s WHERE ROW(%s) IS DISTINCT FROM ROW(%s)',
+                 tab, al, dove, sinistra, destra) INTO n;
+  RETURN n;
+END $f$;
 CREATE FUNCTION pg_temp.rtl_giro2_riferimenti(tab regclass, col text, chiavi uuid[]) RETURNS text
 LANGUAGE plpgsql AS $f$
 DECLARE k record; n bigint; esito text;
@@ -29,33 +45,42 @@ END $f$;
 DO $guardie$ DECLARE n bigint; r text; BEGIN
   SELECT count(*) INTO n FROM staging.rtl_giro2_undo WHERE onda = '2f';
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2a: il giornale ha ancora % righe dell''onda 2f, che si appoggia a questa: prima il ritorno di 2f', n; END IF;
-  SELECT count(*) INTO n FROM sys.sys_user_timeline_events t JOIN staging.rtl_giro2_undo u ON u.onda = '2a' AND u.tabella = 'sys_user_timeline_events' AND u.campo = 'user_timeline_event_occurred_at' AND t.user_timeline_event_id = u.chiave
-   WHERE ROW(user_timeline_event_occurred_at) IS DISTINCT FROM ROW((u.dopo #>> '{}')::timestamptz);
+  n := pg_temp.rtl_giro2_diversi('sys.sys_user_timeline_events', 't', $e$u.onda = '2a' AND u.tabella = 'sys_user_timeline_events' AND u.campo = 'user_timeline_event_occurred_at' AND t.user_timeline_event_id = u.chiave$e$,
+         ARRAY['user_timeline_event_occurred_at'],
+         ARRAY[$e$(u.dopo #>> '{}')::timestamptz$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2a, guardia D1: % righe di sys.sys_user_timeline_events non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
-  SELECT count(*) INTO n FROM sys.sys_user_position_assignments a JOIN staging.rtl_giro2_undo u ON u.onda = '2a' AND u.tabella = 'sys_user_position_assignments' AND u.campo = 'user_position_assignment_start_date' AND a.user_position_assignment_id = u.chiave
-   WHERE ROW(user_position_assignment_start_date) IS DISTINCT FROM ROW((u.dopo #>> '{}')::date);
+  n := pg_temp.rtl_giro2_diversi('sys.sys_user_position_assignments', 'a', $e$u.onda = '2a' AND u.tabella = 'sys_user_position_assignments' AND u.campo = 'user_position_assignment_start_date' AND a.user_position_assignment_id = u.chiave$e$,
+         ARRAY['user_position_assignment_start_date'],
+         ARRAY[$e$(u.dopo #>> '{}')::date$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2a, guardia D2: % righe di sys.sys_user_position_assignments non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
-  SELECT count(*) INTO n FROM sys.sys_user_position_assignments a JOIN staging.rtl_giro2_undo u ON u.onda = '2a' AND u.tabella = 'sys_user_position_assignments' AND u.campo = 'user_position_assignment_metadata.giro2' AND a.user_position_assignment_id = u.chiave
-   WHERE ROW(user_position_assignment_metadata) IS DISTINCT FROM ROW(CASE WHEN u.dopo IS NULL THEN a.user_position_assignment_metadata - 'giro2'
-                                                ELSE a.user_position_assignment_metadata || jsonb_build_object('giro2', u.dopo) END);
+  n := pg_temp.rtl_giro2_diversi('sys.sys_user_position_assignments', 'a', $e$u.onda = '2a' AND u.tabella = 'sys_user_position_assignments' AND u.campo = 'user_position_assignment_metadata.giro2' AND a.user_position_assignment_id = u.chiave$e$,
+         ARRAY['user_position_assignment_metadata'],
+         ARRAY[$e$CASE WHEN u.dopo IS NULL THEN a.user_position_assignment_metadata - 'giro2'
+                                                ELSE a.user_position_assignment_metadata || jsonb_build_object('giro2', u.dopo) END$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2a, guardia D3: % righe di sys.sys_user_position_assignments non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
-  SELECT count(*) INTO n FROM sys.sys_user_contracts c JOIN staging.rtl_giro2_undo u ON u.onda = '2a' AND u.tabella = 'sys_user_contracts' AND u.campo = 'user_contract_metadata.giro2' AND c.user_contract_id = u.chiave
-   WHERE ROW(user_contract_metadata) IS DISTINCT FROM ROW(CASE WHEN u.dopo IS NULL THEN c.user_contract_metadata - 'giro2' ELSE c.user_contract_metadata || jsonb_build_object('giro2', u.dopo) END);
+  n := pg_temp.rtl_giro2_diversi('sys.sys_user_contracts', 'c', $e$u.onda = '2a' AND u.tabella = 'sys_user_contracts' AND u.campo = 'user_contract_metadata.giro2' AND c.user_contract_id = u.chiave$e$,
+         ARRAY['user_contract_metadata'],
+         ARRAY[$e$CASE WHEN u.dopo IS NULL THEN c.user_contract_metadata - 'giro2' ELSE c.user_contract_metadata || jsonb_build_object('giro2', u.dopo) END$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2a, guardia D4: % righe di sys.sys_user_contracts non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
-  SELECT count(*) INTO n FROM sys.sys_positions p JOIN staging.rtl_giro2_undo u ON u.onda = '2a' AND u.tabella = 'sys_positions' AND u.campo = 'position_metadata.giro2' AND p.position_id = u.chiave
-   WHERE ROW(position_metadata) IS DISTINCT FROM ROW(CASE WHEN u.dopo IS NULL THEN p.position_metadata - 'giro2' ELSE p.position_metadata || jsonb_build_object('giro2', u.dopo) END);
+  n := pg_temp.rtl_giro2_diversi('sys.sys_positions', 'p', $e$u.onda = '2a' AND u.tabella = 'sys_positions' AND u.campo = 'position_metadata.giro2' AND p.position_id = u.chiave$e$,
+         ARRAY['position_metadata'],
+         ARRAY[$e$CASE WHEN u.dopo IS NULL THEN p.position_metadata - 'giro2' ELSE p.position_metadata || jsonb_build_object('giro2', u.dopo) END$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2a, guardia D5: % righe di sys.sys_positions non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
-  SELECT count(*) INTO n FROM sys.sys_position_compensation_profiles pc JOIN staging.rtl_giro2_undo u ON u.onda = '2a' AND u.tabella = 'sys_position_compensation_profiles' AND u.campo = 'compensation_band_id' AND pc.position_id = u.chiave
-   WHERE ROW(compensation_band_id) IS DISTINCT FROM ROW((u.dopo #>> '{}')::uuid);
+  n := pg_temp.rtl_giro2_diversi('sys.sys_position_compensation_profiles', 'pc', $e$u.onda = '2a' AND u.tabella = 'sys_position_compensation_profiles' AND u.campo = 'compensation_band_id' AND pc.position_id = u.chiave$e$,
+         ARRAY['compensation_band_id'],
+         ARRAY[$e$(u.dopo #>> '{}')::uuid$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2a, guardia D6: % righe di sys.sys_position_compensation_profiles non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
-  SELECT count(*) INTO n FROM sys.sys_user_pay_slips s JOIN staging.rtl_giro2_undo u ON u.onda = '2a0' AND u.tabella = 'sys_user_pay_slips' AND s.user_pay_slip_id = u.chiave
-   WHERE ROW(user_pay_slip_gross_pay, user_pay_slip_net_pay, user_pay_slip_deductions) IS DISTINCT FROM ROW((u.dopo ->> 'lordo')::numeric, (u.dopo ->> 'netto')::numeric, u.dopo -> 'trattenute');
+  n := pg_temp.rtl_giro2_diversi('sys.sys_user_pay_slips', 's', $e$u.onda = '2a0' AND u.tabella = 'sys_user_pay_slips' AND s.user_pay_slip_id = u.chiave$e$,
+         ARRAY['user_pay_slip_gross_pay', 'user_pay_slip_net_pay', 'user_pay_slip_deductions'],
+         ARRAY[$e$(u.dopo ->> 'lordo')::numeric$e$, $e$(u.dopo ->> 'netto')::numeric$e$, $e$u.dopo -> 'trattenute'$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2a, guardia D7: % righe di sys.sys_user_pay_slips non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
-  SELECT count(*) INTO n FROM sys.sys_user_employment e JOIN staging.rtl_giro2_undo u ON u.onda = '2a0' AND u.tabella = 'sys_user_employment' AND e.user_employment_id = u.chiave
-   WHERE ROW(user_employment_pay_scale_level, user_employment_salary) IS DISTINCT FROM ROW(u.dopo ->> 'livello', (u.dopo ->> 'ral')::numeric);
+  n := pg_temp.rtl_giro2_diversi('sys.sys_user_employment', 'e', $e$u.onda = '2a0' AND u.tabella = 'sys_user_employment' AND e.user_employment_id = u.chiave$e$,
+         ARRAY['user_employment_pay_scale_level', 'user_employment_salary'],
+         ARRAY[$e$u.dopo ->> 'livello'$e$, $e$(u.dopo ->> 'ral')::numeric$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2a, guardia D8: % righe di sys.sys_user_employment non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
-  SELECT count(*) INTO n FROM sys.sys_user_contracts c JOIN staging.rtl_giro2_undo u ON u.onda = '2a0' AND u.tabella = 'sys_user_contracts' AND c.user_contract_id = u.chiave
-   WHERE ROW(user_contract_ccnl_level, user_contract_gross_annual_salary) IS DISTINCT FROM ROW(u.dopo ->> 'livello', (u.dopo ->> 'ral')::numeric);
+  n := pg_temp.rtl_giro2_diversi('sys.sys_user_contracts', 'c', $e$u.onda = '2a0' AND u.tabella = 'sys_user_contracts' AND c.user_contract_id = u.chiave$e$,
+         ARRAY['user_contract_ccnl_level', 'user_contract_gross_annual_salary'],
+         ARRAY[$e$u.dopo ->> 'livello'$e$, $e$(u.dopo ->> 'ral')::numeric$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2a, guardia D9: % righe di sys.sys_user_contracts non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
 END $guardie$;
 -- <<< guardie

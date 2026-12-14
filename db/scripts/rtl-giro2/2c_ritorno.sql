@@ -5,6 +5,22 @@
 \set ON_ERROR_STOP on
 BEGIN;
 -- >>> guardie (generate da guardie_ritorno.py, non scrivere a mano)
+CREATE FUNCTION pg_temp.rtl_giro2_diversi(tab regclass, al text, dove text, colonne text[], espressioni text[]) RETURNS bigint
+LANGUAGE plpgsql AS $f$
+DECLARE n bigint; sinistra text; destra text;
+BEGIN
+  SELECT string_agg(format('%I.%I', al, c.col), ', ' ORDER BY c.i),
+         string_agg(format('(%s)::%s', espressioni[c.i], format_type(a.atttypid, a.atttypmod)), ', ' ORDER BY c.i)
+    INTO sinistra, destra
+    FROM unnest(colonne) WITH ORDINALITY AS c(col, i)
+    JOIN pg_attribute a ON a.attrelid = tab AND a.attname = c.col AND NOT a.attisdropped;
+  IF sinistra IS NULL OR array_length(colonne, 1) <> (SELECT count(*) FROM pg_attribute a WHERE a.attrelid = tab AND a.attname = ANY(colonne) AND NOT a.attisdropped) THEN
+    RAISE EXCEPTION 'guardia del ritorno: % non ha tutte le colonne %', tab, colonne;
+  END IF;
+  EXECUTE format('SELECT count(*) FROM %s %I JOIN staging.rtl_giro2_undo u ON %s WHERE ROW(%s) IS DISTINCT FROM ROW(%s)',
+                 tab, al, dove, sinistra, destra) INTO n;
+  RETURN n;
+END $f$;
 CREATE FUNCTION pg_temp.rtl_giro2_riferimenti(tab regclass, col text, chiavi uuid[]) RETURNS text
 LANGUAGE plpgsql AS $f$
 DECLARE k record; n bigint; esito text;
@@ -28,17 +44,21 @@ BEGIN
   RETURN esito;
 END $f$;
 DO $guardie$ DECLARE n bigint; r text; BEGIN
-  SELECT count(*) INTO n FROM sys.sys_user_skills s JOIN staging.rtl_giro2_undo u ON u.onda = '2c' AND u.tabella = 'sys_user_skills' AND u.campo = 'livello_verifica' AND s.user_skill_id = u.chiave
-   WHERE ROW(user_skill_proficiency, user_skill_source, user_skill_is_verified, user_skill_verified_by_user_id, user_skill_verified_at, user_skill_years_experience) IS DISTINCT FROM ROW(u.dopo ->> 'livello', u.dopo ->> 'fonte', (u.dopo ->> 'verificata')::boolean, (u.dopo ->> 'verificatore')::uuid, (u.dopo ->> 'verificata_il')::timestamptz, (u.dopo ->> 'anni')::numeric);
+  n := pg_temp.rtl_giro2_diversi('sys.sys_user_skills', 's', $e$u.onda = '2c' AND u.tabella = 'sys_user_skills' AND u.campo = 'livello_verifica' AND s.user_skill_id = u.chiave$e$,
+         ARRAY['user_skill_proficiency', 'user_skill_source', 'user_skill_is_verified', 'user_skill_verified_by_user_id', 'user_skill_verified_at', 'user_skill_years_experience'],
+         ARRAY[$e$u.dopo ->> 'livello'$e$, $e$u.dopo ->> 'fonte'$e$, $e$(u.dopo ->> 'verificata')::boolean$e$, $e$(u.dopo ->> 'verificatore')::uuid$e$, $e$(u.dopo ->> 'verificata_il')::timestamptz$e$, $e$(u.dopo ->> 'anni')::numeric$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2c, guardia D1: % righe di sys.sys_user_skills non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
-  SELECT count(*) INTO n FROM sys.sys_user_skills s JOIN staging.rtl_giro2_undo u ON u.onda = '2c' AND u.tabella = 'sys_user_skills' AND u.campo = 'verifica' AND s.user_skill_id = u.chiave
-   WHERE ROW(user_skill_is_verified, user_skill_verified_by_user_id, user_skill_verified_at) IS DISTINCT FROM ROW((u.dopo ->> 'verificata')::boolean, (u.dopo ->> 'verificatore')::uuid, (u.dopo ->> 'verificata_il')::timestamptz);
+  n := pg_temp.rtl_giro2_diversi('sys.sys_user_skills', 's', $e$u.onda = '2c' AND u.tabella = 'sys_user_skills' AND u.campo = 'verifica' AND s.user_skill_id = u.chiave$e$,
+         ARRAY['user_skill_is_verified', 'user_skill_verified_by_user_id', 'user_skill_verified_at'],
+         ARRAY[$e$(u.dopo ->> 'verificata')::boolean$e$, $e$(u.dopo ->> 'verificatore')::uuid$e$, $e$(u.dopo ->> 'verificata_il')::timestamptz$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2c, guardia D2: % righe di sys.sys_user_skills non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
-  SELECT count(*) INTO n FROM sys.sys_position_skill_requirements r JOIN staging.rtl_giro2_undo u ON u.onda = '2c' AND u.tabella = 'sys_position_skill_requirements' AND u.campo = 'livello_peso_criticita' AND r.position_skill_requirement_id = u.chiave
-   WHERE ROW(required_proficiency, weight, criticality, position_skill_requirement_metadata) IS DISTINCT FROM ROW(u.dopo ->> 'livello', (u.dopo ->> 'peso')::numeric, u.dopo ->> 'criticita', u.dopo -> 'metadati');
+  n := pg_temp.rtl_giro2_diversi('sys.sys_position_skill_requirements', 'r', $e$u.onda = '2c' AND u.tabella = 'sys_position_skill_requirements' AND u.campo = 'livello_peso_criticita' AND r.position_skill_requirement_id = u.chiave$e$,
+         ARRAY['required_proficiency', 'weight', 'criticality', 'position_skill_requirement_metadata'],
+         ARRAY[$e$u.dopo ->> 'livello'$e$, $e$(u.dopo ->> 'peso')::numeric$e$, $e$u.dopo ->> 'criticita'$e$, $e$u.dopo -> 'metadati'$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2c, guardia D3: % righe di sys.sys_position_skill_requirements non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
-  SELECT count(*) INTO n FROM sys.sys_positions p JOIN staging.rtl_giro2_undo u ON u.onda = '2c' AND u.tabella = 'sys_positions' AND u.campo = 'position_job_role_id' AND p.position_id = u.chiave
-   WHERE ROW(position_job_role_id) IS DISTINCT FROM ROW((u.dopo #>> '{}')::uuid);
+  n := pg_temp.rtl_giro2_diversi('sys.sys_positions', 'p', $e$u.onda = '2c' AND u.tabella = 'sys_positions' AND u.campo = 'position_job_role_id' AND p.position_id = u.chiave$e$,
+         ARRAY['position_job_role_id'],
+         ARRAY[$e$(u.dopo #>> '{}')::uuid$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2c, guardia D4: % righe di sys.sys_positions non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
 END $guardie$;
 -- <<< guardie

@@ -13,7 +13,7 @@ transazione e si annulla per intero):
    (i testi delle valutazioni sono scritti sulle valutazioni di 2b);
 2. il «dopo»: per ogni UPDATE del ritorno, il valore attuale di ogni colonna deve essere quello che l'onda ha
    scritto. La guardia è la stessa assegnazione del ritorno letta sul «dopo» del giornale invece che sul «prima»:
-   ROW(colonne) IS DISTINCT FROM ROW(espressioni con u.dopo). Se qualcuno ha cambiato il dato dopo l'onda, il
+   ROW(colonne) IS DISTINCT FROM ROW(espressioni con u.dopo, convertite al tipo della colonna). Se qualcuno ha cambiato il dato dopo l'onda, il
    ritorno lo cancellerebbe: si ferma e dice quante righe;
 3. i riferimenti: subito prima di ogni DELETE di righe inserite dall'onda (blocco «-- >>> guardia dei
    riferimenti»), nessuna riga di un'altra tabella le riferisce con una chiave esterna che cancella o azzera a
@@ -98,23 +98,48 @@ def guardie(nome: str, testo: str) -> str:
         if m:
             k += 1
             assegna = [a.split("=", 1) for a in dividi_virgole(m["set"])]
-            col = ", ".join(a[0].strip() for a in assegna)
-            esp = ", ".join(a[1].strip().replace("u.prima", "u.dopo") for a in assegna)
+            col = ", ".join(f"'{a[0].strip()}'" for a in assegna)
+            esp = ", ".join("$e$" + a[1].strip().replace("u.prima", "u.dopo") + "$e$" for a in assegna)
             dove = " ".join(m["dove"].split())
             blocchi.append(
-                f"  SELECT count(*) INTO n FROM {m['tab']} {m['al']} JOIN staging.rtl_giro2_undo u ON {dove}\n"
-                f"   WHERE ROW({col}) IS DISTINCT FROM ROW({esp});\n"
+                f"  n := pg_temp.rtl_giro2_diversi('{m['tab']}', '{m['al']}', $e${dove}$e$,\n"
+                f"         ARRAY[{col}],\n"
+                f"         ARRAY[{esp}]);\n"
                 f"  IF n > 0 THEN RAISE EXCEPTION 'ritorno {onda}, guardia D{k}: % righe di {m['tab']} non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;"
             )
             continue
     if not blocchi and not RE_DELETE_TESTO.search(testo):
         return ""
-    funzione = FUNZIONE_RIFERIMENTI if RE_DELETE_TESTO.search(testo) else ""
+    funzione = (FUNZIONE_DIVERSI if k else "") + (FUNZIONE_RIFERIMENTI if RE_DELETE_TESTO.search(testo) else "")
     return (
         f"{INIZIO}\n{funzione}DO $guardie$ DECLARE n bigint; r text; BEGIN\n"
         + "\n".join(blocchi)
         + f"\nEND $guardie$;\n{FINE}"
     )
+
+
+# Conta le righe dell'onda il cui valore attuale non è quello scritto dall'onda. Ogni espressione del «dopo» si
+# converte al tipo della sua colonna prima del confronto: il giornale conserva il valore che l'onda ha passato
+# all'UPDATE, e la colonna lo ha arrotondato al suo tipo (2,91 in un numeric(3,1) diventa 2,9). Senza la
+# conversione la guardia scatta su righe che nessuno ha toccato: è successo con D8 di 2b, 32 valutazioni
+# (prova su copia del 14/12/2026).
+FUNZIONE_DIVERSI = """CREATE FUNCTION pg_temp.rtl_giro2_diversi(tab regclass, al text, dove text, colonne text[], espressioni text[]) RETURNS bigint
+LANGUAGE plpgsql AS $f$
+DECLARE n bigint; sinistra text; destra text;
+BEGIN
+  SELECT string_agg(format('%I.%I', al, c.col), ', ' ORDER BY c.i),
+         string_agg(format('(%s)::%s', espressioni[c.i], format_type(a.atttypid, a.atttypmod)), ', ' ORDER BY c.i)
+    INTO sinistra, destra
+    FROM unnest(colonne) WITH ORDINALITY AS c(col, i)
+    JOIN pg_attribute a ON a.attrelid = tab AND a.attname = c.col AND NOT a.attisdropped;
+  IF sinistra IS NULL OR array_length(colonne, 1) <> (SELECT count(*) FROM pg_attribute a WHERE a.attrelid = tab AND a.attname = ANY(colonne) AND NOT a.attisdropped) THEN
+    RAISE EXCEPTION 'guardia del ritorno: % non ha tutte le colonne %', tab, colonne;
+  END IF;
+  EXECUTE format('SELECT count(*) FROM %s %I JOIN staging.rtl_giro2_undo u ON %s WHERE ROW(%s) IS DISTINCT FROM ROW(%s)',
+                 tab, al, dove, sinistra, destra) INTO n;
+  RETURN n;
+END $f$;
+"""
 
 
 # Conta le righe che riferiscono, con una chiave esterna a una colonna sola che cancella o azzera a cascata,

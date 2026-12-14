@@ -15,6 +15,8 @@
 #   1. copia fresca della produzione in heuresys_rehearsal_giro2_<ora>_<pid>;
 #   2. la catena delle migrazioni dell'albero di lavoro sulla copia (migrate.sh, come al deploy): così
 #      la copia ha la 000096 emendata (PR #821) registrata, che l'onda 2c pretende;
+#   2b. se la copia ha già le onde (la produzione di dopo il 13/12/2026), le toglie con i ritorni committati, dall'ultima:
+#      il «prima» diventa lo stato senza onde, e i ritorni si provano anche sui dati veri di oggi;
 #   3. per ogni onda: guardie prima, corsa, guardie dopo (ogni riga a 0; la V10 non sopra il prima);
 #   4. seconda corsa di tutte le onde: il giornale staging.rtl_giro2_undo non cambia, e nemmeno l'impronta md5 delle
 #      tabelle che i ritorni toccano (idempotenza);
@@ -59,7 +61,7 @@ while [ $# -gt 0 ]; do
     --keep)        KEEP=1 ;;
     --produzione)  MODO="produzione" ;;
     --onde)        ONDE="${2:?--onde vuole un elenco, es. 2a0,2a}"; shift ;;
-    -h|--help)     sed -n '2,42p' "$0"; exit 0 ;;
+    -h|--help)     sed -n '2,44p' "$0"; exit 0 ;;
     *) echo "argomento sconosciuto: $1" >&2; exit 1 ;;
   esac
   shift
@@ -297,6 +299,27 @@ bash "${GIRO2_MIGRATE_SH:-$ROOT/db/scripts/migrate.sh}" "$ENV_TMP" > "$REG/caten
 reg="$(PSQL -At -c "SELECT sha256 FROM sys.sys_schema_migrations WHERE file_name = '000096_derive_position_skill_requirements.sql'")"
 [ "$reg" = "$SHA_ATTESA" ] || die "dopo la catena la copia non registra la 000096 emendata (${reg:0:12})"
 say "catena applicata, 000096 emendata registrata"
+
+# Una copia della produzione di dopo il 13/12/2026 ha già le onde, con il loro giornale: il «prima» delle impronte
+# sarebbe lo stato con le onde e il ritorno finale lo smonterebbe senza poterlo confrontare con niente (prova del
+# governatore del 14/12/2026). Qui si tolgono prima con i ritorni committati, dall'ultima onda: è anche la prova
+# che i ritorni girano sui dati veri di oggi, con le loro guardie. Se una guardia si ferma, la prova si ferma.
+G0="$(giornale)"
+case "$G0" in
+  0\|*) ;;
+  *)
+    log "2b. la copia ha già le onde (giornale $G0): si tolgono con i ritorni, così il «prima» è lo stato senza onde"
+    for r in 2f 2e 2d 2c 2b 2a; do
+      n="$(PSQL -At -c "SELECT count(*) FROM staging.rtl_giro2_undo WHERE onda IN ('$r', '${r}0')")"
+      [ "$n" = 0 ] && continue
+      PSQL -f - < "$QUI/${r}_ritorno.sql" > "$REG/ritorno-ereditato-$r.out" 2>&1 \
+        || { tail -5 "$REG/ritorno-ereditato-$r.out" >&2; die "il ritorno ereditato di $r si è fermato (vedi $REG/ritorno-ereditato-$r.out)"; }
+      say "ritorno ereditato $r: tolte $n righe del giornale"
+    done
+    G0="$(giornale)"
+    case "$G0" in 0\|*) ;; *) die "dopo i ritorni ereditati il giornale non è vuoto: $G0" ;; esac
+    ;;
+esac
 
 impronte > "$REG/impronte-prima.txt"
 say "impronte di $(grep -c . "$REG/impronte-prima.txt") tabelle prese prima delle onde"

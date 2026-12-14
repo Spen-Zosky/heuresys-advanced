@@ -5,6 +5,22 @@
 \set ON_ERROR_STOP on
 BEGIN;
 -- >>> guardie (generate da guardie_ritorno.py, non scrivere a mano)
+CREATE FUNCTION pg_temp.rtl_giro2_diversi(tab regclass, al text, dove text, colonne text[], espressioni text[]) RETURNS bigint
+LANGUAGE plpgsql AS $f$
+DECLARE n bigint; sinistra text; destra text;
+BEGIN
+  SELECT string_agg(format('%I.%I', al, c.col), ', ' ORDER BY c.i),
+         string_agg(format('(%s)::%s', espressioni[c.i], format_type(a.atttypid, a.atttypmod)), ', ' ORDER BY c.i)
+    INTO sinistra, destra
+    FROM unnest(colonne) WITH ORDINALITY AS c(col, i)
+    JOIN pg_attribute a ON a.attrelid = tab AND a.attname = c.col AND NOT a.attisdropped;
+  IF sinistra IS NULL OR array_length(colonne, 1) <> (SELECT count(*) FROM pg_attribute a WHERE a.attrelid = tab AND a.attname = ANY(colonne) AND NOT a.attisdropped) THEN
+    RAISE EXCEPTION 'guardia del ritorno: % non ha tutte le colonne %', tab, colonne;
+  END IF;
+  EXECUTE format('SELECT count(*) FROM %s %I JOIN staging.rtl_giro2_undo u ON %s WHERE ROW(%s) IS DISTINCT FROM ROW(%s)',
+                 tab, al, dove, sinistra, destra) INTO n;
+  RETURN n;
+END $f$;
 CREATE FUNCTION pg_temp.rtl_giro2_riferimenti(tab regclass, col text, chiavi uuid[]) RETURNS text
 LANGUAGE plpgsql AS $f$
 DECLARE k record; n bigint; esito text;
@@ -28,17 +44,21 @@ BEGIN
   RETURN esito;
 END $f$;
 DO $guardie$ DECLARE n bigint; r text; BEGIN
-  SELECT count(*) INTO n FROM sys.sys_successor_candidates c JOIN staging.rtl_giro2_undo u ON u.onda = '2e' AND u.tabella = 'sys_successor_candidates' AND u.campo = 'successor_candidate_readiness_level' AND c.successor_candidate_id = u.chiave
-   WHERE ROW(successor_candidate_readiness_level) IS DISTINCT FROM ROW(u.dopo #>> '{}');
+  n := pg_temp.rtl_giro2_diversi('sys.sys_successor_candidates', 'c', $e$u.onda = '2e' AND u.tabella = 'sys_successor_candidates' AND u.campo = 'successor_candidate_readiness_level' AND c.successor_candidate_id = u.chiave$e$,
+         ARRAY['successor_candidate_readiness_level'],
+         ARRAY[$e$u.dopo #>> '{}'$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2e, guardia D1: % righe di sys.sys_successor_candidates non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
-  SELECT count(*) INTO n FROM sys.sys_user_target_positions t JOIN staging.rtl_giro2_undo u ON u.onda = '2e' AND u.tabella = 'sys_user_target_positions' AND u.campo = 'revisione' AND t.user_target_position_id = u.chiave
-   WHERE ROW(user_target_position_review_status, user_target_position_review_notes) IS DISTINCT FROM ROW(u.dopo ->> 'stato', u.dopo ->> 'nota');
+  n := pg_temp.rtl_giro2_diversi('sys.sys_user_target_positions', 't', $e$u.onda = '2e' AND u.tabella = 'sys_user_target_positions' AND u.campo = 'revisione' AND t.user_target_position_id = u.chiave$e$,
+         ARRAY['user_target_position_review_status', 'user_target_position_review_notes'],
+         ARRAY[$e$u.dopo ->> 'stato'$e$, $e$u.dopo ->> 'nota'$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2e, guardia D2: % righe di sys.sys_user_target_positions non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
-  SELECT count(*) INTO n FROM sys.sys_compensation_recommendations c JOIN staging.rtl_giro2_undo u ON u.onda = '2e' AND u.tabella = 'sys_compensation_recommendations' AND u.campo = 'narrative' AND c.compensation_recommendation_id = u.chiave
-   WHERE ROW(compensation_recommendation_narrative) IS DISTINCT FROM ROW(u.dopo #>> '{}');
+  n := pg_temp.rtl_giro2_diversi('sys.sys_compensation_recommendations', 'c', $e$u.onda = '2e' AND u.tabella = 'sys_compensation_recommendations' AND u.campo = 'narrative' AND c.compensation_recommendation_id = u.chiave$e$,
+         ARRAY['compensation_recommendation_narrative'],
+         ARRAY[$e$u.dopo #>> '{}'$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2e, guardia D3: % righe di sys.sys_compensation_recommendations non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
-  SELECT count(*) INTO n FROM sys.sys_performance_reviews r JOIN staging.rtl_giro2_undo u ON u.onda = '2e' AND u.tabella = 'sys_performance_reviews' AND u.campo = 'testi' AND r.review_id = u.chiave
-   WHERE ROW(review_strengths, review_areas_for_improvement, review_manager_comments, review_development_plan, review_career_aspirations) IS DISTINCT FROM ROW(u.dopo ->> 'forza', u.dopo ->> 'migliorare', u.dopo ->> 'commento', u.dopo ->> 'piano', u.dopo ->> 'aspirazioni');
+  n := pg_temp.rtl_giro2_diversi('sys.sys_performance_reviews', 'r', $e$u.onda = '2e' AND u.tabella = 'sys_performance_reviews' AND u.campo = 'testi' AND r.review_id = u.chiave$e$,
+         ARRAY['review_strengths', 'review_areas_for_improvement', 'review_manager_comments', 'review_development_plan', 'review_career_aspirations'],
+         ARRAY[$e$u.dopo ->> 'forza'$e$, $e$u.dopo ->> 'migliorare'$e$, $e$u.dopo ->> 'commento'$e$, $e$u.dopo ->> 'piano'$e$, $e$u.dopo ->> 'aspirazioni'$e$]);
   IF n > 0 THEN RAISE EXCEPTION 'ritorno 2e, guardia D4: % righe di sys.sys_performance_reviews non hanno più il valore scritto dall''onda: il ritorno cancellerebbe il lavoro di altri', n; END IF;
 END $guardie$;
 -- <<< guardie

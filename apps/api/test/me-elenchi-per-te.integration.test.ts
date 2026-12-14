@@ -151,6 +151,40 @@ describe("Il mio spazio, scelta 2B: elenchi solo per la persona collegata", () =
     }
   });
 
+  // Giro 3, G3-12: il contesto della persona. Ogni sezione dichiara quanto dato ha e di che età;
+  // le valutazioni sono solo quelle comunicate; un requisito non rilevato non è un divario; il
+  // «da quando» non si ferma al riordino del 4/8/2026 se il lavoro è lo stesso.
+  it("GET /v1/me/contesto: quanto dato, di che età, e solo ciò che la persona può leggere", async () => {
+    for (const s of [paolo, alessio]) {
+      type Sez<T> = { dati: T; al: string | null; quanti: number };
+      const body = await get<{
+        dove: Sez<{ positionSince: string | null }>;
+        valutazioni: Sez<Array<{ periodEnd: string | null }>>;
+        competenze: Sez<{ required: number; covered: number; below: number; notAssessed: number }>;
+        obiettivi: Sez<unknown>; dichiarato: Sez<unknown[]>; obblighi: Sez<unknown>; successione: Sez<unknown[]>;
+      }>(s, "/v1/me/contesto");
+      for (const sez of Object.values(body)) {
+        if (sez.quanti === 0) expect(sez.al).toBeNull();
+      }
+      const comunicate = await pool.query<{ n: number }>(
+        `SELECT count(*)::int AS n FROM sys.sys_performance_reviews
+          WHERE review_subject_user_id = $1 AND (review_shared_at IS NOT NULL OR review_acknowledged_at IS NOT NULL)`, [s.userId]);
+      expect(body.valutazioni.quanti).toBe(comunicate.rows[0]!.n);
+      expect(body.valutazioni.dati.length).toBe(Math.min(4, comunicate.rows[0]!.n));
+      const c = body.competenze.dati;
+      expect(c.covered + c.below + c.notAssessed).toBe(c.required);
+      expect(body.competenze.quanti).toBe(c.required - c.notAssessed);
+      const attivo = await pool.query<{ inizio: string }>(
+        `SELECT to_char(min(user_position_assignment_start_date), 'YYYY-MM-DD') AS inizio
+           FROM sys.sys_user_position_assignments
+          WHERE user_position_assignment_user_id = $1 AND user_position_assignment_kind = 'PRIMARY'
+            AND user_position_assignment_status = 'ACTIVE'`, [s.userId]);
+      if (body.dove.quanti > 0 && attivo.rows[0]?.inizio) {
+        expect(body.dove.dati.positionSince! <= attivo.rows[0].inizio).toBe(true);
+      }
+    }
+  });
+
   // Giro 3, G3-11 (ADR-0069 D6): chi sta in una funzione di controllo non riceve come crescita
   // una posizione fuori dalle funzioni di controllo. La prova discrimina: le proposte di prima ci
   // sono, spariscono quando la sua posizione diventa di controllo, e torna solo quella che

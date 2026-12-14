@@ -24,7 +24,7 @@ import {
   MeGapClosureResponseSchema, EvidenceSubjectQuerySchema, EvidenceListResponseSchema,
   MeSkillsResponseSchema, MeSkillEvidenceSchema, CreateMeSelfAssessmentBodySchema,
   MeSkillPossessionResponseSchema,
-  MeCareerCandidatesResponseSchema, ContestoPersonaSchema, MeLearningCandidatesResponseSchema, MeSkillCandidatesResponseSchema,
+  MeCareerCandidatesResponseSchema, ContestoPersonaSchema, ChiMiSuccedeSchema, MeLearningCandidatesResponseSchema, MeSkillCandidatesResponseSchema,
   MeSurveysResponseSchema, MeSurveyDetailSchema,
   SubmitMeSurveyResponseBodySchema, SubmitMeSurveyResultSchema, MeSurveyIdParamSchema,
   MeLearningResponseSchema, MeLearningAssignmentSchema, CreateMeEnrollmentBodySchema,
@@ -79,6 +79,7 @@ import { contentService } from "../content/service.js";
 import { createMediaService } from "../content/media-service.js";
 import { LocalDiskStore } from "../content/media-store.js";
 import { env } from "../../config/env.js";
+import { successioneService } from "../successione/service.js";
 import { requirePermission, userPermissionCodes } from "../../middleware/rbac.js";
 import { ForbiddenError, UnauthorizedError } from "../../errors/index.js";
 import { subscribeInbox, type InboxEvent } from "../../lib/inbox-stream.js";
@@ -315,6 +316,13 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
     preHandler: [requirePermission("career_succession:read:self")],
     schema: { response: { 200: ContestoPersonaSchema } },
   }, async (req) => meService.getContesto(selfActor(req)));
+
+  // Giro 3, G3-13 (vista 2): chi coprirebbe il mio posto e quelli che riportano al mio, solo per
+  // prontezza dichiarata e senza i nomi dei candidati.
+  app.get("/successione", {
+    preHandler: [requirePermission("career_succession:read:self")],
+    schema: { response: { 200: ChiMiSuccedeSchema } },
+  }, async (req) => successioneService.chiMiSuccede(selfActor(req)));
 
   app.post("/career/target-positions", {
     preHandler: [app.verifyCsrf, requirePermission("career:request_target:self")],

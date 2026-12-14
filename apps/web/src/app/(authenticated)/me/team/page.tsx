@@ -9,6 +9,7 @@ import type { MyTeamsResponse } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
 import { StatoCaricamento, StatoErrore, StatoVuoto } from "@/components/stato-pagina";
 import { Riferimento } from "@/components/scheda-rapida";
+import { ChiMiSuccedeSezione } from "./_chi-mi-succede";
 
 /**
  * "Il mio team" (WS-4 R1b) — the caller's own teams (lead + member), each with its members.
@@ -34,6 +35,8 @@ export default function MeTeamPage() {
         title={t("team.title")}
         description={t("team.description")}
       />
+
+      <ChiMiSuccedeSezione />
 
       {teams.isLoading ? (
         <StatoCaricamento testId="me-team-loading" />

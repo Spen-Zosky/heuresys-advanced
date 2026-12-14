@@ -16,6 +16,7 @@ import { EChartsCard } from "../_charts-client";
 import { NomeOppure } from "@/components/senza-nome";
 import { useEnumLabel } from "@/lib/enum-labels";
 import { GestioneBacini, GestioneCandidati, GestionePercorsi } from "./gestione";
+import { TavolaSuccessioneVista } from "./_tavola";
 
 /** L'orizzonte di prontezza va dal piu' vicino al piu' lontano, non in ordine alfabetico (D11). */
 const ORDINE_PRONTEZZA = ["READY_NOW", "READY_6_MONTHS", "READY_1_YEAR", "READY_2_YEARS", "NOT_READY"];
@@ -29,11 +30,12 @@ interface ReadinessDistItem {
   count: number;
 }
 
-export type SchedaCarriera = "paths" | "pools" | "candidates";
+export type SchedaCarriera = "tavola" | "paths" | "pools" | "candidates";
 type Tab = SchedaCarriera;
 
 function buildTabs(t: TFunction): ReadonlyArray<{ key: Tab; label: string }> {
   return [
+    { key: "tavola", label: t("career.tabs.tavola") },
     { key: "paths", label: t("career.tabs.paths") },
     { key: "pools", label: t("career.tabs.pools") },
     { key: "candidates", label: t("career.tabs.candidates") },
@@ -156,6 +158,11 @@ export function VistaCarriera({
         ))}
       </nav>}
 
+      {tab === "tavola" && (
+        <div data-testid="career-content-tavola">
+          <TavolaSuccessioneVista />
+        </div>
+      )}
       {tab === "paths" && (
         <div data-testid="career-content-paths" className="space-y-4">
           <EntityTable<CareerPath>

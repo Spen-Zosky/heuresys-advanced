@@ -138,6 +138,11 @@ export default function MeCareerTargetPage() {
             {t("careerTarget.distance", { coperte: fmt.numero(c.skillsCovered), richieste: fmt.numero(c.skillsRequired) })}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">{t("careerTarget.distanceDesc")}</p>
+          {c.skillsNotAssessed > 0 ? (
+            <p data-testid="career-target-not-assessed" className="mt-0.5 text-xs text-muted-foreground">
+              {t("careerTarget.notAssessed", { count: c.skillsNotAssessed, n: fmt.numero(c.skillsNotAssessed) })}
+            </p>
+          ) : null}
         </div>
       ),
     },
@@ -154,7 +159,11 @@ export default function MeCareerTargetPage() {
         </span>
       ) : (
         <span className="text-muted-foreground">
-          {c.skillsRequired === 0 ? t("careerTarget.distanceNone") : t("careerTarget.firstStepNone")}
+          {c.skillsRequired === 0
+            ? t("careerTarget.distanceNone")
+            : c.skillsNotAssessed > 0
+              ? t("careerTarget.firstStepNotAssessed")
+              : t("careerTarget.firstStepNone")}
         </span>
       ),
     },
@@ -197,6 +206,11 @@ export default function MeCareerTargetPage() {
               {candidati.data?.leadership ? (
                 <p className="text-sm text-muted-foreground" data-testid="career-target-leadership">
                   {t("careerTarget.leadership")}
+                </p>
+              ) : null}
+              {candidati.data?.controlFunction ? (
+                <p className="text-sm text-muted-foreground" data-testid="career-target-controllo">
+                  {t("careerTarget.funzioneControllo")}
                 </p>
               ) : null}
               <EntityTable<MeCareerCandidate>

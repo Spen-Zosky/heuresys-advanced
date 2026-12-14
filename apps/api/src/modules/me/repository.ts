@@ -2483,19 +2483,20 @@ export async function listMyCareerCandidates(
   q: DbConnector, userId: string, tenantId: string, limiteCompatibili: number,
 ): Promise<MeCareerCandidatesResponse> {
   const guida = await q.query<{
-    titolo: string | null; fascia: string | null; leadership: boolean;
+    titolo: string | null; fascia: string | null; leadership: boolean; cf: string | null;
   }>(
     `${GUIDA_CARRIERA_SQL}
-     SELECT titolo, fascia, leadership FROM guida`,
+     SELECT titolo, fascia, leadership, cf FROM guida`,
     [userId],
   );
   const io = guida.rows[0];
-  if (!io) return { fromPositionTitle: null, fromBandName: null, leadership: false, items: [], total: 0 };
+  if (!io) return { fromPositionTitle: null, fromBandName: null, leadership: false, controlFunction: null, items: [], total: 0 };
   const res = await q.query<{
     position_id: string; position_title: string | null; position_code: string; unit_name: string | null;
     motivo: CareerCandidateReason; passo: number | null; percorso: string | null; prontezza: string | null;
     score: string | null; fascia: string | null; aumento: string | null; seniority: string | null;
-    seniority_su: boolean; coperte: string; richieste: string; primo: string | null; primo_livello: string | null;
+    seniority_su: boolean; coperte: string; richieste: string; non_rilevate: string;
+    primo: string | null; primo_livello: string | null;
   }>(
     `${GUIDA_CARRIERA_SQL},
      me AS (SELECT embedding FROM sys.sys_user_profile_embeddings WHERE user_id = $1),
@@ -2549,7 +2550,7 @@ export async function listMyCareerCandidates(
             CASE WHEN f.mid IS NULL OR g.mid IS NULL OR g.mid = 0 THEN NULL
                  ELSE round(100 * (f.mid - g.mid) / g.mid)::text END AS aumento,
             f.sen AS seniority, COALESCE(f.sen_r > g.sen_r, false) AS seniority_su,
-            cop.coperte::text, cop.richieste::text, pp.primo, pp.primo_livello
+            cop.coperte::text, cop.richieste::text, cop.non_rilevate::text, pp.primo, pp.primo_livello
        FROM cand c
        JOIN guida g ON true
        JOIN sys.sys_positions p ON p.position_id = c.pid
@@ -2569,7 +2570,10 @@ export async function listMyCareerCandidates(
           LIMIT 1) pr ON true
        CROSS JOIN LATERAL (
          SELECT count(*) AS richieste,
-                count(*) FILTER (WHERE lu.skill_proficiency_level_rank >= lr.skill_proficiency_level_rank) AS coperte
+                count(*) FILTER (WHERE lu.skill_proficiency_level_rank >= lr.skill_proficiency_level_rank) AS coperte,
+                -- Giro 3 (ONDA3D, regole di lettura): un requisito senza la rilevazione sulla persona non è un
+                -- divario. Si conta a parte e la pagina lo dice «non rilevata».
+                count(*) FILTER (WHERE lu.skill_proficiency_level_rank IS NULL) AS non_rilevate
            FROM sys.sys_position_skill_requirements psr
            LEFT JOIN sys.sys_user_skills us ON us.user_skill_skill_id = psr.skill_id AND us.user_skill_user_id = $1
            LEFT JOIN sys.sys_skill_proficiency_levels lu ON lu.skill_proficiency_level_code = us.user_skill_proficiency
@@ -2583,7 +2587,7 @@ export async function listMyCareerCandidates(
            LEFT JOIN sys.sys_skill_proficiency_levels lu ON lu.skill_proficiency_level_code = us.user_skill_proficiency
            LEFT JOIN sys.sys_skill_proficiency_levels lr ON lr.skill_proficiency_level_code = psr.required_proficiency
           WHERE psr.position_id = c.pid
-            AND (lu.skill_proficiency_level_rank IS NULL OR lu.skill_proficiency_level_rank < lr.skill_proficiency_level_rank)
+            AND lu.skill_proficiency_level_rank < lr.skill_proficiency_level_rank
           ORDER BY CASE psr.criticality WHEN 'CRITICAL' THEN 0 WHEN 'HIGH' THEN 1 WHEN 'MEDIUM' THEN 2 ELSE 3 END,
                    psr.weight DESC NULLS LAST, s.skill_name
           LIMIT 1) pp ON true
@@ -2612,11 +2616,12 @@ export async function listMyCareerCandidates(
       seniorityUp: r.seniority_su,
       skillsCovered: Number(r.coperte),
       skillsRequired: Number(r.richieste),
+      skillsNotAssessed: Number(r.non_rilevate),
       firstStepSkill: r.primo,
       firstStepProficiency: r.primo_livello,
     });
   }
-  return { fromPositionTitle: io.titolo, fromBandName: io.fascia, leadership: io.leadership, items, total: items.length };
+  return { fromPositionTitle: io.titolo, fromBandName: io.fascia, leadership: io.leadership, controlFunction: io.cf, items, total: items.length };
 }
 
 /** Catalogo dei percorsi: quelli che la mia posizione richiede (obbligatori o consigliati) e

@@ -97,6 +97,11 @@
       "heuresys-source": "./src/schemas/contesti-risorse-umane.ts",
       "default": "./dist/schemas/contesti-risorse-umane.js"
     },
+    "./schemas/contesti-persona": {
+      "types": "./dist/schemas/contesti-persona.d.ts",
+      "heuresys-source": "./src/schemas/contesti-persona.ts",
+      "default": "./dist/schemas/contesti-persona.js"
+    },
     "./schemas/risoluzione": {
       "types": "./dist/schemas/risoluzione.d.ts",
       "heuresys-source": "./src/schemas/risoluzione.ts",

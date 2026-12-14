@@ -24,7 +24,7 @@ import {
   MeGapClosureResponseSchema, EvidenceSubjectQuerySchema, EvidenceListResponseSchema,
   MeSkillsResponseSchema, MeSkillEvidenceSchema, CreateMeSelfAssessmentBodySchema,
   MeSkillPossessionResponseSchema,
-  MeCareerCandidatesResponseSchema, MeLearningCandidatesResponseSchema, MeSkillCandidatesResponseSchema,
+  MeCareerCandidatesResponseSchema, ContestoPersonaSchema, MeLearningCandidatesResponseSchema, MeSkillCandidatesResponseSchema,
   MeSurveysResponseSchema, MeSurveyDetailSchema,
   SubmitMeSurveyResponseBodySchema, SubmitMeSurveyResultSchema, MeSurveyIdParamSchema,
   MeLearningResponseSchema, MeLearningAssignmentSchema, CreateMeEnrollmentBodySchema,
@@ -309,6 +309,12 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
     preHandler: [requirePermission("career_succession:read:self")],
     schema: { response: { 200: MeCareerCandidatesResponseSchema } },
   }, async (req) => meService.listCareerCandidates(selfActor(req)));
+
+  // Giro 3, G3-12: il contesto della persona, con l'età e la quantità di ogni dato.
+  app.get("/contesto", {
+    preHandler: [requirePermission("career_succession:read:self")],
+    schema: { response: { 200: ContestoPersonaSchema } },
+  }, async (req) => meService.getContesto(selfActor(req)));
 
   app.post("/career/target-positions", {
     preHandler: [app.verifyCsrf, requirePermission("career:request_target:self")],

@@ -86,7 +86,8 @@ describe("segnalatori F4a: il giro", () => {
     );
     expect(aSeStessi.rows[0]!.n).toBe(0);
 
-    // ogni segnalazione aperta ha il suo avviso, di tipo SYSTEM, che si riconosce
+    // ogni segnalazione aperta di un segnalatore con avviso ha il suo avviso, di tipo SYSTEM, che si
+    // riconosce; i segnalatori del giro 3 senza avviso (G3-14) stanno solo nell'agenda del Capo HR
     const avvisi = await pool.query<{ subject: string; body: string; type: string }>(
       `SELECT n.notification_subject AS subject, n.notification_body AS body, n.notification_type AS type
          FROM sys.sys_agent_signals s JOIN sys.sys_inbox_notifications n ON n.notification_id = s.agent_signal_notification_id
@@ -96,7 +97,7 @@ describe("segnalatori F4a: il giro", () => {
     // e le nuove sono quelle che il primo giro ha aggiunto
     const nuove = (await apertePerId()).filter((id) => !gia.has(id));
     expect(nuove.length).toBe(uno.opened);
-    expect(avvisi.rows.length).toBeGreaterThanOrEqual(uno.opened);
+    expect(avvisi.rows.length).toBeGreaterThanOrEqual(uno.opened - senzaAvviso.rows[0]!.n);
     for (const a of avvisi.rows) {
       expect(a.type).toBe("SYSTEM");
       expect(messaggioDellAvviso(a.type, a.subject, a.body)?.code).toMatch(/^AGENT_SIGNAL_/);

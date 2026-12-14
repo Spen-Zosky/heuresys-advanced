@@ -123,7 +123,7 @@ cleanup() {
   rm -f "${DUMP_TMP:-}" 2>/dev/null || true
   if [ -n "${SENT_DIR:-}" ]; then rm -rf "$SENT_DIR"; fi
   if [ "$KEEP" = 1 ]; then
-    say "database di prova CONSERVATO: $DB (rimuovilo con: sudo -u postgres dropdb $DB)"
+    say "database di prova CONSERVATO: $DB (porta il COMMENT «COPIA di prova …»: rimuovilo con: sudo -n -u postgres dropdb $DB)"
     return
   fi
   case "$DB" in heuresys_rehearsal_*) sudo -u postgres dropdb --force --if-exists -p "$PGPORT_LOCAL" "$DB" >/dev/null 2>&1 || true ;; esac
@@ -217,6 +217,19 @@ else
   log "database vergine: $DB (ruolo $ROLE, porta $PGPORT_LOCAL)"
   sudo -u postgres createdb -p "$PGPORT_LOCAL" -O "$ROLE" "$DB"
 fi
+
+# --- 1b. il segno di copia --------------------------------------------------------------
+# Ogni database di prova porta un COMMENT che inizia con «COPIA di prova». E' il segno che
+# la guardia della VM (forma F17 di approva-thread, enzo-guard) pretende per lasciar
+# cancellare una copia senza domanda: senza, una copia rimasta (con --keep, o dopo un kill
+# che salta il trap) poteva toglierla solo Enzo a mano, perche' ai thread il COMMENT a
+# posteriori e' vietato (sudo psql = privilegi di amministratore). Caso del 14/12/2026:
+# due copie --from-prod da ~750 MB l'una rimaste sul 5432. Si scrive subito dopo la
+# creazione, prima di ogni passo che puo' fallire, cosi' anche una prova interrotta lascia
+# una copia cancellabile.
+sudo -u postgres psql -p "$PGPORT_LOCAL" -v ON_ERROR_STOP=1 -qc \
+  "COMMENT ON DATABASE \"$DB\" IS 'COPIA di prova di ci-rehearsal del $(date -u +%Y-%m-%d), modo $MODE'" \
+  || die "COMMENT di copia su $DB non scritto: senza il segno la copia non si potrebbe cancellare"
 
 # --- 2. estensioni, pre-create da superuser --------------------------------------------
 # Le crea 000001_init_extensions.sql, ma `CREATE EXTENSION` vuole il superuser: il ruolo

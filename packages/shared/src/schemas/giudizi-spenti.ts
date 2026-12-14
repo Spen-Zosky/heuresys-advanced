@@ -48,6 +48,10 @@ export const GIUDIZI_SPENTI: readonly GiudizioSpento[] = Object.freeze([
     rotte: [
       { metodo: "GET", percorso: "/v1/insights/succession-readiness" },
       { metodo: "POST", percorso: "/v1/insights/succession-readiness/recompute" },
+      // Giro 3, G3-1: le stesse misure lette dalla revisione dei talenti erano righe importate dal
+      // sistema vecchio con valori di comodo (db/seeds/reconciliation/22-23), non la tavola dichiarata.
+      { metodo: "GET", percorso: "/v1/talent-review/readiness" },
+      { metodo: "GET", percorso: "/v1/talent-review/succession" },
     ],
     pagine: ["/insights/succession-readiness"],
   },

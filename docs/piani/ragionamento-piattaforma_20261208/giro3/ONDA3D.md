@@ -1,5 +1,5 @@
 ---
-dominio: ragionamento
+dominio: qualita-verifica
 natura: piano
 stato: vivo
 aggiornato_il: 2026-12-14
@@ -8,7 +8,7 @@ sintesi: Onda dati 3d del giro 3 (voce G3-8) - una regola per ogni classe di dat
 
 # Onda 3d del giro 3: i dati che il giro 2 aveva lasciato fuori
 
-Voce G3-8 di [GIRO3.md](../GIRO3.md). Le misure sono letture della produzione in sola lettura del 14/12/2026 (ruolo di sola lettura, dal PC). Ogni classe ha una di tre uscite: **dato** (la scrive `db/scripts/rtl-giro2/3d_dati_giro3.sql`, con giornale, guardie e ritorno), **chiusa dalla misura** (il dato è coerente, cambia solo come lo si legge o lo si conta), **regola di lettura** (il dato non si sa e non si inventa: lo deve dire la vista).
+Voce G3-8 di `GIRO3.md` (il piano del giro 3). Le misure sono letture della produzione in sola lettura del 14/12/2026 (ruolo di sola lettura, dal PC). Ogni classe ha una di tre uscite: **dato** (la scrive `db/scripts/rtl-giro2/3d_dati_giro3.sql`, con giornale, guardie e ritorno), **chiusa dalla misura** (il dato è coerente, cambia solo come lo si legge o lo si conta), **regola di lettura** (il dato non si sa e non si inventa: lo deve dire la vista).
 
 Lo script sta in `db/scripts/rtl-giro2/` e non in una cartella nuova: usa il giornale `staging.rtl_giro2_undo`, le guardie generate da `guardie_ritorno.py` e `prova-su-copia.sh`, che ora conosce l'onda `3d` (dopo 2f, e il suo ritorno prima di tutti quelli del giro 2).
 

@@ -1,5 +1,5 @@
 ---
-dominio: ragionamento
+dominio: qualita-verifica
 natura: esito
 stato: vivo
 aggiornato_il: 2026-12-14

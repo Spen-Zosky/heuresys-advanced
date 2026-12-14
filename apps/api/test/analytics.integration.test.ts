@@ -776,15 +776,22 @@ describe("GET /v1/analytics/* integration", () => {
     // [collaudo B, P1.5] Il compenso è retribuzione: lo legge in chiaro il mandato HR del tenant,
     // non il mandato di piattaforma (ADR-0032). Si misura quindi sul tenant del mandato HR.
     const body = await getJson<OvertimeBody>("/v1/analytics/overtime", tenantS);
-    const atteso = await num(
-      `SELECT coalesce(round(sum(o.overtime_total_compensation), 2), 0)::text AS n
-         FROM sys.sys_overtime o
-        WHERE o.overtime_status NOT IN ('REJECTED', 'CANCELLED')
+    const dove = `o.overtime_status NOT IN ('REJECTED', 'CANCELLED')
           AND o.overtime_tenant_id = (SELECT user_tenant_id FROM sys.sys_users
-                                       WHERE user_email = 'responsabile-hr@collaudo.invalid')`,
+                                       WHERE user_email = 'responsabile-hr@collaudo.invalid')`;
+    const atteso = await num(
+      `SELECT coalesce(round(sum(o.overtime_total_compensation), 2), 0)::text AS n FROM sys.sys_overtime o WHERE ${dove}`,
+    );
+    const senzaImporto = await num(
+      `SELECT count(*)::text AS n FROM sys.sys_overtime o WHERE ${dove} AND o.overtime_total_compensation IS NULL`,
     );
     expect(atteso, "nessun compenso di straordinario nel tenant: prova cieca").toBeGreaterThan(0);
-    expect(body.totalCompensationEur ?? 0).toBeCloseTo(atteso, 1);
+    if (senzaImporto > 0) {
+      // Giro 3, onda 3d: con anche una sola richiesta senza importo il totale non si sa, e non è la somma parziale.
+      expect(body.totalCompensationEur).toBeNull();
+    } else {
+      expect(body.totalCompensationEur ?? 0).toBeCloseTo(atteso, 1);
+    }
   });
 
   it("P1.5: al mandato di piattaforma il compenso dello straordinario arriva mascherato", async () => {

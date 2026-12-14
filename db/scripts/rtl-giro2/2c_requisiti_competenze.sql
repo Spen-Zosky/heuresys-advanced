@@ -22,16 +22,16 @@ CREATE TABLE IF NOT EXISTS staging.rtl_giro2_undo (
 
 CREATE TEMP TABLE g2c_mans(codice text PRIMARY KEY, nome text, seniorita text, famiglia text, nome_en text, descrizione_en text) ON COMMIT DROP;
 INSERT INTO g2c_mans VALUES
-  ('RTL-ROLE-RESP-SPORTELLO-CASSA', 'Responsabile Ufficio Sportello e Cassa', 'SENIOR', 'RETAIL', 'Head of Teller and Cash Office', 'RTL Bank management role: leads the unit and does not perform its operational work.'),
-  ('RTL-ROLE-RESP-CONSULENZA-FIDI', 'Responsabile Ufficio Consulenza Clienti e Fidi', 'SENIOR', 'RETAIL', 'Head of Customer Advisory and Lending Office', 'RTL Bank management role: leads the unit and does not perform its operational work.'),
-  ('RTL-ROLE-RESP-CASSA-PAGAMENTI', 'Responsabile Gestione Cassa e Pagamenti', 'LEAD', 'OPS', 'Head of Cash and Payments Operations', 'RTL Bank management role: leads the unit and does not perform its operational work.'),
-  ('RTL-ROLE-RESP-SVILUPPO-FORMAZIONE', 'Responsabile Ufficio Sviluppo e Formazione', 'LEAD', 'HR', 'Head of Development and Training Office', 'RTL Bank management role: leads the unit and does not perform its operational work.'),
-  ('RTL-ROLE-RESP-INFRASTRUTTURE', 'Responsabile Direzione Infrastrutture', 'LEAD', 'IT', 'Head of Infrastructure Department', 'RTL Bank management role: leads the unit and does not perform its operational work.'),
-  ('RTL-ROLE-RESP-SVILUPPO-SOFTWARE', 'Responsabile Direzione Sviluppo Software e Canali Digitali', 'LEAD', 'IT', 'Head of Software Development and Digital Channels Department', 'RTL Bank management role: leads the unit and does not perform its operational work.'),
-  ('RTL-ROLE-RESP-TESORERIA', 'Responsabile Direzione Tesoreria e Mercati', 'LEAD', 'TREAS', 'Head of Treasury and Markets Department', 'RTL Bank management role: leads the unit and does not perform its operational work.'),
-  ('RTL-ROLE-RESP-MARKETING', 'Responsabile Direzione Marketing e Comunicazione', 'LEAD', 'MKT', 'Head of Marketing and Communications Department', 'RTL Bank management role: leads the unit and does not perform its operational work.'),
-  ('RTL-ROLE-RESP-COMPLIANCE', 'Responsabile Funzione Compliance', 'LEAD', 'LEGAL', 'Head of Compliance Function', 'RTL Bank management role: leads the unit and does not perform its operational work.'),
-  ('RTL-ROLE-RESP-INTERNAL-AUDIT', 'Responsabile Funzione Internal Audit', 'LEAD', 'AUDIT', 'Head of Internal Audit Function', 'RTL Bank management role: leads the unit and does not perform its operational work.');
+  ('RTL-ROLE-RESP-SPORTELLO-CASSA', 'Responsabile Ufficio Sportello e Cassa', 'SENIOR', 'RETAIL', 'Head of Counter and Cash Office', 'RTL Bank management role: leads the unit, does not perform its operational work.'),
+  ('RTL-ROLE-RESP-CONSULENZA-FIDI', 'Responsabile Ufficio Consulenza Clienti e Fidi', 'SENIOR', 'RETAIL', 'Head of Customer Advisory and Lending Office', 'RTL Bank management role: leads the unit, does not perform its operational work.'),
+  ('RTL-ROLE-RESP-CASSA-PAGAMENTI', 'Responsabile Gestione Cassa e Pagamenti', 'LEAD', 'OPS', 'Head of Cash and Payments Management', 'RTL Bank management role: leads the unit, does not perform its operational work.'),
+  ('RTL-ROLE-RESP-SVILUPPO-FORMAZIONE', 'Responsabile Ufficio Sviluppo e Formazione', 'LEAD', 'HR', 'Head of Development and Training Office', 'RTL Bank management role: leads the unit, does not perform its operational work.'),
+  ('RTL-ROLE-RESP-INFRASTRUTTURE', 'Responsabile Direzione Infrastrutture', 'LEAD', 'IT', 'Head of Infrastructure Directorate', 'RTL Bank management role: leads the unit, does not perform its operational work.'),
+  ('RTL-ROLE-RESP-SVILUPPO-SOFTWARE', 'Responsabile Direzione Sviluppo Software e Canali Digitali', 'LEAD', 'IT', 'Head of Software Development and Digital Channels Directorate', 'RTL Bank management role: leads the unit, does not perform its operational work.'),
+  ('RTL-ROLE-RESP-TESORERIA', 'Responsabile Direzione Tesoreria e Mercati', 'LEAD', 'TREAS', 'Head of Treasury and Markets Directorate', 'RTL Bank management role: leads the unit, does not perform its operational work.'),
+  ('RTL-ROLE-RESP-MARKETING', 'Responsabile Direzione Marketing e Comunicazione', 'LEAD', 'MKT', 'Head of Marketing and Communication Directorate', 'RTL Bank management role: leads the unit, does not perform its operational work.'),
+  ('RTL-ROLE-RESP-COMPLIANCE', 'Responsabile Funzione Compliance', 'LEAD', 'LEGAL', 'Head of Compliance Function', 'RTL Bank management role: leads the unit, does not perform its operational work.'),
+  ('RTL-ROLE-RESP-INTERNAL-AUDIT', 'Responsabile Funzione Internal Audit', 'LEAD', 'AUDIT', 'Head of Internal Audit Function', 'RTL Bank management role: leads the unit, does not perform its operational work.');
 CREATE TEMP TABLE g2c_rileg(posizione uuid PRIMARY KEY, prima text, dopo text) ON COMMIT DROP;
 INSERT INTO g2c_rileg VALUES
   ('0088c2f9-2c13-5a7a-af68-9a2d062c2c9d'::uuid, 'RTL-AUDIT', 'RTL-ROLE-RESP-INTERNAL-AUDIT'),

@@ -77,19 +77,20 @@ MANSIONI_NUOVE = [
      ["Responsabile della Funzione Internal Audit"]),
 ]
 # Nome inglese delle mansioni nuove: la catena delle migrazioni (000255) pretende la copertura EN di ogni mansione.
+# Gli stessi testi scritti in produzione il 14/12/2026 da 2c_traduzioni_en_20261214.sql (PR #831).
 MANSIONI_EN = {
-    "RTL-ROLE-RESP-SPORTELLO-CASSA": "Head of Teller and Cash Office",
+    "RTL-ROLE-RESP-SPORTELLO-CASSA": "Head of Counter and Cash Office",
     "RTL-ROLE-RESP-CONSULENZA-FIDI": "Head of Customer Advisory and Lending Office",
-    "RTL-ROLE-RESP-CASSA-PAGAMENTI": "Head of Cash and Payments Operations",
+    "RTL-ROLE-RESP-CASSA-PAGAMENTI": "Head of Cash and Payments Management",
     "RTL-ROLE-RESP-SVILUPPO-FORMAZIONE": "Head of Development and Training Office",
-    "RTL-ROLE-RESP-INFRASTRUTTURE": "Head of Infrastructure Department",
-    "RTL-ROLE-RESP-SVILUPPO-SOFTWARE": "Head of Software Development and Digital Channels Department",
-    "RTL-ROLE-RESP-TESORERIA": "Head of Treasury and Markets Department",
-    "RTL-ROLE-RESP-MARKETING": "Head of Marketing and Communications Department",
+    "RTL-ROLE-RESP-INFRASTRUTTURE": "Head of Infrastructure Directorate",
+    "RTL-ROLE-RESP-SVILUPPO-SOFTWARE": "Head of Software Development and Digital Channels Directorate",
+    "RTL-ROLE-RESP-TESORERIA": "Head of Treasury and Markets Directorate",
+    "RTL-ROLE-RESP-MARKETING": "Head of Marketing and Communication Directorate",
     "RTL-ROLE-RESP-COMPLIANCE": "Head of Compliance Function",
     "RTL-ROLE-RESP-INTERNAL-AUDIT": "Head of Internal Audit Function",
 }
-DESCRIZIONE_EN = "RTL Bank management role: leads the unit and does not perform its operational work."
+DESCRIZIONE_EN = "RTL Bank management role: leads the unit, does not perform its operational work."
 RILEGA = {"Specialista Assistenza Clienti e Gestione Reclami": "RTL-ROLE-SPECIALISTA-SUPPORTO-RETE"}
 
 

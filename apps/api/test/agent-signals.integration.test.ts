@@ -15,8 +15,6 @@
  *   - giro 3 (G3-14): i tre segnalatori dell'agenda del Capo HR ghost, l'agenda di al massimo tre cose alla
  *     settimana e l'esito che solo il destinatario registra (uno scarto porta il motivo).
  */
-const SENZA_AVVISO = Object.entries(SEGNALATORI).filter(([, c]) => c.avviso === false).map(([k]) => k);
-const SOLO_CATENA = Object.entries(SEGNALATORI).filter(([, c]) => !c.to.includes("MANDATO_HR")).map(([k]) => k);
 import { beforeAll, describe, expect, it } from "vitest";
 import { pool } from "../src/db/client.js";
 import {
@@ -25,6 +23,9 @@ import {
 import { agentSignalsService as svc } from "../src/modules/agent-signals/service.js";
 import type { AgentSignal } from "@heuresys/shared";
 import { messaggioDellAvviso } from "../src/lib/notifications/messaggi.js";
+
+const SENZA_AVVISO = Object.entries(SEGNALATORI).filter(([, c]) => c.avviso === false).map(([k]) => k);
+const SOLO_CATENA = Object.entries(SEGNALATORI).filter(([, c]) => !c.to.includes("MANDATO_HR")).map(([k]) => k);
 
 const RTL = "RTL_BANK";
 let tenantId = "";

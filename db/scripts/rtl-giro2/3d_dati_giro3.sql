@@ -149,7 +149,8 @@ ON CONFLICT DO NOTHING;
 UPDATE sys.sys_performance_reviews r SET review_performance_box = g.dopo FROM g3d_casella g WHERE r.review_id = g.id;
 
 -- Le valutazioni che mancano: chi è in organico oggi, assunto entro il 1/10/2026 (come per gli anni prima nel seed).
--- Valutatore: chi occupa il posto a cui riporta il posto principale della persona (4 persone al vertice non ne hanno).
+-- Valutatore: chi occupa il posto a cui riporta il posto principale della persona; per le 4 persone del vertice, che non ne hanno,
+-- la deroga di 000288 e di C2c (più sotto).
 -- Autovalutazione in corso per una parte delle persone scelta con un'impronta fissa della persona (47 su 157 nella
 -- misura a vuoto del 14/12/2026), non iniziata per le altre.
 CREATE TEMP TABLE g3d_rev ON COMMIT DROP AS
@@ -176,7 +177,12 @@ INSERT INTO sys.sys_performance_reviews (
   review_id, review_tenant_id, review_natural_key, review_subject_user_id, review_reviewer_user_id,
   review_period_start, review_period_end, review_type, review_status, review_self_assessment_status,
   review_cycle_id, review_metadata, created_at, updated_at)
-SELECT g.id, :'rtl', 'GIRO3::3D::REV::' || g.user_id || '::2026', g.user_id, g.capo,
+-- Valutatore come lo vuole la custodia C2c (verify-storia36.sql): il capo gerarchico; per il vertice senza capo, o quando il
+-- capo sarebbe la persona stessa, il proprietario della piattaforma (la stessa deroga di 000288). Prova su copia del 14/12 su a243d51: con il
+-- valutatore vuoto per i 4 del vertice C2c era rossa. (Che il Direttore Generale lo valuti il Consiglio è una voce aperta
+-- dell'ADR-0069, non di questa onda.)
+SELECT g.id, :'rtl', 'GIRO3::3D::REV::' || g.user_id || '::2026', g.user_id,
+       COALESCE(NULLIF(g.capo, g.user_id), (SELECT user_id FROM sys.sys_users WHERE user_email = 'enzo.spenuso@heuresys.com')),
        DATE '2026-01-01', DATE '2026-12-31', 'ANNUAL', 'IN_PROGRESS', g.auto,
        (SELECT id FROM g3d_ciclo), jsonb_build_object('giro3', '3d'),
        TIMESTAMPTZ '2026-11-16 09:00 Europe/Rome', TIMESTAMPTZ '2026-11-16 09:00 Europe/Rome'
@@ -185,6 +191,10 @@ ON CONFLICT DO NOTHING;
 INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo)
 SELECT '3d', 'sys_performance_reviews', id, 'ins' FROM g3d_rev
 ON CONFLICT DO NOTHING;
+DO $$ DECLARE n bigint; BEGIN
+  SELECT count(*) INTO n FROM sys.sys_performance_reviews r JOIN g3d_rev g ON g.id = r.review_id WHERE r.review_reviewer_user_id IS NULL;
+  IF n > 0 THEN RAISE EXCEPTION 'onda 3d, D4: % valutazioni nuove senza valutatore', n; END IF;
+END $$;
 
 -- D5. Unità dei KPI.
 CREATE TEMP TABLE g3d_def ON COMMIT DROP AS

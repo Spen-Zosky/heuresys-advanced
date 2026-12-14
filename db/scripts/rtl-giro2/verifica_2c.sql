@@ -40,7 +40,7 @@ UNION ALL
 SELECT 'Y9 verificate da sé stessi', count(*) FROM sys.sys_user_skills
  WHERE user_skill_tenant_id = :'rtl' AND user_skill_verified_by_user_id = user_skill_user_id
 UNION ALL
-SELECT 'Y10 mansioni di RTL senza nome o descrizione in inglese', count(*) FROM sys.sys_job_roles j
+SELECT 'Y10 mansioni di RTL con nome o descrizione in italiano ma non in inglese', count(*) FROM sys.sys_job_roles j
  CROSS JOIN (VALUES ('name'), ('description')) f(campo)
  WHERE j.job_role_tenant_id = :'rtl'
    AND nullif(btrim(CASE f.campo WHEN 'name' THEN j.job_role_name ELSE j.job_role_description END), '') IS NOT NULL

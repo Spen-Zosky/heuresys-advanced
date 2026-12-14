@@ -1,6 +1,8 @@
 -- db/scripts/rtl-giro2/2c_traduzioni_en_20261214_ritorno.sql
 -- Ritorno di 2c_traduzioni_en_20261214.sql: cancella le sole traduzioni inglesi (nome e descrizione, source LLM)
 -- dei 10 ruoli RTL-ROLE-RESP-* elencati, individuate per id del ruolo (entity_id). Elenco esplicito, nessun jolly.
+-- Vale per la sola produzione del 14/12/2026: dove la 2c nuova ha scritto da sé le traduzioni (copie di prova),
+-- toglierebbe anche le sue; lì si usa 2c_ritorno.sql.
 -- Senza legarsi alle mansioni (14/12, revisione): funziona prima o dopo 2c_ritorno.sql, che toglie comunque le
 -- traduzioni delle mansioni che cancella.
 -- Dopo il ritorno la catena torna a fermarsi alla 000255: si usa solo per annullare la correzione.

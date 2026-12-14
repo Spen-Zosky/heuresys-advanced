@@ -3045,7 +3045,11 @@ SELECT (SELECT count(*) FROM sys.sys_performance_reviews WHERE review_tenant_id 
 DO $g$ DECLARE n int; BEGIN
   SELECT count(*) INTO n FROM g2b_rev g JOIN sys.sys_performance_reviews r ON r.review_id = g.id AND r.review_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0';
   IF n <> 570 THEN RAISE EXCEPTION '2b: valutazioni del modello trovate % su 570', n; END IF;
-  SELECT count(*) INTO n FROM sys.sys_performance_reviews WHERE review_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0';
+  -- Le valutazioni del ciclo 2026 aggiunte dall'onda 3d del giro 3 (giornale, campo 'ins') non sono della fotografia:
+  -- senza questa esclusione una seconda corsa dopo la 3d si fermava qui (prova su copia del 14/12, 727 su 570).
+  SELECT count(*) INTO n FROM sys.sys_performance_reviews r WHERE r.review_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+     AND NOT EXISTS (SELECT 1 FROM staging.rtl_giro2_undo u WHERE u.onda = '3d' AND u.tabella = 'sys_performance_reviews'
+                      AND u.campo = 'ins' AND u.chiave = r.review_id);
   IF n <> 570 THEN RAISE EXCEPTION '2b: RTL ha % valutazioni, il modello 570: rifare la fotografia', n; END IF;
   SELECT count(*) INTO n FROM g2b_cal g JOIN sys.sys_calibration_discussions c ON c.calibration_discussion_id = g.id;
   IF n <> 40 THEN RAISE EXCEPTION '2b: calibrazioni trovate % su 40', n; END IF;

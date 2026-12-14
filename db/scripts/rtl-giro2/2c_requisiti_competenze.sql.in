@@ -212,6 +212,11 @@ DO $g$ DECLARE d record; n int; BEGIN
    WHERE p.position_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0' AND p.position_is_active
      AND NOT EXISTS (SELECT 1 FROM g2c_req g WHERE g.posizione = r.position_id AND g.skill = r.skill_id);
   IF n > 0 THEN RAISE EXCEPTION '2c: % requisiti fuori dal modello sono rimasti', n; END IF;
+  SELECT count(*) INTO n FROM g2c_mans m JOIN sys.sys_job_roles j ON j.job_role_code = m.codice AND j.job_role_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+   CROSS JOIN (VALUES ('name'), ('description')) f(campo)
+   WHERE NOT EXISTS (SELECT 1 FROM sys.sys_reference_translations t
+                      WHERE t.entity_table = 'sys_job_roles' AND t.entity_id = j.job_role_id AND t.field = f.campo AND t.locale = 'en');
+  IF n > 0 THEN RAISE EXCEPTION '2c: % traduzioni inglesi delle mansioni nuove mancano (la 000255 fermerebbe la catena)', n; END IF;
 END $g$;
 
 SELECT ' ok 2c: giornale ' || count(*) || ' righe (' || string_agg(DISTINCT tabella, ', ') || ')' AS esito FROM staging.rtl_giro2_undo WHERE onda = '2c';

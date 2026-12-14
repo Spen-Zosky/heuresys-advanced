@@ -43,5 +43,6 @@ UNION ALL
 SELECT 'Y10 mansioni di RTL senza nome o descrizione in inglese', count(*) FROM sys.sys_job_roles j
  CROSS JOIN (VALUES ('name'), ('description')) f(campo)
  WHERE j.job_role_tenant_id = :'rtl'
+   AND nullif(btrim(CASE f.campo WHEN 'name' THEN j.job_role_name ELSE j.job_role_description END), '') IS NOT NULL
    AND NOT EXISTS (SELECT 1 FROM sys.sys_reference_translations t
                     WHERE t.entity_table = 'sys_job_roles' AND t.entity_id = j.job_role_id AND t.field = f.campo AND t.locale = 'en');

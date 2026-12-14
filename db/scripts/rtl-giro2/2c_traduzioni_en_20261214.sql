@@ -7,6 +7,7 @@
 -- Idempotente: scrive solo le righe che mancano (NOT EXISTS), una seconda corsa scrive 0 righe.
 -- Ritorno: 2c_traduzioni_en_20261214_ritorno.sql (cancella per id le sole righe source LLM di questi 10 ruoli).
 -- La correzione della fonte (2c che scrive da sé le traduzioni dei ruoli che crea) è a parte.
+\set ON_ERROR_STOP on
 BEGIN;
 
 INSERT INTO sys.sys_reference_translations (entity_table, entity_id, field, locale, text, source)
@@ -43,6 +44,7 @@ DECLARE n int;
 BEGIN
   SELECT count(*) INTO n FROM sys.sys_reference_translations r
     JOIN sys.sys_job_roles jr ON jr.job_role_id = r.entity_id
+    JOIN sys.sys_tenancies tn ON tn.tenant_id = jr.job_role_tenant_id AND tn.tenant_code = 'RTL_BANK'
    WHERE r.entity_table = 'sys_job_roles' AND r.locale = 'en' AND r.field IN ('name', 'description')
      AND jr.job_role_code IN ('RTL-ROLE-RESP-CASSA-PAGAMENTI', 'RTL-ROLE-RESP-COMPLIANCE', 'RTL-ROLE-RESP-CONSULENZA-FIDI',
        'RTL-ROLE-RESP-INFRASTRUTTURE', 'RTL-ROLE-RESP-INTERNAL-AUDIT', 'RTL-ROLE-RESP-MARKETING',

@@ -363,6 +363,20 @@
         "subject": "Segnalazione: posizione senza titolare",
         "body_one": "La posizione «{{position}}» dell'unità «{{unit}}» è senza titolare da {{count}} giorno.",
         "body_other": "La posizione «{{position}}» dell'unità «{{unit}}» è senza titolare da {{count}} giorni."
+      },
+      "AGENT_SIGNAL_COMPETENZE_NON_RILEVATE": {
+        "subject": "Segnalazione: competenze richieste mai rilevate",
+        "body_one": "Di «{{person}}» (posizione «{{position}}») non è mai stata rilevata {{count}} delle {{required}} competenze richieste: prima di parlare di divario, va rilevata.",
+        "body_other": "Di «{{person}}» (posizione «{{position}}») non sono mai state rilevate {{count}} delle {{required}} competenze richieste: prima di parlare di divario, vanno rilevate."
+      },
+      "AGENT_SIGNAL_OBIETTIVO_DI_CARRIERA_IN_ATTESA": {
+        "subject": "Segnalazione: obiettivo di carriera in attesa di risposta",
+        "body_one": "«{{person}}» ha dichiarato {{count}} obiettivo di carriera che aspetta una risposta da {{days}} giorni.",
+        "body_other": "«{{person}}» ha dichiarato {{count}} obiettivi di carriera che aspettano una risposta da {{days}} giorni."
+      },
+      "AGENT_SIGNAL_BUCO_A_CATENA": {
+        "subject": "Segnalazione: buco a catena nella successione",
+        "body": "Chi occupa «{{position}}» dell'unità «{{unit}}» è candidato alla posizione critica «{{target}}», ma per «{{position}}» non c'è nessun candidato: se sale, il posto resta scoperto."
       }
     },
     "approvals": {

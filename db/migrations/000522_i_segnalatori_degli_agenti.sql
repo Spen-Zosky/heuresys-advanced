@@ -32,6 +32,12 @@
 --      mai a chi è titolare della posizione (classe EVALUATION «nonASe» del faldone);
 --   G5 niente doppioni: una sola segnalazione APERTA per destinatario e per chiave.
 --
+-- EMENDATA NEL GIRO 3 DEL RAGIONAMENTO (voce G3-14, 14/12/2026, l'agenda del Capo HR ghost): tre segnalatori
+--   in più sulle domande D01, D02 e D07 (COMPETENZE_NON_RILEVATE e OBIETTIVO_DI_CARRIERA_IN_ATTESA, che hanno per
+--   soggetto una persona, e BUCO_A_CATENA); il soggetto può essere una persona (USER: la sua unità è quella della
+--   sua posizione principale); G4 vale anche per BUCO_A_CATENA; l'esito che la persona registra (ACCETTATA,
+--   SCARTATA con il motivo, CORRETTA), che il Capo HR ghost rilegge. Si emenda qui e non in un file nuovo perché la
+--   catena si riapplica a ogni deploy: un elenco più corto in questo file rifiuterebbe le righe dei segnalatori nuovi.
 -- CANCELLAZIONE DELLA PERSONA: il vincolo sys_agent_signals_recipient_fk è ON DELETE CASCADE, ed è
 --   nell'allowlist della sentinella sys.v_history_cascade_to_users (000303, emendata lì); la tabella è
 --   nel registro GDPR come PERSONAL/DELETE/SUBJECT, come sys_inbox_notifications (sezione 4).
@@ -78,20 +84,24 @@ CREATE TABLE IF NOT EXISTS sys.sys_agent_signals (
   agent_signal_feedback          varchar(16),
   agent_signal_feedback_at       timestamptz,
   agent_signal_notification_id   uuid REFERENCES sys.sys_inbox_notifications(notification_id) ON DELETE SET NULL,
+  agent_signal_outcome           varchar(16),
+  agent_signal_outcome_reason    text,
+  agent_signal_outcome_at        timestamptz,
   created_at                     timestamptz NOT NULL DEFAULT now(),
   updated_at                     timestamptz NOT NULL DEFAULT now()
 );
 
 ALTER TABLE sys.sys_agent_signals DROP CONSTRAINT IF EXISTS sys_agent_signals_signaler_check;
 ALTER TABLE sys.sys_agent_signals ADD CONSTRAINT sys_agent_signals_signaler_check
-  CHECK (agent_signal_signaler_code IN ('POSIZIONE_CRITICA_SENZA_SUCCESSORE', 'AMPIEZZA_DI_CONTROLLO', 'POSIZIONE_SCOPERTA'));
+  CHECK (agent_signal_signaler_code IN ('POSIZIONE_CRITICA_SENZA_SUCCESSORE', 'AMPIEZZA_DI_CONTROLLO', 'POSIZIONE_SCOPERTA',
+                                        'COMPETENZE_NON_RILEVATE', 'OBIETTIVO_DI_CARRIERA_IN_ATTESA', 'BUCO_A_CATENA'));
 ALTER TABLE sys.sys_agent_signals DROP CONSTRAINT IF EXISTS sys_agent_signals_domain_check;
 ALTER TABLE sys.sys_agent_signals ADD CONSTRAINT sys_agent_signals_domain_check
   CHECK (agent_signal_domain IN ('TALENTI', 'COMPETENZE', 'KPI', 'SELEZIONE', 'ORGANIZZAZIONE',
                                  'CAMBIAMENTO', 'PROCESSI', 'PERSONE'));
 ALTER TABLE sys.sys_agent_signals DROP CONSTRAINT IF EXISTS sys_agent_signals_subject_type_check;
 ALTER TABLE sys.sys_agent_signals ADD CONSTRAINT sys_agent_signals_subject_type_check
-  CHECK (agent_signal_subject_type IN ('POSITION', 'ORGANIZATION_UNIT'));
+  CHECK (agent_signal_subject_type IN ('POSITION', 'ORGANIZATION_UNIT', 'USER'));
 ALTER TABLE sys.sys_agent_signals DROP CONSTRAINT IF EXISTS sys_agent_signals_basis_check;
 ALTER TABLE sys.sys_agent_signals ADD CONSTRAINT sys_agent_signals_basis_check
   CHECK (agent_signal_recipient_basis IN ('CATENA', 'MANDATO_HR'));
@@ -109,6 +119,16 @@ ALTER TABLE sys.sys_agent_signals DROP CONSTRAINT IF EXISTS sys_agent_signals_fe
 ALTER TABLE sys.sys_agent_signals ADD CONSTRAINT sys_agent_signals_feedback_check
   CHECK ((agent_signal_feedback IS NULL AND agent_signal_feedback_at IS NULL)
       OR (agent_signal_feedback IN ('UTILE', 'NON_UTILE') AND agent_signal_feedback_at IS NOT NULL));
+-- Giro 3 (G3-14): l'esito che la persona registra; uno scarto porta sempre il suo motivo.
+ALTER TABLE sys.sys_agent_signals ADD COLUMN IF NOT EXISTS agent_signal_outcome varchar(16);
+ALTER TABLE sys.sys_agent_signals ADD COLUMN IF NOT EXISTS agent_signal_outcome_reason text;
+ALTER TABLE sys.sys_agent_signals ADD COLUMN IF NOT EXISTS agent_signal_outcome_at timestamptz;
+ALTER TABLE sys.sys_agent_signals DROP CONSTRAINT IF EXISTS sys_agent_signals_outcome_check;
+ALTER TABLE sys.sys_agent_signals ADD CONSTRAINT sys_agent_signals_outcome_check
+  CHECK ((agent_signal_outcome IS NULL AND agent_signal_outcome_at IS NULL AND agent_signal_outcome_reason IS NULL)
+      OR (agent_signal_outcome IN ('ACCETTATA', 'CORRETTA') AND agent_signal_outcome_at IS NOT NULL)
+      OR (agent_signal_outcome = 'SCARTATA' AND agent_signal_outcome_at IS NOT NULL
+          AND length(btrim(COALESCE(agent_signal_outcome_reason, ''))) > 0));
 ALTER TABLE sys.sys_agent_signals DROP CONSTRAINT IF EXISTS sys_agent_signals_evidence_check;
 ALTER TABLE sys.sys_agent_signals ADD CONSTRAINT sys_agent_signals_evidence_check
   CHECK (jsonb_typeof(agent_signal_evidence) = 'object');
@@ -151,16 +171,29 @@ BEGIN
       FROM sys.sys_organization_units o
      WHERE o.organization_unit_id = p_subject AND o.organization_unit_tenant_id = p_tenant;
     IF NOT FOUND THEN
-      RETURN 'G2: il soggetto non esiste nel tenant della segnalazione';
+      -- Giro 3 (G3-14): una persona del tenant; la sua unità è quella della posizione principale attiva.
+      IF NOT EXISTS (SELECT 1 FROM sys.sys_users u WHERE u.user_id = p_subject AND u.user_tenant_id = p_tenant) THEN
+        RETURN 'G2: il soggetto non esiste nel tenant della segnalazione';
+      END IF;
+      SELECT p.position_organization_unit_id INTO v_unit
+        FROM sys.sys_user_position_assignments a
+        JOIN sys.sys_positions p ON p.position_id = a.user_position_assignment_position_id
+       WHERE a.user_position_assignment_user_id = p_subject AND a.user_position_assignment_kind = 'PRIMARY'
+         AND a.user_position_assignment_status = 'ACTIVE'
+       ORDER BY a.user_position_assignment_start_date DESC NULLS LAST LIMIT 1;
     END IF;
   END IF;
   -- G4: la successione non si comunica al titolare
-  IF p_signaler = 'POSIZIONE_CRITICA_SENZA_SUCCESSORE' AND EXISTS (
+  IF p_signaler IN ('POSIZIONE_CRITICA_SENZA_SUCCESSORE', 'BUCO_A_CATENA') AND EXISTS (
        SELECT 1 FROM sys.sys_user_position_assignments a
         WHERE a.user_position_assignment_position_id = p_subject
           AND a.user_position_assignment_user_id = p_recipient
           AND a.user_position_assignment_status = 'ACTIVE') THEN
     RETURN 'G4: la successione di una posizione non si segnala al suo titolare';
+  END IF;
+  -- Giro 3 (G3-14): una segnalazione che ha per soggetto una persona non va alla persona stessa (va a chi la guida).
+  IF p_recipient = p_subject THEN
+    RETURN 'G4: una segnalazione su una persona non va alla persona stessa';
   END IF;
   -- G3
   IF p_basis = 'MANDATO_HR' THEN

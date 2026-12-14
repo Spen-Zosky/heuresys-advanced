@@ -7,6 +7,7 @@
  */
 import { nelRegistroCritiche } from "../../lib/posizioni-critiche.js";
 import type { Pool, PoolClient } from "pg";
+import { SOGGETTO_PERSONA, type AgentSignalSubjectType } from "@heuresys/shared";
 import { HR_MANDATED_ROLES } from "../../lib/scope/resolver.js";
 
 export type Db = Pool | PoolClient;
@@ -139,6 +140,141 @@ export async function posizioniScoperte(db: Db, giorni: number): Promise<Posizio
   return r.rows;
 }
 
+// ── Giro 3 del ragionamento (G3-14): i segnalatori dell'agenda del Capo HR ghost (D01, D02, D07) ──
+
+export interface CompetenzeNonRilevate {
+  tenant_id: string;
+  user_id: string;
+  person_name: string;
+  position_title: string;
+  unit_id: string | null;
+  unit_name: string | null;
+  required: number;
+  not_assessed: number;
+  not_assessed_critical: number;
+}
+
+/**
+ * D01/D02: persone attive con requisiti della loro posizione principale mai rilevati su di loro. Non è
+ * un divario (regole di lettura di giro3/ONDA3D.md): è un dato che manca, e il primo passo è rilevarlo.
+ */
+export async function competenzeNonRilevate(db: Db): Promise<CompetenzeNonRilevate[]> {
+  const r = await db.query<CompetenzeNonRilevate>(
+    `WITH prim AS (
+       SELECT DISTINCT ON (a.user_position_assignment_user_id)
+              a.user_position_assignment_user_id AS user_id, a.user_position_assignment_position_id AS pid
+         FROM sys.sys_user_position_assignments a
+        WHERE a.user_position_assignment_kind = 'PRIMARY' AND a.user_position_assignment_status = 'ACTIVE'
+        ORDER BY a.user_position_assignment_user_id, a.user_position_assignment_start_date DESC NULLS LAST)
+     SELECT u.user_tenant_id::text AS tenant_id, u.user_id::text AS user_id,
+            u.user_last_name || ', ' || u.user_first_name AS person_name,
+            COALESCE(p.position_title, p.position_code) AS position_title,
+            p.position_organization_unit_id::text AS unit_id, ou.organization_unit_name AS unit_name,
+            count(*)::int AS required,
+            count(*) FILTER (WHERE us.user_skill_id IS NULL)::int AS not_assessed,
+            count(*) FILTER (WHERE us.user_skill_id IS NULL AND psr.criticality IN ('CRITICAL', 'HIGH'))::int AS not_assessed_critical
+       FROM prim
+       JOIN sys.sys_users u ON u.user_id = prim.user_id AND u.user_status = 'ACTIVE'
+       JOIN sys.sys_positions p ON p.position_id = prim.pid AND p.position_is_active
+       JOIN sys.sys_position_skill_requirements psr ON psr.position_id = p.position_id
+       LEFT JOIN sys.sys_user_skills us ON us.user_skill_user_id = u.user_id AND us.user_skill_skill_id = psr.skill_id
+       LEFT JOIN sys.sys_organization_units ou ON ou.organization_unit_id = p.position_organization_unit_id
+      GROUP BY u.user_tenant_id, u.user_id, u.user_last_name, u.user_first_name, p.position_title, p.position_code,
+               p.position_organization_unit_id, ou.organization_unit_name
+     HAVING count(*) FILTER (WHERE us.user_skill_id IS NULL) > 0
+      ORDER BY 1, 9 DESC, 8 DESC, u.user_last_name, u.user_first_name, 2`,
+  );
+  return r.rows;
+}
+
+export interface ObiettivoInAttesa {
+  tenant_id: string;
+  user_id: string;
+  person_name: string;
+  unit_id: string | null;
+  unit_name: string | null;
+  pending: number;
+  pending_since: string;
+  days: number;
+}
+
+/** D02: obiettivi di carriera dichiarati dalla persona e in attesa del responsabile da più di `giorni`. */
+export async function obiettiviDiCarrieraInAttesa(db: Db, giorni: number): Promise<ObiettivoInAttesa[]> {
+  const r = await db.query<ObiettivoInAttesa>(
+    `SELECT u.user_tenant_id::text AS tenant_id, u.user_id::text AS user_id,
+            u.user_last_name || ', ' || u.user_first_name AS person_name,
+            pu.unit_id, ou.organization_unit_name AS unit_name,
+            count(*)::int AS pending,
+            to_char(min(t.created_at) AT TIME ZONE 'Europe/Rome', 'YYYY-MM-DD') AS pending_since,
+            (current_date - min((t.created_at AT TIME ZONE 'Europe/Rome')::date))::int AS days
+       FROM sys.sys_user_target_positions t
+       JOIN sys.sys_users u ON u.user_id = t.user_target_position_user_id AND u.user_status = 'ACTIVE'
+       LEFT JOIN LATERAL (
+         SELECT p.position_organization_unit_id::text AS unit_id
+           FROM sys.sys_user_position_assignments a JOIN sys.sys_positions p ON p.position_id = a.user_position_assignment_position_id
+          WHERE a.user_position_assignment_user_id = u.user_id AND a.user_position_assignment_kind = 'PRIMARY'
+            AND a.user_position_assignment_status = 'ACTIVE'
+          ORDER BY a.user_position_assignment_start_date DESC NULLS LAST LIMIT 1) pu ON true
+       LEFT JOIN sys.sys_organization_units ou ON ou.organization_unit_id = pu.unit_id::uuid
+      WHERE t.user_target_position_review_status = 'PENDING_REVIEW'
+        AND (current_date - (t.created_at AT TIME ZONE 'Europe/Rome')::date) > $1
+      GROUP BY u.user_tenant_id, u.user_id, u.user_last_name, u.user_first_name, pu.unit_id, ou.organization_unit_name
+      ORDER BY 1, 8 DESC, u.user_last_name, u.user_first_name, 2`,
+    [giorni],
+  );
+  return r.rows;
+}
+
+export interface BucoACatena {
+  tenant_id: string;
+  position_id: string;
+  position_title: string;
+  unit_id: string | null;
+  unit_name: string | null;
+  target_position_title: string;
+  readiness: string;
+  holder_ids: string[];
+}
+
+/**
+ * D07: il posto di chi è pronto entro un anno a una posizione critica non ha a sua volta nessun
+ * candidato. Se il candidato sale, quel posto resta scoperto: l'effetto a catena.
+ */
+export async function buchiACatena(db: Db): Promise<BucoACatena[]> {
+  const r = await db.query<BucoACatena>(
+    `WITH cand AS (
+       SELECT sp.succession_pool_position_id AS target, sc.successor_candidate_user_id AS uid,
+              sc.successor_candidate_readiness_level AS pr
+         FROM sys.sys_succession_pools sp
+         JOIN sys.sys_successor_candidates sc ON sc.successor_candidate_pool_id = sp.succession_pool_id
+        WHERE sp.succession_pool_status = 'ACTIVE' AND sc.successor_candidate_status IN ('CANDIDATE', 'CONFIRMED')),
+     pronti AS (
+       SELECT DISTINCT ON (a.user_position_assignment_position_id)
+              a.user_position_assignment_position_id AS pid, c.target, c.pr
+         FROM cand c
+         JOIN sys.sys_positions tp ON tp.position_id = c.target AND tp.position_is_active AND ${nelRegistroCritiche("tp.position_id")}
+         JOIN sys.sys_user_position_assignments a ON a.user_position_assignment_user_id = c.uid
+          AND a.user_position_assignment_kind = 'PRIMARY' AND a.user_position_assignment_status = 'ACTIVE'
+        WHERE c.pr IN ('READY_NOW', 'READY_6_MONTHS', 'READY_1_YEAR')
+        ORDER BY a.user_position_assignment_position_id,
+                 CASE c.pr WHEN 'READY_NOW' THEN 0 WHEN 'READY_6_MONTHS' THEN 1 ELSE 2 END)
+     SELECT p.position_tenant_id::text AS tenant_id, p.position_id::text AS position_id, p.position_title,
+            p.position_organization_unit_id::text AS unit_id, ou.organization_unit_name AS unit_name,
+            tp.position_title AS target_position_title, pr.pr AS readiness,
+            COALESCE((SELECT array_agg(a.user_position_assignment_user_id::text ORDER BY 1)
+                        FROM sys.sys_user_position_assignments a
+                       WHERE a.user_position_assignment_position_id = p.position_id
+                         AND a.user_position_assignment_status = 'ACTIVE'), '{}') AS holder_ids
+       FROM pronti pr
+       JOIN sys.sys_positions p ON p.position_id = pr.pid AND p.position_is_active
+       JOIN sys.sys_positions tp ON tp.position_id = pr.target
+       LEFT JOIN sys.sys_organization_units ou ON ou.organization_unit_id = p.position_organization_unit_id
+      WHERE NOT EXISTS (SELECT 1 FROM cand c2 WHERE c2.target = p.position_id)
+      ORDER BY 1, p.position_title, 2`,
+  );
+  return r.rows;
+}
+
 /** Chi dirige l'unità più vicina sopra (o uguale a) `unitId`, escludendo `esclusi`; persone attive. */
 export async function capoPiuVicino(db: Db, unitId: string, esclusi: string[]): Promise<string | null> {
   const r = await db.query<{ user_id: string }>(
@@ -219,7 +355,7 @@ export interface NuovaSegnalazione {
   tenantId: string;
   signalerCode: string;
   domain: string;
-  subjectType: "POSITION" | "ORGANIZATION_UNIT";
+  subjectType: AgentSignalSubjectType;
   subjectId: string;
   recipientUserId: string;
   recipientBasis: "CATENA" | "MANDATO_HR";
@@ -270,6 +406,10 @@ export interface RigaSegnalazione {
   last_seen_at: string;
   expires_on: string;
   closed_at: string | null;
+  person_name: string | null;
+  agent_signal_outcome: string | null;
+  agent_signal_outcome_reason: string | null;
+  outcome_at: string | null;
 }
 
 /** Le segnalazioni di UNA persona: il destinatario è sempre chi chiede. */
@@ -282,8 +422,11 @@ export async function diUnaPersona(db: Db, userId: string, stato: string): Promi
             COALESCE(ou.organization_unit_name, ou2.organization_unit_name) AS unit_name,
             s.agent_signal_evidence, s.agent_signal_source_url,
             s.agent_signal_first_seen_at::text AS first_seen_at, s.agent_signal_last_seen_at::text AS last_seen_at,
-            to_char(s.agent_signal_expires_on, 'YYYY-MM-DD') AS expires_on, s.agent_signal_closed_at::text AS closed_at
+            to_char(s.agent_signal_expires_on, 'YYYY-MM-DD') AS expires_on, s.agent_signal_closed_at::text AS closed_at,
+            CASE WHEN su.user_id IS NOT NULL THEN su.user_last_name || ', ' || su.user_first_name END AS person_name,
+            s.agent_signal_outcome, s.agent_signal_outcome_reason, s.agent_signal_outcome_at::text AS outcome_at
        FROM sys.sys_agent_signals s
+       LEFT JOIN sys.sys_users su ON s.agent_signal_subject_type = $3 AND su.user_id = s.agent_signal_subject_id
        LEFT JOIN sys.sys_positions p ON s.agent_signal_subject_type = 'POSITION' AND p.position_id = s.agent_signal_subject_id
        LEFT JOIN sys.sys_organization_units ou ON ou.organization_unit_id = p.position_organization_unit_id
        LEFT JOIN sys.sys_organization_units ou2
@@ -292,7 +435,31 @@ export async function diUnaPersona(db: Db, userId: string, stato: string): Promi
       ORDER BY CASE s.agent_signal_severity WHEN 'CRITICAL' THEN 0 WHEN 'HIGH' THEN 1 WHEN 'MEDIUM' THEN 2 ELSE 3 END,
                s.agent_signal_first_seen_at DESC
       LIMIT 200`,
-    [userId, stato],
+    [userId, stato, SOGGETTO_PERSONA],
   );
   return r.rows;
+}
+
+/** Giro 3 (G3-14): l'esito che la persona dà a una SUA segnalazione. Restituisce false se non è sua. */
+export async function registraEsito(
+  db: Db, id: string, userId: string, esito: string, motivo: string | null,
+): Promise<boolean> {
+  const r = await db.query(
+    `UPDATE sys.sys_agent_signals
+        SET agent_signal_outcome = $3, agent_signal_outcome_reason = $4, agent_signal_outcome_at = now()
+      WHERE agent_signal_id = $1 AND agent_signal_recipient_user_id = $2`,
+    [id, userId, esito, motivo],
+  );
+  return (r.rowCount ?? 0) > 0;
+}
+
+/** Quante segnalazioni la persona ha già esitato in questa settimana (lunedì-domenica, ora di Roma). */
+export async function esitiDellaSettimana(db: Db, userId: string): Promise<number> {
+  const r = await db.query<{ n: number }>(
+    `SELECT count(*)::int AS n FROM sys.sys_agent_signals
+      WHERE agent_signal_recipient_user_id = $1
+        AND agent_signal_outcome_at >= (date_trunc('week', now() AT TIME ZONE 'Europe/Rome') AT TIME ZONE 'Europe/Rome')`,
+    [userId],
+  );
+  return r.rows[0]?.n ?? 0;
 }

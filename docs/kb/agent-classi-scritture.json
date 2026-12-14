@@ -190,6 +190,14 @@
     "ragione": "le richieste agli agenti e le loro decisioni sono il canale di governo, non un'azione del modello"
    }
   },
+  "agent-signals": {
+   "post_by_id_esito": {
+    "fuori": "governo-agenti",
+    "metodo": "POST",
+    "percorso": "/:id/esito",
+    "ragione": "l'esito che la persona dà a una segnalazione degli agenti (giro 3, G3-14): è il giudizio sull'agente, che un agente non dà a se stesso"
+   }
+  },
   "agent-tokens": {
    "post": {
     "fuori": "governo-agenti",

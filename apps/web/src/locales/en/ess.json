@@ -337,6 +337,20 @@
         "subject": "Signal: position without an incumbent",
         "body_one": "The position “{{position}}” in “{{unit}}” has had no incumbent for {{count}} day.",
         "body_other": "The position “{{position}}” in “{{unit}}” has had no incumbent for {{count}} days."
+      },
+      "AGENT_SIGNAL_COMPETENZE_NON_RILEVATE": {
+        "subject": "Signal: required skills never assessed",
+        "body_one": "For “{{person}}” (position “{{position}}”) {{count}} of the {{required}} required skills has never been assessed: assess it before talking about a gap.",
+        "body_other": "For “{{person}}” (position “{{position}}”) {{count}} of the {{required}} required skills have never been assessed: assess them before talking about a gap."
+      },
+      "AGENT_SIGNAL_OBIETTIVO_DI_CARRIERA_IN_ATTESA": {
+        "subject": "Signal: career goal awaiting an answer",
+        "body_one": "“{{person}}” declared {{count}} career goal that has been awaiting an answer for {{days}} days.",
+        "body_other": "“{{person}}” declared {{count}} career goals that have been awaiting an answer for {{days}} days."
+      },
+      "AGENT_SIGNAL_BUCO_A_CATENA": {
+        "subject": "Signal: chain gap in succession",
+        "body": "The holder of “{{position}}” in “{{unit}}” is a candidate for the critical position “{{target}}”, but “{{position}}” has no candidate: if they move up, the post stays uncovered."
       }
     },
     "approvals": {

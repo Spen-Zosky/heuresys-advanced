@@ -113,6 +113,29 @@ describe("/v1/successione/tavola — la tavola della successione (G3-13, vista 3
     const tutte = new Set(tavola.items.map((x) => x.positionId));
     for (const x of v.items) expect(tutte.has(x.positionId), x.positionTitle).toBe(true);
     expect(v.items.length).toBeLessThanOrEqual(tavola.items.length);
+    // Misura indipendente dai tipi di unità: il vertice è la cima della catena dei riporti, risalita
+    // dalla posizione di Risorse Umane; la vista porta la cima e chi le riporta direttamente. In RTL
+    // il Direttore Generale sta nell'unità HEADQUARTERS: un filtro sul solo GENERAL_MANAGEMENT dava 0.
+    const cima = await pool.query<{ pid: string }>(
+      `WITH RECURSIVE su(pid, sopra, d) AS (
+         SELECT p.position_id, p.position_reports_to_position_id, 0
+           FROM sys.sys_users u
+           JOIN sys.sys_user_position_assignments a ON a.user_position_assignment_user_id = u.user_id
+            AND a.user_position_assignment_status = 'ACTIVE' AND a.user_position_assignment_kind = 'PRIMARY'
+           JOIN sys.sys_positions p ON p.position_id = a.user_position_assignment_position_id
+          WHERE u.user_email = $1
+         UNION ALL
+         SELECT p.position_id, p.position_reports_to_position_id, su.d + 1
+           FROM su JOIN sys.sys_positions p ON p.position_id = su.sopra WHERE su.d < 20)
+       SELECT pid FROM su WHERE sopra IS NULL`, [HRMS_MANAGER_EMAIL]);
+    expect(cima.rows.length).toBe(1);
+    const top = cima.rows[0]!.pid;
+    const figli = await pool.query<{ pid: string }>(
+      `SELECT position_id AS pid FROM sys.sys_positions WHERE position_reports_to_position_id = $1 OR position_id = $1`, [top]);
+    const attesi = new Set(figli.rows.map((x) => x.pid));
+    const atteseNellaTavola = tavola.items.filter((x) => attesi.has(x.positionId)).map((x) => x.positionId).sort();
+    expect(atteseNellaTavola.length).toBeGreaterThan(0);
+    expect(v.items.map((x) => x.positionId).sort()).toEqual(atteseNellaTavola);
   });
 
   it("senza autenticazione risponde 401", async () => {

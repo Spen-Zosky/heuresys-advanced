@@ -65,7 +65,9 @@ export interface RigaTavolaDb extends RigaCopertura {
 
 /**
  * La tavola: le posizioni attive del perimetro che sono critiche, ad alta criticità o hanno un
- * piano. `unita` null = tutto il tenant; `vertice` = Direttore Generale e prime linee.
+ * piano. `unita` null = tutto il tenant; `vertice` = Direttore Generale e prime linee. Il vertice è
+ * la posizione attiva senza riporto nella sede o nella direzione generale: in RTL il Direttore
+ * Generale sta nell'unità HEADQUARTERS, non in GENERAL_MANAGEMENT (misura del 15/12/2026).
  */
 export async function tavola(db: Db, tenantId: string, unita: string[] | null, vertice: boolean): Promise<RigaTavolaDb[]> {
   const r = await db.query<RigaTavolaDb>(
@@ -74,7 +76,9 @@ export async function tavola(db: Db, tenantId: string, unita: string[] | null, v
        SELECT p.position_id
          FROM sys.sys_positions p
          JOIN sys.sys_organization_units ou ON ou.organization_unit_id = p.position_organization_unit_id
-        WHERE p.position_tenant_id = $1 AND ou.organization_unit_type = 'GENERAL_MANAGEMENT')
+        WHERE p.position_tenant_id = $1 AND p.position_is_active
+          AND p.position_reports_to_position_id IS NULL
+          AND ou.organization_unit_type IN ('HEADQUARTERS', 'GENERAL_MANAGEMENT'))
      SELECT p.position_id, p.position_title, ou.organization_unit_name AS unit_name,
             ou.organization_unit_type AS unit_type, ${COPERTURA_SQL},
             (SELECT count(*) FROM cand c

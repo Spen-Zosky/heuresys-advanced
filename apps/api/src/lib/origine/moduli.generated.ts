@@ -507,13 +507,20 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_agent_signals",
       "sys_attendance",
       "sys_flight_risk_scores",
+      "sys_goal_check_ins",
+      "sys_goals",
       "sys_job_requisitions",
+      "sys_job_roles",
       "sys_organization_units",
       "sys_overtime",
       "sys_performance_reviews",
+      "sys_position_skill_requirements",
       "sys_positions",
       "sys_pulse_checks",
       "sys_skill_gap_scores",
+      "sys_skill_proficiency_levels",
+      "sys_succession_pools",
+      "sys_successor_candidates",
       "sys_talent_scores",
       "sys_tenancies",
       "sys_user_certifications",
@@ -522,6 +529,8 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_user_employment",
       "sys_user_learning_assignments",
       "sys_user_position_assignments",
+      "sys_user_skills",
+      "sys_user_target_positions",
       "sys_users",
       "v_critical_role_coverage_live"
     ]
@@ -1449,6 +1458,20 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_succession_pools",
       "sys_successor_candidates",
       "sys_user_position_assignments"
+    ]
+  },
+  "successione": {
+    "prefissi": [
+      "/v1/successione"
+    ],
+    "tabelle": [
+      "sys_job_roles",
+      "sys_organization_units",
+      "sys_positions",
+      "sys_succession_pools",
+      "sys_successor_candidates",
+      "sys_user_position_assignments",
+      "sys_users"
     ]
   },
   "successor-candidates": {

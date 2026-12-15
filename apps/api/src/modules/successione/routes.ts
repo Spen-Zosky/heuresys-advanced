@@ -13,6 +13,9 @@ import { successioneService } from "./service.js";
 
 export const successioneRoutes: FastifyPluginAsyncZod = async (app) => {
   app.get("/tavola", {
+    // Righe per posizione con soli conteggi, ma il perimetro è per persona-che-guida: lo applica il
+    // service con resolveOrgReadScope (ADR-0027 F2, D-51). Il tenant lo filtra il repository.
+    config: { orgGate: "service", tenantGate: "service" },
     preHandler: [requirePermission("career_succession:read")],
     schema: {
       querystring: TavolaSuccessioneQuerySchema,

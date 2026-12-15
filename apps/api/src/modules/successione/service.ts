@@ -1,8 +1,8 @@
 /**
  * apps/api/src/modules/successione/service.ts — le viste della successione del giro 3 (G3-13).
  *
- * - `tavola`: chi copre i posti che contano (vista 3). Il mandato HR vede il tenant, chi guida una
- *   struttura vede il suo sotto-albero di unità; `vertice` restringe al Direttore Generale e alle
+ * - `tavola`: chi copre i posti che contano (vista 3). Il perimetro è quello di `resolveOrgReadScope`:
+ *   il mandato HR vede il tenant, chi guida una struttura il suo sotto-albero di unità; `vertice` restringe al Direttore Generale e alle
  *   prime linee (la vista del Consiglio). Fuori da questi, nessuna riga: si nega.
  * - `chiMiSucede`: il mio posto (solo la copertura, ADR-0069 raccomandazione) e i posti che
  *   riportano al mio (vista 2).
@@ -12,8 +12,8 @@
 import { pool } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
 import { ForbiddenError } from "../../errors/index.js";
-import { haMandatoHr } from "../../lib/scope/mandati.js";
 import { orgSubtreeUnitIds } from "../../lib/scope/org.js";
+import { resolveOrgReadScope } from "../../lib/scope/resolver.js";
 import type {
   ChiMiSuccede, Copertura, CriticitaSuccessione, TavolaSuccessione, TavolaSuccessioneQuery,
 } from "@heuresys/shared";
@@ -38,8 +38,12 @@ function tenantDi(actor: { tenantId: string | null }): string {
 export const successioneService = {
   async tavola(actor: ActorContext, q: TavolaSuccessioneQuery): Promise<TavolaSuccessione> {
     const tenantId = tenantDi(actor);
-    const tutto = haMandatoHr(actor);
-    const unita = tutto ? null : await orgSubtreeUnitIds(pool, actor.userId);
+    // Il perimetro di lettura canonico (ADR-0027 F1, `orgGate: "service"` sulla rotta): mandato HR,
+    // DPO e piattaforma vedono il tenant dell'attore; chi guida una struttura il suo sotto-albero di
+    // unità; chi vede solo se stesso non ha una tavola da leggere.
+    const scope = await resolveOrgReadScope(pool, actor);
+    const tutto = scope.kind === "all" || scope.kind === "tenant";
+    const unita = tutto ? null : scope.kind === "subtree" ? await orgSubtreeUnitIds(pool, actor.userId) : [];
     if (unita !== null && unita.length === 0) {
       throw new ForbiddenError("La tavola della successione è del mandato HR o di chi guida una struttura", "FORBIDDEN");
     }

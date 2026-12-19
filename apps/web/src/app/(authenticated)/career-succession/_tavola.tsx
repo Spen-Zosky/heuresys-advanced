@@ -22,7 +22,7 @@ import { useFormat } from "@/lib/format";
 import { StatoCaricamento, StatoErrore, StatoVuoto } from "@/components/stato-pagina";
 import { StatusPill } from "@/components/status-pill";
 import { Riferimento } from "@/components/scheda-rapida";
-import { ApriPosto, DettaglioPostoProvider, type PassoPosto } from "@/components/successione/dettaglio-posto";
+import { ApriPosto, DettaglioPostoProvider, useDettaglioPosto, type PassoPosto } from "@/components/successione/dettaglio-posto";
 
 type Perimetro = "tutto" | "vertice";
 type Filtro = "tutte" | "critiche" | "critiche-non-pronte" | "critiche-entro-anno" | "alta-senza" | "buchi" | "senza";
@@ -125,6 +125,7 @@ export function TavolaSuccessioneVista() {
 }
 
 function Tavola() {
+  const dettaglio = useDettaglioPosto();
   const { t } = useTranslation("hr");
   const fmt = useFormat();
   const [perimetro, setPerimetro] = useState<Perimetro>("tutto");
@@ -237,7 +238,12 @@ function Tavola() {
                     <ApriPosto passo={passo} testId={id} className="tabular-nums text-primary">{n(v)}</ApriPosto>
                   );
                   return (
-                    <tr key={r.chiave} data-testid="successione-riga" className="border-b border-border/60 last:border-0 hover:bg-muted/40">
+                    <tr key={r.chiave} data-testid="successione-riga" tabIndex={0} title={t("successione.tavola.apriRiga")}
+                      // Clic o doppio clic in un punto qualunque della riga apre il dettaglio (Enzo, 19/12/2026);
+                      // i collegamenti dentro la riga fermano l'evento e aprono ciò che nominano.
+                      onClick={() => dettaglio?.apri(passo)}
+                      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); dettaglio?.apri(passo); } }}
+                      className="cursor-pointer border-b border-border/60 last:border-0 hover:bg-muted/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
                       <td className="py-2 pr-3 text-muted-foreground">
                         {r.posti === 1 && r.riga.unitId
                           ? <Riferimento tipo="unita" id={r.riga.unitId}>{r.unita}</Riferimento>

@@ -1262,6 +1262,7 @@
       "pianoNo": "no plan",
       "oltre": "Beyond two years or not declared",
       "nomi": "The candidates' names are visible to the Human Resources Department. Who else sees them is decided by the point-of-view ADR (ADR-0069), still to be approved."
-    }
+    },
+    "apriRiga": "Click the row to open the post"
   }
 }

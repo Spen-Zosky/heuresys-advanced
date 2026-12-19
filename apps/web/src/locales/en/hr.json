@@ -2629,7 +2629,8 @@
       "filtroCriticheNonPronte": "Critical with no successor ready now",
       "filtroCriticheEntroAnno": "Critical with a candidate within a year",
       "filtroAltaSenza": "High criticality without candidates",
-      "filtroBuchi": "With a chain gap"
+      "filtroBuchi": "With a chain gap",
+      "apriRiga": "Click the row to open the post detail"
     },
     "col": {
       "unita": "Unit",
@@ -2676,7 +2677,8 @@
       "READY_6_MONTHS": "within 6 months",
       "READY_1_YEAR": "within a year",
       "READY_2_YEARS": "within two years",
-      "READY_3_YEARS": "within three years"
+      "READY_3_YEARS": "within three years",
+      "NOT_READY": "not ready yet"
     },
     "statoCandidato": {
       "CANDIDATE": "candidate",
@@ -2708,7 +2710,8 @@
       "percorso": "Window trail",
       "indietro": "Back",
       "chiudi": "Close",
-      "chiudiTutto": "Close all"
+      "chiudiTutto": "Close all",
+      "apriPersona": "Click the row to open the person's card"
     }
   }
 }

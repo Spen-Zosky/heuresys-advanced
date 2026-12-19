@@ -20,7 +20,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@heuresys
 import { apiFetch } from "@/lib/api/fetch";
 import { useFormat } from "@/lib/format";
 import { MODALE } from "@/lib/modale";
-import { Riferimento } from "@/components/scheda-rapida";
+import { Riferimento, useScheda } from "@/components/scheda-rapida";
 import { StatoCaricamento, StatoErrore } from "@/components/stato-pagina";
 import { StatusPill } from "@/components/status-pill";
 
@@ -65,6 +65,7 @@ function CorpoPosto({ id }: { id: string }) {
   const { t } = useTranslation("hr");
   const fmt = useFormat();
   const d = useDettaglioPosto();
+  const scheda = useScheda();
   const q = useQuery({
     queryKey: ["successione", "posto", id],
     queryFn: () => apiFetch<DettaglioPosto>(`/v1/successione/posti/${id}`),
@@ -138,7 +139,9 @@ function CorpoPosto({ id }: { id: string }) {
               </thead>
               <tbody>
                 {p.successors.map((c) => (
-                  <tr key={`${c.poolId}-${c.userId}`} data-testid="successione-dettaglio-candidato" className="border-b border-border/60 last:border-0">
+                  <tr key={`${c.poolId}-${c.userId}`} data-testid="successione-dettaglio-candidato" tabIndex={0} title={t("successione.dettaglio.apriPersona")}
+                    onClick={() => scheda?.apri("persona", c.userId)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); scheda?.apri("persona", c.userId); } }}
+                    className="cursor-pointer border-b border-border/60 last:border-0 hover:bg-muted/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
                     <td className="py-2 pr-3"><Riferimento tipo="persona" id={c.userId}>{c.name}</Riferimento></td>
                     <td className="py-2 pr-3">{prontezza(c.readiness)}</td>
                     <td className="py-2 pr-3">
@@ -178,6 +181,7 @@ function CorpoPosto({ id }: { id: string }) {
 
 function CorpoGruppo({ righe }: { righe: RigaTavola[] }) {
   const { t } = useTranslation("hr");
+  const d = useDettaglioPosto();
   return (
     <div className="overflow-x-auto" data-testid="successione-gruppo">
       <table className="w-full text-sm">
@@ -191,7 +195,9 @@ function CorpoGruppo({ righe }: { righe: RigaTavola[] }) {
         </thead>
         <tbody>
           {righe.map((r) => (
-            <tr key={r.positionId} data-testid="successione-gruppo-riga" className="border-b border-border/60 last:border-0">
+            <tr key={r.positionId} data-testid="successione-gruppo-riga" tabIndex={0} title={t("successione.tavola.apriRiga")}
+              onClick={() => d?.apri({ tipo: "posto", id: r.positionId, titolo: r.positionTitle })} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); d?.apri({ tipo: "posto", id: r.positionId, titolo: r.positionTitle }); } }}
+              className="cursor-pointer border-b border-border/60 last:border-0 hover:bg-muted/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
               <td className="py-2 pr-3">{r.unitId && r.unitName ? <Riferimento tipo="unita" id={r.unitId}>{r.unitName}</Riferimento> : "—"}</td>
               <td className="py-2 pr-3">
                 <ApriPosto passo={{ tipo: "posto", id: r.positionId, titolo: r.positionTitle }} className="font-medium text-primary">{r.positionTitle}</ApriPosto>

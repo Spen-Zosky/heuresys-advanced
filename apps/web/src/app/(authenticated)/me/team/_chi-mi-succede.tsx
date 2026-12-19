@@ -25,7 +25,7 @@ import { useFormat } from "@/lib/format";
 import { StatoCaricamento, StatoErrore } from "@/components/stato-pagina";
 import { StatusPill } from "@/components/status-pill";
 import { Riferimento } from "@/components/scheda-rapida";
-import { ApriPosto, DettaglioPostoProvider } from "@/components/successione/dettaglio-posto";
+import { ApriPosto, DettaglioPostoProvider, useDettaglioPosto } from "@/components/successione/dettaglio-posto";
 import { useCan } from "@/lib/api/auth";
 import { MODALE } from "@/lib/modale";
 
@@ -114,6 +114,10 @@ function Sezione() {
   const fmt = useFormat();
   const leggeSuccessione = useCan("career_succession:read");
   const [aperto, setAperto] = useState<PostoAperto | null>(null);
+  const dettaglio = useDettaglioPosto();
+  // Il clic sulla riga apre ciò che apre la copertura: il dettaglio con i nomi a chi può, altrimenti il quadro.
+  const apriRiga = (p: PostoAperto) =>
+    leggeSuccessione && dettaglio ? dettaglio.apri({ tipo: "posto", id: p.positionId, titolo: p.positionTitle }) : setAperto(p);
   // Chi legge la successione dell'azienda apre il dettaglio con i candidati; gli altri il quadro senza nomi.
   const apri = (p: PostoAperto, testo: ReactNode, testId: string, conNomi: boolean) =>
     conNomi && leggeSuccessione ? (
@@ -197,7 +201,9 @@ function Sezione() {
                   {d.team.map((p) => {
                     const st = statoPosto(p, t);
                     return (
-                      <tr key={p.positionId} data-testid="chi-mi-succede-posto" className="border-b border-border/60 last:border-0">
+                      <tr key={p.positionId} data-testid="chi-mi-succede-posto" tabIndex={0} title={t("chiMiSuccede.apriRiga")}
+                        onClick={() => apriRiga(p)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); apriRiga(p); } }}
+                        className="cursor-pointer border-b border-border/60 last:border-0 hover:bg-muted/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
                         <td className="py-2 pr-3"><Riferimento tipo="posizione" id={p.positionId}>{p.positionTitle}</Riferimento></td>
                         <td className="py-2 pr-3 text-foreground">
                           {p.holders.length > 0

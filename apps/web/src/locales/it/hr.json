@@ -2629,7 +2629,8 @@
       "filtroCriticheNonPronte": "Critiche senza un successore pronto ora",
       "filtroCriticheEntroAnno": "Critiche con un candidato entro un anno",
       "filtroAltaSenza": "Ad alta criticità senza candidati",
-      "filtroBuchi": "Con un buco a catena"
+      "filtroBuchi": "Con un buco a catena",
+      "apriRiga": "Clic sulla riga per aprire il dettaglio del posto"
     },
     "col": {
       "unita": "Unità",
@@ -2676,7 +2677,8 @@
       "READY_6_MONTHS": "entro 6 mesi",
       "READY_1_YEAR": "entro un anno",
       "READY_2_YEARS": "entro due anni",
-      "READY_3_YEARS": "entro tre anni"
+      "READY_3_YEARS": "entro tre anni",
+      "NOT_READY": "non ancora pronto"
     },
     "statoCandidato": {
       "CANDIDATE": "candidato",
@@ -2708,7 +2710,8 @@
       "percorso": "Percorso delle finestre",
       "indietro": "Indietro",
       "chiudi": "Chiudi",
-      "chiudiTutto": "Chiudi tutto"
+      "chiudiTutto": "Chiudi tutto",
+      "apriPersona": "Clic sulla riga per aprire la scheda della persona"
     }
   }
 }

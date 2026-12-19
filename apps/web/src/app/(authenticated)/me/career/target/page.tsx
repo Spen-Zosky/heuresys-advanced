@@ -5,6 +5,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import Link from "next/link";
+import { Riferimento } from "@/components/scheda-rapida";
 import { useTranslation } from "react-i18next";
 import { Button, Card, CardContent, CardHeader, CardTitle } from "@heuresys/ui";
 import { PageHeader } from "@/components/intestazione-pagina";
@@ -101,7 +102,7 @@ export default function MeCareerTargetPage() {
       header: t("careerTarget.colPosition"),
       cell: (c) => (
         <div>
-          <p className="font-medium text-foreground">{c.positionTitle}</p>
+          <p className="font-medium text-foreground"><Riferimento tipo="posizione" id={c.positionId}>{c.positionTitle}</Riferimento></p>
           {c.unitName ? <p className="mt-0.5 text-xs text-muted-foreground">{c.unitName}</p> : null}
         </div>
       ),

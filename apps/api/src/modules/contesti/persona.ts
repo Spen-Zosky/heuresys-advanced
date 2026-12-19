@@ -23,11 +23,12 @@ const nn = (v: string | number | null | undefined): number | null => (v == null 
 export async function contestoPersona(q: DbConnector, userId: string, tenantId: string): Promise<ContestoPersona> {
   const [dove, valutazioni, obiettivi, competenze, dichiarato, obblighi, successione] = await Promise.all([
     q.query<{
-      titolo: string | null; unita: string | null; fascia: string | null; sen: string | null; dal: string | null;
+      pid: string | null; titolo: string | null; uid: string | null; unita: string | null; fascia: string | null; sen: string | null; dal: string | null;
       assunto: string | null; leadership: boolean | null; cf: string | null; quanti: string;
     }>(
       `${GUIDA}
-       SELECT g.titolo, ou.organization_unit_name AS unita, g.fascia, r.job_role_seniority_level AS sen,
+       SELECT g.pid::text AS pid, g.titolo, ou.organization_unit_id::text AS uid, ou.organization_unit_name AS unita,
+              g.fascia, r.job_role_seniority_level AS sen,
               to_char(a.user_position_assignment_start_date, 'YYYY-MM-DD') AS dal,
               to_char(e.user_employment_hire_date, 'YYYY-MM-DD') AS assunto,
               g.leadership, g.cf, count(g.pid) OVER ()::text AS quanti
@@ -109,8 +110,8 @@ export async function contestoPersona(q: DbConnector, userId: string, tenantId: 
          LEFT JOIN sys.sys_skill_proficiency_levels lr ON lr.skill_proficiency_level_code = psr.required_proficiency`,
       [userId],
     ),
-    q.query<{ titolo: string; stato: string; orizzonte: string | null; quanti: string; al: string | null }>(
-      `SELECT COALESCE(p.position_title, p.position_code) AS titolo, t.user_target_position_review_status AS stato,
+    q.query<{ pid: string; titolo: string; stato: string; orizzonte: string | null; quanti: string; al: string | null }>(
+      `SELECT p.position_id::text AS pid, COALESCE(p.position_title, p.position_code) AS titolo, t.user_target_position_review_status AS stato,
               t.user_target_position_horizon AS orizzonte, count(*) OVER ()::text AS quanti,
               to_char(max(t.updated_at) OVER () AT TIME ZONE 'Europe/Rome', 'YYYY-MM-DD') AS al
          FROM sys.sys_user_target_positions t
@@ -135,8 +136,8 @@ export async function contestoPersona(q: DbConnector, userId: string, tenantId: 
           AND a.user_learning_assignment_is_mandatory`,
       [userId, tenantId],
     ),
-    q.query<{ titolo: string; prontezza: string | null; quanti: string; al: string | null }>(
-      `SELECT COALESCE(p.position_title, p.position_code) AS titolo, sc.successor_candidate_readiness_level AS prontezza,
+    q.query<{ pid: string; titolo: string; prontezza: string | null; quanti: string; al: string | null }>(
+      `SELECT p.position_id::text AS pid, COALESCE(p.position_title, p.position_code) AS titolo, sc.successor_candidate_readiness_level AS prontezza,
               count(*) OVER ()::text AS quanti,
               to_char(max(sc.updated_at) OVER () AT TIME ZONE 'Europe/Rome', 'YYYY-MM-DD') AS al
          FROM sys.sys_successor_candidates sc
@@ -157,7 +158,8 @@ export async function contestoPersona(q: DbConnector, userId: string, tenantId: 
   return {
     dove: {
       dati: {
-        positionTitle: d?.titolo ?? null, unitName: d?.unita ?? null, bandName: d?.fascia ?? null,
+        positionId: d?.pid ?? null, positionTitle: d?.titolo ?? null,
+        unitId: d?.uid ?? null, unitName: d?.unita ?? null, bandName: d?.fascia ?? null,
         seniority: d?.sen ?? null, positionSince: d?.dal ?? null, hireDate: d?.assunto ?? null,
         leadership: d?.leadership === true, controlFunction: d?.cf ?? null,
       },
@@ -183,7 +185,7 @@ export async function contestoPersona(q: DbConnector, userId: string, tenantId: 
       quanti: n(c?.richieste) - n(c?.non_rilevate),
     },
     dichiarato: {
-      dati: dichiarato.rows.map((r) => ({ positionTitle: r.titolo, status: r.stato, horizon: r.orizzonte })),
+      dati: dichiarato.rows.map((r) => ({ positionId: r.pid, positionTitle: r.titolo, status: r.stato, horizon: r.orizzonte })),
       al: dichiarato.rows[0]?.al ?? null,
       quanti: n(dichiarato.rows[0]?.quanti),
     },
@@ -193,7 +195,7 @@ export async function contestoPersona(q: DbConnector, userId: string, tenantId: 
       quanti: n(ob?.quanti),
     },
     successione: {
-      dati: successione.rows.map((r) => ({ positionTitle: r.titolo, readiness: r.prontezza })),
+      dati: successione.rows.map((r) => ({ positionId: r.pid, positionTitle: r.titolo, readiness: r.prontezza })),
       al: successione.rows[0]?.al ?? null,
       quanti: n(successione.rows[0]?.quanti),
     },

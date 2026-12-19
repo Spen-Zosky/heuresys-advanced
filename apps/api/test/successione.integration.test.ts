@@ -10,7 +10,7 @@ import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { closePool, pool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
-import type { ChiMiSuccede, TavolaSuccessione } from "@heuresys/shared";
+import type { ChiMiSuccede, DettaglioPosto, TavolaSuccessione } from "@heuresys/shared";
 
 const RTL_BANK = "86ba7a65-217f-48ba-8ce5-5c09b40a66b0";
 const HRMS_MANAGER_EMAIL = "maria.colombo@rtl-bank.org";
@@ -140,6 +140,35 @@ describe("/v1/successione/tavola — la tavola della successione (G3-13, vista 3
 
   it("senza autenticazione risponde 401", async () => {
     const r = await suite.app.inject({ method: "GET", url: "/v1/successione/tavola" });
+    expect(r.statusCode).toBe(401);
+  });
+});
+
+describe("/v1/successione/posti/:positionId — il dettaglio di un posto (richiesta di Enzo del 19/12/2026)", () => {
+  it("i candidati per nome coincidono con i piani del posto, e la copertura con la tavola", async () => {
+    const t = (await get("/v1/successione/tavola", hr)).json() as TavolaSuccessione;
+    const riga = t.items.find((r) => r.candidates > 0);
+    expect(riga, "nessun posto della tavola con candidati").toBeDefined();
+    const r = await get(`/v1/successione/posti/${riga!.positionId}`, hr);
+    expect(r.statusCode).toBe(200);
+    const d = r.json() as DettaglioPosto;
+    expect(d.positionId).toBe(riga!.positionId);
+    expect(d.candidates).toBe(riga!.candidates);
+    expect(d.readyNow).toBe(riga!.readyNow);
+    const atteso = await pool.query<{ uid: string }>(
+      `WITH cand AS (${CANDIDATI}) SELECT uid FROM cand WHERE pid = $2`, [RTL_BANK, riga!.positionId]);
+    expect(d.successors.map((c) => c.userId).sort()).toEqual(atteso.rows.map((x) => x.uid).sort());
+    expect(d.chainGaps).toBe(d.successors.filter((c) => c.chainGap).length);
+    expect(d.chainGaps).toBe(riga!.chainGaps);
+  });
+
+  it("una posizione che non c'è risponde 404", async () => {
+    const r = await get("/v1/successione/posti/00000000-0000-4000-8000-000000000000", hr);
+    expect(r.statusCode).toBe(404);
+  });
+
+  it("senza autenticazione risponde 401", async () => {
+    const r = await suite.app.inject({ method: "GET", url: "/v1/successione/posti/00000000-0000-4000-8000-000000000000" });
     expect(r.statusCode).toBe(401);
   });
 });

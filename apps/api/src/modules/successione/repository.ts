@@ -35,6 +35,15 @@ const CANDIDATI_SQL = `
        AND a.user_position_assignment_kind = 'PRIMARY'
        AND a.user_position_assignment_status = 'ACTIVE')`;
 
+/** I titolari attivi della posizione `p` (alias), come JSON `[{userId, name}]`. */
+const TITOLARI_SQL = `
+  COALESCE((SELECT json_agg(json_build_object('userId', u.user_id, 'name', u.user_last_name || ', ' || u.user_first_name)
+                            ORDER BY u.user_last_name, u.user_first_name)
+              FROM sys.sys_user_position_assignments a
+              JOIN sys.sys_users u ON u.user_id = a.user_position_assignment_user_id
+             WHERE a.user_position_assignment_position_id = p.position_id
+               AND a.user_position_assignment_status = 'ACTIVE'), '[]'::json)`;
+
 /** Colonne di copertura per la posizione `p` (alias), con le CTE di `CANDIDATI_SQL`. */
 const COPERTURA_SQL = `
   (SELECT count(*) FROM cand c WHERE c.pid = p.position_id)::int AS candidates,
@@ -58,6 +67,7 @@ export interface RigaCopertura {
 }
 
 export interface RigaTavolaDb extends RigaCopertura {
+  unit_id: string | null;
   unit_name: string | null;
   unit_type: string | null;
   chain_gaps: number;
@@ -79,7 +89,7 @@ export async function tavola(db: Db, tenantId: string, unita: string[] | null, v
         WHERE p.position_tenant_id = $1 AND p.position_is_active
           AND p.position_reports_to_position_id IS NULL
           AND ou.organization_unit_type IN ('HEADQUARTERS', 'GENERAL_MANAGEMENT'))
-     SELECT p.position_id, p.position_title, ou.organization_unit_name AS unit_name,
+     SELECT p.position_id, p.position_title, ou.organization_unit_id AS unit_id, ou.organization_unit_name AS unit_name,
             ou.organization_unit_type AS unit_type, ${COPERTURA_SQL},
             (SELECT count(*) FROM cand c
               WHERE c.pid = p.position_id AND c.pr IN ('READY_NOW', 'READY_6_MONTHS', 'READY_1_YEAR')
@@ -117,8 +127,10 @@ export async function mioPosto(db: Db, tenantId: string, userId: string): Promis
   return r.rows[0] ?? null;
 }
 
+export interface Titolare { userId: string; name: string }
+
 export interface RigaSquadraDb extends RigaCopertura {
-  holders: string[];
+  holders: Titolare[];
   seniority: string | null;
 }
 
@@ -128,15 +140,93 @@ export async function postiDellaSquadra(db: Db, tenantId: string, positionId: st
     `WITH ${CANDIDATI_SQL}
      SELECT p.position_id, p.position_title, ${COPERTURA_SQL},
             r.job_role_seniority_level AS seniority,
-            COALESCE((SELECT array_agg(u.user_last_name || ', ' || u.user_first_name ORDER BY u.user_last_name, u.user_first_name)
-                        FROM sys.sys_user_position_assignments a
-                        JOIN sys.sys_users u ON u.user_id = a.user_position_assignment_user_id
-                       WHERE a.user_position_assignment_position_id = p.position_id
-                         AND a.user_position_assignment_status = 'ACTIVE'), '{}') AS holders
+            ${TITOLARI_SQL} AS holders
        FROM sys.sys_positions p
        LEFT JOIN sys.sys_job_roles r ON r.job_role_id = p.position_job_role_id
       WHERE p.position_tenant_id = $1 AND p.position_is_active AND p.position_reports_to_position_id = $2
       ORDER BY p.position_title, p.position_code`,
+    [tenantId, positionId],
+  );
+  return r.rows;
+}
+
+export interface PostoDb extends RigaCopertura {
+  unit_id: string | null;
+  unit_name: string | null;
+  reports_to_id: string | null;
+  reports_to_title: string | null;
+  holders: Titolare[];
+}
+
+/** Una posizione attiva del tenant con la sua copertura e i titolari; null se non c'è. */
+export async function posto(db: Db, tenantId: string, positionId: string): Promise<PostoDb | null> {
+  const r = await db.query<PostoDb>(
+    `WITH ${CANDIDATI_SQL}
+     SELECT p.position_id, p.position_title, ${COPERTURA_SQL},
+            ou.organization_unit_id AS unit_id, ou.organization_unit_name AS unit_name,
+            rp.position_id AS reports_to_id, rp.position_title AS reports_to_title,
+            ${TITOLARI_SQL} AS holders
+       FROM sys.sys_positions p
+       LEFT JOIN sys.sys_organization_units ou ON ou.organization_unit_id = p.position_organization_unit_id
+       LEFT JOIN sys.sys_positions rp ON rp.position_id = p.position_reports_to_position_id
+      WHERE p.position_tenant_id = $1 AND p.position_id = $2`,
+    [tenantId, positionId],
+  );
+  return r.rows[0] ?? null;
+}
+
+export interface PianoDb { pool_id: string; name: string | null; status: string }
+
+/** I piani di successione non archiviati del posto. */
+export async function pianiDelPosto(db: Db, tenantId: string, positionId: string): Promise<PianoDb[]> {
+  const r = await db.query<PianoDb>(
+    `SELECT sp.succession_pool_id AS pool_id, sp.succession_pool_name AS name, sp.succession_pool_status AS status
+       FROM sys.sys_succession_pools sp
+      WHERE sp.succession_pool_tenant_id = $1 AND sp.succession_pool_position_id = $2
+        AND sp.succession_pool_status <> 'ARCHIVED'
+      ORDER BY sp.succession_pool_name`,
+    [tenantId, positionId],
+  );
+  return r.rows;
+}
+
+export interface CandidatoDb {
+  user_id: string;
+  name: string;
+  readiness: string | null;
+  status: string;
+  pool_id: string;
+  pool_name: string | null;
+  updated_on: string | null;
+  own_position_id: string | null;
+  own_position_title: string | null;
+  own_unit_id: string | null;
+  own_unit_name: string | null;
+  own_candidates: number | null;
+}
+
+/** I candidati validi del posto, con il loro posto primario e quanti candidati lo coprono. */
+export async function candidatiDelPosto(db: Db, tenantId: string, positionId: string): Promise<CandidatoDb[]> {
+  const r = await db.query<CandidatoDb>(
+    `WITH ${CANDIDATI_SQL}
+     SELECT u.user_id, u.user_last_name || ', ' || u.user_first_name AS name,
+            sc.successor_candidate_readiness_level AS readiness, sc.successor_candidate_status AS status,
+            sp.succession_pool_id AS pool_id, sp.succession_pool_name AS pool_name,
+            to_char(sc.updated_at AT TIME ZONE 'Europe/Rome', 'YYYY-MM-DD') AS updated_on,
+            op.position_id AS own_position_id, op.position_title AS own_position_title,
+            oou.organization_unit_id AS own_unit_id, oou.organization_unit_name AS own_unit_name,
+            CASE WHEN op.position_id IS NULL THEN NULL
+                 ELSE (SELECT count(*) FROM cand c WHERE c.pid = op.position_id)::int END AS own_candidates
+       FROM sys.sys_succession_pools sp
+       JOIN sys.sys_successor_candidates sc ON sc.successor_candidate_pool_id = sp.succession_pool_id
+       JOIN sys.sys_users u ON u.user_id = sc.successor_candidate_user_id
+       LEFT JOIN LATERAL (SELECT pc.pid FROM posto_del_candidato pc WHERE pc.uid = u.user_id LIMIT 1) mio ON true
+       LEFT JOIN sys.sys_positions op ON op.position_id = mio.pid
+       LEFT JOIN sys.sys_organization_units oou ON oou.organization_unit_id = op.position_organization_unit_id
+      WHERE sp.succession_pool_tenant_id = $1 AND sp.succession_pool_position_id = $2
+        AND sp.succession_pool_status <> 'ARCHIVED' AND sc.successor_candidate_status <> 'WITHDRAWN'
+      ORDER BY CASE sc.successor_candidate_readiness_level WHEN 'READY_NOW' THEN 0 WHEN 'READY_6_MONTHS' THEN 1
+                    WHEN 'READY_1_YEAR' THEN 2 WHEN 'READY_2_YEARS' THEN 3 ELSE 4 END, name`,
     [tenantId, positionId],
   );
   return r.rows;

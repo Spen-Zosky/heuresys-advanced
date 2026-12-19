@@ -23,7 +23,10 @@ function sezione<T extends z.ZodTypeAny>(dati: T) {
 
 /** Dove sta: posizione primaria attiva, unità, fascia (solo il nome), livello di ruolo, da quando. */
 export const ContestoPersonaDoveSchema = sezione(z.object({
+  /** Gli identificativi servono ad aprire la scheda della posizione e dell'unità. */
+  positionId: z.uuid().nullable(),
   positionTitle: z.string().nullable(),
+  unitId: z.uuid().nullable(),
   unitName: z.string().nullable(),
   bandName: z.string().nullable(),
   seniority: z.string().nullable(),
@@ -64,6 +67,7 @@ export const ContestoPersonaCompetenzeSchema = sezione(z.object({
 
 /** Ciò che la persona ha dichiarato: le posizioni obiettivo non ritirate. */
 export const ContestoPersonaDichiaratoSchema = sezione(z.array(z.object({
+  positionId: z.uuid(),
   positionTitle: z.string(),
   status: z.string(),
   horizon: z.string().nullable(),
@@ -78,6 +82,7 @@ export const ContestoPersonaObblighiSchema = sezione(z.object({
 
 /** I piani di successione in cui la persona è candidata, con la prontezza dichiarata dall'HR. */
 export const ContestoPersonaSuccessioneSchema = sezione(z.array(z.object({
+  positionId: z.uuid(),
   positionTitle: z.string(),
   readiness: z.string().nullable(),
 })));

@@ -190,9 +190,10 @@
       "rileva_other": "Ask your manager to assess the {{n}} skills of your position that were never assessed: until they are, the distance from higher positions is not really known.",
       "competenza": "Bring {{competenza}} up to {{livello}}: it is the first gap towards {{posizione}}.",
       "competenzaSenzaLivello": "Work on {{competenza}}: it is the first gap towards {{posizione}}.",
-      "inAttesa_one": "You declared a goal ({{posizioni}}), awaiting your manager.",
-      "inAttesa_other": "You declared {{n}} goals ({{posizioni}}), awaiting your manager.",
-      "inAttesaDal": "Last declaration on {{data}}."
+      "inAttesaDal": "Last declaration on {{data}}.",
+      "inAttesaPrima_one": "You declared a goal, awaiting your manager:",
+      "inAttesaPrima_other": "You declared {{n}} goals, awaiting your manager:",
+      "apri": "See your skills"
     },
     "poggia": {
       "titolo": "What this is based on",
@@ -220,7 +221,42 @@
       "nessunPiano": "in no plan",
       "candidata_one": "candidate for {{n}} position",
       "candidata_other": "candidate for {{n}} positions",
-      "prontezzaHr": "readiness is declared by the Human Resources Department"
+      "prontezzaHr": "readiness is declared by the Human Resources Department",
+      "apri": "Click to see the rows it rests on",
+      "finestra": {
+        "periodo": "Period ending",
+        "voto": "Rating",
+        "calibrata": "Calibrated",
+        "potenziale": "Potential",
+        "si": "yes",
+        "no": "no",
+        "chiusi": "Closed goals",
+        "media": "Average achievement of closed goals",
+        "aperti": "Open",
+        "scaduti": "Overdue",
+        "richieste": "Skills your position requires",
+        "coperte": "At the required level",
+        "sotto": "Below the required level",
+        "nonRilevate": "Not yet assessed",
+        "obblighiTotali": "Obligations in total",
+        "prossima": "Next deadline",
+        "posizione": "Position",
+        "prontezza": "Declared readiness",
+        "descrizione": {
+          "valutazioni": "The reviews shared with you, the last four.",
+          "obiettivi": "Your goals over the last 24 months.",
+          "competenze": "The skills your position requires, compared with those assessed on you.",
+          "obblighi": "Mandatory training for your role.",
+          "successione": "The succession plans in which Human Resources named you as a candidate."
+        },
+        "pagina": {
+          "valutazioni": "Open your reviews",
+          "obiettivi": "Open your goals",
+          "competenze": "Open your skills",
+          "obblighi": "Open your training",
+          "successione": "Open risk and succession"
+        }
+      }
     }
   },
   "certifications": {
@@ -1217,6 +1253,15 @@
     "primoPassoTuttiScoperti_one": "Your team's post has no successor ready now: if it were vacated tomorrow, nobody is ready to cover it ({{posizione}}).",
     "primoPassoTuttiScoperti_other": "None of your team's {{n}} posts has a successor. The most exposed is {{posizione}}: if it were vacated, nobody is ready to cover it.",
     "primoPassoEsposto": "Your team's most exposed post is {{posizione}}: it has no successor ready now.",
-    "primoPassoAzione": "Propose a candidate to the Human Resources Department, which registers them in the succession plan with their readiness."
+    "primoPassoAzione": "Propose a candidate to the Human Resources Department, which registers them in the succession plan with their readiness.",
+    "apriPosto": "Open the coverage of {{posizione}}",
+    "finestra": {
+      "descrizione": "Coverage of the position by readiness declared by the Human Resources Department",
+      "piano": "Succession plan",
+      "pianoSi": "there is a plan",
+      "pianoNo": "no plan",
+      "oltre": "Beyond two years or not declared",
+      "nomi": "The candidates' names are visible to the Human Resources Department. Who else sees them is decided by the point-of-view ADR (ADR-0069), still to be approved."
+    }
   }
 }

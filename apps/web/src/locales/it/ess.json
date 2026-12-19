@@ -216,9 +216,10 @@
       "rileva_other": "Chiedi al tuo responsabile di rilevare le {{n}} competenze della tua posizione mai valutate: finché non ci sono, la distanza dalle posizioni superiori non si sa davvero.",
       "competenza": "Porta {{competenza}} fino a {{livello}}: è il primo divario verso {{posizione}}.",
       "competenzaSenzaLivello": "Lavora su {{competenza}}: è il primo divario verso {{posizione}}.",
-      "inAttesa_one": "Hai dichiarato un obiettivo ({{posizioni}}), in attesa del tuo responsabile.",
-      "inAttesa_other": "Hai dichiarato {{n}} obiettivi ({{posizioni}}), in attesa del tuo responsabile.",
-      "inAttesaDal": "Ultima dichiarazione del {{data}}."
+      "inAttesaDal": "Ultima dichiarazione del {{data}}.",
+      "inAttesaPrima_one": "Hai dichiarato un obiettivo, in attesa del tuo responsabile:",
+      "inAttesaPrima_other": "Hai dichiarato {{n}} obiettivi, in attesa del tuo responsabile:",
+      "apri": "Vedi le tue competenze"
     },
     "poggia": {
       "titolo": "Su che cosa poggia",
@@ -246,7 +247,42 @@
       "nessunPiano": "in nessun piano",
       "candidata_one": "candidatura a {{n}} posizione",
       "candidata_other": "candidatura a {{n}} posizioni",
-      "prontezzaHr": "la prontezza la dichiara la Direzione Risorse Umane"
+      "prontezzaHr": "la prontezza la dichiara la Direzione Risorse Umane",
+      "apri": "Clic per vedere le righe su cui poggia",
+      "finestra": {
+        "periodo": "Periodo chiuso al",
+        "voto": "Voto",
+        "calibrata": "Calibrata",
+        "potenziale": "Potenziale",
+        "si": "sì",
+        "no": "no",
+        "chiusi": "Obiettivi chiusi",
+        "media": "Raggiungimento medio dei chiusi",
+        "aperti": "Aperti",
+        "scaduti": "Scaduti",
+        "richieste": "Competenze richieste dalla tua posizione",
+        "coperte": "Al livello richiesto",
+        "sotto": "Sotto il livello richiesto",
+        "nonRilevate": "Non ancora rilevate",
+        "obblighiTotali": "Obblighi in tutto",
+        "prossima": "Prossima scadenza",
+        "posizione": "Posizione",
+        "prontezza": "Prontezza dichiarata",
+        "descrizione": {
+          "valutazioni": "Le valutazioni che ti sono state comunicate, le ultime quattro.",
+          "obiettivi": "I tuoi obiettivi degli ultimi 24 mesi.",
+          "competenze": "Le competenze che la tua posizione richiede, confrontate con quelle rilevate su di te.",
+          "obblighi": "La formazione obbligatoria per il tuo ruolo.",
+          "successione": "I piani di successione in cui la Direzione Risorse Umane ti ha indicato come candidato."
+        },
+        "pagina": {
+          "valutazioni": "Apri le tue valutazioni",
+          "obiettivi": "Apri i tuoi obiettivi",
+          "competenze": "Apri le tue competenze",
+          "obblighi": "Apri la tua formazione",
+          "successione": "Apri rischio e successione"
+        }
+      }
     }
   },
   "certifications": {
@@ -1217,6 +1253,15 @@
     "primoPassoTuttiScoperti_one": "Il posto della tua squadra non ha un successore pronto ora: se si liberasse domani, nessuno è pronto a coprirlo ({{posizione}}).",
     "primoPassoTuttiScoperti_other": "Nessuno dei {{n}} posti della tua squadra ha un successore. Il più esposto è {{posizione}}: se si liberasse, nessuno è pronto a coprirlo.",
     "primoPassoEsposto": "Il posto più esposto della tua squadra è {{posizione}}: non ha un successore pronto ora.",
-    "primoPassoAzione": "Proponi un candidato alla Direzione Risorse Umane, che lo iscrive nel piano di successione con la sua prontezza."
+    "primoPassoAzione": "Proponi un candidato alla Direzione Risorse Umane, che lo iscrive nel piano di successione con la sua prontezza.",
+    "apriPosto": "Apri la copertura di {{posizione}}",
+    "finestra": {
+      "descrizione": "Copertura del posto per prontezza dichiarata dalla Direzione Risorse Umane",
+      "piano": "Piano di successione",
+      "pianoSi": "c'è un piano",
+      "pianoNo": "nessun piano",
+      "oltre": "Oltre due anni o non dichiarata",
+      "nomi": "I nomi dei candidati li vede la Direzione Risorse Umane. Chi li vede oltre a lei lo decide l'ADR del punto di vista (ADR-0069), ancora da approvare."
+    }
   }
 }

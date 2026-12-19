@@ -2608,7 +2608,8 @@
       "altaScoperte": "Ad alta criticità, senza candidati",
       "diFiliale": "{{n}} di filiale",
       "buchi": "Buchi a catena",
-      "buchiNota": "se sale il più pronto"
+      "buchiNota": "se sale il più pronto",
+      "aiuto": "Clic: mostra nella tavola le posizioni che il riquadro conta (un secondo clic toglie il filtro)"
     },
     "tavola": {
       "titolo": "La tavola",
@@ -2624,7 +2625,11 @@
       "prontezzaMai": "Prontezza dichiarata dalla Direzione Risorse Umane: nessun candidato nel perimetro. La prontezza calcolata resta spenta finché non supera il confronto cieco.",
       "vuota": "Nessuna posizione critica, ad alta criticità o con un piano di successione in questa vista",
       "unitaRaggruppate": "{{tipo}} ({{n}})",
-      "legenda": "Un buco a catena è il posto di un candidato pronto entro un anno che non ha a sua volta un candidato. Critica = nel registro delle posizioni critiche; alta = grado di criticità dell'anagrafica (si contano a parte). Il Consiglio vede la stessa tavola per il Direttore Generale e le prime linee; chi guida una struttura vede le sue unità."
+      "legenda": "Un buco a catena è il posto di un candidato pronto entro un anno che non ha a sua volta un candidato. Critica = nel registro delle posizioni critiche; alta = grado di criticità dell'anagrafica (si contano a parte). Il Consiglio vede la stessa tavola per il Direttore Generale e le prime linee; chi guida una struttura vede le sue unità.",
+      "filtroCriticheNonPronte": "Critiche senza un successore pronto ora",
+      "filtroCriticheEntroAnno": "Critiche con un candidato entro un anno",
+      "filtroAltaSenza": "Ad alta criticità senza candidati",
+      "filtroBuchi": "Con un buco a catena"
     },
     "col": {
       "unita": "Unità",
@@ -2665,6 +2670,45 @@
       "nessunaCritica": "Nel perimetro non ci sono posizioni del registro delle critiche: prima di tutto conviene decidere con il Capo HR quali posti iscrivere.",
       "rivedi": "{{n}} delle {{critiche}} posizioni critiche non hanno un successore pronto ora o hanno un buco a catena: prima della revisione retributiva conviene rivederne le prontezze con il Capo HR.",
       "tuttoCoperto": "Tutte le posizioni critiche hanno un successore pronto ora e nessun buco a catena: la revisione delle prontezze può seguire il calendario ordinario."
+    },
+    "prontezza": {
+      "READY_NOW": "pronto ora",
+      "READY_6_MONTHS": "entro 6 mesi",
+      "READY_1_YEAR": "entro un anno",
+      "READY_2_YEARS": "entro due anni",
+      "READY_3_YEARS": "entro tre anni"
+    },
+    "statoCandidato": {
+      "CANDIDATE": "candidato",
+      "CONFIRMED": "confermato",
+      "NOT_READY": "non pronto",
+      "WITHDRAWN": "ritirato"
+    },
+    "dettaglio": {
+      "descrizione": "Copertura del posto: chi lo tiene, i piani e i candidati con la prontezza dichiarata",
+      "gruppoDescrizione": "{{n}} posti uguali senza candidati: apri ciascuno per il dettaglio",
+      "gruppo": "Posti del gruppo",
+      "posizione": "Posizione",
+      "titolari": "Chi lo tiene",
+      "vacante": "posto vacante",
+      "riportaA": "Riporta a",
+      "piani": "Piani di successione",
+      "nessunPiano": "nessun piano",
+      "pianoSenzaNome": "piano senza nome",
+      "candidati": "Candidati",
+      "nessunCandidato": "Nessun candidato: se il posto si libera oggi, non c'è chi lo copre.",
+      "persona": "Persona",
+      "prontezza": "Prontezza dichiarata",
+      "prontezzaMancante": "non dichiarata",
+      "postoAttuale": "Posto che lascerebbe",
+      "chiLoCopre": "Candidati sul suo posto",
+      "aggiornata": "Aggiornata il",
+      "lasciaBuco": "lascia un buco a catena",
+      "nota": "Il numero dei candidati sul posto che lascerebbe apre la copertura di quel posto. La prontezza è quella dichiarata dalla Direzione Risorse Umane; quella calcolata resta spenta.",
+      "percorso": "Percorso delle finestre",
+      "indietro": "Indietro",
+      "chiudi": "Chiudi",
+      "chiudiTutto": "Chiudi tutto"
     }
   }
 }

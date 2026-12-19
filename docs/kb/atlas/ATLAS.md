@@ -1,18 +1,18 @@
 # ATLAS — mappa cross-layer heuresys-advanced (GENERATO)
 
-> Generato da `docs/kb/tools/build_atlas.py` @ commit `246270c` (2026-12-14T22:38:43+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
+> Generato da `docs/kb/tools/build_atlas.py` @ commit `af69870` (2026-12-15T02:01:03+00:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
 
 ## Conteggi
 
 | Layer | Valore |
 |---|---|
 | Moduli API | 140 |
-| Route API | 816 |
+| Route API | 817 |
 | Pagine web | 190 |
 | Schemi shared | 158 |
 | Tabelle DB | 489 (vuote: 43) |
 | Viste / matview | 102 / 0 |
-| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 375 |
+| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 376 |
 
 ## Moduli API
 
@@ -130,7 +130,7 @@
 | skill-taxonomy-edges | /v1/skill-taxonomy-edges | 4 | 2 | 2 | 1 |
 | skills | /v1/skills | 5 | 3 | 3 | 2 |
 | succession-pools | /v1/succession-pools | 5 | 4 | 4 | 2 |
-| successione | /v1/successione | 1 | 1 | 7 | 2 |
+| successione | /v1/successione | 2 | 1 | 7 | 2 |
 | successor-candidates | /v1/successor-candidates | 6 | 4 | 3 | 2 |
 | successor-readiness | /v1/successor-readiness | 3 | 2 | 2 | 2 |
 | surveys | /v1/surveys | 12 | 4 | 3 | 4 |

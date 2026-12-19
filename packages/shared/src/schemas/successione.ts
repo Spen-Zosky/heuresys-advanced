@@ -2,8 +2,11 @@
  * Giro 3 del ragionamento, voce G3-13: le viste della successione (domanda D07), scelte da Enzo il
  * 14/12/2026 sulle bozze (`docs/piani/ragionamento-piattaforma_20261208/GIRO3.md`).
  *
- * Le due viste dicono solo quanti candidati coprono un posto e con quale prontezza: nessun nome di
- * candidato. La prontezza è quella dichiarata dalla Direzione Risorse Umane nei piani di
+ * La tavola e «chi mi succede» dicono solo quanti candidati coprono un posto e con quale prontezza:
+ * nessun nome di candidato. I nomi stanno solo nel dettaglio di un posto (`DettaglioPostoSchema`),
+ * che si apre dalla tavola con il permesso `career_succession:read` e nel perimetro di chi guarda,
+ * come l'elenco dei candidati che quel permesso già mostra (richiesta di Enzo del 19/12/2026: ogni
+ * dato della tavola si apre). La prontezza è quella dichiarata dalla Direzione Risorse Umane nei piani di
  * successione; quella calcolata resta spenta (PRONTEZZA_CALCOLATA) fino al confronto cieco.
  *
  * Criticità: `REGISTRO` è la posizione iscritta nel registro delle posizioni critiche
@@ -35,6 +38,7 @@ export type Copertura = z.infer<typeof CoperturaSchema>;
 export const RigaTavolaSchema = CoperturaSchema.extend({
   positionId: z.uuid(),
   positionTitle: z.string(),
+  unitId: z.uuid().nullable(),
   unitName: z.string().nullable(),
   unitType: z.string().nullable(),
   criticality: CriticitaSuccessioneSchema.nullable(),
@@ -75,7 +79,7 @@ export const PostoSquadraSchema = CoperturaSchema.extend({
   positionId: z.uuid(),
   positionTitle: z.string(),
   /** Titolari attivi, «Cognome, Nome»; vuoto se il posto è vacante. */
-  holders: z.array(z.string()),
+  holders: z.array(z.object({ userId: z.uuid(), name: z.string() })),
   criticality: CriticitaSuccessioneSchema.nullable(),
   /** Livello di ruolo (ENTRY..EXECUTIVE), per indicare il posto più esposto. */
   seniority: z.string().nullable(),
@@ -92,3 +96,47 @@ export const ChiMiSuccedeSchema = z.object({
   team: z.array(PostoSquadraSchema),
 });
 export type ChiMiSuccede = z.infer<typeof ChiMiSuccedeSchema>;
+
+export const DettaglioPostoParamSchema = z.object({ positionId: z.uuid() });
+export type DettaglioPostoParam = z.infer<typeof DettaglioPostoParamSchema>;
+
+/** Un candidato alla successione di un posto, con il suo posto attuale (per leggere il buco a catena). */
+export const CandidatoPostoSchema = z.object({
+  userId: z.uuid(),
+  /** «Cognome, Nome». */
+  name: z.string(),
+  /** Prontezza dichiarata dalla Direzione Risorse Umane (READY_NOW, READY_6_MONTHS, …); null se manca. */
+  readiness: z.string().nullable(),
+  status: z.string(),
+  poolId: z.uuid(),
+  poolName: z.string().nullable(),
+  /** Data dell'ultimo aggiornamento della candidatura. */
+  updatedOn: Data.nullable(),
+  /** Il posto primario attivo del candidato, con quanti candidati lo coprono a sua volta. */
+  ownPost: z.object({
+    positionId: z.uuid(),
+    positionTitle: z.string(),
+    unitId: z.uuid().nullable(),
+    unitName: z.string().nullable(),
+    candidates: z.number().int().min(0),
+  }).nullable(),
+  /** Pronto entro un anno e il suo posto resterebbe senza candidati. */
+  chainGap: z.boolean(),
+});
+export type CandidatoPosto = z.infer<typeof CandidatoPostoSchema>;
+
+/** Il dettaglio di un posto della tavola: chi lo tiene, i piani e i candidati. */
+export const DettaglioPostoSchema = CoperturaSchema.extend({
+  positionId: z.uuid(),
+  positionTitle: z.string(),
+  unitId: z.uuid().nullable(),
+  unitName: z.string().nullable(),
+  criticality: CriticitaSuccessioneSchema.nullable(),
+  reportsTo: z.object({ positionId: z.uuid(), positionTitle: z.string() }).nullable(),
+  holders: z.array(z.object({ userId: z.uuid(), name: z.string() })),
+  plans: z.array(z.object({ poolId: z.uuid(), name: z.string().nullable(), status: z.string() })),
+  /** I candidati per nome; `candidates` resta il conteggio della copertura. */
+  successors: z.array(CandidatoPostoSchema),
+  chainGaps: z.number().int().min(0),
+});
+export type DettaglioPosto = z.infer<typeof DettaglioPostoSchema>;

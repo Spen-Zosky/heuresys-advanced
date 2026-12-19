@@ -3,10 +3,14 @@
 /**
  * La tavola della successione (giro 3, voce G3-13, vista 3; bozza scelta da Enzo il 14/12/2026).
  *
- * Chi copre i posti che contano quando si liberano, e che cosa succede a catena. Solo conteggi per
- * prontezza dichiarata dalla Direzione Risorse Umane: nessun nome di candidato, e la prontezza
- * calcolata resta spenta finché non supera il confronto cieco. Il perimetro lo decide l'API
+ * Chi copre i posti che contano quando si liberano, e che cosa succede a catena. Nella tavola solo
+ * conteggi per prontezza dichiarata dalla Direzione Risorse Umane; la prontezza calcolata resta
+ * spenta finché non supera il confronto cieco. Il perimetro lo decide l'API
  * (`/v1/successione/tavola`): il mandato HR vede l'azienda, chi guida una struttura le sue unità.
+ *
+ * Ogni dato si apre (Enzo, 19/12/2026): i riquadri filtrano la tavola; unità e posizioni aprono la
+ * scheda rapida o il dettaglio del posto; i conteggi e lo stato aprono il dettaglio del posto, con i
+ * candidati e il posto che lascerebbero (`components/successione/dettaglio-posto.tsx`).
  */
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -17,9 +21,21 @@ import { apiFetch } from "@/lib/api/fetch";
 import { useFormat } from "@/lib/format";
 import { StatoCaricamento, StatoErrore, StatoVuoto } from "@/components/stato-pagina";
 import { StatusPill } from "@/components/status-pill";
+import { Riferimento } from "@/components/scheda-rapida";
+import { ApriPosto, DettaglioPostoProvider, type PassoPosto } from "@/components/successione/dettaglio-posto";
 
 type Perimetro = "tutto" | "vertice";
-type Filtro = "tutte" | "critiche" | "senza";
+type Filtro = "tutte" | "critiche" | "critiche-non-pronte" | "critiche-entro-anno" | "alta-senza" | "buchi" | "senza";
+
+const FILTRI: Record<Filtro, (r: RigaTavola) => boolean> = {
+  tutte: () => true,
+  critiche: (r) => r.criticality === "REGISTRO",
+  "critiche-non-pronte": (r) => r.criticality === "REGISTRO" && r.readyNow === 0,
+  "critiche-entro-anno": (r) => r.criticality === "REGISTRO" && r.withinYear > 0,
+  "alta-senza": (r) => r.criticality === "HIGH" && r.candidates === 0,
+  buchi: (r) => r.chainGaps > 0,
+  senza: (r) => r.candidates === 0,
+};
 
 /** Una riga della tavola mostrata: una posizione, oppure più posti uguali senza candidati. */
 interface Riga {
@@ -28,6 +44,15 @@ interface Riga {
   posizione: string;
   riga: RigaTavola;
   posti: number;
+  /** Le posizioni raggruppate nella riga (una sola se la riga non è un gruppo). */
+  membri: RigaTavola[];
+}
+
+/** Il passo della cascata che una riga apre: il suo posto, o l'elenco dei posti del gruppo. */
+function passoDi(r: Riga): PassoPosto {
+  return r.posti > 1
+    ? { tipo: "gruppo", titolo: `${r.posizione} · ${r.unita}`, righe: r.membri }
+    : { tipo: "posto", id: r.riga.positionId, titolo: r.posizione };
 }
 
 /**
@@ -40,16 +65,17 @@ function raggruppa(items: RigaTavola[], t: TFunction): Riga[] {
   const gruppi = new Map<string, Riga>();
   for (const r of items) {
     if (r.candidates > 0 || r.hasPlan) {
-      out.push({ chiave: r.positionId, unita: r.unitName ?? "—", posizione: r.positionTitle, riga: r, posti: 1 });
+      out.push({ chiave: r.positionId, unita: r.unitName ?? "—", posizione: r.positionTitle, riga: r, posti: 1, membri: [r] });
       continue;
     }
     const k = `${r.unitType ?? ""}|${r.positionTitle}|${r.criticality ?? ""}`;
     const g = gruppi.get(k);
     if (g) {
       g.posti += 1;
+      g.membri.push(r);
       continue;
     }
-    const nuova: Riga = { chiave: k, unita: r.unitName ?? "—", posizione: r.positionTitle, riga: r, posti: 1 };
+    const nuova: Riga = { chiave: k, unita: r.unitName ?? "—", posizione: r.positionTitle, riga: r, posti: 1, membri: [r] };
     gruppi.set(k, nuova);
     out.push(nuova);
   }
@@ -70,17 +96,35 @@ function stato(r: Riga, t: TFunction): { testo: string; tono: "success" | "warni
   return { testo: t("successione.stato.nessunoAnno"), tono: "warning" };
 }
 
-function Riquadro({ titolo, valore, nota, testId }: { titolo: string; valore: string; nota: string; testId: string }) {
+/** Un riquadro che, al clic, mostra nella tavola le righe che conta. */
+function Riquadro({ titolo, valore, nota, testId, acceso, onApri, aiuto }: {
+  titolo: string; valore: string; nota: string; testId: string; acceso: boolean; onApri: () => void; aiuto: string;
+}) {
   return (
-    <div data-testid={testId} className="rounded-card border border-border bg-card p-4 shadow-card">
+    <button
+      type="button"
+      data-testid={testId}
+      aria-pressed={acceso}
+      title={aiuto}
+      onClick={onApri}
+      className={`rounded-card border bg-card p-4 text-left shadow-card transition-colors hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${acceso ? "border-primary" : "border-border"}`}
+    >
       <p className="text-xs text-muted-foreground">{titolo}</p>
       <p className="mt-1 text-2xl font-semibold tabular-nums text-foreground">{valore}</p>
       <p className="mt-0.5 text-xs text-muted-foreground">{nota}</p>
-    </div>
+    </button>
   );
 }
 
 export function TavolaSuccessioneVista() {
+  return (
+    <DettaglioPostoProvider>
+      <Tavola />
+    </DettaglioPostoProvider>
+  );
+}
+
+function Tavola() {
   const { t } = useTranslation("hr");
   const fmt = useFormat();
   const [perimetro, setPerimetro] = useState<Perimetro>("tutto");
@@ -90,8 +134,7 @@ export function TavolaSuccessioneVista() {
     queryFn: () => apiFetch<TavolaSuccessione>(`/v1/successione/tavola?perimetro=${perimetro}`),
   });
   const righe = useMemo(() => {
-    const items = (q.data?.items ?? []).filter((r) =>
-      filtro === "critiche" ? r.criticality === "REGISTRO" : filtro === "senza" ? r.candidates === 0 : true);
+    const items = (q.data?.items ?? []).filter(FILTRI[filtro]);
     return raggruppa(items, t);
   }, [q.data, filtro, t]);
 
@@ -106,20 +149,29 @@ export function TavolaSuccessioneVista() {
 
   // Il primo passo segue il calendario dell'anno: prima della revisione retributiva si rivedono le
   // prontezze dei posti critici senza un pronto ora e di quelli con un buco a catena.
+  const mostra = (f: Filtro) => {
+    setFiltro((x) => (x === f ? "tutte" : f));
+    document.querySelector("[data-testid='successione-tavola-righe']")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   const daRivedere = d.items.filter((r) => r.criticality === "REGISTRO" && (r.readyNow === 0 || r.chainGaps > 0)).length;
 
   return (
     <div data-testid="successione-tavola" className="space-y-6">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <Riquadro testId="successione-critiche" titolo={t("successione.riquadri.critiche")} valore={n(s.critical)}
+        <Riquadro testId="successione-critiche" acceso={filtro === "critiche"} onApri={() => mostra("critiche")} aiuto={t("successione.riquadri.aiuto")}
+          titolo={t("successione.riquadri.critiche")} valore={n(s.critical)}
           nota={s.critical > 0 && s.criticalWithPlan === s.critical ? t("successione.riquadri.tutteConPiano") : t("successione.riquadri.conPiano", { n: n(s.criticalWithPlan) })} />
-        <Riquadro testId="successione-pronti-ora" titolo={t("successione.riquadri.prontiOra")} valore={n(s.criticalReadyNow)}
+        <Riquadro testId="successione-pronti-ora" acceso={filtro === "critiche-non-pronte"} onApri={() => mostra("critiche-non-pronte")} aiuto={t("successione.riquadri.aiuto")}
+          titolo={t("successione.riquadri.prontiOra")} valore={n(s.criticalReadyNow)}
           nota={t("successione.riquadri.su", { n: n(s.critical) })} />
-        <Riquadro testId="successione-entro-anno" titolo={t("successione.riquadri.entroAnno")} valore={n(s.criticalWithinYear)}
+        <Riquadro testId="successione-entro-anno" acceso={filtro === "critiche-entro-anno"} onApri={() => mostra("critiche-entro-anno")} aiuto={t("successione.riquadri.aiuto")}
+          titolo={t("successione.riquadri.entroAnno")} valore={n(s.criticalWithinYear)}
           nota={t("successione.riquadri.su", { n: n(s.critical) })} />
-        <Riquadro testId="successione-alta-scoperte" titolo={t("successione.riquadri.altaScoperte")} valore={n(s.highWithoutCandidates)}
+        <Riquadro testId="successione-alta-scoperte" acceso={filtro === "alta-senza"} onApri={() => mostra("alta-senza")} aiuto={t("successione.riquadri.aiuto")}
+          titolo={t("successione.riquadri.altaScoperte")} valore={n(s.highWithoutCandidates)}
           nota={t("successione.riquadri.diFiliale", { n: n(s.highWithoutCandidatesBranch) })} />
-        <Riquadro testId="successione-buchi" titolo={t("successione.riquadri.buchi")} valore={n(s.chainGaps)}
+        <Riquadro testId="successione-buchi" acceso={filtro === "buchi"} onApri={() => mostra("buchi")} aiuto={t("successione.riquadri.aiuto")}
+          titolo={t("successione.riquadri.buchi")} valore={n(s.chainGaps)}
           nota={t("successione.riquadri.buchiNota")} />
       </div>
 
@@ -148,6 +200,10 @@ export function TavolaSuccessioneVista() {
             >
               <option value="tutte">{t("successione.tavola.filtroTutte")}</option>
               <option value="critiche">{t("successione.tavola.filtroCritiche")}</option>
+              <option value="critiche-non-pronte">{t("successione.tavola.filtroCriticheNonPronte")}</option>
+              <option value="critiche-entro-anno">{t("successione.tavola.filtroCriticheEntroAnno")}</option>
+              <option value="alta-senza">{t("successione.tavola.filtroAltaSenza")}</option>
+              <option value="buchi">{t("successione.tavola.filtroBuchi")}</option>
               <option value="senza">{t("successione.tavola.filtroSenza")}</option>
             </select>
           </label>
@@ -176,16 +232,30 @@ export function TavolaSuccessioneVista() {
               <tbody>
                 {righe.map((r) => {
                   const st = stato(r, t);
+                  const passo = passoDi(r);
+                  const numero = (v: number, id: string) => (
+                    <ApriPosto passo={passo} testId={id} className="tabular-nums text-primary">{n(v)}</ApriPosto>
+                  );
                   return (
-                    <tr key={r.chiave} data-testid="successione-riga" className="border-b border-border/60 last:border-0">
-                      <td className="py-2 pr-3 text-muted-foreground">{r.unita}</td>
-                      <td className="py-2 pr-3 font-medium text-foreground">{r.posizione}</td>
+                    <tr key={r.chiave} data-testid="successione-riga" className="border-b border-border/60 last:border-0 hover:bg-muted/40">
+                      <td className="py-2 pr-3 text-muted-foreground">
+                        {r.posti === 1 && r.riga.unitId
+                          ? <Riferimento tipo="unita" id={r.riga.unitId}>{r.unita}</Riferimento>
+                          : <ApriPosto passo={passo} testId="successione-apri-gruppo" className="text-primary">{r.unita}</ApriPosto>}
+                      </td>
+                      <td className="py-2 pr-3">
+                        <ApriPosto passo={passo} testId="successione-apri-posto" className="font-medium text-primary">{r.posizione}</ApriPosto>
+                      </td>
                       <td className="py-2 pr-3 text-foreground">{crit(r.riga.criticality)}</td>
-                      <td className="py-2 pr-3 text-right tabular-nums">{n(r.riga.candidates)}</td>
-                      <td className="py-2 pr-3 text-right tabular-nums">{n(r.riga.readyNow)}</td>
-                      <td className="py-2 pr-3 text-right tabular-nums">{n(r.riga.withinYear)}</td>
-                      <td className="py-2 pr-3 text-right tabular-nums">{n(r.riga.chainGaps)}</td>
-                      <td className="py-2"><StatusPill tone={st.tono}>{st.testo}</StatusPill></td>
+                      <td className="py-2 pr-3 text-right">{numero(r.riga.candidates, "successione-apri-candidati")}</td>
+                      <td className="py-2 pr-3 text-right">{numero(r.riga.readyNow, "successione-apri-pronti")}</td>
+                      <td className="py-2 pr-3 text-right">{numero(r.riga.withinYear, "successione-apri-anno")}</td>
+                      <td className="py-2 pr-3 text-right">{numero(r.riga.chainGaps, "successione-apri-buchi")}</td>
+                      <td className="py-2">
+                        <ApriPosto passo={passo} testId="successione-apri-stato" className="no-underline">
+                          <StatusPill tone={st.tono}>{st.testo}</StatusPill>
+                        </ApriPosto>
+                      </td>
                     </tr>
                   );
                 })}

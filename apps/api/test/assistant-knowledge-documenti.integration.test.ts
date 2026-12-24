@@ -184,6 +184,17 @@ describe("assistant-knowledge — i documenti aziendali e il loro pubblico (ADR-
     expect((await get(cookie.sottoposto, `/v1/me/content/${doc.unita}`)).status).toBe(200);
   });
 
+  it("appena pubblicato si trova anche quando il database è ancora al giorno prima di Roma", async () => {
+    // Fra mezzanotte e l'una di Roma la sessione, a UTC, è ancora a ieri: qui la si sposta di un giorno intero.
+    await pool.query("SET TIME ZONE -24");
+    try {
+      expect(await ids(cookie.capo)).toContain(fonte.unita);
+      expect((await get(cookie.capo, `/v1/me/content/${doc.unita}`)).status).toBe(200);
+    } finally {
+      await pool.query("SET TIME ZONE DEFAULT");
+    }
+  });
+
   it("un documento riservato: solo chi gestisce i contenuti", async () => {
     expect(await ids(cookie.hr)).toContain(fonte.riservato);
     expect(await ids(cookie.hrms)).toContain(fonte.riservato);

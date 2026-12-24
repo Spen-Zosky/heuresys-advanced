@@ -37,3 +37,15 @@ export function toDateOnly(d: Date | string | null | undefined): string | null {
 export function todayDateOnly(): string {
   return toDateOnly(new Date())!;
 }
+
+/**
+ * La data di OGGI a Roma, come espressione SQL. È la data con cui la piattaforma scrive la
+ * validità dei documenti: chi la rilegge deve usare questa e mai `CURRENT_DATE`, che segue il
+ * fuso della sessione. In produzione la sessione è a UTC, e fra la mezzanotte e l'una di Roma
+ * (le due d'estate) `CURRENT_DATE` è ancora ieri: un documento appena pubblicato restava
+ * invisibile, e uno scaduto restava visibile.
+ *
+ * Falsificabilità: `test/oggi-a-roma.integration.test.ts` sposta il fuso della sessione di un
+ * giorno intero, così le due date divergono a qualunque ora giri la prova.
+ */
+export const OGGI_A_ROMA_SQL = "(now() AT TIME ZONE 'Europe/Rome')::date";

@@ -14,6 +14,7 @@
 import type { Pool, PoolClient } from "pg";
 import type { KnowledgeShelf } from "@heuresys/shared";
 import { parametriDelPubblico, sqlPubblico, type Pubblico } from "../content/pubblico.js";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
 type Db = Pool | PoolClient;
 
@@ -84,8 +85,8 @@ const VISIBILI = `
                                 WHERE d.document_id = s.knowledge_source_row_id
                                   AND d.document_tenant_id = s.knowledge_source_tenant_id
                                   AND d.document_status = 'published'
-                                  AND (d.document_effective_date IS NULL OR d.document_effective_date <= CURRENT_DATE)
-                                  AND (d.document_expires_date IS NULL OR d.document_expires_date >= CURRENT_DATE)
+                                  AND (d.document_effective_date IS NULL OR d.document_effective_date <= ${OGGI_A_ROMA_SQL})
+                                  AND (d.document_expires_date IS NULL OR d.document_expires_date >= ${OGGI_A_ROMA_SQL})
                                   AND ${sqlPubblico("d.document_id", { gestore: 7, ruoli: 8, unita: 9, antenati: 10 })}))))
        OR
        (s.knowledge_source_shelf = 'PERSONE'

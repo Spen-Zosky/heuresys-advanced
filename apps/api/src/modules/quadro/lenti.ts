@@ -16,6 +16,7 @@
  * su rischio d'uscita e retribuzioni girano solo per i mandati HR (`soloMandatoHR`).
  */
 import { nelRegistroCritiche } from "../../lib/posizioni-critiche.js";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 import type { AreaQuadro, Insight } from "@heuresys/shared";
 import { pool } from "../../db/client.js";
 import { contaSegnalazioniAperte } from "../whistleblowing/repository.js";
@@ -492,7 +493,7 @@ export const LENTI: Lente[] = [
     chiave: "documenti-da-rivedere",
     aree: ["contenuti"],
     sql: `SELECT count(*) FILTER (WHERE d.document_status = 'in_review')::int AS valore,
-                  count(*) FILTER (WHERE d.document_status = 'published' AND d.document_expires_date < current_date)::int AS prima
+                  count(*) FILTER (WHERE d.document_status = 'published' AND d.document_expires_date < ${OGGI_A_ROMA_SQL})::int AS prima
              FROM sys.sys_content_documents d
             WHERE $2::uuid[] IS NULL AND ($1::uuid[] IS NULL OR d.document_tenant_id = ANY($1::uuid[]))`,
     leggi: (v, scaduti, L) =>

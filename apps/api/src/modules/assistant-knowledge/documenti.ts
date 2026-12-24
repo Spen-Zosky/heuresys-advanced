@@ -20,6 +20,7 @@
  * pubblico, stato e finestra come la pagina.
  */
 import { env } from "../../config/env.js";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 import { LocalDiskStore, type ObjectStore } from "../content/media-store.js";
 import { leggiTutto, pagineDelPdf } from "../content/testo-pdf.js";
 import type { FonteDaCaricare } from "./repository.js";
@@ -171,8 +172,8 @@ export async function fontiDeiDocumenti(db: Db, tenantId: string, opts: OpzioniD
             document_kind AS kind, to_char(COALESCE(document_published_at, updated_at), 'YYYY-MM-DD') AS data
        FROM sys.sys_content_documents
       WHERE document_tenant_id = $1 AND document_status = 'published'
-        AND (document_effective_date IS NULL OR document_effective_date <= CURRENT_DATE)
-        AND (document_expires_date IS NULL OR document_expires_date >= CURRENT_DATE)
+        AND (document_effective_date IS NULL OR document_effective_date <= ${OGGI_A_ROMA_SQL})
+        AND (document_expires_date IS NULL OR document_expires_date >= ${OGGI_A_ROMA_SQL})
       ORDER BY document_id`,
     [tenantId],
   );

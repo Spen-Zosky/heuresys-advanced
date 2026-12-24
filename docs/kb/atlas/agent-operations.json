@@ -174,6 +174,12 @@
      "method": "GET",
      "path": "/",
      "permission": "notification:read:self"
+    },
+    "get_agenda": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/agenda",
+     "permission": "notification:read:self"
     }
    },
    "solaLettura": true
@@ -404,6 +410,12 @@
      "method": "GET",
      "path": "/sources/:id",
      "permission": "agent_conversation:use:self"
+    },
+    "get_web": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/web",
+     "permission": "assistant_web_search:use"
     }
    },
    "solaLettura": true
@@ -1150,6 +1162,20 @@
    },
    "solaLettura": false
   },
+  "contesti": {
+   "base": "/contesti",
+   "data": "2026-11-05",
+   "decisione": "ADR-0040 §5 (#254, piano interfacce L10 A-13): l'agente legge cio' che legge la persona, senza mandati; le scritture restano dei soli perimetri decisi",
+   "operations": {
+    "get_risorse_umane": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/risorse-umane",
+     "permission": null
+    }
+   },
+   "solaLettura": true
+  },
   "dashboard": {
    "base": "/dashboard",
    "data": "2026-11-05",
@@ -1172,6 +1198,18 @@
      "method": "GET",
      "path": "/catalog/:code/data",
      "permission": null
+    },
+    "get_qualita": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/qualita",
+     "permission": "dashboard_company:view"
+    },
+    "get_qualita_dettaglio_by_code": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/qualita/dettaglio/:code",
+     "permission": "dashboard_company:view"
     },
     "get_widgets": {
      "classe": "A",
@@ -2174,6 +2212,12 @@
      "method": "GET",
      "path": "/content/media/:mediaId",
      "permission": "me:content:read"
+    },
+    "get_contesto": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/contesto",
+     "permission": "career_succession:read:self"
     },
     "get_contracts": {
      "classe": "A",
@@ -3197,6 +3241,12 @@
      "classe": "A",
      "method": "GET",
      "path": "/:id/scheda",
+     "permission": "organization_unit_processes:read"
+    },
+    "get_mappa": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/mappa",
      "permission": "organization_unit_processes:read"
     },
     "get_matrice": {

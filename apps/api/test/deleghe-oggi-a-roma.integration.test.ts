@@ -63,10 +63,13 @@ beforeAll(async () => {
   delegante = d.rows[0]!.u;
   tenantId = d.rows[0]!.t;
 
+  // e senza assenze ancora aperte, così quelle scritte dalla prova sono le sole che contano
   const p = await pool.query<{ u: string }>(
     `SELECT u.user_id AS u FROM sys.sys_users u
       WHERE u.user_tenant_id = $1 AND u.user_status = 'ACTIVE' AND u.user_id <> $2
         AND NOT EXISTS (SELECT 1 FROM sys.sys_user_delegations x WHERE x.user_delegation_delegate_id = u.user_id)
+        AND NOT EXISTS (SELECT 1 FROM sys.sys_time_off_requests q
+                         WHERE q.request_subject_user_id = u.user_id AND q.request_end_date >= ${OGGI_A_ROMA_SQL} - 2)
       ORDER BY u.user_id LIMIT $3`,
     [tenantId, delegante, CASI.length],
   );
@@ -132,13 +135,11 @@ describe.each(FUSI)("le deleghe contano i giorni di Roma anche quando $nome", ({
     }
     const giorno = async (n: number) =>
       (await pool.query<{ d: string }>(`SELECT to_char(${OGGI_A_ROMA_SQL} + $1::int, 'YYYY-MM-DD') AS d`, [n])).rows[0]!.d;
-    const [finisceOggi, finitaIeri, traTrenta, traTrentuno] = [await giorno(0), await giorno(-1), await giorno(31), await giorno(32)];
+    // finisce oggi e comincia fra 30 giorni sì; finita ieri e comincia fra 31 giorni no
+    const attese = [await giorno(0), await giorno(31)];
 
     await pool.query(`SET TIME ZONE ${ore}`);
     const fini = (await upcomingApprovedAbsences(pool, tenantId, chi, 30)).map((a) => a.endsOn);
-    expect(fini).toContain(finisceOggi);
-    expect(fini).toContain(traTrenta);
-    expect(fini).not.toContain(finitaIeri);
-    expect(fini).not.toContain(traTrentuno);
+    expect(fini).toEqual(attese);
   });
 });

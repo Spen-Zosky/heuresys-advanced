@@ -6,8 +6,9 @@
  * confrontavano con `CURRENT_DATE`, che in produzione segue UTC. Fra la mezzanotte e l'una di Roma
  * (le due d'estate) il documento appena pubblicato non si vedeva, e quello scaduto si vedeva ancora.
  *
- * La prova non aspetta la mezzanotte: sposta il fuso della sessione di 24 ore indietro e di 25
- * avanti, così `CURRENT_DATE` non è mai il giorno di Roma, a qualunque ora giri. La prima
+ * La prova non aspetta la mezzanotte: sposta il fuso della sessione di 24 ore indietro e di 26
+ * avanti (Roma d'estate è a UTC+2), così `CURRENT_DATE` non è mai il giorno di Roma, a qualunque ora
+ * e in qualunque stagione giri. La prima
  * asserzione lo verifica, altrimenti il resto passerebbe anche con il difetto in piedi.
  */
 import { randomUUID } from "node:crypto";
@@ -24,7 +25,7 @@ import { LENTI } from "../src/modules/quadro/lenti.js";
 const PAROLA = `oggiaroma${randomUUID().slice(0, 8)}`;
 const FUSI = [
   { nome: "la sessione è un giorno indietro", ore: -24 },
-  { nome: "la sessione è un giorno avanti", ore: 25 },
+  { nome: "la sessione è un giorno avanti", ore: 26 },
 ];
 
 let tenantId = "";
@@ -107,8 +108,11 @@ describe.each(FUSI)("«oggi» è il giorno di Roma anche quando $nome", ({ ore }
     await spostaLaSessione(ore);
     const store: ObjectStore = { put: async () => undefined, delete: async () => undefined, createReadStream: () => Readable.from([Buffer.alloc(0)]) };
     const { fonti } = await fontiDeiDocumenti(pool, tenantId, { store, estrai: async () => null });
-    const nostre = fonti.map((f) => f.tenant!.rowId).filter((id) => Object.values(doc).includes(id));
-    expect([...new Set(nostre)].sort()).toEqual([doc.appenaPubblicato, doc.scadeOggi].sort());
+    const nostre = fonti.filter((f) => Object.values(doc).includes(f.tenant!.rowId));
+    expect(nostre.map((f) => f.tenant!.rowId).sort()).toEqual([doc.appenaPubblicato, doc.scadeOggi].sort());
+    // e la data che l'assistente cita è il giorno di pubblicazione a Roma
+    const oggi = await giornoDiRoma(0);
+    expect(nostre.map((f) => f.date)).toEqual([oggi, oggi]);
   });
 
   it("quadro: i documenti scaduti sono gli stessi che si contano a Roma", async () => {

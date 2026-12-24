@@ -169,7 +169,7 @@ export async function fontiDeiDocumenti(db: Db, tenantId: string, opts: OpzioniD
   const conto: ContoDocumenti = { documenti: 0, pdf: 0, pdfSenzaEstrattore: 0, pdfSenzaTesto: 0, pdfIlleggibili: 0 };
   const { rows: docs } = await db.query<{ id: string; title: string; body: string | null; format: string; kind: string; data: string | null }>(
     `SELECT document_id AS id, document_title AS title, document_body AS body, document_body_format AS format,
-            document_kind AS kind, to_char(COALESCE(document_published_at, updated_at), 'YYYY-MM-DD') AS data
+            document_kind AS kind, to_char(COALESCE(document_published_at, updated_at) AT TIME ZONE 'Europe/Rome', 'YYYY-MM-DD') AS data
        FROM sys.sys_content_documents
       WHERE document_tenant_id = $1 AND document_status = 'published'
         AND (document_effective_date IS NULL OR document_effective_date <= ${OGGI_A_ROMA_SQL})

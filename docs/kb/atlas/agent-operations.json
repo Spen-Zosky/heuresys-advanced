@@ -2489,6 +2489,12 @@
      "path": "/skills/possession",
      "permission": "skill:read:self"
     },
+    "get_successione": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/successione",
+     "permission": "career_succession:read:self"
+    },
     "get_surveys": {
      "classe": "A",
      "method": "GET",
@@ -3847,6 +3853,26 @@
     }
    },
    "solaLettura": false
+  },
+  "successione": {
+   "base": "/successione",
+   "data": "2026-11-05",
+   "decisione": "ADR-0040 §5 (#254, piano interfacce L10 A-13): l'agente legge cio' che legge la persona, senza mandati; le scritture restano dei soli perimetri decisi",
+   "operations": {
+    "get_posti_by_positionid": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/posti/:positionId",
+     "permission": "career_succession:read"
+    },
+    "get_tavola": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/tavola",
+     "permission": "career_succession:read"
+    }
+   },
+   "solaLettura": true
   },
   "successor-candidates": {
    "base": "/successor-candidates",

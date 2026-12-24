@@ -9,6 +9,7 @@
  * funzione qui accetta un identificativo di sessione senza il tenant accanto.
  */
 import type { Pool, PoolClient } from "pg";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 import type {
   ConsolidationGroup,
   ConsolidationProposal,
@@ -439,8 +440,8 @@ export async function activeConsolidationDelegations(
        FROM sys.sys_user_delegations d
       WHERE d.user_delegation_tenant_id = $1 AND d.user_delegation_delegate_id = $2
         AND d.user_delegation_scope = 'CONSOLIDATION' AND d.user_delegation_status = 'ACTIVE'
-        AND d.user_delegation_starts_on <= current_date
-        AND (d.user_delegation_ends_on IS NULL OR d.user_delegation_ends_on >= current_date)
+        AND d.user_delegation_starts_on <= ${OGGI_A_ROMA_SQL}
+        AND (d.user_delegation_ends_on IS NULL OR d.user_delegation_ends_on >= ${OGGI_A_ROMA_SQL})
         AND EXISTS (
           SELECT 1 FROM sys.sys_user_auth_roles uar
             JOIN sys.sys_auth_role_permissions rp ON rp.auth_role_id = uar.user_auth_role_role_id

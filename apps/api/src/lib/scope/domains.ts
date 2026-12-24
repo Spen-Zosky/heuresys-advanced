@@ -34,6 +34,7 @@
 
 import type { DbConnector } from "./org.js";
 import { isPlatform, type ActorContext } from "../actor.js";
+import { OGGI_A_ROMA_SQL } from "../date-only.js";
 import { HR_MANDATED_ROLES } from "./resolver.js";
 import { roleGrantSize } from "../../middleware/rbac.js";
 import { PARTECIPANTI_OGGI_SQL } from "./functional.js";
@@ -185,9 +186,9 @@ export async function activeDomainsOf(
        EXISTS (SELECT 1 FROM sys.sys_user_delegations dl
                 WHERE dl.user_delegation_delegate_id = $1
                   AND dl.user_delegation_status = 'ACTIVE'
-                  AND dl.user_delegation_starts_on <= current_date
+                  AND dl.user_delegation_starts_on <= ${OGGI_A_ROMA_SQL}
                   AND (dl.user_delegation_ends_on IS NULL
-                       OR dl.user_delegation_ends_on >= current_date)) AS delegation`,
+                       OR dl.user_delegation_ends_on >= ${OGGI_A_ROMA_SQL})) AS delegation`,
     [actor.userId],
   );
   const r = rows[0];

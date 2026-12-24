@@ -6,6 +6,7 @@
  * rifiuta ogni destinatario fuori perimetro.
  */
 import { nelRegistroCritiche } from "../../lib/posizioni-critiche.js";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 import type { Pool, PoolClient } from "pg";
 import { SOGGETTO_PERSONA, type AgentSignalSubjectType } from "@heuresys/shared";
 import { HR_MANDATED_ROLES } from "../../lib/scope/resolver.js";
@@ -206,7 +207,7 @@ export async function obiettiviDiCarrieraInAttesa(db: Db, giorni: number): Promi
             pu.unit_id, ou.organization_unit_name AS unit_name,
             count(*)::int AS pending,
             to_char(min(t.created_at) AT TIME ZONE 'Europe/Rome', 'YYYY-MM-DD') AS pending_since,
-            (current_date - min((t.created_at AT TIME ZONE 'Europe/Rome')::date))::int AS days
+            (${OGGI_A_ROMA_SQL} - min((t.created_at AT TIME ZONE 'Europe/Rome')::date))::int AS days
        FROM sys.sys_user_target_positions t
        JOIN sys.sys_users u ON u.user_id = t.user_target_position_user_id AND u.user_status = 'ACTIVE'
        LEFT JOIN LATERAL (
@@ -217,7 +218,7 @@ export async function obiettiviDiCarrieraInAttesa(db: Db, giorni: number): Promi
           ORDER BY a.user_position_assignment_start_date DESC NULLS LAST LIMIT 1) pu ON true
        LEFT JOIN sys.sys_organization_units ou ON ou.organization_unit_id = pu.unit_id::uuid
       WHERE t.user_target_position_review_status = 'PENDING_REVIEW'
-        AND (current_date - (t.created_at AT TIME ZONE 'Europe/Rome')::date) > $1
+        AND (${OGGI_A_ROMA_SQL} - (t.created_at AT TIME ZONE 'Europe/Rome')::date) > $1
       GROUP BY u.user_tenant_id, u.user_id, u.user_last_name, u.user_first_name, pu.unit_id, ou.organization_unit_name
       ORDER BY 1, 8 DESC, u.user_last_name, u.user_first_name, 2`,
     [giorni],

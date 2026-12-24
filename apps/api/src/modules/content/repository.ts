@@ -12,6 +12,7 @@ import { randomUUID } from "node:crypto";
 import type { PoolClient } from "pg";
 import { pool } from "../../db/client.js";
 import { withTransaction } from "../../db/client.js";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
 export type DbConnector = typeof pool | PoolClient;
 
@@ -526,7 +527,7 @@ export async function setDocumentStatusById(
   if (status === "published") {
     sets.push("document_published_at = now()");
     // senza una data di validità dichiarata, il documento vale dal giorno in cui si pubblica (ora italiana)
-    sets.push("document_effective_date = COALESCE(document_effective_date, (now() AT TIME ZONE 'Europe/Rome')::date)");
+    sets.push(`document_effective_date = COALESCE(document_effective_date, ${OGGI_A_ROMA_SQL})`);
     params.push(opts.publishedByUserId ?? null);
     sets.push(`document_published_by_user_id = $${params.length}`);
   } else if (opts.clearPublished) {
@@ -545,8 +546,8 @@ export async function listPublishedForTenant(q: DbConnector, tenantId: string, f
   const clauses = [
     "document_tenant_id = $1",
     "document_status = 'published'",
-    "(document_effective_date IS NULL OR document_effective_date <= CURRENT_DATE)",
-    "(document_expires_date IS NULL OR document_expires_date >= CURRENT_DATE)",
+    `(document_effective_date IS NULL OR document_effective_date <= ${OGGI_A_ROMA_SQL})`,
+    `(document_expires_date IS NULL OR document_expires_date >= ${OGGI_A_ROMA_SQL})`,
   ];
   if (filter.categoryId) { params.push(filter.categoryId); clauses.push(`document_category_id = $${params.length}`); }
   if (filter.q) { params.push(`%${filter.q}%`); clauses.push(`document_title ILIKE $${params.length}`); }
@@ -565,8 +566,8 @@ export async function findPublishedByIdForTenant(q: DbConnector, tenantId: strin
   const res = await q.query(
     `SELECT ${DOC_COLS} FROM sys.sys_content_documents
       WHERE document_id = $1 AND document_tenant_id = $2 AND document_status = 'published'
-        AND (document_effective_date IS NULL OR document_effective_date <= CURRENT_DATE)
-        AND (document_expires_date IS NULL OR document_expires_date >= CURRENT_DATE)${delPubblico}`,
+        AND (document_effective_date IS NULL OR document_effective_date <= ${OGGI_A_ROMA_SQL})
+        AND (document_expires_date IS NULL OR document_expires_date >= ${OGGI_A_ROMA_SQL})${delPubblico}`,
     params,
   );
   return res.rows[0] ? mapDocument(res.rows[0]) : null;

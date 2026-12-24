@@ -2633,7 +2633,8 @@
       "filtroCriticheEntroAnno": "Critical with a candidate within a year",
       "filtroAltaSenza": "High criticality without candidates",
       "filtroBuchi": "With a chain gap",
-      "apriRiga": "Click the row to open the post detail"
+      "apriRiga": "Click the row to open the post detail",
+      "filtroCritichePronte": "Critical with a successor ready now"
     },
     "col": {
       "unita": "Unit",
@@ -2659,7 +2660,8 @@
       "buchi_other": "{{count}} chain gaps",
       "coperto": "ready now",
       "nessunoOra": "nobody ready now",
-      "nessunoAnno": "nobody within a year"
+      "nessunoAnno": "nobody within a year",
+      "conCandidati": "has candidates"
     },
     "tipiUnita": {
       "BRANCH": "Branches",
@@ -2714,7 +2716,10 @@
       "indietro": "Back",
       "chiudi": "Close",
       "chiudiTutto": "Close all",
-      "apriPersona": "Click the row to open the person's card"
+      "apriPersona": "Click the row to open the person's card",
+      "fuoriPerimetro_one": "{{count}} candidate is not shown to you by name: Human Resources can see it.",
+      "fuoriPerimetro_other": "{{count}} candidates are not shown to you by name: Human Resources can see them.",
+      "nonLeggibile": "This post reports to you but belongs to a unit you do not lead: Human Resources can see its details."
     }
   }
 }

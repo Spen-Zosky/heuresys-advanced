@@ -18,11 +18,13 @@ import { ChevronRight, X } from "lucide-react";
 import type { DettaglioPosto, RigaTavola } from "@heuresys/shared";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@heuresys/ui";
 import { apiFetch } from "@/lib/api/fetch";
+import { isApiError } from "@/lib/api/errors";
 import { useFormat } from "@/lib/format";
 import { MODALE } from "@/lib/modale";
 import { Riferimento, useScheda } from "@/components/scheda-rapida";
 import { StatoCaricamento, StatoErrore } from "@/components/stato-pagina";
 import { StatusPill } from "@/components/status-pill";
+import { MaskedCell } from "@/components/masked-cell";
 
 /** Un passo della cascata: un posto, oppure un gruppo di posti uguali senza candidati. */
 export type PassoPosto =
@@ -71,6 +73,10 @@ function CorpoPosto({ id }: { id: string }) {
     queryFn: () => apiFetch<DettaglioPosto>(`/v1/successione/posti/${id}`),
   });
   if (q.isLoading) return <StatoCaricamento />;
+  // L'albero dei riporti e quello delle unità possono divergere: il posto di un mio riporto può stare in un'unità che non guido.
+  if (q.isError && isApiError(q.error) && q.error.status === 404) {
+    return <p className="text-sm text-muted-foreground" data-testid="successione-dettaglio-non-leggibile">{t("successione.dettaglio.nonLeggibile")}</p>;
+  }
   if (q.isError) return <StatoErrore errore={q.error} onRiprova={() => void q.refetch()} />;
   const p = q.data;
   if (!p) return null;
@@ -114,14 +120,14 @@ function CorpoPosto({ id }: { id: string }) {
         ] as const).map(([k, v]) => (
           <div key={k} className="rounded-md border border-border p-2">
             <p className="text-xs text-muted-foreground">{k}</p>
-            <p className="text-lg font-semibold tabular-nums">{n(v)}</p>
+            <p className="text-lg font-semibold tabular-nums">{v === undefined ? <MaskedCell /> : n(v)}</p>
           </div>
         ))}
       </div>
 
       <section>
         <h3 className="mb-2 text-sm font-medium text-foreground">{t("successione.dettaglio.candidati")}</h3>
-        {p.successors.length === 0 ? (
+        {p.candidates > 0 && p.successors.length === 0 ? null : p.successors.length === 0 ? (
           <p className="text-sm text-muted-foreground" data-testid="successione-dettaglio-nessuno">{t("successione.dettaglio.nessunCandidato")}</p>
         ) : (
           <div className="overflow-x-auto">
@@ -143,7 +149,7 @@ function CorpoPosto({ id }: { id: string }) {
                     onClick={() => scheda?.apri("persona", c.userId)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); scheda?.apri("persona", c.userId); } }}
                     className="cursor-pointer border-b border-border/60 last:border-0 hover:bg-muted/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
                     <td className="py-2 pr-3"><Riferimento tipo="persona" id={c.userId}>{c.name}</Riferimento></td>
-                    <td className="py-2 pr-3">{prontezza(c.readiness)}</td>
+                    <td className="py-2 pr-3">{c.readiness === undefined ? <MaskedCell /> : prontezza(c.readiness)}</td>
                     <td className="py-2 pr-3">
                       {c.ownPost ? (
                         <span>
@@ -173,6 +179,11 @@ function CorpoPosto({ id }: { id: string }) {
             </table>
           </div>
         )}
+        {p.successorsOutOfScope > 0 ? (
+          <p className="mt-2 text-sm text-muted-foreground" data-testid="successione-dettaglio-fuori">
+            {t("successione.dettaglio.fuoriPerimetro", { count: p.successorsOutOfScope })}
+          </p>
+        ) : null}
         <p className="mt-2 text-xs text-muted-foreground">{t("successione.dettaglio.nota")}</p>
       </section>
     </div>

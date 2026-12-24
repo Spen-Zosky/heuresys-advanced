@@ -29,15 +29,20 @@ const CANDIDATI_SQL = `
       FROM sys.sys_succession_pools sp
      WHERE sp.succession_pool_tenant_id = $1 AND sp.succession_pool_status <> 'ARCHIVED'),
   posto_del_candidato AS (
-    SELECT a.user_position_assignment_user_id AS uid, a.user_position_assignment_position_id AS pid
+    SELECT a.user_position_assignment_user_id AS uid, a.user_position_assignment_position_id AS pid,
+           a.user_position_assignment_start_date AS dal
       FROM sys.sys_user_position_assignments a
      WHERE a.user_position_assignment_tenant_id = $1
        AND a.user_position_assignment_kind = 'PRIMARY'
        AND a.user_position_assignment_status = 'ACTIVE')`;
 
+/** «Cognome, Nome» della persona `u` (alias); se mancano, il nome mostrato e poi l'email: mai null. */
+const NOME_SQL = `
+  COALESCE(NULLIF(concat_ws(', ', NULLIF(trim(u.user_last_name), ''), NULLIF(trim(u.user_first_name), '')), ''), u.user_display_name, u.user_email)`;
+
 /** I titolari attivi della posizione `p` (alias), come JSON `[{userId, name}]`. */
 const TITOLARI_SQL = `
-  COALESCE((SELECT json_agg(json_build_object('userId', u.user_id, 'name', u.user_last_name || ', ' || u.user_first_name)
+  COALESCE((SELECT json_agg(json_build_object('userId', u.user_id, 'name', ${NOME_SQL})
                             ORDER BY u.user_last_name, u.user_first_name)
               FROM sys.sys_user_position_assignments a
               JOIN sys.sys_users u ON u.user_id = a.user_position_assignment_user_id
@@ -121,6 +126,7 @@ export async function mioPosto(db: Db, tenantId: string, userId: string): Promis
        FROM posto_del_candidato pc
        JOIN sys.sys_positions p ON p.position_id = pc.pid
       WHERE pc.uid = $2
+      ORDER BY pc.dal DESC, pc.pid
       LIMIT 1`,
     [tenantId, userId],
   );
@@ -209,7 +215,7 @@ export interface CandidatoDb {
 export async function candidatiDelPosto(db: Db, tenantId: string, positionId: string): Promise<CandidatoDb[]> {
   const r = await db.query<CandidatoDb>(
     `WITH ${CANDIDATI_SQL}
-     SELECT u.user_id, u.user_last_name || ', ' || u.user_first_name AS name,
+     SELECT u.user_id, ${NOME_SQL} AS name,
             sc.successor_candidate_readiness_level AS readiness, sc.successor_candidate_status AS status,
             sp.succession_pool_id AS pool_id, sp.succession_pool_name AS pool_name,
             to_char(sc.updated_at AT TIME ZONE 'Europe/Rome', 'YYYY-MM-DD') AS updated_on,
@@ -220,7 +226,7 @@ export async function candidatiDelPosto(db: Db, tenantId: string, positionId: st
        FROM sys.sys_succession_pools sp
        JOIN sys.sys_successor_candidates sc ON sc.successor_candidate_pool_id = sp.succession_pool_id
        JOIN sys.sys_users u ON u.user_id = sc.successor_candidate_user_id
-       LEFT JOIN LATERAL (SELECT pc.pid FROM posto_del_candidato pc WHERE pc.uid = u.user_id LIMIT 1) mio ON true
+       LEFT JOIN LATERAL (SELECT pc.pid FROM posto_del_candidato pc WHERE pc.uid = u.user_id ORDER BY pc.dal DESC, pc.pid LIMIT 1) mio ON true
        LEFT JOIN sys.sys_positions op ON op.position_id = mio.pid
        LEFT JOIN sys.sys_organization_units oou ON oou.organization_unit_id = op.position_organization_unit_id
       WHERE sp.succession_pool_tenant_id = $1 AND sp.succession_pool_position_id = $2

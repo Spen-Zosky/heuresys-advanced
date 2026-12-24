@@ -4,9 +4,9 @@
  *
  * La tavola e «chi mi succede» dicono solo quanti candidati coprono un posto e con quale prontezza:
  * nessun nome di candidato. I nomi stanno solo nel dettaglio di un posto (`DettaglioPostoSchema`),
- * che si apre dalla tavola con il permesso `career_succession:read` e nel perimetro di chi guarda,
- * come l'elenco dei candidati che quel permesso già mostra (richiesta di Enzo del 19/12/2026: ogni
- * dato della tavola si apre). La prontezza è quella dichiarata dalla Direzione Risorse Umane nei piani di
+ * che si apre dalla tavola con il permesso `career_succession:read` e nel perimetro di chi guarda:
+ * il mandato HR legge tutti i nomi, chi guida una struttura solo le persone della sua catena e mai
+ * i candidati al proprio posto (richiesta di Enzo del 19/12/2026: ogni dato della tavola si apre). La prontezza è quella dichiarata dalla Direzione Risorse Umane nei piani di
  * successione; quella calcolata resta spenta (PRONTEZZA_CALCOLATA) fino al confronto cieco.
  *
  * Criticità: `REGISTRO` è la posizione iscritta nel registro delle posizioni critiche
@@ -34,8 +34,18 @@ export const CoperturaSchema = z.object({
 });
 export type Copertura = z.infer<typeof CoperturaSchema>;
 
+/**
+ * La copertura per la tavola e il dettaglio. I conteggi per prontezza derivano da un giudizio
+ * (EVALUATION): a chi legge per il solo mandato di piattaforma, o con il perimetro mascherato del
+ * DPO, arrivano assenti e dichiarati in `masked`, come in `successor-candidates` (ADR-0032).
+ */
+export const CoperturaMascherabileSchema = CoperturaSchema
+  .partial({ readyNow: true, withinYear: true, withinTwoYears: true })
+  .extend({ masked: z.array(z.string()).optional() });
+export type CoperturaMascherabile = z.infer<typeof CoperturaMascherabileSchema>;
+
 /** Una riga della tavola della successione. */
-export const RigaTavolaSchema = CoperturaSchema.extend({
+export const RigaTavolaSchema = CoperturaMascherabileSchema.extend({
   positionId: z.uuid(),
   positionTitle: z.string(),
   unitId: z.uuid().nullable(),
@@ -43,7 +53,7 @@ export const RigaTavolaSchema = CoperturaSchema.extend({
   unitType: z.string().nullable(),
   criticality: CriticitaSuccessioneSchema.nullable(),
   /** Candidati pronti entro un anno il cui posto primario non ha a sua volta un candidato. */
-  chainGaps: z.number().int().min(0),
+  chainGaps: z.number().int().min(0).optional(),
 });
 export type RigaTavola = z.infer<typeof RigaTavolaSchema>;
 
@@ -60,13 +70,15 @@ export const TavolaSuccessioneSchema = z.object({
     /** Posizioni attive nel registro delle critiche. */
     critical: z.number().int().min(0),
     criticalWithPlan: z.number().int().min(0),
-    criticalReadyNow: z.number().int().min(0),
-    criticalWithinYear: z.number().int().min(0),
+    criticalReadyNow: z.number().int().min(0).optional(),
+    criticalWithinYear: z.number().int().min(0).optional(),
     /** Ad alta criticità (anagrafica), fuori dal registro, senza un candidato. */
     highWithoutCandidates: z.number().int().min(0),
     /** Di cui in una filiale. */
     highWithoutCandidatesBranch: z.number().int().min(0),
-    chainGaps: z.number().int().min(0),
+    chainGaps: z.number().int().min(0).optional(),
+    /** I conteggi trattenuti per chi guarda (`criticalReadyNow`, `criticalWithinYear`, `chainGaps`). */
+    masked: z.array(z.string()).optional(),
   }),
   items: z.array(RigaTavolaSchema),
   /** Ultimo aggiornamento delle prontezze nel perimetro; null se non ce ne sono. */
@@ -105,8 +117,8 @@ export const CandidatoPostoSchema = z.object({
   userId: z.uuid(),
   /** «Cognome, Nome». */
   name: z.string(),
-  /** Prontezza dichiarata dalla Direzione Risorse Umane (READY_NOW, READY_6_MONTHS, …); null se manca. */
-  readiness: z.string().nullable(),
+  /** Prontezza dichiarata dalla Direzione Risorse Umane (READY_NOW, READY_6_MONTHS, …); null se manca, assente se trattenuta. */
+  readiness: z.string().nullable().optional(),
   status: z.string(),
   poolId: z.uuid(),
   poolName: z.string().nullable(),
@@ -121,12 +133,13 @@ export const CandidatoPostoSchema = z.object({
     candidates: z.number().int().min(0),
   }).nullable(),
   /** Pronto entro un anno e il suo posto resterebbe senza candidati. */
-  chainGap: z.boolean(),
+  chainGap: z.boolean().optional(),
+  masked: z.array(z.string()).optional(),
 });
 export type CandidatoPosto = z.infer<typeof CandidatoPostoSchema>;
 
 /** Il dettaglio di un posto della tavola: chi lo tiene, i piani e i candidati. */
-export const DettaglioPostoSchema = CoperturaSchema.extend({
+export const DettaglioPostoSchema = CoperturaMascherabileSchema.extend({
   positionId: z.uuid(),
   positionTitle: z.string(),
   unitId: z.uuid().nullable(),
@@ -135,8 +148,10 @@ export const DettaglioPostoSchema = CoperturaSchema.extend({
   reportsTo: z.object({ positionId: z.uuid(), positionTitle: z.string() }).nullable(),
   holders: z.array(z.object({ userId: z.uuid(), name: z.string() })),
   plans: z.array(z.object({ poolId: z.uuid(), name: z.string().nullable(), status: z.string() })),
-  /** I candidati per nome; `candidates` resta il conteggio della copertura. */
+  /** I candidati per nome che chi guarda può leggere; `candidates` resta il conteggio della copertura. */
   successors: z.array(CandidatoPostoSchema),
-  chainGaps: z.number().int().min(0),
+  /** Quanti candidati del posto stanno fuori dal perimetro di chi guarda: si contano, senza nome. */
+  successorsOutOfScope: z.number().int().min(0),
+  chainGaps: z.number().int().min(0).optional(),
 });
 export type DettaglioPosto = z.infer<typeof DettaglioPostoSchema>;

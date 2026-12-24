@@ -1239,7 +1239,7 @@
     "entroAnno": "Within a year",
     "entroDueAnni": "Within two years",
     "aggiornata": "Updated",
-    "nomi": "The names of the candidates for your post are seen by your manager and the Human Resources Department, not by you: you see the coverage.",
+    "nomi": "The names of the candidates for your post are seen by the Human Resources Department, not by you: you see the coverage.",
     "squadra": "My team's posts",
     "squadraDesc": "Who would cover them if they were vacated tomorrow.",
     "vacante": "vacant",
@@ -1275,7 +1275,7 @@
       "pianoSi": "there is a plan",
       "pianoNo": "no plan",
       "oltre": "Beyond two years or not declared",
-      "nomi": "The candidates' names are visible to the Human Resources Department. Who else sees them is decided by the point-of-view ADR (ADR-0069), still to be approved."
+      "nomi": "Candidates' names are visible to the Human Resources Department; those who lead a unit see the names of people in their own reporting line."
     },
     "apriRiga": "Click the row to open the post"
   }

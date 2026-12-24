@@ -1239,7 +1239,7 @@
     "entroAnno": "Entro un anno",
     "entroDueAnni": "Entro due anni",
     "aggiornata": "Aggiornata",
-    "nomi": "I nomi dei candidati al tuo posto li vedono il tuo responsabile e la Direzione Risorse Umane, non tu: a te la copertura.",
+    "nomi": "I nomi dei candidati al tuo posto li vede la Direzione Risorse Umane, non tu: a te la copertura.",
     "squadra": "I posti della mia squadra",
     "squadraDesc": "Chi li coprirebbe se si liberassero domani.",
     "vacante": "vacante",
@@ -1275,7 +1275,7 @@
       "pianoSi": "c'è un piano",
       "pianoNo": "nessun piano",
       "oltre": "Oltre due anni o non dichiarata",
-      "nomi": "I nomi dei candidati li vede la Direzione Risorse Umane. Chi li vede oltre a lei lo decide l'ADR del punto di vista (ADR-0069), ancora da approvare."
+      "nomi": "I nomi dei candidati li vede la Direzione Risorse Umane; chi guida una struttura vede quelli delle persone della sua catena."
     },
     "apriRiga": "Clic sulla riga per aprire il posto"
   }

@@ -2633,7 +2633,8 @@
       "filtroCriticheEntroAnno": "Critiche con un candidato entro un anno",
       "filtroAltaSenza": "Ad alta criticità senza candidati",
       "filtroBuchi": "Con un buco a catena",
-      "apriRiga": "Clic sulla riga per aprire il dettaglio del posto"
+      "apriRiga": "Clic sulla riga per aprire il dettaglio del posto",
+      "filtroCritichePronte": "Critiche con un successore pronto ora"
     },
     "col": {
       "unita": "Unità",
@@ -2659,7 +2660,8 @@
       "buchi_other": "{{count}} buchi a catena",
       "coperto": "pronto ora",
       "nessunoOra": "nessuno pronto ora",
-      "nessunoAnno": "nessuno entro un anno"
+      "nessunoAnno": "nessuno entro un anno",
+      "conCandidati": "con candidati"
     },
     "tipiUnita": {
       "BRANCH": "Filiali",
@@ -2714,7 +2716,10 @@
       "indietro": "Indietro",
       "chiudi": "Chiudi",
       "chiudiTutto": "Chiudi tutto",
-      "apriPersona": "Clic sulla riga per aprire la scheda della persona"
+      "apriPersona": "Clic sulla riga per aprire la scheda della persona",
+      "fuoriPerimetro_one": "{{count}} candidato non ti è mostrato per nome: lo vede la Direzione Risorse Umane.",
+      "fuoriPerimetro_other": "{{count}} candidati non ti sono mostrati per nome: li vede la Direzione Risorse Umane.",
+      "nonLeggibile": "Questo posto riporta a te ma sta in un'unità che non guidi: il dettaglio lo vede la Direzione Risorse Umane."
     }
   }
 }

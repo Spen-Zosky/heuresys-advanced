@@ -12,7 +12,7 @@
  * scheda rapida o il dettaglio del posto; i conteggi e lo stato aprono il dettaglio del posto, con i
  * candidati e il posto che lascerebbero (`components/successione/dettaglio-posto.tsx`).
  */
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
@@ -21,19 +21,21 @@ import { apiFetch } from "@/lib/api/fetch";
 import { useFormat } from "@/lib/format";
 import { StatoCaricamento, StatoErrore, StatoVuoto } from "@/components/stato-pagina";
 import { StatusPill } from "@/components/status-pill";
+import { MaskedCell } from "@/components/masked-cell";
 import { Riferimento } from "@/components/scheda-rapida";
 import { ApriPosto, DettaglioPostoProvider, useDettaglioPosto, type PassoPosto } from "@/components/successione/dettaglio-posto";
 
 type Perimetro = "tutto" | "vertice";
-type Filtro = "tutte" | "critiche" | "critiche-non-pronte" | "critiche-entro-anno" | "alta-senza" | "buchi" | "senza";
+type Filtro = "tutte" | "critiche" | "critiche-pronte" | "critiche-non-pronte" | "critiche-entro-anno" | "alta-senza" | "buchi" | "senza";
 
 const FILTRI: Record<Filtro, (r: RigaTavola) => boolean> = {
   tutte: () => true,
   critiche: (r) => r.criticality === "REGISTRO",
+  "critiche-pronte": (r) => r.criticality === "REGISTRO" && (r.readyNow ?? 0) > 0,
   "critiche-non-pronte": (r) => r.criticality === "REGISTRO" && r.readyNow === 0,
-  "critiche-entro-anno": (r) => r.criticality === "REGISTRO" && r.withinYear > 0,
+  "critiche-entro-anno": (r) => r.criticality === "REGISTRO" && (r.withinYear ?? 0) > 0,
   "alta-senza": (r) => r.criticality === "HIGH" && r.candidates === 0,
-  buchi: (r) => r.chainGaps > 0,
+  buchi: (r) => (r.chainGaps ?? 0) > 0,
   senza: (r) => r.candidates === 0,
 };
 
@@ -90,6 +92,8 @@ function stato(r: Riga, t: TFunction): { testo: string; tono: "success" | "warni
   if (x.candidates === 0) {
     return { testo: r.posti > 1 ? t("successione.stato.senzaPianoPosti", { n: r.posti }) : t("successione.stato.senzaPiano"), tono: "danger" };
   }
+  // La prontezza trattenuta (`masked`) non si legge come «nessuno pronto»: si dice solo che i candidati ci sono.
+  if (x.readyNow === undefined || x.withinYear === undefined || x.chainGaps === undefined) return { testo: t("successione.stato.conCandidati"), tono: "neutral" };
   if (x.chainGaps > 0) return { testo: t("successione.stato.buchi", { count: x.chainGaps }), tono: "warning" };
   if (x.readyNow > 0) return { testo: t("successione.stato.coperto"), tono: "success" };
   if (x.withinYear > 0) return { testo: t("successione.stato.nessunoOra"), tono: "warning" };
@@ -98,7 +102,7 @@ function stato(r: Riga, t: TFunction): { testo: string; tono: "success" | "warni
 
 /** Un riquadro che, al clic, mostra nella tavola le righe che conta. */
 function Riquadro({ titolo, valore, nota, testId, acceso, onApri, aiuto }: {
-  titolo: string; valore: string; nota: string; testId: string; acceso: boolean; onApri: () => void; aiuto: string;
+  titolo: string; valore: ReactNode; nota: string; testId: string; acceso: boolean; onApri: () => void; aiuto: string;
 }) {
   return (
     <button
@@ -145,6 +149,8 @@ function Tavola() {
   if (!d) return null;
   const s = d.summary;
   const n = (v: number) => fmt.numero(v);
+  const trattenuta = s.criticalReadyNow === undefined;
+  const nm = (v: number | undefined) => (v === undefined ? <MaskedCell /> : n(v));
   const crit = (c: RigaTavola["criticality"]) =>
     c === null ? "—" : t(`successione.criticita.${c}`);
 
@@ -154,7 +160,7 @@ function Tavola() {
     setFiltro((x) => (x === f ? "tutte" : f));
     document.querySelector("[data-testid='successione-tavola-righe']")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
-  const daRivedere = d.items.filter((r) => r.criticality === "REGISTRO" && (r.readyNow === 0 || r.chainGaps > 0)).length;
+  const daRivedere = d.items.filter((r) => r.criticality === "REGISTRO" && (r.readyNow === 0 || (r.chainGaps ?? 0) > 0)).length;
 
   return (
     <div data-testid="successione-tavola" className="space-y-6">
@@ -162,17 +168,17 @@ function Tavola() {
         <Riquadro testId="successione-critiche" acceso={filtro === "critiche"} onApri={() => mostra("critiche")} aiuto={t("successione.riquadri.aiuto")}
           titolo={t("successione.riquadri.critiche")} valore={n(s.critical)}
           nota={s.critical > 0 && s.criticalWithPlan === s.critical ? t("successione.riquadri.tutteConPiano") : t("successione.riquadri.conPiano", { n: n(s.criticalWithPlan) })} />
-        <Riquadro testId="successione-pronti-ora" acceso={filtro === "critiche-non-pronte"} onApri={() => mostra("critiche-non-pronte")} aiuto={t("successione.riquadri.aiuto")}
-          titolo={t("successione.riquadri.prontiOra")} valore={n(s.criticalReadyNow)}
+        <Riquadro testId="successione-pronti-ora" acceso={filtro === "critiche-pronte"} onApri={() => { if (!trattenuta) mostra("critiche-pronte"); }} aiuto={t("successione.riquadri.aiuto")}
+          titolo={t("successione.riquadri.prontiOra")} valore={nm(s.criticalReadyNow)}
           nota={t("successione.riquadri.su", { n: n(s.critical) })} />
-        <Riquadro testId="successione-entro-anno" acceso={filtro === "critiche-entro-anno"} onApri={() => mostra("critiche-entro-anno")} aiuto={t("successione.riquadri.aiuto")}
-          titolo={t("successione.riquadri.entroAnno")} valore={n(s.criticalWithinYear)}
+        <Riquadro testId="successione-entro-anno" acceso={filtro === "critiche-entro-anno"} onApri={() => { if (!trattenuta) mostra("critiche-entro-anno"); }} aiuto={t("successione.riquadri.aiuto")}
+          titolo={t("successione.riquadri.entroAnno")} valore={nm(s.criticalWithinYear)}
           nota={t("successione.riquadri.su", { n: n(s.critical) })} />
         <Riquadro testId="successione-alta-scoperte" acceso={filtro === "alta-senza"} onApri={() => mostra("alta-senza")} aiuto={t("successione.riquadri.aiuto")}
           titolo={t("successione.riquadri.altaScoperte")} valore={n(s.highWithoutCandidates)}
           nota={t("successione.riquadri.diFiliale", { n: n(s.highWithoutCandidatesBranch) })} />
-        <Riquadro testId="successione-buchi" acceso={filtro === "buchi"} onApri={() => mostra("buchi")} aiuto={t("successione.riquadri.aiuto")}
-          titolo={t("successione.riquadri.buchi")} valore={n(s.chainGaps)}
+        <Riquadro testId="successione-buchi" acceso={filtro === "buchi"} onApri={() => { if (!trattenuta) mostra("buchi"); }} aiuto={t("successione.riquadri.aiuto")}
+          titolo={t("successione.riquadri.buchi")} valore={nm(s.chainGaps)}
           nota={t("successione.riquadri.buchiNota")} />
       </div>
 
@@ -201,10 +207,11 @@ function Tavola() {
             >
               <option value="tutte">{t("successione.tavola.filtroTutte")}</option>
               <option value="critiche">{t("successione.tavola.filtroCritiche")}</option>
-              <option value="critiche-non-pronte">{t("successione.tavola.filtroCriticheNonPronte")}</option>
-              <option value="critiche-entro-anno">{t("successione.tavola.filtroCriticheEntroAnno")}</option>
+              {trattenuta ? null : <option value="critiche-pronte">{t("successione.tavola.filtroCritichePronte")}</option>}
+              {trattenuta ? null : <option value="critiche-non-pronte">{t("successione.tavola.filtroCriticheNonPronte")}</option>}
+              {trattenuta ? null : <option value="critiche-entro-anno">{t("successione.tavola.filtroCriticheEntroAnno")}</option>}
               <option value="alta-senza">{t("successione.tavola.filtroAltaSenza")}</option>
-              <option value="buchi">{t("successione.tavola.filtroBuchi")}</option>
+              {trattenuta ? null : <option value="buchi">{t("successione.tavola.filtroBuchi")}</option>}
               <option value="senza">{t("successione.tavola.filtroSenza")}</option>
             </select>
           </label>
@@ -234,7 +241,7 @@ function Tavola() {
                 {righe.map((r) => {
                   const st = stato(r, t);
                   const passo = passoDi(r);
-                  const numero = (v: number, id: string) => (
+                  const numero = (v: number | undefined, id: string) => v === undefined ? <MaskedCell /> : (
                     <ApriPosto passo={passo} testId={id} className="tabular-nums text-primary">{n(v)}</ApriPosto>
                   );
                   return (
@@ -272,6 +279,7 @@ function Tavola() {
         <p className="mt-3 text-xs text-muted-foreground">{t("successione.tavola.legenda")}</p>
       </section>
 
+      {trattenuta ? null : (
       <section className="rounded-card border border-border bg-card p-4 shadow-card" data-testid="successione-primo-passo">
         <h2 className="text-sm font-medium text-foreground">{t("successione.primoPasso.titolo")}</h2>
         <p className="mt-1 text-sm text-foreground">
@@ -282,6 +290,7 @@ function Tavola() {
               : t("successione.primoPasso.tuttoCoperto")}
         </p>
       </section>
+      )}
     </div>
   );
 }

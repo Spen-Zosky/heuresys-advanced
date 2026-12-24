@@ -10,6 +10,8 @@ import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { closePool, pool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
+import { attoriDiScena } from "./helpers/attori-di-scena.js";
+import { successioneService } from "../src/modules/successione/service.js";
 import type { ChiMiSuccede, DettaglioPosto, TavolaSuccessione } from "@heuresys/shared";
 
 const RTL_BANK = "86ba7a65-217f-48ba-8ce5-5c09b40a66b0";
@@ -170,6 +172,107 @@ describe("/v1/successione/posti/:positionId — il dettaglio di un posto (richie
   it("senza autenticazione risponde 401", async () => {
     const r = await suite.app.inject({ method: "GET", url: "/v1/successione/posti/00000000-0000-4000-8000-000000000000" });
     expect(r.statusCode).toBe(401);
+  });
+});
+
+describe("/v1/successione/posti — chi guida una struttura legge i nomi della sua catena (I18, ADR-0027 F3)", () => {
+  const SEGNO = `IT_SUCC_${Date.now()}`;
+  let capo: { c: string; userId: string };
+  let sottoposto = "";
+  let estraneo = "";
+  let postoDelSottoposto = "";
+  let postoDelCapo = "";
+
+  /** Un piano sul posto con due candidati, uno della catena del capo e uno estraneo. */
+  async function piano(positionId: string, n: number): Promise<void> {
+    const r = await pool.query<{ id: string }>(
+      `INSERT INTO sys.sys_succession_pools (succession_pool_tenant_id, succession_pool_position_id, succession_pool_code,
+              succession_pool_name, succession_pool_status, succession_pool_metadata)
+       SELECT position_tenant_id, position_id, $2, $2, 'ACTIVE', $3::jsonb FROM sys.sys_positions WHERE position_id = $1
+       RETURNING succession_pool_id AS id`, [positionId, `${SEGNO}_${n}`, JSON.stringify({ segno: SEGNO })]);
+    for (const uid of [sottoposto, estraneo]) {
+      await pool.query(
+        `INSERT INTO sys.sys_successor_candidates (successor_candidate_pool_id, successor_candidate_tenant_id, successor_candidate_user_id,
+                successor_candidate_status, successor_candidate_readiness_level, successor_candidate_metadata)
+         SELECT $1, user_tenant_id, user_id, 'CANDIDATE', 'READY_NOW', $3::jsonb FROM sys.sys_users WHERE user_id = $2`,
+        [r.rows[0]!.id, uid, JSON.stringify({ segno: SEGNO })]);
+    }
+  }
+
+  beforeAll(async () => {
+    const attori = await attoriDiScena();
+    capo = await cookie(attori.capo.email);
+    const id = async (email: string) =>
+      (await pool.query<{ id: string }>(`SELECT user_id AS id FROM sys.sys_users WHERE user_email = $1`, [email])).rows[0]!.id;
+    sottoposto = await id(attori.sottoposto.email);
+    estraneo = await id(attori.estraneo.email);
+    // Un posto attivo, tenuto dalla persona, in un'unità che il capo guida (anche dall'alto).
+    const postoDi = async (uid: string) => (await pool.query<{ pid: string }>(
+      `WITH RECURSIVE su AS (
+         SELECT organization_unit_id AS id FROM sys.sys_organization_units
+          WHERE organization_unit_manager_user_id = $1 AND organization_unit_is_active
+         UNION
+         SELECT o.organization_unit_id FROM sys.sys_organization_units o JOIN su ON o.organization_unit_parent_id = su.id
+          WHERE o.organization_unit_is_active)
+       SELECT p.position_id AS pid
+         FROM sys.sys_user_position_assignments a
+         JOIN sys.sys_positions p ON p.position_id = a.user_position_assignment_position_id AND p.position_is_active
+         JOIN su ON su.id = p.position_organization_unit_id
+        WHERE a.user_position_assignment_user_id = $2 AND a.user_position_assignment_status = 'ACTIVE'
+        ORDER BY p.position_id LIMIT 1`, [capo.userId, uid])).rows[0]?.pid ?? "";
+    postoDelSottoposto = await postoDi(sottoposto);
+    postoDelCapo = await postoDi(capo.userId);
+    expect(postoDelSottoposto, "il sottoposto non ha un posto attivo nelle unità del capo").not.toBe("");
+    await piano(postoDelSottoposto, 1);
+    if (postoDelCapo) await piano(postoDelCapo, 2);
+  });
+
+  afterAll(async () => {
+    await pool.query(`DELETE FROM sys.sys_successor_candidates WHERE successor_candidate_metadata->>'segno' = $1`, [SEGNO]);
+    await pool.query(`DELETE FROM sys.sys_succession_pools WHERE succession_pool_metadata->>'segno' = $1`, [SEGNO]);
+  });
+
+  it("il candidato estraneo si conta ma non arriva né il nome né l'identificativo", async () => {
+    const r = await get(`/v1/successione/posti/${postoDelSottoposto}`, capo.c);
+    expect(r.statusCode).toBe(200);
+    const d = r.json() as DettaglioPosto;
+    expect(d.successors.map((x) => x.userId)).toContain(sottoposto);
+    expect(d.successors.map((x) => x.userId)).not.toContain(estraneo);
+    expect(r.body).not.toContain(estraneo);
+    expect(d.successorsOutOfScope).toBeGreaterThanOrEqual(1);
+    expect(d.successors.length + d.successorsOutOfScope).toBe(d.candidates);
+  });
+
+  it("del proprio posto il capo vede la copertura, nessun candidato", async (ctx) => {
+    if (!postoDelCapo) return ctx.skip();
+    const d = (await get(`/v1/successione/posti/${postoDelCapo}`, capo.c)).json() as DettaglioPosto;
+    expect(d.candidates).toBeGreaterThanOrEqual(2);
+    expect(d.successors).toEqual([]);
+    expect(d.successorsOutOfScope).toBe(d.candidates);
+  });
+
+  it("il mandato HR legge entrambi per nome", async () => {
+    const d = (await get(`/v1/successione/posti/${postoDelSottoposto}`, hr)).json() as DettaglioPosto;
+    expect(d.successors.map((x) => x.userId)).toEqual(expect.arrayContaining([sottoposto, estraneo]));
+    expect(d.successorsOutOfScope).toBe(0);
+  });
+
+  it("il mandato di piattaforma legge le righe senza la prontezza, dichiarata in `masked` (ADR-0032)", async () => {
+    const attore = { userId: "00000000-0000-4000-8000-000000000001", tenantId: RTL_BANK, roles: ["PLATFORM_ADMIN" as const] };
+    const t = await successioneService.tavola(attore, { perimetro: "tutto" });
+    expect(t.summary.masked).toEqual(["chainGaps", "criticalReadyNow", "criticalWithinYear"]);
+    for (const k of ["criticalReadyNow", "criticalWithinYear", "chainGaps"]) expect(t.summary).not.toHaveProperty(k);
+    expect(t.items.length).toBeGreaterThan(0);
+    for (const x of t.items) for (const k of ["readyNow", "withinYear", "withinTwoYears", "chainGaps"]) expect(x).not.toHaveProperty(k);
+    const d = await successioneService.dettaglio(attore, postoDelSottoposto);
+    expect(d.successors.length).toBeGreaterThanOrEqual(2);
+    for (const x of d.successors) {
+      expect(x).not.toHaveProperty("readiness");
+      expect(x).not.toHaveProperty("chainGap");
+      expect(x.masked).toEqual(["chainGap", "readiness"]);
+    }
+    const nomi = d.successors.map((x) => x.name);
+    expect(nomi).toEqual([...nomi].sort((a, b) => a.localeCompare(b, "it")));
   });
 });
 

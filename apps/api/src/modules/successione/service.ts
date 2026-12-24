@@ -8,14 +8,19 @@
  *   riportano al mio (vista 2).
  *
  * Le due risposte contano i candidati per prontezza dichiarata e non nominano nessun candidato.
+ * - `dettaglio`: i nomi dei candidati di un posto, con le stesse due regole di
+ *   `successor-candidates`: chi guida una struttura legge solo le persone della sua catena
+ *   (ADR-0027 F3; le altre si contano), e la prontezza non arriva a chi legge per il solo mandato
+ *   di piattaforma o con il perimetro mascherato (ADR-0032). Gli aggregati seguono il dato.
  */
 import { pool } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
 import { ForbiddenError, NotFoundError } from "../../errors/index.js";
 import { orgSubtreeUnitIds } from "../../lib/scope/org.js";
 import { resolveOrgReadScope } from "../../lib/scope/resolver.js";
+import { masksSensitiveClass } from "../../lib/scope/mask.js";
 import type {
-  ChiMiSuccede, Copertura, CriticitaSuccessione, DettaglioPosto, TavolaSuccessione, TavolaSuccessioneQuery,
+  ChiMiSuccede, Copertura, CoperturaMascherabile, CriticitaSuccessione, DettaglioPosto, TavolaSuccessione, TavolaSuccessioneQuery,
 } from "@heuresys/shared";
 import * as repo from "./repository.js";
 
@@ -28,6 +33,15 @@ const copertura = (r: repo.RigaCopertura): Copertura => ({
   updatedOn: r.updated_on,
 });
 
+/** I conteggi che dicono la prontezza: si trattengono insieme al giudizio da cui derivano. */
+const CONTEGGI_PRONTEZZA = ["chainGaps", "readyNow", "withinTwoYears", "withinYear"];
+
+/** La copertura con i buchi a catena; se `nascondi`, senza ciò che dice la prontezza. */
+function coperturaPer(r: repo.RigaCopertura, chainGaps: number, nascondi: boolean): CoperturaMascherabile & { chainGaps?: number } {
+  if (!nascondi) return { ...copertura(r), chainGaps };
+  return { candidates: r.candidates, hasPlan: r.has_plan, updatedOn: r.updated_on, masked: [...CONTEGGI_PRONTEZZA] };
+}
+
 const criticita = (c: string | null) => c as CriticitaSuccessione | null;
 
 function tenantDi(actor: { tenantId: string | null }): string {
@@ -38,16 +52,14 @@ function tenantDi(actor: { tenantId: string | null }): string {
 /**
  * Il perimetro di lettura canonico (ADR-0027 F1, `orgGate: "service"` sulle rotte): mandato HR, DPO
  * e piattaforma vedono il tenant dell'attore (null = nessun filtro); chi guida una struttura il suo
- * sotto-albero di unità; chi vede solo se stesso non ha una tavola da leggere.
+ * sotto-albero di unità; chi vede solo se stesso ha un perimetro vuoto (tavola senza righe, posti 404).
+ * `persone` sono quelle che può leggere per nome (null = tutte quelle del tenant).
  */
-async function unitaLeggibili(actor: ActorContext): Promise<string[] | null> {
+async function perimetroDi(actor: ActorContext): Promise<{ unita: string[] | null; persone: Set<string> | null }> {
   const scope = await resolveOrgReadScope(pool, actor);
-  if (scope.kind === "all" || scope.kind === "tenant") return null;
+  if (scope.kind === "all" || scope.kind === "tenant") return { unita: null, persone: null };
   const unita = scope.kind === "subtree" ? await orgSubtreeUnitIds(pool, actor.userId) : [];
-  if (unita.length === 0) {
-    throw new ForbiddenError("La tavola della successione è del mandato HR o di chi guida una struttura", "FORBIDDEN");
-  }
-  return unita;
+  return { unita, persone: new Set(scope.userIdAllowList) };
 }
 
 const ENTRO_UN_ANNO = new Set(["READY_NOW", "READY_6_MONTHS", "READY_1_YEAR"]);
@@ -55,8 +67,9 @@ const ENTRO_UN_ANNO = new Set(["READY_NOW", "READY_6_MONTHS", "READY_1_YEAR"]);
 export const successioneService = {
   async tavola(actor: ActorContext, q: TavolaSuccessioneQuery): Promise<TavolaSuccessione> {
     const tenantId = tenantDi(actor);
-    const unita = await unitaLeggibili(actor);
+    const { unita } = await perimetroDi(actor);
     const tutto = unita === null;
+    const nascondi = masksSensitiveClass(actor, "EVALUATION", null);
     const righe = await repo.tavola(pool, tenantId, unita, q.perimetro === "vertice");
     const critiche = righe.filter((r) => r.criticality === "REGISTRO");
     const altaScoperte = righe.filter((r) => r.criticality === "HIGH" && r.candidates === 0);
@@ -66,21 +79,24 @@ export const successioneService = {
       summary: {
         critical: critiche.length,
         criticalWithPlan: critiche.filter((r) => r.has_plan).length,
-        criticalReadyNow: critiche.filter((r) => r.ready_now > 0).length,
-        criticalWithinYear: critiche.filter((r) => r.within_year > 0).length,
         highWithoutCandidates: altaScoperte.length,
         highWithoutCandidatesBranch: altaScoperte.filter((r) => r.unit_type === "BRANCH").length,
-        chainGaps: righe.reduce((n, r) => n + r.chain_gaps, 0),
+        ...(nascondi
+          ? { masked: ["chainGaps", "criticalReadyNow", "criticalWithinYear"] }
+          : {
+            criticalReadyNow: critiche.filter((r) => r.ready_now > 0).length,
+            criticalWithinYear: critiche.filter((r) => r.within_year > 0).length,
+            chainGaps: righe.reduce((n, r) => n + r.chain_gaps, 0),
+          }),
       },
       items: righe.map((r) => ({
-        ...copertura(r),
+        ...coperturaPer(r, r.chain_gaps, nascondi),
         positionId: r.position_id,
         positionTitle: r.position_title,
         unitId: r.unit_id,
         unitName: r.unit_name,
         unitType: r.unit_type,
         criticality: criticita(r.criticality),
-        chainGaps: r.chain_gaps,
       })),
       al: date.at(-1) ?? null,
     };
@@ -112,7 +128,7 @@ export const successioneService = {
   /** Il dettaglio di un posto della tavola, nel perimetro di chi guarda. */
   async dettaglio(actor: ActorContext, positionId: string): Promise<DettaglioPosto> {
     const tenantId = tenantDi(actor);
-    const unita = await unitaLeggibili(actor);
+    const { unita, persone } = await perimetroDi(actor);
     const p = await repo.posto(pool, tenantId, positionId);
     if (!p) throw new NotFoundError("Posizione non trovata");
     // Fuori dal sotto-albero si risponde come per una posizione che non c'è: non si dice che esiste.
@@ -121,10 +137,20 @@ export const successioneService = {
       repo.pianiDelPosto(pool, tenantId, positionId),
       repo.candidatiDelPosto(pool, tenantId, positionId),
     ]);
-    const successors = candidati.map((c) => ({
+    const lasciaBuco = (c: repo.CandidatoDb) =>
+      c.readiness !== null && ENTRO_UN_ANNO.has(c.readiness) && c.own_position_id !== null && (c.own_candidates ?? 0) === 0;
+    const nascondi = masksSensitiveClass(actor, "EVALUATION", null);
+    // Fuori dal mandato HR il titolare vede la copertura del proprio posto, non chi lo coprirebbe.
+    const mioPosto = p.holders.some((h) => h.userId === actor.userId);
+    const leggibili = candidati.filter((c) => persone === null || (!mioPosto && persone.has(c.user_id)));
+    // L'ordine del repository è per prontezza: a chi non la può leggere direbbe chi è più pronto.
+    if (nascondi) leggibili.sort((a, b) => a.name.localeCompare(b.name, "it"));
+    const successors = leggibili.map((c) => ({
       userId: c.user_id,
       name: c.name,
-      readiness: c.readiness,
+      ...(masksSensitiveClass(actor, "EVALUATION", c.user_id)
+        ? { masked: ["chainGap", "readiness"] }
+        : { readiness: c.readiness, chainGap: lasciaBuco(c) }),
       status: c.status,
       poolId: c.pool_id,
       poolName: c.pool_name,
@@ -132,10 +158,9 @@ export const successioneService = {
       ownPost: c.own_position_id && c.own_position_title
         ? { positionId: c.own_position_id, positionTitle: c.own_position_title, unitId: c.own_unit_id, unitName: c.own_unit_name, candidates: c.own_candidates ?? 0 }
         : null,
-      chainGap: c.readiness !== null && ENTRO_UN_ANNO.has(c.readiness) && c.own_position_id !== null && (c.own_candidates ?? 0) === 0,
     }));
     return {
-      ...copertura(p),
+      ...coperturaPer(p, candidati.filter(lasciaBuco).length, nascondi),
       positionId: p.position_id,
       positionTitle: p.position_title,
       unitId: p.unit_id,
@@ -145,7 +170,7 @@ export const successioneService = {
       holders: p.holders,
       plans: piani.map((x) => ({ poolId: x.pool_id, name: x.name, status: x.status })),
       successors,
-      chainGaps: successors.filter((c) => c.chainGap).length,
+      successorsOutOfScope: candidati.length - leggibili.length,
     };
   },
 };

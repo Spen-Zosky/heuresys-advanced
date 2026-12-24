@@ -672,6 +672,7 @@
     "title": "Career & succession",
     "description": "Career paths, succession pools and candidates. Candidates are the people named by hand for each pool; the automatic readiness computation is in Insights.",
     "tabs": {
+      "tavola": "Succession table",
       "paths": "Career paths",
       "pools": "Succession pools",
       "candidates": "Candidates"
@@ -2598,5 +2599,122 @@
     "descrizione": "The tenant project sheets: purpose and objective of each.",
     "obiettivo": "Objective",
     "senzaDescrizione": "Purpose and objective are not described yet: they are written from the project page."
+  },
+  "successione": {
+    "riquadri": {
+      "critiche": "Critical positions (register)",
+      "tutteConPiano": "all with a succession plan",
+      "conPiano": "{{n}} with a succession plan",
+      "prontiOra": "With a successor ready now",
+      "entroAnno": "With a candidate within a year",
+      "su": "of {{n}}",
+      "altaScoperte": "High criticality, no candidates",
+      "diFiliale": "{{n}} in branches",
+      "buchi": "Chain gaps",
+      "buchiNota": "if the readiest moves up",
+      "aiuto": "Click: show in the table the positions this tile counts (click again to clear the filter)"
+    },
+    "tavola": {
+      "titolo": "The table",
+      "vista": "View:",
+      "vistaHr": "Human Resources Department",
+      "vistaUnita": "My units",
+      "vistaVertice": "Top management (Board)",
+      "filtro": "Show:",
+      "filtroTutte": "All criticality levels",
+      "filtroCritiche": "Only register critical positions",
+      "filtroSenza": "Only posts without candidates",
+      "prontezzaAl": "Readiness declared by the Human Resources Department (last update {{data}}). Calculated readiness stays off until it passes the blind comparison.",
+      "prontezzaMai": "Readiness declared by the Human Resources Department: no candidates in scope. Calculated readiness stays off until it passes the blind comparison.",
+      "vuota": "No critical, high-criticality or succession-planned position in this view",
+      "unitaRaggruppate": "{{tipo}} ({{n}})",
+      "legenda": "A chain gap is the post of a candidate ready within a year who in turn has no candidate. Critical = in the critical positions register; high = criticality grade in the position record (counted separately). The Board sees the same table for the General Manager and the first line; whoever leads a structure sees their own units.",
+      "filtroCriticheNonPronte": "Critical with no successor ready now",
+      "filtroCriticheEntroAnno": "Critical with a candidate within a year",
+      "filtroAltaSenza": "High criticality without candidates",
+      "filtroBuchi": "With a chain gap",
+      "apriRiga": "Click the row to open the post detail"
+    },
+    "col": {
+      "unita": "Unit",
+      "posizione": "Position",
+      "criticita": "Criticality",
+      "candidati": "Candidates",
+      "prontiOra": "Ready now",
+      "entroAnno": "Within a year",
+      "buchi": "Chain gaps",
+      "stato": "Status"
+    },
+    "criticita": {
+      "REGISTRO": "critical",
+      "CRITICAL": "critical (record)",
+      "HIGH": "high",
+      "MEDIUM": "medium",
+      "LOW": "low"
+    },
+    "stato": {
+      "senzaPiano": "no candidates",
+      "senzaPianoPosti": "no candidates, {{n}} posts",
+      "buchi_one": "{{count}} chain gap",
+      "buchi_other": "{{count}} chain gaps",
+      "coperto": "ready now",
+      "nessunoOra": "nobody ready now",
+      "nessunoAnno": "nobody within a year"
+    },
+    "tipiUnita": {
+      "BRANCH": "Branches",
+      "DEPARTMENT": "Departments",
+      "DIVISION": "Divisions",
+      "GENERAL_MANAGEMENT": "General Management",
+      "HEADQUARTERS": "Headquarters",
+      "ALTRO": "Other units"
+    },
+    "primoPasso": {
+      "titolo": "The first step, by the yearly calendar",
+      "nessunaCritica": "There are no register critical positions in scope: first decide with the HR Chief which posts to register.",
+      "rivedi": "{{n}} of the {{critiche}} critical positions have no successor ready now or have a chain gap: before the pay review, it is worth reviewing their readiness with the HR Chief.",
+      "tuttoCoperto": "Every critical position has a successor ready now and no chain gap: the readiness review can follow the ordinary calendar."
+    },
+    "prontezza": {
+      "READY_NOW": "ready now",
+      "READY_6_MONTHS": "within 6 months",
+      "READY_1_YEAR": "within a year",
+      "READY_2_YEARS": "within two years",
+      "READY_3_YEARS": "within three years",
+      "NOT_READY": "not ready yet"
+    },
+    "statoCandidato": {
+      "CANDIDATE": "candidate",
+      "CONFIRMED": "confirmed",
+      "NOT_READY": "not ready",
+      "WITHDRAWN": "withdrawn"
+    },
+    "dettaglio": {
+      "descrizione": "Coverage of the position: who holds it, the plans and the candidates with their declared readiness",
+      "gruppoDescrizione": "{{n}} identical positions without candidates: open each one for the detail",
+      "gruppo": "Positions in the group",
+      "posizione": "Position",
+      "titolari": "Held by",
+      "vacante": "vacant position",
+      "riportaA": "Reports to",
+      "piani": "Succession plans",
+      "nessunPiano": "no plan",
+      "pianoSenzaNome": "unnamed plan",
+      "candidati": "Candidates",
+      "nessunCandidato": "No candidates: if the position became vacant today, nobody would cover it.",
+      "persona": "Person",
+      "prontezza": "Declared readiness",
+      "prontezzaMancante": "not declared",
+      "postoAttuale": "Position they would leave",
+      "chiLoCopre": "Candidates for their position",
+      "aggiornata": "Updated on",
+      "lasciaBuco": "leaves a chain gap",
+      "nota": "The number of candidates for the position they would leave opens that position's coverage. Readiness is the one declared by the Human Resources Department; the calculated one stays switched off.",
+      "percorso": "Window trail",
+      "indietro": "Back",
+      "chiudi": "Close",
+      "chiudiTutto": "Close all",
+      "apriPersona": "Click the row to open the person's card"
+    }
   }
 }

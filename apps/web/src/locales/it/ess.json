@@ -203,7 +203,87 @@
     "firstStepNone": "hai già tutte le competenze",
     "notAssessed_one": "{{n}} non ancora rilevata su di te",
     "notAssessed_other": "{{n}} non ancora rilevate su di te",
-    "firstStepNotAssessed": "nessun divario fra le competenze rilevate; le altre sono da rilevare"
+    "firstStepNotAssessed": "nessun divario fra le competenze rilevate; le altre sono da rilevare",
+    "dove": {
+      "dal": "in questo lavoro dal {{data}}",
+      "fascia": "Fascia {{fascia}}",
+      "livello": "livello {{livello}}",
+      "funzione": "Funzione di controllo: {{funzione}}."
+    },
+    "primoPasso": {
+      "titolo": "Il tuo primo passo",
+      "rileva_one": "Chiedi al tuo responsabile di rilevare la competenza della tua posizione mai valutata: finché non c'è, la distanza dalle posizioni superiori non si sa davvero.",
+      "rileva_other": "Chiedi al tuo responsabile di rilevare le {{n}} competenze della tua posizione mai valutate: finché non ci sono, la distanza dalle posizioni superiori non si sa davvero.",
+      "competenza": "Porta {{competenza}} fino a {{livello}}: è il primo divario verso {{posizione}}.",
+      "competenzaSenzaLivello": "Lavora su {{competenza}}: è il primo divario verso {{posizione}}.",
+      "inAttesaDal": "Ultima dichiarazione del {{data}}.",
+      "inAttesaPrima_one": "Hai dichiarato un obiettivo, in attesa del tuo responsabile:",
+      "inAttesaPrima_other": "Hai dichiarato {{n}} obiettivi, in attesa del tuo responsabile:",
+      "apri": "Vedi le tue competenze"
+    },
+    "poggia": {
+      "titolo": "Su che cosa poggia",
+      "nonSiSa": "non si sa",
+      "al": "al {{data}}",
+      "valutazioni": "Valutazioni",
+      "comunicate_one": "{{n}} comunicata",
+      "comunicate_other": "{{n}} comunicate",
+      "ultimaValutazione": "ultima: {{anno}}, {{voto}} su 5",
+      "obiettivi": "Obiettivi",
+      "chiusiMedia_one": "{{n}} chiuso, in media al {{pct}}",
+      "chiusiMedia_other": "{{n}} chiusi, in media al {{pct}}",
+      "chiusi_one": "{{n}} chiuso",
+      "chiusi_other": "{{n}} chiusi",
+      "aperti_one": "{{n}} aperto",
+      "aperti_other": "{{n}} aperti",
+      "competenze": "Competenze",
+      "rilevate": "{{rilevate}} rilevate su {{richieste}}",
+      "obblighi": "Formazione obbligatoria",
+      "obblighiNessunoAperto_one": "{{n}} obbligo, nessuno aperto",
+      "obblighiNessunoAperto_other": "{{n}} obblighi, nessuno aperto",
+      "obblighiAperti_one": "{{n}} aperto",
+      "obblighiAperti_other": "{{n}} aperti",
+      "successione": "Successione",
+      "nessunPiano": "in nessun piano",
+      "candidata_one": "candidatura a {{n}} posizione",
+      "candidata_other": "candidatura a {{n}} posizioni",
+      "prontezzaHr": "la prontezza la dichiara la Direzione Risorse Umane",
+      "apri": "Clic per vedere le righe su cui poggia",
+      "finestra": {
+        "periodo": "Periodo chiuso al",
+        "voto": "Voto",
+        "calibrata": "Calibrata",
+        "potenziale": "Potenziale",
+        "si": "sì",
+        "no": "no",
+        "chiusi": "Obiettivi chiusi",
+        "media": "Raggiungimento medio dei chiusi",
+        "aperti": "Aperti",
+        "scaduti": "Scaduti",
+        "richieste": "Competenze richieste dalla tua posizione",
+        "coperte": "Al livello richiesto",
+        "sotto": "Sotto il livello richiesto",
+        "nonRilevate": "Non ancora rilevate",
+        "obblighiTotali": "Obblighi in tutto",
+        "prossima": "Prossima scadenza",
+        "posizione": "Posizione",
+        "prontezza": "Prontezza dichiarata",
+        "descrizione": {
+          "valutazioni": "Le valutazioni che ti sono state comunicate, le ultime quattro.",
+          "obiettivi": "I tuoi obiettivi degli ultimi 24 mesi.",
+          "competenze": "Le competenze che la tua posizione richiede, confrontate con quelle rilevate su di te.",
+          "obblighi": "La formazione obbligatoria per il tuo ruolo.",
+          "successione": "I piani di successione in cui la Direzione Risorse Umane ti ha indicato come candidato."
+        },
+        "pagina": {
+          "valutazioni": "Apri le tue valutazioni",
+          "obiettivi": "Apri i tuoi obiettivi",
+          "competenze": "Apri le tue competenze",
+          "obblighi": "Apri la tua formazione",
+          "successione": "Apri rischio e successione"
+        }
+      }
+    }
   },
   "certifications": {
     "title": "Le mie certificazioni",
@@ -1146,5 +1226,57 @@
     "description": "Come ti arrivano le notifiche, tipo per tipo: nella Posta in arrivo, per email o in tutti e due i modi.",
     "inboxHint": "Le notifiche che hai ricevuto sono nella",
     "inboxLink": "Posta in arrivo"
+  },
+  "chiMiSuccede": {
+    "titolo": "Chi mi succede",
+    "descrizione": "Chi coprirebbe il tuo posto e quelli della tua squadra, con la prontezza dichiarata dalla Direzione Risorse Umane.",
+    "mioPosto": "Il mio posto",
+    "criticitaDi": "criticità: {{criticita}}",
+    "copertura": "Copertura",
+    "candidati_one": "{{n}} candidato nel piano di successione",
+    "candidati_other": "{{n}} candidati nel piano di successione",
+    "prontiOra": "Pronti ora",
+    "entroAnno": "Entro un anno",
+    "entroDueAnni": "Entro due anni",
+    "aggiornata": "Aggiornata",
+    "nomi": "I nomi dei candidati al tuo posto li vedono il tuo responsabile e la Direzione Risorse Umane, non tu: a te la copertura.",
+    "squadra": "I posti della mia squadra",
+    "squadraDesc": "Chi li coprirebbe se si liberassero domani.",
+    "vacante": "vacante",
+    "nessuno": "nessuno",
+    "col": {
+      "posizione": "Posizione",
+      "titolare": "Titolare",
+      "criticita": "Criticità",
+      "piano": "Piano di successione",
+      "stato": "Stato"
+    },
+    "criticita": {
+      "REGISTRO": "critica",
+      "CRITICAL": "critica (anagrafica)",
+      "HIGH": "alta",
+      "MEDIUM": "media",
+      "LOW": "bassa"
+    },
+    "stato": {
+      "scoperto": "scoperto",
+      "nessunoOra": "nessuno pronto ora",
+      "coperto": "pronto ora"
+    },
+    "primoPasso": "Il primo passo",
+    "primoPassoTuttiScoperti_one": "Il posto della tua squadra non ha un successore pronto ora: se si liberasse domani, nessuno è pronto a coprirlo ({{posizione}}).",
+    "primoPassoTuttiScoperti_other": "Nessuno dei {{n}} posti della tua squadra ha un successore. Il più esposto è {{posizione}}: se si liberasse, nessuno è pronto a coprirlo.",
+    "primoPassoEsposto": "Il posto più esposto della tua squadra è {{posizione}}: non ha un successore pronto ora.",
+    "primoPassoAzione": "Proponi un candidato alla Direzione Risorse Umane, che lo iscrive nel piano di successione con la sua prontezza.",
+    "apriPosto": "Apri la copertura di {{posizione}}",
+    "finestra": {
+      "descrizione": "Copertura del posto per prontezza dichiarata dalla Direzione Risorse Umane",
+      "piano": "Piano di successione",
+      "pianoSi": "c'è un piano",
+      "pianoNo": "nessun piano",
+      "oltre": "Oltre due anni o non dichiarata",
+      "nomi": "I nomi dei candidati li vede la Direzione Risorse Umane. Chi li vede oltre a lei lo decide l'ADR del punto di vista (ADR-0069), ancora da approvare."
+    },
+    "apriRiga": "Clic sulla riga per aprire il posto"
   }
 }

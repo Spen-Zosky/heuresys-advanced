@@ -158,7 +158,7 @@ describe("Il mio spazio, scelta 2B: elenchi solo per la persona collegata", () =
     for (const s of [paolo, alessio]) {
       type Sez<T> = { dati: T; al: string | null; quanti: number };
       const body = await get<{
-        dove: Sez<{ positionSince: string | null }>;
+        dove: Sez<{ positionSince: string | null; positionId: string | null }>;
         valutazioni: Sez<Array<{ periodEnd: string | null }>>;
         competenze: Sez<{ required: number; covered: number; below: number; notAssessed: number }>;
         obiettivi: Sez<unknown>; dichiarato: Sez<unknown[]>; obblighi: Sez<unknown>; successione: Sez<unknown[]>;
@@ -181,6 +181,14 @@ describe("Il mio spazio, scelta 2B: elenchi solo per la persona collegata", () =
             AND user_position_assignment_status = 'ACTIVE'`, [s.userId]);
       if (body.dove.quanti > 0 && attivo.rows[0]?.inizio) {
         expect(body.dove.dati.positionSince! <= attivo.rows[0].inizio).toBe(true);
+      }
+      // La posizione si apre (Enzo, 19/12/2026): l'identificativo è quello di un incarico primario attivo.
+      if (body.dove.quanti > 0) {
+        const primari = await pool.query<{ pid: string }>(
+          `SELECT user_position_assignment_position_id AS pid FROM sys.sys_user_position_assignments
+            WHERE user_position_assignment_user_id = $1 AND user_position_assignment_kind = 'PRIMARY'
+              AND user_position_assignment_status = 'ACTIVE'`, [s.userId]);
+        expect(primari.rows.map((x) => x.pid)).toContain(body.dove.dati.positionId);
       }
     }
   });

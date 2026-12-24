@@ -5,15 +5,17 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import Link from "next/link";
+import { Riferimento } from "@/components/scheda-rapida";
 import { useTranslation } from "react-i18next";
 import { Button, Card, CardContent, CardHeader, CardTitle } from "@heuresys/ui";
 import { PageHeader } from "@/components/intestazione-pagina";
-import type { CreateMeCareerTargetBody, MeCareerCandidate, MeCareerCandidatesResponse } from "@heuresys/shared";
+import type { ContestoPersona, CreateMeCareerTargetBody, MeCareerCandidate, MeCareerCandidatesResponse } from "@heuresys/shared";
 import { CAREER_TARGET_HORIZON_VALUES, CareerTargetHorizonSchema, CreateMeCareerTargetBodySchema } from "@heuresys/shared";
 import { StatusPill } from "@/components/status-pill";
 import { EntityTable, type DataColumn } from "@/components/data-table-panel";
 import { useFormat } from "@/lib/format";
 import { apiFetch } from "../../../../../lib/api/fetch";
+import { DoveSei, PrimoPasso, SuCheCosaPoggia } from "./_contesto";
 
 // Derivato dal contratto (S1101, 2026-09-14). Prima il form aveva `targetDate` e `notes`, che il
 // contratto `CreateMeCareerTargetBodySchema` non dichiara: l'API scartava le due chiavi in silenzio
@@ -38,6 +40,11 @@ export default function MeCareerTargetPage() {
     queryFn: () => apiFetch<MeCareerCandidatesResponse>("/v1/me/career/target-candidates"),
   });
 
+  // Giro 3, G3-13 (vista 1): dove sei, il primo passo e su che cosa poggia, con l'età di ogni dato.
+  const contesto = useQuery({
+    queryKey: ["me", "contesto"],
+    queryFn: () => apiFetch<ContestoPersona>("/v1/me/contesto"),
+  });
   const create = useMutation({
     mutationFn: (body: CareerTargetValues) => {
       const payload: CreateMeCareerTargetBody = {
@@ -95,7 +102,7 @@ export default function MeCareerTargetPage() {
       header: t("careerTarget.colPosition"),
       cell: (c) => (
         <div>
-          <p className="font-medium text-foreground">{c.positionTitle}</p>
+          <p className="font-medium text-foreground"><Riferimento tipo="posizione" id={c.positionId}>{c.positionTitle}</Riferimento></p>
           {c.unitName ? <p className="mt-0.5 text-xs text-muted-foreground">{c.unitName}</p> : null}
         </div>
       ),
@@ -186,6 +193,7 @@ export default function MeCareerTargetPage() {
         />
       </div>
 
+      {contesto.data ? <DoveSei c={contesto.data} /> : null}
       <Card>
         <CardHeader><CardTitle as="h2">{t("careerTarget.perTe")}</CardTitle></CardHeader>
         <CardContent>
@@ -203,12 +211,14 @@ export default function MeCareerTargetPage() {
                     })
                   : t("careerTarget.perTeDesc")}
               </p>
-              {candidati.data?.leadership ? (
+              {/* Guida di una struttura e funzione di controllo stanno in «Dove sei» (G3-13); qui solo se il
+                  contesto non è arrivato, perché la regola che filtra le proposte va detta comunque. */}
+              {!contesto.data && candidati.data?.leadership ? (
                 <p className="text-sm text-muted-foreground" data-testid="career-target-leadership">
                   {t("careerTarget.leadership")}
                 </p>
               ) : null}
-              {candidati.data?.controlFunction ? (
+              {!contesto.data && candidati.data?.controlFunction ? (
                 <p className="text-sm text-muted-foreground" data-testid="career-target-controllo">
                   {t("careerTarget.funzioneControllo")}
                 </p>
@@ -272,6 +282,8 @@ export default function MeCareerTargetPage() {
           </form>
         </CardContent>
       </Card>
+      {contesto.data && candidati.data ? <PrimoPasso c={contesto.data} candidati={candidati.data.items} /> : null}
+      {contesto.data ? <SuCheCosaPoggia c={contesto.data} /> : null}
     </div>
   );
 }

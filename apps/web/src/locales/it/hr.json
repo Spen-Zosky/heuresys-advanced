@@ -672,6 +672,7 @@
     "title": "Carriera e successione",
     "description": "Percorsi di carriera, bacini di successione e candidati. I candidati sono le persone indicate a mano per ciascun bacino; il calcolo automatico della prontezza è in Approfondimenti.",
     "tabs": {
+      "tavola": "Tavola della successione",
       "paths": "Percorsi di carriera",
       "pools": "Bacini di successione",
       "candidates": "Candidati"
@@ -2598,5 +2599,122 @@
     "descrizione": "Le schede dei progetti del tenant: scopo e obiettivo di ciascuno.",
     "obiettivo": "Obiettivo",
     "senzaDescrizione": "Scopo e obiettivo non sono ancora descritti: si scrivono dalla scheda del progetto."
+  },
+  "successione": {
+    "riquadri": {
+      "critiche": "Posizioni critiche (registro)",
+      "tutteConPiano": "tutte con un piano di successione",
+      "conPiano": "{{n}} con un piano di successione",
+      "prontiOra": "Con un successore pronto ora",
+      "entroAnno": "Con un candidato entro un anno",
+      "su": "su {{n}}",
+      "altaScoperte": "Ad alta criticità, senza candidati",
+      "diFiliale": "{{n}} di filiale",
+      "buchi": "Buchi a catena",
+      "buchiNota": "se sale il più pronto",
+      "aiuto": "Clic: mostra nella tavola le posizioni che il riquadro conta (un secondo clic toglie il filtro)"
+    },
+    "tavola": {
+      "titolo": "La tavola",
+      "vista": "Vista:",
+      "vistaHr": "Direzione Risorse Umane",
+      "vistaUnita": "Le mie unità",
+      "vistaVertice": "Vertice e prime linee (Consiglio)",
+      "filtro": "Mostra:",
+      "filtroTutte": "Tutte le criticità",
+      "filtroCritiche": "Solo le critiche del registro",
+      "filtroSenza": "Solo i posti senza candidati",
+      "prontezzaAl": "Prontezza dichiarata dalla Direzione Risorse Umane (ultimo aggiornamento {{data}}). La prontezza calcolata resta spenta finché non supera il confronto cieco.",
+      "prontezzaMai": "Prontezza dichiarata dalla Direzione Risorse Umane: nessun candidato nel perimetro. La prontezza calcolata resta spenta finché non supera il confronto cieco.",
+      "vuota": "Nessuna posizione critica, ad alta criticità o con un piano di successione in questa vista",
+      "unitaRaggruppate": "{{tipo}} ({{n}})",
+      "legenda": "Un buco a catena è il posto di un candidato pronto entro un anno che non ha a sua volta un candidato. Critica = nel registro delle posizioni critiche; alta = grado di criticità dell'anagrafica (si contano a parte). Il Consiglio vede la stessa tavola per il Direttore Generale e le prime linee; chi guida una struttura vede le sue unità.",
+      "filtroCriticheNonPronte": "Critiche senza un successore pronto ora",
+      "filtroCriticheEntroAnno": "Critiche con un candidato entro un anno",
+      "filtroAltaSenza": "Ad alta criticità senza candidati",
+      "filtroBuchi": "Con un buco a catena",
+      "apriRiga": "Clic sulla riga per aprire il dettaglio del posto"
+    },
+    "col": {
+      "unita": "Unità",
+      "posizione": "Posizione",
+      "criticita": "Criticità",
+      "candidati": "Candidati",
+      "prontiOra": "Pronti ora",
+      "entroAnno": "Entro un anno",
+      "buchi": "Buchi a catena",
+      "stato": "Stato"
+    },
+    "criticita": {
+      "REGISTRO": "critica",
+      "CRITICAL": "critica (anagrafica)",
+      "HIGH": "alta",
+      "MEDIUM": "media",
+      "LOW": "bassa"
+    },
+    "stato": {
+      "senzaPiano": "senza candidati",
+      "senzaPianoPosti": "senza candidati, {{n}} posti",
+      "buchi_one": "{{count}} buco a catena",
+      "buchi_other": "{{count}} buchi a catena",
+      "coperto": "pronto ora",
+      "nessunoOra": "nessuno pronto ora",
+      "nessunoAnno": "nessuno entro un anno"
+    },
+    "tipiUnita": {
+      "BRANCH": "Filiali",
+      "DEPARTMENT": "Direzioni",
+      "DIVISION": "Divisioni",
+      "GENERAL_MANAGEMENT": "Direzione Generale",
+      "HEADQUARTERS": "Sede centrale",
+      "ALTRO": "Altre unità"
+    },
+    "primoPasso": {
+      "titolo": "Il primo passo, per il calendario dell'anno",
+      "nessunaCritica": "Nel perimetro non ci sono posizioni del registro delle critiche: prima di tutto conviene decidere con il Capo HR quali posti iscrivere.",
+      "rivedi": "{{n}} delle {{critiche}} posizioni critiche non hanno un successore pronto ora o hanno un buco a catena: prima della revisione retributiva conviene rivederne le prontezze con il Capo HR.",
+      "tuttoCoperto": "Tutte le posizioni critiche hanno un successore pronto ora e nessun buco a catena: la revisione delle prontezze può seguire il calendario ordinario."
+    },
+    "prontezza": {
+      "READY_NOW": "pronto ora",
+      "READY_6_MONTHS": "entro 6 mesi",
+      "READY_1_YEAR": "entro un anno",
+      "READY_2_YEARS": "entro due anni",
+      "READY_3_YEARS": "entro tre anni",
+      "NOT_READY": "non ancora pronto"
+    },
+    "statoCandidato": {
+      "CANDIDATE": "candidato",
+      "CONFIRMED": "confermato",
+      "NOT_READY": "non pronto",
+      "WITHDRAWN": "ritirato"
+    },
+    "dettaglio": {
+      "descrizione": "Copertura del posto: chi lo tiene, i piani e i candidati con la prontezza dichiarata",
+      "gruppoDescrizione": "{{n}} posti uguali senza candidati: apri ciascuno per il dettaglio",
+      "gruppo": "Posti del gruppo",
+      "posizione": "Posizione",
+      "titolari": "Chi lo tiene",
+      "vacante": "posto vacante",
+      "riportaA": "Riporta a",
+      "piani": "Piani di successione",
+      "nessunPiano": "nessun piano",
+      "pianoSenzaNome": "piano senza nome",
+      "candidati": "Candidati",
+      "nessunCandidato": "Nessun candidato: se il posto si libera oggi, non c'è chi lo copre.",
+      "persona": "Persona",
+      "prontezza": "Prontezza dichiarata",
+      "prontezzaMancante": "non dichiarata",
+      "postoAttuale": "Posto che lascerebbe",
+      "chiLoCopre": "Candidati sul suo posto",
+      "aggiornata": "Aggiornata il",
+      "lasciaBuco": "lascia un buco a catena",
+      "nota": "Il numero dei candidati sul posto che lascerebbe apre la copertura di quel posto. La prontezza è quella dichiarata dalla Direzione Risorse Umane; quella calcolata resta spenta.",
+      "percorso": "Percorso delle finestre",
+      "indietro": "Indietro",
+      "chiudi": "Chiudi",
+      "chiudiTutto": "Chiudi tutto",
+      "apriPersona": "Clic sulla riga per aprire la scheda della persona"
+    }
   }
 }

@@ -1463,6 +1463,20 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_user_position_assignments"
     ]
   },
+  "successione": {
+    "prefissi": [
+      "/v1/successione"
+    ],
+    "tabelle": [
+      "sys_job_roles",
+      "sys_organization_units",
+      "sys_positions",
+      "sys_succession_pools",
+      "sys_successor_candidates",
+      "sys_user_position_assignments",
+      "sys_users"
+    ]
+  },
   "successor-candidates": {
     "prefissi": [
       "/v1/successor-candidates"

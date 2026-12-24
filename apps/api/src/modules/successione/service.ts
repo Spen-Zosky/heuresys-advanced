@@ -17,7 +17,7 @@ import { pool } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
 import { ForbiddenError, NotFoundError } from "../../errors/index.js";
 import { orgSubtreeUnitIds } from "../../lib/scope/org.js";
-import { resolveOrgReadScope } from "../../lib/scope/resolver.js";
+import { HR_MANDATED_ROLES, resolveOrgReadScope } from "../../lib/scope/resolver.js";
 import { masksSensitiveClass } from "../../lib/scope/mask.js";
 import type {
   ChiMiSuccede, Copertura, CoperturaMascherabile, CriticitaSuccessione, DettaglioPosto, TavolaSuccessione, TavolaSuccessioneQuery,
@@ -142,7 +142,8 @@ export const successioneService = {
     const nascondi = masksSensitiveClass(actor, "EVALUATION", null);
     // Fuori dal mandato HR il titolare vede la copertura del proprio posto, non chi lo coprirebbe.
     const mioPosto = p.holders.some((h) => h.userId === actor.userId);
-    const leggibili = candidati.filter((c) => persone === null || (!mioPosto && persone.has(c.user_id)));
+    const mandatoHr = actor.roles.some((r) => HR_MANDATED_ROLES.has(r));
+    const leggibili = candidati.filter((c) => mandatoHr || (!mioPosto && (persone === null || persone.has(c.user_id))));
     // L'ordine del repository è per prontezza: a chi non la può leggere direbbe chi è più pronto.
     if (nascondi) leggibili.sort((a, b) => a.name.localeCompare(b.name, "it"));
     const successors = leggibili.map((c) => ({

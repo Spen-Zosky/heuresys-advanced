@@ -190,12 +190,16 @@ describe("/v1/successione/posti — chi guida una struttura legge i nomi della s
               succession_pool_name, succession_pool_status, succession_pool_metadata)
        SELECT position_tenant_id, position_id, $2, $2, 'ACTIVE', $3::jsonb FROM sys.sys_positions WHERE position_id = $1
        RETURNING succession_pool_id AS id`, [positionId, `${SEGNO}_${n}`, JSON.stringify({ segno: SEGNO })]);
-    for (const uid of [sottoposto, estraneo]) {
+    // Il più pronto è chi viene dopo in ordine alfabetico: così l'ordine per prontezza e quello per nome divergono.
+    const inOrdine = (await pool.query<{ uid: string }>(
+      `SELECT user_id AS uid FROM sys.sys_users WHERE user_id = ANY($1::uuid[]) ORDER BY user_last_name, user_first_name`,
+      [[sottoposto, estraneo]])).rows.map((x) => x.uid);
+    for (const [i, uid] of inOrdine.entries()) {
       await pool.query(
         `INSERT INTO sys.sys_successor_candidates (successor_candidate_pool_id, successor_candidate_tenant_id, successor_candidate_user_id,
                 successor_candidate_status, successor_candidate_readiness_level, successor_candidate_metadata)
-         SELECT $1, user_tenant_id, user_id, 'CANDIDATE', 'READY_NOW', $3::jsonb FROM sys.sys_users WHERE user_id = $2`,
-        [r.rows[0]!.id, uid, JSON.stringify({ segno: SEGNO })]);
+         SELECT $1, user_tenant_id, user_id, 'CANDIDATE', $4, $3::jsonb FROM sys.sys_users WHERE user_id = $2`,
+        [r.rows[0]!.id, uid, JSON.stringify({ segno: SEGNO }), i === 0 ? "READY_2_YEARS" : "READY_NOW"]);
     }
   }
 

@@ -2719,7 +2719,7 @@
       "apriPersona": "Click the row to open the person's card",
       "fuoriPerimetro_one": "{{count}} candidate is not shown to you by name: Human Resources can see it.",
       "fuoriPerimetro_other": "{{count}} candidates are not shown to you by name: Human Resources can see them.",
-      "nonLeggibile": "This post reports to you but belongs to a unit you do not lead: Human Resources can see its details."
+      "nonLeggibile": "This post's details are outside your scope: Human Resources can see them."
     }
   }
 }

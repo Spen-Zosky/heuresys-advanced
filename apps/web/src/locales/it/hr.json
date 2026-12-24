@@ -2719,7 +2719,7 @@
       "apriPersona": "Clic sulla riga per aprire la scheda della persona",
       "fuoriPerimetro_one": "{{count}} candidato non ti è mostrato per nome: lo vede la Direzione Risorse Umane.",
       "fuoriPerimetro_other": "{{count}} candidati non ti sono mostrati per nome: li vede la Direzione Risorse Umane.",
-      "nonLeggibile": "Questo posto riporta a te ma sta in un'unità che non guidi: il dettaglio lo vede la Direzione Risorse Umane."
+      "nonLeggibile": "Il dettaglio di questo posto non è nel tuo perimetro: lo vede la Direzione Risorse Umane."
     }
   }
 }

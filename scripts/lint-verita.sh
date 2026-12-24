@@ -23,7 +23,7 @@ NOME="lint-verita"
 SEDE="${HEURESYS_PROVE_DIR:-$HOME/prove-heuresys-advanced}"
 COPIA="$SEDE/$NOME"
 OGGI="$(TZ=Europe/Rome date +%Y%m%d)"
-MODELLO="${LINT_VERITA_MODELLO:-claude-sonnet-5-5}"
+MODELLO="${LINT_VERITA_MODELLO:-claude-sonnet-5-6}"
 
 log() { echo "[lint-verita] $*"; }
 

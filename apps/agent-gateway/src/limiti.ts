@@ -17,7 +17,7 @@
  */
 
 /** Il modello di default: identificativo completo, mai un alias. */
-export const MODELLO_DEFAULT = "claude-sonnet-5-5";
+export const MODELLO_DEFAULT = "claude-sonnet-5-6";
 
 /** Un nome di modello completo: `claude-<famiglia>-<versione>`, niente alias né spazi. */
 // Un solo modo di leggere ogni nome: ogni gruppo comincia con un trattino e ha solo cifre, quindi

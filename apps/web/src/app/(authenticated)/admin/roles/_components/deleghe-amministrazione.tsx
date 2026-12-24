@@ -17,6 +17,7 @@ import { apiFetch } from "@/lib/api/fetch";
 import { isApiError } from "@/lib/api/errors";
 import { useCurrentUserPermissions } from "@/lib/api/auth";
 import { useFormat } from "@/lib/format";
+import { oggiARoma } from "@/lib/oggi-a-roma";
 import { PersonPicker } from "@/components/person-picker";
 import { EntityTable } from "@/components/data-table-panel";
 
@@ -26,7 +27,6 @@ const SELECT_CLASS =
 type Ambito = "APPROVALS" | "FULL" | "CONSOLIDATION";
 const AMBITI: readonly Ambito[] = ["APPROVALS", "FULL", "CONSOLIDATION"];
 const GRUPPI = CONSOLIDATION_GROUP_VALUES;
-const oggi = () => new Date().toISOString().slice(0, 10);
 
 function messaggio(err: unknown, t: (k: string) => string): string {
   if (isApiError(err)) {
@@ -48,7 +48,7 @@ export function DelegheAmministrazione() {
   const [delegato, setDelegato] = useState<User[]>([]);
   const [ambito, setAmbito] = useState<Ambito>("APPROVALS");
   const [gruppi, setGruppi] = useState<string[]>([]);
-  const [dal, setDal] = useState(oggi());
+  const [dal, setDal] = useState(oggiARoma());
   const [al, setAl] = useState("");
   const [motivo, setMotivo] = useState("");
 

@@ -1,21 +1,13 @@
 {
  "schema": "cruscotto-stato/1",
  "progetto": "heuresys-advanced",
- "aggiornato_il": "2026-11-26",
- "aggiornato_da": "Claude, thread «Riallineare gli stati dei documenti» (26/11/2026)",
- "fase": "Giro di verifica e correzione di tutte le pagine, con rilascio e prova dal vivo; riordino della documentazione in corso",
+ "aggiornato_il": "2026-12-25",
+ "aggiornato_da": "Claude, verifica di decisioni e pendenze chiesta da Enzo (25/12/2026); rischi e tappe non rivisti",
+ "fase": "Manutenzione: modelli 5.6, date contate a Roma, vulnerabilità a zero, viste di successione (PR #853-#857)",
  "stato": "giallo",
- "stato_motivo": "prodotto armato su faed9ae4 (git ls-remote origin refs/heads/prod, 26/11; ultimo DEPLOYATO verificato dd750e70, PR #516); piano AI-driven accettato da Enzo il 26/11 e in attuazione; i registri SOT vanno riallineati al lavoro dal 30/10 (piano di riordino, voce R8).",
+ "stato_motivo": "Nessun avviso Dependabot aperto al 25/12 (PR #857). Restano aperte le decisioni e le pendenze elencate qui sotto.",
  "avanzamento": null,
  "decisioni_attese": [
-  {
-   "id": "#265",
-   "titolo": "#265 F4 sospesa sul ramo f4-livello-contrattuale, in attesa di decisione",
-   "dal": "2026-10-12",
-   "blocca": "livello contrattuale F4",
-   "raccomandazione": "",
-   "fonte": "SOT_STATE.md"
-  },
   {
    "id": "PUB-STATS",
    "titolo": "Decidere cosa pubblica public-stats (rimandato a S6)",
@@ -35,23 +27,16 @@
   },
   {
    "id": "P-05",
-   "titolo": "Pacchetto v0.3 vero della banca non ancora depositato dal datastore (il datastore ha depositato un pacchetto v0.3 per la replica metalmeccanica, non per la banca: STATO_CORRENTE del datastore, G2)",
+   "titolo": "Pacchetto v0.3 della banca: il datastore lo dà per depositato il 19/10 con sette sezioni vuote (MSG-210), qui risulta mancante; serve una prova di caricamento su una copia",
    "priorita": "media",
    "chi": "esterno",
    "fonte": ".handoff/STATE.md"
   },
   {
-   "id": "P-07",
-   "titolo": "12 avvisi Dependabot aperti il 26/11 (1 alto, 8 medi, 3 bassi; bilancio del 26/11); la PR #119 (fastify 5.12.6) è chiusa senza unione dal 30/10",
-   "priorita": "media",
-   "chi": "claude",
-   "fonte": "GitHub Actions, corse del 28/10"
-  },
-  {
    "id": "P-10",
-   "titolo": "Albero unità di RTL_BANK (#266): Divisione Risk & Compliance duplicata e vuota",
+   "titolo": "Albero unità di RTL_BANK (#266): dove stanno le Direzioni di controllo, e se togliere o riempire la Divisione Risk & Compliance vuota",
    "priorita": "bassa",
-   "chi": "claude",
+   "chi": "enzo",
    "fonte": "SOT_BACKLOG.md #266"
   },
   {
@@ -60,6 +45,13 @@
    "priorita": "bassa",
    "chi": "enzo",
    "fonte": "SOT_BACKLOG.md"
+  },
+  {
+   "id": "P-265",
+   "titolo": "Gerarchia dei livelli (#265): costruire il nuovo avviso; la decisione è presa (ADR-0045, il dato resta solo importato)",
+   "priorita": "media",
+   "chi": "claude",
+   "fonte": ".programmi/265-gerarchia-livelli-avviso.md"
   }
  ],
  "rischi": [

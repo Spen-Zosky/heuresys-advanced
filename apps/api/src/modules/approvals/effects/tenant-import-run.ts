@@ -36,6 +36,7 @@ import type { PoolClient } from "pg";
 import type { ApprovalRequestRow } from "../repository.js";
 import { ConflictError } from "../../../errors/index.js";
 import type { TenantImportRow } from "@heuresys/shared";
+import { OGGI_A_ROMA_SQL } from "../../../lib/date-only.js";
 
 export const TENANT_IMPORT_RUN = "TENANT_IMPORT_RUN";
 
@@ -160,7 +161,7 @@ export async function applyTenantImportRun(client: PoolClient, request: Approval
       await client.query(
         `UPDATE sys.sys_user_position_assignments
             SET user_position_assignment_status = 'ENDED',
-                user_position_assignment_end_date = GREATEST(user_position_assignment_start_date, CURRENT_DATE),
+                user_position_assignment_end_date = GREATEST(user_position_assignment_start_date, ${OGGI_A_ROMA_SQL}),
                 updated_at = now()
           WHERE user_position_assignment_id = $1`,
         [occupante.assignment_id],
@@ -207,7 +208,7 @@ export async function applyTenantImportRun(client: PoolClient, request: Approval
          (user_position_assignment_tenant_id, user_position_assignment_user_id, user_position_assignment_position_id,
           user_position_assignment_kind, user_position_assignment_fte, user_position_assignment_start_date,
           user_position_assignment_status, user_position_assignment_metadata, origine_dato)
-       VALUES ($1, $2, $3, 'PRIMARY', 1.000, coalesce($4::date, CURRENT_DATE), 'ACTIVE',
+       VALUES ($1, $2, $3, 'PRIMARY', 1.000, coalesce($4::date, ${OGGI_A_ROMA_SQL}), 'ACTIVE',
                jsonb_build_object('tenantImportRunId', $5::text, 'sourceExportId', $6::text), 'IMPORT')`,
       [tenantId, userId, p.positionId, p.hireDate, runId, sourceExportId],
     );

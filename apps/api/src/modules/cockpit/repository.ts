@@ -13,6 +13,7 @@
 import type { Pool, PoolClient } from "pg";
 import type { CockpitMissingReason } from "@heuresys/shared";
 import { personaInForza } from "../../lib/scope/persone.js";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
 type Queryable = Pool | PoolClient;
 
@@ -177,8 +178,8 @@ const PERSONA_IN = (col: string) => qualificata("PERSONA_IN", col) && `(${S} IS 
   SELECT 1 FROM sys.sys_user_position_assignments pa
     JOIN sys.sys_positions pp ON pp.position_id = pa.user_position_assignment_position_id
    WHERE pa.user_position_assignment_user_id = ${col} AND pa.user_position_assignment_status = 'ACTIVE'
-     AND pa.user_position_assignment_start_date <= current_date
-     AND (pa.user_position_assignment_end_date IS NULL OR pa.user_position_assignment_end_date >= current_date)
+     AND pa.user_position_assignment_start_date <= ${OGGI_A_ROMA_SQL}
+     AND (pa.user_position_assignment_end_date IS NULL OR pa.user_position_assignment_end_date >= ${OGGI_A_ROMA_SQL})
      AND pp.position_organization_unit_id = ANY(${S})))`;
 /** L'ultimo incarico della persona, anche chiuso, era nel perimetro: serve per chi è uscito. */
 const ULTIMO_INCARICO_IN = (col: string) => qualificata("ULTIMO_INCARICO_IN", col) && `(${S} IS NULL OR (
@@ -293,8 +294,8 @@ const positionsFilled: Calculator = async (q, t, s) => {
                 JOIN sys.sys_users u ON u.user_id = a.user_position_assignment_user_id
                WHERE a.user_position_assignment_position_id = p.position_id
                  AND a.user_position_assignment_status = 'ACTIVE'
-                 AND a.user_position_assignment_start_date <= current_date
-                 AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= current_date)
+                 AND a.user_position_assignment_start_date <= ${OGGI_A_ROMA_SQL}
+                 AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= ${OGGI_A_ROMA_SQL})
                  AND ${IN_FORZA})) AS num,
             count(*) AS den
        FROM sys.sys_positions p
@@ -620,8 +621,8 @@ const RETRIBUZIONI = `
       LEFT JOIN sys.sys_user_demographics d ON d.user_demographics_user_id = u.user_id
       LEFT JOIN sys.sys_user_position_assignments a
              ON a.user_position_assignment_user_id = u.user_id AND a.user_position_assignment_status = 'ACTIVE'
-            AND a.user_position_assignment_start_date <= current_date
-            AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= current_date)
+            AND a.user_position_assignment_start_date <= ${OGGI_A_ROMA_SQL}
+            AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= ${OGGI_A_ROMA_SQL})
       LEFT JOIN sys.sys_position_compensation_profiles pcp ON pcp.position_id = a.user_position_assignment_position_id
       LEFT JOIN sys.sys_compensation_bands b ON b.compensation_band_id = pcp.compensation_band_id
      WHERE u.user_tenant_id = $1 AND ${IN_FORZA} AND c.user_contract_gross_annual_salary > 0
@@ -948,7 +949,7 @@ export async function loadHeadcount(q: Queryable, t: string, s: Scope = null): P
                              AND ce.user_employment_termination_date <= current_date))),
      pos AS (
        SELECT p.position_id, p.position_reports_to_position_id AS sopra,
-              COALESCE(p.position_effective_from, p.created_at::date) AS dal
+              COALESCE(p.position_effective_from, (p.created_at AT TIME ZONE 'Europe/Rome')::date) AS dal
          FROM sys.sys_positions p WHERE p.position_tenant_id = $1 AND p.position_is_active
           AND ${UNITA_IN("p.position_organization_unit_id")}),
      titolari AS (
@@ -956,13 +957,13 @@ export async function loadHeadcount(q: Queryable, t: string, s: Scope = null): P
          FROM sys.sys_user_position_assignments a
          JOIN persone pe ON pe.user_id = a.user_position_assignment_user_id
         WHERE a.user_position_assignment_status = 'ACTIVE'
-          AND a.user_position_assignment_start_date <= current_date
-          AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= current_date)),
+          AND a.user_position_assignment_start_date <= ${OGGI_A_ROMA_SQL}
+          AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= ${OGGI_A_ROMA_SQL})),
      vacanti AS (
        SELECT p.position_id,
               COALESCE((SELECT max(a.user_position_assignment_end_date) FROM sys.sys_user_position_assignments a
                          WHERE a.user_position_assignment_position_id = p.position_id
-                           AND a.user_position_assignment_end_date < current_date), p.dal) AS vacante_dal
+                           AND a.user_position_assignment_end_date < ${OGGI_A_ROMA_SQL}), p.dal) AS vacante_dal
          FROM pos p WHERE NOT EXISTS (SELECT 1 FROM titolari ti WHERE ti.position_id = p.position_id)),
      riporti AS (
        SELECT p.sopra, count(*) AS n FROM pos p
@@ -994,7 +995,7 @@ export async function loadHeadcount(q: Queryable, t: string, s: Scope = null): P
             (SELECT c FROM ex) AS former_employees,
             (SELECT count(*) FROM pos) AS active_positions,
             (SELECT count(*) FROM vacanti) AS vacant_positions,
-            (SELECT count(*) FROM vacanti WHERE vacante_dal <= current_date - 90) AS vacant_over_90,
+            (SELECT count(*) FROM vacanti WHERE vacante_dal <= ${OGGI_A_ROMA_SQL} - 90) AS vacant_over_90,
             (SELECT count(*) FROM unita) AS active_units,
             (SELECT max(livello) FROM albero) AS unit_levels,
             (SELECT count(*) FROM riporti) AS managers,

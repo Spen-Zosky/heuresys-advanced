@@ -20,6 +20,7 @@ import { useTranslation } from "react-i18next";
 import type { Project, ProjectDetail, ProjectListResponse, ProjectStatus } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
 import { useFormat } from "@/lib/format";
+import { oggiARoma } from "@/lib/oggi-a-roma";
 import { PageHeader } from "@/components/intestazione-pagina";
 import { StatsCard } from "@/components/indicatori-leggibili";
 import { EntityTable, type DataColumn } from "@/components/data-table-panel";
@@ -30,12 +31,8 @@ import { StatoCaricamento, StatoErrore, StatoVuoto } from "@/components/stato-pa
 const STATI: readonly ProjectStatus[] = ["PLANNED", "ACTIVE", "ON_HOLD", "COMPLETED", "CANCELLED"];
 const CHIUSO = (s: ProjectStatus) => s === "COMPLETED" || s === "CANCELLED";
 
-function oggiIso(): string {
-  return new Date().toISOString().slice(0, 10);
-}
-
 /** In ritardo: aperto e con la data di fine già passata. */
-export function inRitardo(p: Pick<Project, "status" | "endsOn">, oggi = oggiIso()): boolean {
+export function inRitardo(p: Pick<Project, "status" | "endsOn">, oggi = oggiARoma()): boolean {
   return !CHIUSO(p.status) && p.endsOn !== null && p.endsOn < oggi;
 }
 
@@ -140,8 +137,8 @@ export function PanoramicaProgetti() {
   const progetti = useMemo(() => q.data?.items ?? [], [q.data]);
   // Il giorno di riferimento si fissa al primo disegno (la pagina si ricarica con «Aggiorna» o a ogni visita).
   const [{ oggi, traSessanta }] = useState(() => ({
-    oggi: oggiIso(),
-    traSessanta: new Date(Date.now() + 60 * 86_400_000).toISOString().slice(0, 10),
+    oggi: oggiARoma(),
+    traSessanta: oggiARoma(new Date(Date.now() + 60 * 86_400_000)),
   }));
 
   const misure = useMemo(() => {

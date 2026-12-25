@@ -119,22 +119,22 @@ export async function posizioniScoperte(db: Db, giorni: number): Promise<Posizio
   const r = await db.query<PosizioneScoperta>(
     `SELECT p.position_tenant_id::text AS tenant_id, p.position_id::text AS position_id, p.position_title,
             p.position_organization_unit_id::text AS unit_id, ou.organization_unit_name AS unit_name,
-            to_char(x.since, 'YYYY-MM-DD') AS vacant_since, (current_date - x.since)::int AS days,
+            to_char(x.since, 'YYYY-MM-DD') AS vacant_since, (${OGGI_A_ROMA_SQL} - x.since)::int AS days,
             x.ever_assigned
        FROM sys.sys_positions p
        LEFT JOIN sys.sys_organization_units ou ON ou.organization_unit_id = p.position_organization_unit_id
        CROSS JOIN LATERAL (
-         SELECT COALESCE(max(a.user_position_assignment_end_date), p.created_at::date) AS since,
+         SELECT COALESCE(max(a.user_position_assignment_end_date), (p.created_at AT TIME ZONE 'Europe/Rome')::date) AS since,
                 count(a.user_position_assignment_id) > 0 AS ever_assigned
            FROM sys.sys_user_position_assignments a
           WHERE a.user_position_assignment_position_id = p.position_id
        ) x
       WHERE p.position_is_active
-        AND (p.position_effective_from IS NULL OR p.position_effective_from <= current_date)
+        AND (p.position_effective_from IS NULL OR p.position_effective_from <= ${OGGI_A_ROMA_SQL})
         AND NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
                          WHERE a.user_position_assignment_position_id = p.position_id
                            AND a.user_position_assignment_status = 'ACTIVE')
-        AND current_date - x.since > $1
+        AND ${OGGI_A_ROMA_SQL} - x.since > $1
       ORDER BY 1, 7 DESC, 2`,
     [giorni],
   );

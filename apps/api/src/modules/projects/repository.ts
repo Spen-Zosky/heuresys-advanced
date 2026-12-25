@@ -15,6 +15,7 @@ import type {
   ProjectMemberUpsertBody,
   ProjectUpdateBody,
 } from "@heuresys/shared";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
 type Eseguibile = Pool | PoolClient;
 
@@ -29,8 +30,8 @@ const COLONNE = `
   p.created_at, p.updated_at,
   (SELECT count(*) FROM sys.sys_project_members m
     WHERE m.project_member_project_id = p.project_id
-      AND m.project_member_starts_on <= CURRENT_DATE
-      AND (m.project_member_ends_on IS NULL OR m.project_member_ends_on >= CURRENT_DATE)
+      AND m.project_member_starts_on <= ${OGGI_A_ROMA_SQL}
+      AND (m.project_member_ends_on IS NULL OR m.project_member_ends_on >= ${OGGI_A_ROMA_SQL})
   )::int AS member_count`;
 
 interface RigaProgetto {
@@ -107,17 +108,17 @@ export async function listProjects(
     dove.push(`EXISTS (SELECT 1 FROM sys.sys_project_members m
                         WHERE m.project_member_project_id = p.project_id
                           AND m.project_member_user_id = $${val.length}
-                          AND m.project_member_starts_on <= CURRENT_DATE
+                          AND m.project_member_starts_on <= ${OGGI_A_ROMA_SQL}
                           AND (m.project_member_ends_on IS NULL
-                               OR m.project_member_ends_on >= CURRENT_DATE))`);
+                               OR m.project_member_ends_on >= ${OGGI_A_ROMA_SQL}))`);
   }
   if (f.status !== undefined) {
     val.push(f.status);
     dove.push(`p.project_status = $${val.length}`);
   }
   if (f.current === true) {
-    dove.push(`(p.project_starts_on IS NULL OR p.project_starts_on <= CURRENT_DATE)
-               AND (p.project_ends_on IS NULL OR p.project_ends_on >= CURRENT_DATE)`);
+    dove.push(`(p.project_starts_on IS NULL OR p.project_starts_on <= ${OGGI_A_ROMA_SQL})
+               AND (p.project_ends_on IS NULL OR p.project_ends_on >= ${OGGI_A_ROMA_SQL})`);
   }
   const clausola = dove.length ? `WHERE ${dove.join(" AND ")}` : "";
 
@@ -165,9 +166,9 @@ export async function loadProjectMembers(db: Eseguibile, id: string): Promise<Pr
             u.user_email AS email,
             COALESCE(nullif(concat_ws(', ', nullif(trim(u.user_last_name), ''), nullif(trim(u.user_first_name), '')), ''), nullif(trim(u.user_display_name), '')) AS full_name,
             m.project_member_starts_on, m.project_member_ends_on,
-            (m.project_member_starts_on <= CURRENT_DATE
+            (m.project_member_starts_on <= ${OGGI_A_ROMA_SQL}
              AND (m.project_member_ends_on IS NULL
-                  OR m.project_member_ends_on >= CURRENT_DATE)) AS is_current
+                  OR m.project_member_ends_on >= ${OGGI_A_ROMA_SQL})) AS is_current
        FROM sys.sys_project_members m
        LEFT JOIN sys.sys_users u ON u.user_id = m.project_member_user_id
       WHERE m.project_member_project_id = $1
@@ -193,8 +194,8 @@ export async function userInProject(
   const r = await db.query(
     `SELECT 1 FROM sys.sys_project_members
       WHERE project_member_project_id = $1 AND project_member_user_id = $2
-        AND project_member_starts_on <= CURRENT_DATE
-        AND (project_member_ends_on IS NULL OR project_member_ends_on >= CURRENT_DATE)
+        AND project_member_starts_on <= ${OGGI_A_ROMA_SQL}
+        AND (project_member_ends_on IS NULL OR project_member_ends_on >= ${OGGI_A_ROMA_SQL})
       LIMIT 1`, [projectId, userId]);
   return r.rowCount === 1;
 }
@@ -208,8 +209,8 @@ export async function userLeadsProject(
     `SELECT 1 FROM sys.sys_project_members
       WHERE project_member_project_id = $1 AND project_member_user_id = $2
         AND project_member_role = 'LEAD'
-        AND project_member_starts_on <= CURRENT_DATE
-        AND (project_member_ends_on IS NULL OR project_member_ends_on >= CURRENT_DATE)
+        AND project_member_starts_on <= ${OGGI_A_ROMA_SQL}
+        AND (project_member_ends_on IS NULL OR project_member_ends_on >= ${OGGI_A_ROMA_SQL})
       LIMIT 1`, [projectId, userId]);
   return r.rowCount === 1;
 }
@@ -299,7 +300,7 @@ export async function upsertMember(
             project_member_ends_on = $6,
             updated_at = now(), updated_by = $7
       WHERE project_member_project_id = $1 AND project_member_user_id = $2
-        AND (project_member_ends_on IS NULL OR project_member_ends_on >= CURRENT_DATE)`,
+        AND (project_member_ends_on IS NULL OR project_member_ends_on >= ${OGGI_A_ROMA_SQL})`,
     [projectId, userId, tenantId, body.role, body.startsOn ?? null, body.endsOn ?? null, actorId]);
   if ((agg.rowCount ?? 0) > 0) return;
 
@@ -308,7 +309,7 @@ export async function upsertMember(
        (project_member_project_id, project_member_user_id, project_member_tenant_id,
         project_member_role, project_member_starts_on, project_member_ends_on,
         created_by, updated_by)
-     VALUES ($1,$2,$3,$4,coalesce($5::date, CURRENT_DATE),$6,$7,$7)`,
+     VALUES ($1,$2,$3,$4,coalesce($5::date, ${OGGI_A_ROMA_SQL}),$6,$7,$7)`,
     [projectId, userId, tenantId, body.role, body.startsOn ?? null, body.endsOn ?? null, actorId]);
 }
 
@@ -319,9 +320,9 @@ export async function closeMember(
 ): Promise<boolean> {
   const r = await db.query(
     `UPDATE sys.sys_project_members
-        SET project_member_ends_on = CURRENT_DATE, updated_at = now(), updated_by = $3
+        SET project_member_ends_on = ${OGGI_A_ROMA_SQL}, updated_at = now(), updated_by = $3
       WHERE project_member_project_id = $1 AND project_member_user_id = $2
-        AND (project_member_ends_on IS NULL OR project_member_ends_on > CURRENT_DATE)`,
+        AND (project_member_ends_on IS NULL OR project_member_ends_on > ${OGGI_A_ROMA_SQL})`,
     [projectId, userId, actorId]);
   return (r.rowCount ?? 0) > 0;
 }

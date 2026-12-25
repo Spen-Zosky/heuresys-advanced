@@ -28,6 +28,7 @@
 import type { DashboardBlockContent } from "@heuresys/shared";
 import type { DbConnector } from "./repository.js";
 import { soloPersone } from "../../lib/scope/persone.js";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
 /** Il perimetro su cui un fornitore calcola il proprio contenuto. */
 export interface PerimetroBlocchi {
@@ -217,9 +218,9 @@ const companyAndamentoOrganico: Fornitore = async (q, p) => {
      ),
      mesi AS (
        SELECT to_char(m, 'YYYY-MM') AS bucket,
-              least((m + INTERVAL '1 month' - INTERVAL '1 day')::date, CURRENT_DATE) AS fine
-         FROM generate_series(date_trunc('month', CURRENT_DATE) - INTERVAL '23 months',
-                              date_trunc('month', CURRENT_DATE), INTERVAL '1 month') AS m
+              least((m + INTERVAL '1 month' - INTERVAL '1 day')::date, ${OGGI_A_ROMA_SQL}) AS fine
+         FROM generate_series(date_trunc('month', ${OGGI_A_ROMA_SQL}) - INTERVAL '23 months',
+                              date_trunc('month', ${OGGI_A_ROMA_SQL}), INTERVAL '1 month') AS m
      )
      SELECT mesi.bucket, count(r.uid) AS value
        FROM mesi

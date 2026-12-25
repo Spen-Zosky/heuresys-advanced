@@ -12,6 +12,7 @@
  * le vede: altrimenti la colonna esce nulla e il database non le tocca (ADR-0032, come i cruscotti).
  */
 import type { Pool, PoolClient } from "pg";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
 type Queryable = Pool | PoolClient;
 
@@ -57,8 +58,8 @@ export async function caricaPersone(q: Queryable, t: string, retribuzioni: boole
          FROM sys.sys_users u
          LEFT JOIN sys.sys_user_position_assignments a
                 ON a.user_position_assignment_user_id = u.user_id AND a.user_position_assignment_status = 'ACTIVE'
-               AND a.user_position_assignment_start_date <= current_date
-               AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= current_date)
+               AND a.user_position_assignment_start_date <= ${OGGI_A_ROMA_SQL}
+               AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= ${OGGI_A_ROMA_SQL})
          LEFT JOIN sys.sys_positions pos ON pos.position_id = a.user_position_assignment_position_id
         WHERE u.user_tenant_id = $1 AND ${IN_FORZA}
         ORDER BY u.user_id, (a.user_position_assignment_kind = 'PRIMARY') DESC NULLS LAST, a.user_position_assignment_start_date),
@@ -172,14 +173,14 @@ export async function caricaPosizioni(q: Queryable, t: string): Promise<Posizion
   const r = await q.query<PosizioneRow>(
     `WITH pos AS (
        SELECT p.position_id, p.position_organization_unit_id AS unita, p.position_reports_to_position_id AS sopra,
-              COALESCE(p.position_effective_from, p.created_at::date) AS dal
+              COALESCE(p.position_effective_from, (p.created_at AT TIME ZONE 'Europe/Rome')::date) AS dal
          FROM sys.sys_positions p WHERE p.position_tenant_id = $1 AND p.position_is_active),
      titolari AS (
        SELECT DISTINCT a.user_position_assignment_position_id AS position_id
          FROM sys.sys_user_position_assignments a
          JOIN sys.sys_users u ON u.user_id = a.user_position_assignment_user_id
-        WHERE a.user_position_assignment_status = 'ACTIVE' AND a.user_position_assignment_start_date <= current_date
-          AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= current_date)
+        WHERE a.user_position_assignment_status = 'ACTIVE' AND a.user_position_assignment_start_date <= ${OGGI_A_ROMA_SQL}
+          AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= ${OGGI_A_ROMA_SQL})
           AND ${IN_FORZA}),
      copertura AS (
        SELECT position_id, bool_or(best_readiness = 'READY_NOW') AS pronto_ora, max(candidates) AS candidati
@@ -188,7 +189,7 @@ export async function caricaPosizioni(q: Queryable, t: string): Promise<Posizion
             NOT EXISTS (SELECT 1 FROM titolari ti WHERE ti.position_id = p.position_id) AS vacante,
             to_char(COALESCE((SELECT max(a.user_position_assignment_end_date) FROM sys.sys_user_position_assignments a
                        WHERE a.user_position_assignment_position_id = p.position_id
-                         AND a.user_position_assignment_end_date < current_date), p.dal), 'YYYY-MM-DD') AS vacante_dal,
+                         AND a.user_position_assignment_end_date < ${OGGI_A_ROMA_SQL}), p.dal), 'YYYY-MM-DD') AS vacante_dal,
             (co.position_id IS NOT NULL) AS critica,
             coalesce(co.pronto_ora, false) AS pronto_ora,
             coalesce(co.candidati, 0) AS candidati,

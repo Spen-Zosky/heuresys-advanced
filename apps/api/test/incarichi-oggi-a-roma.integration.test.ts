@@ -14,6 +14,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { closePool, pool } from "../src/db/client.js";
 import { OGGI_A_ROMA_SQL } from "../src/lib/date-only.js";
 import { activeDomainsOf } from "../src/lib/scope/domains.js";
+import { personaInForza } from "../src/lib/scope/persone.js";
 import { posizioniScoperte } from "../src/modules/agent-signals/repository.js";
 import { loadHeadcount } from "../src/modules/cockpit/repository.js";
 import { caricaPosizioni } from "../src/modules/contesti/repository.js";
@@ -75,6 +76,7 @@ beforeAll(async () => {
                                   OR x.user_position_assignment_position_id = a.user_position_assignment_position_id)
                              AND (x.user_position_assignment_status = 'ACTIVE'
                                   OR x.user_position_assignment_end_date >= ${OGGI_A_ROMA_SQL} - 5))
+          AND EXISTS (SELECT 1 FROM sys.sys_user_employment e WHERE e.user_employment_user_id = a.user_position_assignment_user_id)
           AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment e
                            WHERE e.user_employment_user_id = a.user_position_assignment_user_id
                              AND e.user_employment_termination_date IS NOT NULL)
@@ -125,6 +127,20 @@ beforeAll(async () => {
   progetto.inCorso = await crea("in corso", await giornoDiRoma(-10), await giornoDiRoma(0));
   progetto.finitoIeri = await crea("finito ieri", await giornoDiRoma(-10), await giornoDiRoma(-1));
   progetto.daDomani = await crea("da domani", await giornoDiRoma(1), null);
+  // un secondo «finito ieri»: senza, chi entra e chi esce si compensano e il numero dei membri torna sempre
+  await pool.query(
+    `INSERT INTO sys.sys_project_members
+       (project_member_project_id, project_member_user_id, project_member_tenant_id, project_member_role,
+        project_member_starts_on, project_member_ends_on)
+     VALUES ($1, $2, $3, 'MEMBER', ${OGGI_A_ROMA_SQL} - 5, ${OGGI_A_ROMA_SQL} - 1)`,
+    [progetto.inCorso, scoperta.userId, tenantId],
+  );
+  // chi cessa oggi è già fuori: persone e incarichi devono cambiare nello stesso momento
+  const cessa = await pool.query(
+    `UPDATE sys.sys_user_employment SET user_employment_termination_date = ${OGGI_A_ROMA_SQL} WHERE user_employment_user_id = $1`,
+    [scoperta.userId],
+  );
+  expect(cessa.rowCount, "la persona ha un rapporto di lavoro").toBeGreaterThan(0);
   for (const c of CASI) {
     await pool.query(
       `INSERT INTO sys.sys_project_members
@@ -180,21 +196,20 @@ describe.each(FUSI)("incarichi e progetti contano i giorni di Roma anche quando 
     expect(await mia(3)).toBeUndefined();
   });
 
-  it("cruscotto: le posizioni scoperte sono quelle che si contano a Roma", async () => {
-    // le cessazioni di questi giorni seguono un'altra regola: si tolgono di mezzo
-    await pool.query(
-      `UPDATE sys.sys_user_employment SET user_employment_termination_date = NULL
-        WHERE user_employment_tenant_id = $1
-          AND user_employment_termination_date BETWEEN ${OGGI_A_ROMA_SQL} - 3 AND ${OGGI_A_ROMA_SQL} + 3`,
-      [tenantId],
-    );
-    const scoperte = async () => {
+  it("cruscotto: persone in forza e posizioni scoperte sono quelle che si contano a Roma", async () => {
+    const conti = async () => {
       const h = await loadHeadcount(pool, tenantId);
-      return [h.vacant_positions, h.vacant_over_90];
+      return [h.active_people, h.former_employees, h.vacant_positions, h.vacant_over_90].map(Number);
     };
-    const atteso = await aRoma(scoperte);
+    const atteso = await aRoma(conti);
     await spostaLaSessione(ore);
-    expect(await scoperte()).toEqual(atteso);
+    expect(await conti()).toEqual(atteso);
+
+    const oltre90 = (await caricaPosizioni(pool, tenantId)).filter((x) => x.vacante && x.vacante_oltre_90).length;
+    expect(oltre90, "i contesti contano come il cruscotto").toBe(atteso[3]);
+
+    const inForza = await pool.query(`SELECT 1 FROM sys.sys_users u WHERE u.user_id = $1 AND ${personaInForza("u")}`, [scoperta.userId]);
+    expect(inForza.rowCount, "chi cessa oggi non è in forza").toBe(0);
   });
 
   it.each(CASI)("chi in un progetto $nome: vi partecipa = $vale", async ({ nome, vale }) => {

@@ -1,6 +1,6 @@
 /**
- * apps/api/test/unit/oggi-a-roma-colonne.unit.test.ts — documenti, deleghe, incarichi e progetti si
- * confrontano con il giorno di Roma, mai con `CURRENT_DATE`.
+ * apps/api/test/unit/oggi-a-roma-colonne.unit.test.ts — documenti, deleghe, incarichi, progetti e
+ * cessazioni si confrontano con il giorno di Roma, mai con `CURRENT_DATE`.
  *
  * `CURRENT_DATE` segue il fuso della sessione, che in produzione è UTC: fra la mezzanotte e l'una di
  * Roma (le due d'estate) è ancora ieri. Le prove `oggi-a-roma`, `deleghe-oggi-a-roma` e
@@ -18,6 +18,7 @@ const COLONNE = [
   "user_delegation_(starts|ends)_on",
   "user_position_assignment_(start|end)_date",
   "project_(member_)?(starts|ends)_on",
+  "user_employment_termination_date",
 ].join("|");
 const SBAGLIATA = new RegExp(`(${COLONNE}).*\\bcurrent_date\\b|\\bcurrent_date\\b.*(${COLONNE})`, "i");
 

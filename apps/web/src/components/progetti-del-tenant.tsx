@@ -20,7 +20,7 @@ import { useTranslation } from "react-i18next";
 import type { Project, ProjectDetail, ProjectListResponse, ProjectStatus } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
 import { useFormat } from "@/lib/format";
-import { oggiARoma } from "@/lib/oggi-a-roma";
+import { oggiARoma, piuGiorni } from "@/lib/oggi-a-roma";
 import { PageHeader } from "@/components/intestazione-pagina";
 import { StatsCard } from "@/components/indicatori-leggibili";
 import { EntityTable, type DataColumn } from "@/components/data-table-panel";
@@ -138,7 +138,7 @@ export function PanoramicaProgetti() {
   // Il giorno di riferimento si fissa al primo disegno (la pagina si ricarica con «Aggiorna» o a ogni visita).
   const [{ oggi, traSessanta }] = useState(() => ({
     oggi: oggiARoma(),
-    traSessanta: oggiARoma(new Date(Date.now() + 60 * 86_400_000)),
+    traSessanta: piuGiorni(oggiARoma(), 60),
   }));
 
   const misure = useMemo(() => {

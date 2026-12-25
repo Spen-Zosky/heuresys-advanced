@@ -19,7 +19,7 @@ type Queryable = Pool | PoolClient;
 const IN_FORZA = `u.user_type IS DISTINCT FROM 'SERVICE' AND u.user_status IS DISTINCT FROM 'DEACTIVATED'
   AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment ce
                    WHERE ce.user_employment_user_id = u.user_id
-                     AND ce.user_employment_termination_date <= current_date)`;
+                     AND ce.user_employment_termination_date <= ${OGGI_A_ROMA_SQL})`;
 
 const ETICHETTA = `COALESCE(NULLIF(concat_ws(', ', NULLIF(trim(u.user_last_name), ''), NULLIF(trim(u.user_first_name), '')), ''), u.user_display_name)`;
 
@@ -164,7 +164,7 @@ export async function caricaCertificazioniCritiche(q: Queryable, t: string): Pro
 }
 
 export interface PosizioneRow {
-  id: string; unita: string | null; vacante: boolean; vacante_dal: string | null;
+  id: string; unita: string | null; vacante: boolean; vacante_dal: string | null; vacante_oltre_90: boolean | null;
   critica: boolean; pronto_ora: boolean; candidati: string; riporti: string; richiesta_aperta: boolean; segnali: string;
 }
 
@@ -187,9 +187,8 @@ export async function caricaPosizioni(q: Queryable, t: string): Promise<Posizion
          FROM sys.v_critical_role_coverage_live WHERE tenant_id = $1 GROUP BY position_id)
      SELECT p.position_id AS id, p.unita,
             NOT EXISTS (SELECT 1 FROM titolari ti WHERE ti.position_id = p.position_id) AS vacante,
-            to_char(COALESCE((SELECT max(a.user_position_assignment_end_date) FROM sys.sys_user_position_assignments a
-                       WHERE a.user_position_assignment_position_id = p.position_id
-                         AND a.user_position_assignment_end_date < ${OGGI_A_ROMA_SQL}), p.dal), 'YYYY-MM-DD') AS vacante_dal,
+            to_char(v.dal, 'YYYY-MM-DD') AS vacante_dal,
+            (v.dal <= ${OGGI_A_ROMA_SQL} - 90) AS vacante_oltre_90,
             (co.position_id IS NOT NULL) AS critica,
             coalesce(co.pronto_ora, false) AS pronto_ora,
             coalesce(co.candidati, 0) AS candidati,
@@ -199,7 +198,11 @@ export async function caricaPosizioni(q: Queryable, t: string): Promise<Posizion
             (SELECT count(*) FROM sys.sys_agent_signals sg WHERE sg.agent_signal_tenant_id = $1
                 AND sg.agent_signal_subject_type = 'POSITION' AND sg.agent_signal_subject_id = p.position_id
                 AND sg.agent_signal_status = 'APERTA') AS segnali
-       FROM pos p LEFT JOIN copertura co ON co.position_id = p.position_id`, [t]);
+       FROM pos p
+       CROSS JOIN LATERAL (SELECT COALESCE((SELECT max(a.user_position_assignment_end_date) FROM sys.sys_user_position_assignments a
+                       WHERE a.user_position_assignment_position_id = p.position_id
+                         AND a.user_position_assignment_end_date < ${OGGI_A_ROMA_SQL}), p.dal) AS dal) v
+       LEFT JOIN copertura co ON co.position_id = p.position_id`, [t]);
   return r.rows;
 }
 
@@ -212,7 +215,7 @@ export interface UscitaRow { chi: string; unita: string | null; motivo: string |
 export async function caricaUscite(q: Queryable, t: string): Promise<UscitaRow[]> {
   const r = await q.query<UscitaRow>(
     `SELECT e.user_employment_user_id AS chi, e.user_employment_termination_reason AS motivo,
-            (e.user_employment_termination_date > current_date - 365) AS recente,
+            (e.user_employment_termination_date > ${OGGI_A_ROMA_SQL} - 365) AS recente,
             (SELECT pos.position_organization_unit_id FROM sys.sys_user_position_assignments a
                JOIN sys.sys_positions pos ON pos.position_id = a.user_position_assignment_position_id
               WHERE a.user_position_assignment_user_id = e.user_employment_user_id
@@ -221,8 +224,8 @@ export async function caricaUscite(q: Queryable, t: string): Promise<UscitaRow[]
        FROM sys.sys_user_employment e
        JOIN sys.sys_users u ON u.user_id = e.user_employment_user_id
       WHERE e.user_employment_tenant_id = $1 AND u.user_type IS DISTINCT FROM 'SERVICE'
-        AND e.user_employment_termination_date > current_date - 730
-        AND e.user_employment_termination_date <= current_date`, [t]);
+        AND e.user_employment_termination_date > ${OGGI_A_ROMA_SQL} - 730
+        AND e.user_employment_termination_date <= ${OGGI_A_ROMA_SQL}`, [t]);
   return r.rows;
 }
 

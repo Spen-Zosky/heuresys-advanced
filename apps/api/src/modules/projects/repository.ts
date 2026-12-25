@@ -15,7 +15,7 @@ import type {
   ProjectMemberUpsertBody,
   ProjectUpdateBody,
 } from "@heuresys/shared";
-import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
+import { OGGI_A_ROMA_SQL, toDateOnly } from "../../lib/date-only.js";
 
 type Eseguibile = Pool | PoolClient;
 
@@ -53,13 +53,6 @@ interface RigaProgetto {
   member_count: number;
 }
 
-/** `date` di Postgres arriva come Date o stringa a seconda del driver: si normalizza a
- *  `YYYY-MM-DD`, che e' cio' che lo schema dichiara. */
-function soloData(v: Date | string | null): string | null {
-  if (v === null) return null;
-  return v instanceof Date ? v.toISOString().slice(0, 10) : String(v).slice(0, 10);
-}
-
 function mappa(r: RigaProgetto): Project {
   return {
     projectId: r.project_id,
@@ -70,8 +63,8 @@ function mappa(r: RigaProgetto): Project {
     objective: r.project_objective,
     organizationUnitId: r.project_organization_unit_id,
     status: r.project_status as Project["status"],
-    startsOn: soloData(r.project_starts_on),
-    endsOn: soloData(r.project_ends_on),
+    startsOn: toDateOnly(r.project_starts_on),
+    endsOn: toDateOnly(r.project_ends_on),
     // `numeric` torna stringa dal driver pg: senza questa conversione lo schema Zod
     // rifiuterebbe un valore che il database ha scritto correttamente.
     progressPct: r.project_progress_pct === null ? null : Number(r.project_progress_pct),
@@ -180,8 +173,8 @@ export async function loadProjectMembers(db: Eseguibile, id: string): Promise<Pr
     role: x.project_member_role as ProjectMember["role"],
     email: x.email,
     fullName: x.full_name,
-    startsOn: soloData(x.project_member_starts_on) ?? "",
-    endsOn: soloData(x.project_member_ends_on),
+    startsOn: toDateOnly(x.project_member_starts_on) ?? "",
+    endsOn: toDateOnly(x.project_member_ends_on),
     isCurrent: x.is_current,
   }));
 }

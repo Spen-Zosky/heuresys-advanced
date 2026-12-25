@@ -23,6 +23,7 @@ import { isApiError } from "@/lib/api/errors";
 import { useCan } from "@/lib/api/auth";
 import { useEnumLabel } from "@/lib/enum-labels";
 import { useFormat } from "@/lib/format";
+import { oggiARoma } from "@/lib/oggi-a-roma";
 import { SELECT_CLASS, TD, TH } from "../../lifecycle/_comune";
 
 /**
@@ -34,7 +35,6 @@ import { SELECT_CLASS, TD, TH } from "../../lifecycle/_comune";
  * «Invia» (`user_profile:update:self`) e diventa una richiesta di approvazione: la nota spese per il
  * responsabile diretto, il resto per la Direzione HR. Le ferie si chiedono dalla loro pagina.
  */
-const oggi = () => new Date().toISOString().slice(0, 10);
 
 export default function MeRequestsPage() {
   const { t } = useTranslation("ess");
@@ -53,7 +53,7 @@ export default function MeRequestsPage() {
   const [tipo, setTipo] = useState<MeRequestKind>("CERTIFICATO");
   const [certificato, setCertificato] = useState<(typeof ME_CERTIFICATE_TYPES)[number]>("SERVIZIO");
   const [categoria, setCategoria] = useState<(typeof ME_EXPENSE_CATEGORIES)[number]>("TRASFERTA");
-  const [data, setData] = useState(oggi());
+  const [data, setData] = useState(oggiARoma());
   const [importo, setImporto] = useState("");
   const [oggetto, setOggetto] = useState("");
   const [testo, setTesto] = useState("");
@@ -62,7 +62,7 @@ export default function MeRequestsPage() {
     if (tipo === "CERTIFICATO") return { kind: "CERTIFICATO", certificate: certificato, ...(testo.trim() ? { note: testo.trim() } : {}) };
     if (tipo === "NOTA_SPESE") {
       const n = Number(importo.replace(",", "."));
-      if (!(n > 0) || n > 10_000 || testo.trim().length < 3 || !data || data > oggi()) return null;
+      if (!(n > 0) || n > 10_000 || testo.trim().length < 3 || !data || data > oggiARoma()) return null;
       return { kind: "NOTA_SPESE", expenseDate: data, category: categoria, amountEur: n, description: testo.trim() };
     }
     if (oggetto.trim().length < 3 || testo.trim().length < 3) return null;
@@ -178,7 +178,7 @@ export default function MeRequestsPage() {
                     <div className="grid gap-4 sm:grid-cols-3">
                       <label className="block space-y-1 text-sm">
                         <span className="block font-medium">{t("meRequests.fields.expenseDate")}</span>
-                        <Input type="date" data-testid="me-requests-date" value={data} max={oggi()} onChange={(e) => setData(e.target.value)} />
+                        <Input type="date" data-testid="me-requests-date" value={data} max={oggiARoma()} onChange={(e) => setData(e.target.value)} />
                       </label>
                       <label className="block space-y-1 text-sm">
                         <span className="block font-medium">{t("meRequests.fields.category")}</span>

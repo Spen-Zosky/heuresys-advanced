@@ -372,9 +372,8 @@ export function componi(x: Ingressi): RisorseUmaneResponse {
     const tasso = tassoUscite(m.persone, assunti(dati), dati.uscite.length);
     const tassoAz = tassoUscite(az.persone, assunti(datiAz), datiAz.uscite.length);
 
-    const oggi = Date.now();
     const vacanti = dati.posizioni.filter((p) => p.vacante);
-    const vacantiOltre90 = vacanti.filter((p) => p.vacante_dal && oggi - Date.parse(p.vacante_dal) > 90 * 86_400_000).length;
+    const vacantiOltre90 = vacanti.filter((p) => p.vacante_oltre_90).length;
     const critiche = dati.posizioni.filter((p) => p.critica);
     const conRiporti = dati.posizioni.filter((p) => !p.vacante && Number(p.riporti) > 0);
     const posizioniSintesi = {

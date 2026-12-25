@@ -9,7 +9,7 @@
  */
 import type { Pool, PoolClient } from "pg";
 import { cognomeNomeSql } from "../../lib/nome-persona-sql.js";
-import { toDateOnly } from "../../lib/date-only.js";
+import { OGGI_A_ROMA_SQL, toDateOnly } from "../../lib/date-only.js";
 
 type Db = Pool | PoolClient;
 
@@ -17,7 +17,7 @@ type Db = Pool | PoolClient;
 const VERI = `a.user_position_assignment_status IN ('ACTIVE', 'ENDED')`;
 
 const ATTIVO = `(a.user_position_assignment_status = 'ACTIVE'
-                 AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= current_date))`;
+                 AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= ${OGGI_A_ROMA_SQL}))`;
 
 /** `userIds` null = tutto il tenant (mandato HR); altrimenti il sottoalbero o la persona stessa. */
 export interface Finestra { tenantId: string; from: string; to: string; userIds: string[] | null }
@@ -179,7 +179,7 @@ export async function uscite(db: Db, f: Finestra) {
 /** La finestra in date di calendario, calcolata dal database (il suo «oggi»). */
 export async function finestra(db: Db, months: number): Promise<{ from: string; to: string }> {
   const r = await db.query<{ da: Date | string; a: Date | string }>(
-    `SELECT (current_date - make_interval(months => $1))::date AS da, current_date AS a`,
+    `SELECT (${OGGI_A_ROMA_SQL} - make_interval(months => $1))::date AS da, ${OGGI_A_ROMA_SQL} AS a`,
     [months],
   );
   const row = r.rows[0]!;

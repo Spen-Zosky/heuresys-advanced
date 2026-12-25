@@ -529,7 +529,7 @@ export const LENTI: Lente[] = [
   {
     chiave: "progetti-oltre-la-scadenza",
     aree: ["progetti"],
-    sql: `SELECT count(*) FILTER (WHERE p.project_ends_on < current_date)::int AS valore, count(*)::int AS prima
+    sql: `SELECT count(*) FILTER (WHERE p.project_ends_on < ${OGGI_A_ROMA_SQL})::int AS valore, count(*)::int AS prima
              FROM sys.sys_projects p
             WHERE p.project_status = 'ACTIVE' AND $2::uuid[] IS NULL
               AND ($1::uuid[] IS NULL OR p.project_tenant_id = ANY($1::uuid[]))`,

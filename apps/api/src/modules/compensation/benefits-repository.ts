@@ -10,7 +10,7 @@
 import type { Pool, PoolClient } from "pg";
 import type { BenefitCategory, BenefitEnrollmentRule, BenefitEnrollmentState, BenefitPlanState } from "@heuresys/shared";
 import { cognomeNomeSql } from "../../lib/nome-persona-sql.js";
-import { toDateOnly } from "../../lib/date-only.js";
+import { OGGI_A_ROMA_SQL, toDateOnly } from "../../lib/date-only.js";
 
 type Db = Pool | PoolClient;
 
@@ -27,7 +27,7 @@ const UNITA = `unita AS (
     LEFT JOIN sys.sys_organization_units o ON o.organization_unit_id = ps.position_organization_unit_id
    WHERE x.user_position_assignment_tenant_id = $1
      AND x.user_position_assignment_status = 'ACTIVE'
-     AND (x.user_position_assignment_end_date IS NULL OR x.user_position_assignment_end_date >= current_date)
+     AND (x.user_position_assignment_end_date IS NULL OR x.user_position_assignment_end_date >= ${OGGI_A_ROMA_SQL})
    ORDER BY x.user_position_assignment_user_id, (x.user_position_assignment_kind = 'PRIMARY') DESC,
             x.user_position_assignment_start_date DESC
 )`;

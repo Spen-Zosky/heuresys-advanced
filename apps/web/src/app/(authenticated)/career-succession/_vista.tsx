@@ -9,6 +9,7 @@ import { PageHeader } from "@/components/intestazione-pagina";
 import { StatoCaricamento, StatoVuoto } from "@/components/stato-pagina";
 import type { CareerPath, SuccessionPool, SuccessorCandidate } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
+import { useCurrentUser } from "@/lib/api/auth";
 import { usePaginatedList } from "@/lib/hooks/use-paginated-list";
 import { EntityTable, type DataColumn } from "@/components/data-table-panel";
 import { EnumStatusBadge } from "@/components/enum-badge";
@@ -16,6 +17,7 @@ import { EChartsCard } from "../_charts-client";
 import { NomeOppure } from "@/components/senza-nome";
 import { useEnumLabel } from "@/lib/enum-labels";
 import { GestioneBacini, GestioneCandidati, GestionePercorsi } from "./gestione";
+import { TavolaSuccessioneVista } from "./_tavola";
 
 /** L'orizzonte di prontezza va dal piu' vicino al piu' lontano, non in ordine alfabetico (D11). */
 const ORDINE_PRONTEZZA = ["READY_NOW", "READY_6_MONTHS", "READY_1_YEAR", "READY_2_YEARS", "NOT_READY"];
@@ -29,11 +31,12 @@ interface ReadinessDistItem {
   count: number;
 }
 
-export type SchedaCarriera = "paths" | "pools" | "candidates";
+export type SchedaCarriera = "tavola" | "paths" | "pools" | "candidates";
 type Tab = SchedaCarriera;
 
 function buildTabs(t: TFunction): ReadonlyArray<{ key: Tab; label: string }> {
   return [
+    { key: "tavola", label: t("career.tabs.tavola") },
     { key: "paths", label: t("career.tabs.paths") },
     { key: "pools", label: t("career.tabs.pools") },
     { key: "candidates", label: t("career.tabs.candidates") },
@@ -79,11 +82,17 @@ export function VistaCarriera({
   descrizione?: string;
 }) {
   const { t } = useTranslation("hr");
-  const tabs = useMemo(() => buildTabs(t).filter((x) => !soloSchede || soloSchede.includes(x.key)), [t, soloSchede]);
+  // La tavola è di un tenant: a una sessione di piattaforma senza tenant risponderebbe 403, quindi non si offre.
+  const senzaTenant = useCurrentUser().data?.tenantId === null;
+  const tabs = useMemo(
+    () => buildTabs(t).filter((x) => (!soloSchede || soloSchede.includes(x.key)) && !(senzaTenant && x.key === "tavola")),
+    [t, soloSchede, senzaTenant],
+  );
   const pathsCols = useMemo(() => buildPathsCols(t), [t]);
   const poolsCols = useMemo(() => buildPoolsCols(t), [t]);
   const candidatesCols = useMemo(() => buildCandidatesCols(t), [t]);
-  const [tab, setTab] = useState<Tab>(soloSchede?.[0] ?? "paths");
+  const [scelta, setTab] = useState<Tab>(soloSchede?.[0] ?? "paths");
+  const tab: Tab = tabs.some((x) => x.key === scelta) ? scelta : (tabs[0]?.key ?? "pools");
 
   // C4 (#42): server-side pagination (was `?limit=200`).
   const paths = usePaginatedList<CareerPath>({
@@ -156,6 +165,11 @@ export function VistaCarriera({
         ))}
       </nav>}
 
+      {tab === "tavola" && (
+        <div data-testid="career-content-tavola">
+          <TavolaSuccessioneVista />
+        </div>
+      )}
       {tab === "paths" && (
         <div data-testid="career-content-paths" className="space-y-4">
           <EntityTable<CareerPath>

@@ -9236,6 +9236,11 @@ api:
         permission: "career_succession:read:self"
         csrf: false
         orgGate: null
+      - method: GET
+        path: /successione
+        permission: "career_succession:read:self"
+        csrf: false
+        orgGate: null
       - method: POST
         path: /career/target-positions
         permission: "career:request_target:self"
@@ -9898,6 +9903,7 @@ api:
       - quadro
       - risoluzione
       - rubrica
+      - successione
       - teams
       - time-off
       - user-timeline
@@ -14879,6 +14885,52 @@ api:
       - succession-pools-scope.integration.test.ts
       - succession-pools.integration.test.ts
     files: 3
+  successione:
+    prefixes:
+      - /v1/successione
+    routes:
+      - method: GET
+        path: /tavola
+        permission: "career_succession:read"
+        csrf: false
+        orgGate: service
+        params:
+          querystring:
+            schema: TavolaSuccessioneQuerySchema
+            fields:
+              - name: perimetro
+                type: enum
+                optional: false
+                values:
+                  - tutto
+                  - vertice
+      - method: GET
+        path: "/posti/:positionId"
+        permission: "career_succession:read"
+        csrf: false
+        orgGate: service
+        params:
+          params:
+            schema: DettaglioPostoParamSchema
+            fields:
+              - name: positionId
+                type: string
+                optional: false
+                format: uuid
+    tables:
+      - sys.sys_job_roles
+      - sys.sys_organization_units
+      - sys.sys_positions
+      - sys.sys_succession_pools
+      - sys.sys_successor_candidates
+      - sys.sys_user_position_assignments
+      - sys.sys_users
+    schemas:
+      - successione
+    tests:
+      - scenari-successione.integration.test.ts
+      - successione.integration.test.ts
+    files: 3
   successor-candidates:
     prefixes:
       - /v1/successor-candidates
@@ -19711,6 +19763,7 @@ web:
       - /v1/positions
       - /v1/succession-pools
       - "/v1/succession-pools/:param"
+      - /v1/successione/tavola
       - /v1/successor-candidates
       - "/v1/successor-candidates/:param"
       - /v1/successor-candidates/readiness-distribution
@@ -19917,6 +19970,7 @@ web:
     endpoints:
       - /v1/me/career/target-candidates
       - /v1/me/career/target-positions
+      - /v1/me/contesto
   /me/certifications:
     zone: me
     endpoints:
@@ -20045,6 +20099,7 @@ web:
   /me/team:
     zone: me
     endpoints:
+      - /v1/me/successione
       - /v1/me/team
   /me/time-off:
     zone: me
@@ -20597,6 +20652,7 @@ shared:
     - skill-taxonomy-edges
     - skills
     - succession-pools
+    - successione
     - successor-candidates
     - successor-readiness
     - surveys
@@ -20627,7 +20683,7 @@ shared:
     - visualization-styles
     - vrio-scorecard
     - whistleblowing
-  count: 157
+  count: 158
   missing_subpath_export:
     - _pagination
     - _query-boolean
@@ -22139,6 +22195,8 @@ cross:
       - "/me/handbook/[id]"
     /v1/me/content/:param/media:
       - "/me/handbook/[id]"
+    /v1/me/contesto:
+      - /me/career/target
     /v1/me/contracts:
       - /me/profile
     /v1/me/delegations:
@@ -22209,6 +22267,8 @@ cross:
       - /me/skills
     /v1/me/skills/self-assessments:
       - /me/skills/self-assessment
+    /v1/me/successione:
+      - /me/team
     /v1/me/surveys:
       - /me/surveys
     /v1/me/surveys/:param:
@@ -22366,6 +22426,8 @@ cross:
     /v1/succession-pools:
       - /career-succession
     /v1/succession-pools/:param:
+      - /career-succession
+    /v1/successione/tavola:
       - /career-succession
     /v1/successor-candidates:
       - /career-succession
@@ -22757,6 +22819,7 @@ cross:
     - "/v1/seed-candidate-records/:param"
     - "/v1/seed-candidate-records/:param/evidence"
     - "/v1/seed-candidate-records/:param/validations"
+    - "/v1/successione/posti/:param"
     - "/v1/successor-readiness/:param"
     - /v1/surveys
     - "/v1/surveys/:param"

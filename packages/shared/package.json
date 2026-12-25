@@ -102,6 +102,11 @@
       "heuresys-source": "./src/schemas/contesti-persona.ts",
       "default": "./dist/schemas/contesti-persona.js"
     },
+    "./schemas/successione": {
+      "types": "./dist/schemas/successione.d.ts",
+      "heuresys-source": "./src/schemas/successione.ts",
+      "default": "./dist/schemas/successione.js"
+    },
     "./schemas/risoluzione": {
       "types": "./dist/schemas/risoluzione.d.ts",
       "heuresys-source": "./src/schemas/risoluzione.ts",

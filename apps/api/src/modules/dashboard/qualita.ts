@@ -29,13 +29,14 @@ import { puoVedereCliente, type ActorContext } from "../../lib/actor.js";
 import { haMandatoPiattaforma } from "../../lib/scope/mandati.js";
 import { ForbiddenError, NotFoundError } from "../../errors/index.js";
 import { personaInForza } from "../../lib/scope/persone.js";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
 type Q = Pool;
 
 /* ---------------------------------------------------------------- completezza */
 
 const ASSEGNAZIONE_ATTIVA = `a.user_position_assignment_status = 'ACTIVE'
-  AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= current_date)`;
+  AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= ${OGGI_A_ROMA_SQL})`;
 
 interface Completezza {
   code: string;

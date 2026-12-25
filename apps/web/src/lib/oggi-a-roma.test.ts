@@ -1,6 +1,6 @@
 /** apps/web/src/lib/oggi-a-roma.test.ts — il giorno è quello di Roma anche quando a UTC è ancora ieri. */
 import { describe, expect, it } from "vitest";
-import { oggiARoma } from "./oggi-a-roma";
+import { oggiARoma, piuGiorni } from "./oggi-a-roma";
 
 describe("oggiARoma", () => {
   it.each([
@@ -10,5 +10,14 @@ describe("oggiARoma", () => {
     ["a mezzogiorno", "2026-12-24T11:00:00Z", "2026-12-24"],
   ])("%s", (_quando, istante, atteso) => {
     expect(oggiARoma(new Date(istante))).toBe(atteso);
+  });
+});
+
+describe("piuGiorni", () => {
+  it.each([
+    ["sono sempre giorni di calendario, anche se in mezzo cambia l'ora", "2027-02-10", 60, "2027-04-11"],
+    ["passa l'anno", "2026-12-25", 60, "2027-02-23"],
+  ])("%s", (_quando, giorno, giorni, atteso) => {
+    expect(piuGiorni(giorno, giorni)).toBe(atteso);
   });
 });

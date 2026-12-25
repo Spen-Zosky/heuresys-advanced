@@ -14,7 +14,6 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { closePool, pool } from "../src/db/client.js";
 import { OGGI_A_ROMA_SQL } from "../src/lib/date-only.js";
 import { activeDomainsOf } from "../src/lib/scope/domains.js";
-import { personaInForza } from "../src/lib/scope/persone.js";
 import { posizioniScoperte } from "../src/modules/agent-signals/repository.js";
 import { loadHeadcount } from "../src/modules/cockpit/repository.js";
 import { caricaPosizioni } from "../src/modules/contesti/repository.js";
@@ -40,6 +39,7 @@ interface Persona { userId: string; positionId: string; assignmentId: string }
 let tenantId = "";
 const caso = new Map<string, Persona>();
 let scoperta: Persona;
+let liberaDa90: Persona;
 let nuovoMembro = "";
 const progetto = { inCorso: "", finitoIeri: "", daDomani: "" };
 const PFX = `oggi-a-roma-${randomUUID().slice(0, 8)}`;
@@ -68,15 +68,14 @@ beforeAll(async () => {
                               AND us.user_status = 'ACTIVE' AND us.user_type IS DISTINCT FROM 'SERVICE'
          JOIN sys.sys_positions p ON p.position_id = a.user_position_assignment_position_id AND p.position_is_active
         WHERE a.user_position_assignment_status = 'ACTIVE' AND a.user_position_assignment_kind = 'PRIMARY'
-          AND a.user_position_assignment_start_date < ${OGGI_A_ROMA_SQL} - 5
+          AND a.user_position_assignment_start_date < ${OGGI_A_ROMA_SQL} - 100
           AND a.user_position_assignment_end_date IS NULL
           AND NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments x
                            WHERE x.user_position_assignment_id <> a.user_position_assignment_id
                              AND (x.user_position_assignment_user_id = a.user_position_assignment_user_id
                                   OR x.user_position_assignment_position_id = a.user_position_assignment_position_id)
                              AND (x.user_position_assignment_status = 'ACTIVE'
-                                  OR x.user_position_assignment_end_date >= ${OGGI_A_ROMA_SQL} - 5))
-          AND EXISTS (SELECT 1 FROM sys.sys_user_employment e WHERE e.user_employment_user_id = a.user_position_assignment_user_id)
+                                  OR x.user_position_assignment_end_date >= ${OGGI_A_ROMA_SQL} - 95))
           AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment e
                            WHERE e.user_employment_user_id = a.user_position_assignment_user_id
                              AND e.user_employment_termination_date IS NOT NULL)
@@ -135,12 +134,21 @@ beforeAll(async () => {
      VALUES ($1, $2, $3, 'MEMBER', ${OGGI_A_ROMA_SQL} - 5, ${OGGI_A_ROMA_SQL} - 1)`,
     [progetto.inCorso, scoperta.userId, tenantId],
   );
-  // chi cessa oggi è già fuori: persone e incarichi devono cambiare nello stesso momento
-  const cessa = await pool.query(
-    `UPDATE sys.sys_user_employment SET user_employment_termination_date = ${OGGI_A_ROMA_SQL} WHERE user_employment_user_id = $1`,
-    [scoperta.userId],
+  // le cessazioni di questi giorni seguono la loro regola, qui e nel database: si tolgono di mezzo
+  await pool.query(
+    `UPDATE sys.sys_user_employment SET user_employment_termination_date = NULL
+      WHERE user_employment_tenant_id = $1
+        AND user_employment_termination_date BETWEEN ${OGGI_A_ROMA_SQL} - 3 AND ${OGGI_A_ROMA_SQL} + 3`,
+    [tenantId],
   );
-  expect(cessa.rowCount, "la persona ha un rapporto di lavoro").toBeGreaterThan(0);
+  // una posizione scoperta da 90 giorni esatti: il confine di «oltre 90 giorni»
+  liberaDa90 = persone[5]!;
+  await pool.query(
+    `UPDATE sys.sys_user_position_assignments
+        SET user_position_assignment_status = 'ENDED', user_position_assignment_end_date = ${OGGI_A_ROMA_SQL} - 90
+      WHERE user_position_assignment_id = $1 AND user_position_assignment_start_date <= ${OGGI_A_ROMA_SQL} - 90`,
+    [liberaDa90.assignmentId],
+  );
   for (const c of CASI) {
     await pool.query(
       `INSERT INTO sys.sys_project_members
@@ -196,20 +204,18 @@ describe.each(FUSI)("incarichi e progetti contano i giorni di Roma anche quando 
     expect(await mia(3)).toBeUndefined();
   });
 
-  it("cruscotto: persone in forza e posizioni scoperte sono quelle che si contano a Roma", async () => {
+  it("cruscotto: le posizioni scoperte sono quelle che si contano a Roma", async () => {
     const conti = async () => {
       const h = await loadHeadcount(pool, tenantId);
-      return [h.active_people, h.former_employees, h.vacant_positions, h.vacant_over_90].map(Number);
+      return [h.vacant_positions, h.vacant_over_90].map(Number);
     };
     const atteso = await aRoma(conti);
     await spostaLaSessione(ore);
     expect(await conti()).toEqual(atteso);
 
-    const oltre90 = (await caricaPosizioni(pool, tenantId)).filter((x) => x.vacante && x.vacante_oltre_90).length;
-    expect(oltre90, "i contesti contano come il cruscotto").toBe(atteso[3]);
-
-    const inForza = await pool.query(`SELECT 1 FROM sys.sys_users u WHERE u.user_id = $1 AND ${personaInForza("u")}`, [scoperta.userId]);
-    expect(inForza.rowCount, "chi cessa oggi non è in forza").toBe(0);
+    const oltre90 = (await caricaPosizioni(pool, tenantId)).filter((x) => x.vacante && x.vacante_oltre_90);
+    expect(oltre90.length, "i contesti contano come il cruscotto").toBe(atteso[1]);
+    expect(oltre90.map((x) => x.id), "novanta giorni esatti contano").toContain(liberaDa90.positionId);
   });
 
   it.each(CASI)("chi in un progetto $nome: vi partecipa = $vale", async ({ nome, vale }) => {

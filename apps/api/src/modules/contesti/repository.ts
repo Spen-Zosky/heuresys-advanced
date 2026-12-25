@@ -19,7 +19,7 @@ type Queryable = Pool | PoolClient;
 const IN_FORZA = `u.user_type IS DISTINCT FROM 'SERVICE' AND u.user_status IS DISTINCT FROM 'DEACTIVATED'
   AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment ce
                    WHERE ce.user_employment_user_id = u.user_id
-                     AND ce.user_employment_termination_date <= ${OGGI_A_ROMA_SQL})`;
+                     AND ce.user_employment_termination_date <= current_date)`;
 
 const ETICHETTA = `COALESCE(NULLIF(concat_ws(', ', NULLIF(trim(u.user_last_name), ''), NULLIF(trim(u.user_first_name), '')), ''), u.user_display_name)`;
 
@@ -215,7 +215,7 @@ export interface UscitaRow { chi: string; unita: string | null; motivo: string |
 export async function caricaUscite(q: Queryable, t: string): Promise<UscitaRow[]> {
   const r = await q.query<UscitaRow>(
     `SELECT e.user_employment_user_id AS chi, e.user_employment_termination_reason AS motivo,
-            (e.user_employment_termination_date > ${OGGI_A_ROMA_SQL} - 365) AS recente,
+            (e.user_employment_termination_date > current_date - 365) AS recente,
             (SELECT pos.position_organization_unit_id FROM sys.sys_user_position_assignments a
                JOIN sys.sys_positions pos ON pos.position_id = a.user_position_assignment_position_id
               WHERE a.user_position_assignment_user_id = e.user_employment_user_id
@@ -224,8 +224,8 @@ export async function caricaUscite(q: Queryable, t: string): Promise<UscitaRow[]
        FROM sys.sys_user_employment e
        JOIN sys.sys_users u ON u.user_id = e.user_employment_user_id
       WHERE e.user_employment_tenant_id = $1 AND u.user_type IS DISTINCT FROM 'SERVICE'
-        AND e.user_employment_termination_date > ${OGGI_A_ROMA_SQL} - 730
-        AND e.user_employment_termination_date <= ${OGGI_A_ROMA_SQL}`, [t]);
+        AND e.user_employment_termination_date > current_date - 730
+        AND e.user_employment_termination_date <= current_date`, [t]);
   return r.rows;
 }
 

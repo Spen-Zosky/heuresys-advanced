@@ -152,7 +152,7 @@ function quota(r: RawMeasure | undefined): Measure {
 const IN_FORZA = `u.user_type IS DISTINCT FROM 'SERVICE' AND u.user_status IS DISTINCT FROM 'DEACTIVATED'
   AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment ce
                    WHERE ce.user_employment_user_id = u.user_id
-                     AND ce.user_employment_termination_date <= ${OGGI_A_ROMA_SQL})`;
+                     AND ce.user_employment_termination_date <= current_date)`;
 
 /**
  * Il perimetro di un cockpit di unità (C1 della costruzione, 2026-12-08): l'elenco delle unità
@@ -946,7 +946,7 @@ export async function loadHeadcount(q: Queryable, t: string, s: Scope = null): P
           AND (u.user_status = 'DEACTIVATED'
                OR EXISTS (SELECT 1 FROM sys.sys_user_employment ce
                            WHERE ce.user_employment_user_id = u.user_id
-                             AND ce.user_employment_termination_date <= ${OGGI_A_ROMA_SQL}))),
+                             AND ce.user_employment_termination_date <= current_date))),
      pos AS (
        SELECT p.position_id, p.position_reports_to_position_id AS sopra,
               COALESCE(p.position_effective_from, (p.created_at AT TIME ZONE 'Europe/Rome')::date) AS dal

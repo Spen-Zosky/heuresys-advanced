@@ -1,0 +1,4 @@
+:HL["/heuresys-advanced/_next/static/chunks/2gqbn-lev3omi.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"showcase","h":96,"c":"$Q2"}]]
+0:{"b":"g8Qobq7Byugr3rPMOGLLp","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

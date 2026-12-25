@@ -47,7 +47,7 @@ export function ApriPosto({ passo, children, testId, className }: { passo: Passo
       data-testid={testId}
       onClick={(e) => { e.stopPropagation(); d.apri(passo); }}
       onKeyDown={(e) => e.stopPropagation()}
-      className={`cursor-pointer rounded-sm underline decoration-primary/30 underline-offset-2 hover:decoration-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${className ?? ""}`}
+      className={`cursor-pointer rounded-sm text-left underline decoration-primary/30 underline-offset-2 hover:decoration-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${className ?? ""}`}
     >
       {children}
     </button>

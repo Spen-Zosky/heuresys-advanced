@@ -296,6 +296,35 @@ describe("/v1/projects/* integration (#143 F4)", () => {
     await pool.query(`DELETE FROM sys.sys_projects WHERE project_id = $1`, [p.projectId]);
   });
 
+  it("il mandato aggiunge una persona al progetto, le cambia ruolo e la toglie, dalle rotte", async () => {
+    // Le regole stanno in `progetti-persone.integration.test.ts`; qui il giro HTTP intero, che
+    // rispondeva 500 a ogni aggiunta e che nessuna prova chiamava.
+    const nuovo = await pool.query<{ id: string }>(
+      `SELECT u.user_id AS id FROM sys.sys_users u
+         JOIN sys.sys_projects p ON p.project_id = $1 AND p.project_tenant_id = u.user_tenant_id
+        WHERE u.user_status = 'ACTIVE'
+          AND NOT EXISTS (SELECT 1 FROM sys.sys_project_members m
+                           WHERE m.project_member_project_id = $1 AND m.project_member_user_id = u.user_id)
+        ORDER BY 1 LIMIT 1`, [ledProjectId]);
+    const userId = nuovo.rows[0]!.id;
+    const url = `/v1/projects/${ledProjectId}/members/${userId}`;
+    const headers = { cookie: ch(tenantS.cookies), "x-csrf-token": tenantS.csrfToken };
+    type Membri = { members: Array<{ userId: string; role: string; endsOn: string | null }> };
+    const suo = (r: { json: () => unknown }) => (r.json() as Membri).members.filter((m) => m.userId === userId);
+
+    const aggiunta = await suite.app.inject({ method: "PUT", url, headers, payload: { role: "MEMBER" } });
+    expect(aggiunta.statusCode, aggiunta.body).toBe(200);
+    expect(suo(aggiunta)).toMatchObject([{ role: "MEMBER", endsOn: null }]);
+
+    const cambio = await suite.app.inject({ method: "PUT", url, headers, payload: { role: "OBSERVER" } });
+    expect(cambio.statusCode, cambio.body).toBe(200);
+    expect(suo(cambio)).toMatchObject([{ role: "OBSERVER", endsOn: null }]);
+
+    const tolta = await suite.app.inject({ method: "DELETE", url, headers });
+    expect(tolta.statusCode, tolta.body).toBe(200);
+    expect(suo(tolta)[0]!.endsOn).not.toBeNull();
+  });
+
   it("senza CSRF una scrittura non passa", async () => {
     const r = await suite.app.inject({
       method: "PATCH", url: `/v1/projects/${ledProjectId}/progress`,

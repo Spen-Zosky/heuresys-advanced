@@ -1,0 +1,94 @@
+/**
+ * apps/api/test/progetti-persone.integration.test.ts — aggiungere, cambiare di ruolo e togliere una
+ * persona da un progetto.
+ *
+ * Il difetto: l'UPDATE riceveva sette valori e ne nominava sei, e PostgreSQL rifiuta un parametro di
+ * cui non sa il tipo (42P18). Aggiungere una persona rispondeva 500 sempre, e nessuna prova lo chiedeva.
+ */
+import { randomUUID } from "node:crypto";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { closePool, pool } from "../src/db/client.js";
+import type { ActorContext } from "../src/lib/actor.js";
+import { OGGI_A_ROMA_SQL } from "../src/lib/date-only.js";
+import * as repo from "../src/modules/projects/repository.js";
+import { projectsService } from "../src/modules/projects/service.js";
+
+let attore: ActorContext;
+let progetto = "";
+let persone: string[] = [];
+let altroCliente = "";
+let oggi = "";
+let traUnMese = "";
+
+const membro = async (userId: string) => (await repo.loadProjectMembers(pool, progetto)).filter((m) => m.userId === userId);
+const metti = (userId: string, body: Parameters<typeof projectsService.upsertMember>[3]) =>
+  projectsService.upsertMember(attore, progetto, userId, body);
+
+beforeAll(async () => {
+  const t = await pool.query<{ t: string }>(
+    `SELECT user_tenant_id AS t FROM sys.sys_users WHERE user_tenant_id IS NOT NULL AND user_status = 'ACTIVE'
+      GROUP BY 1 ORDER BY count(*) DESC LIMIT 1`,
+  );
+  const tenantId = t.rows[0]!.t;
+  const r = await pool.query<{ id: string }>(
+    `SELECT user_id AS id FROM sys.sys_users WHERE user_tenant_id = $1 AND user_status = 'ACTIVE' ORDER BY 1 LIMIT 4`, [tenantId]);
+  persone = r.rows.map((x) => x.id);
+  expect(persone).toHaveLength(4);
+  const altro = await pool.query<{ id: string }>(
+    `SELECT user_id AS id FROM sys.sys_users WHERE user_tenant_id <> $1 ORDER BY 1 LIMIT 1`, [tenantId]);
+  altroCliente = altro.rows[0]!.id;
+  const d = await pool.query<{ oggi: string; poi: string }>(
+    `SELECT to_char(${OGGI_A_ROMA_SQL}, 'YYYY-MM-DD') AS oggi, to_char(${OGGI_A_ROMA_SQL} + 30, 'YYYY-MM-DD') AS poi`);
+  oggi = d.rows[0]!.oggi;
+  traUnMese = d.rows[0]!.poi;
+  attore = { userId: persone[0]!, tenantId, roles: ["PLATFORM_ADMIN"] } as ActorContext;
+  const codice = `persone-${randomUUID().slice(0, 8)}`;
+  progetto = await repo.insertProject(pool, tenantId, { code: codice, name: codice, status: "ACTIVE" }, persone[0]!);
+});
+
+afterAll(async () => {
+  await closePool();
+});
+
+describe("le persone di un progetto", () => {
+  it("aggiungere una persona: da oggi, con il suo ruolo", async () => {
+    const p = await metti(persone[0]!, { role: "MEMBER" });
+    expect(p.members).toHaveLength(1);
+    expect(await membro(persone[0]!)).toMatchObject([{ role: "MEMBER", startsOn: oggi, endsOn: null, isCurrent: true }]);
+  });
+
+  it("cambiarle ruolo aggiorna la stessa appartenenza", async () => {
+    await metti(persone[0]!, { role: "LEAD" });
+    expect(await membro(persone[0]!)).toMatchObject([{ role: "LEAD", startsOn: oggi, endsOn: null }]);
+  });
+
+  it("un secondo capo in carica si rifiuta con un errore che si legge", async () => {
+    await expect(metti(persone[1]!, { role: "LEAD" })).rejects.toMatchObject({ code: "PROJECT_LEAD_ALREADY_SET" });
+  });
+
+  it("chi è di un altro cliente non entra", async () => {
+    await expect(metti(altroCliente, { role: "MEMBER" })).rejects.toMatchObject({ code: "NOT_FOUND" });
+    await expect(metti(randomUUID(), { role: "MEMBER" })).rejects.toMatchObject({ code: "NOT_FOUND" });
+    expect(await membro(altroCliente)).toEqual([]);
+  });
+
+  it("una fine che precede l'inizio si rifiuta, anche quando l'inizio non è scritto", async () => {
+    await expect(metti(persone[1]!, { role: "MEMBER", startsOn: traUnMese, endsOn: oggi })).rejects.toMatchObject({ code: "VALIDATION_ERROR" });
+    await expect(metti(persone[1]!, { role: "MEMBER", endsOn: "2020-01-01" })).rejects.toMatchObject({ code: "VALIDATION_ERROR" });
+    expect(await membro(persone[1]!)).toEqual([]);
+  });
+
+  it("togliere chi c'è: resta la storia, con oggi come ultimo giorno", async () => {
+    await metti(persone[2]!, { role: "MEMBER" });
+    await projectsService.removeMember(attore, progetto, persone[2]!);
+    expect(await membro(persone[2]!)).toMatchObject([{ endsOn: oggi }]);
+  });
+
+  it("togliere chi non ha ancora cominciato: non è mai stato nel progetto", async () => {
+    await metti(persone[3]!, { role: "MEMBER", startsOn: traUnMese });
+    expect(await membro(persone[3]!)).toMatchObject([{ startsOn: traUnMese, isCurrent: false }]);
+    await projectsService.removeMember(attore, progetto, persone[3]!);
+    expect(await membro(persone[3]!)).toEqual([]);
+    await expect(projectsService.removeMember(attore, progetto, persone[3]!)).rejects.toMatchObject({ code: "NOT_FOUND" });
+  });
+});

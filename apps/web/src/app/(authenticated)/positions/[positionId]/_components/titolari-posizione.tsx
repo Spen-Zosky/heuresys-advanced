@@ -147,6 +147,7 @@ export function TitolariPosizione({ positionId }: { positionId: string }) {
                   <span className="font-medium"><NomeOppure nome={a.userDisplayName} id={a.userId} /></span>
                   <span className="text-xs text-muted-foreground">
                     {" · "}{enumLabel("assignmentKind", a.kind)} · {t("positions.titolari.fte", { fte: a.fte })} · {t("positions.titolari.dal", { data: fmt.data(a.startDate) })}
+                    {a.endDate && <>{" "}{t("positions.titolari.al", { data: fmt.data(a.endDate) })}</>}
                   </span>
                 </span>
                 {puoCambiare && <AzioniIncarico incarico={a} onEsito={setEsito} />}

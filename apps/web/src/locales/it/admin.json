@@ -811,10 +811,11 @@
     },
     "titolari": {
       "titolo": "Chi occupa la posizione",
-      "spiegazione": "Assegnare, terminare o trasferire un incarico crea una richiesta di approvazione: l'incarico cambia solo quando è approvata.",
+      "spiegazione": "Assegnare, terminare o trasferire un incarico crea una richiesta di approvazione: l'incarico cambia solo quando è approvata. Una chiusura o un trasferimento valgono dalla data scelta.",
       "vuoto": "Nessun incarico attivo su questa posizione.",
       "fte": "quota {{fte}}",
       "dal": "dal {{data}}",
+      "al": "al {{data}}",
       "termina": "Termina",
       "trasferisci": "Trasferisci",
       "cercaPosizione": "Cerca la posizione",

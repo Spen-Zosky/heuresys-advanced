@@ -135,6 +135,8 @@ export const projectsService = {
   ): Promise<ProjectDetail> {
     const p = await progettoVisibile(a, id);
     await puoGestire(a, id);
+    // 404 e non 403: una persona di un altro cliente non si conferma che esista (I5).
+    if ((await repo.findUserTenant(pool, userId)) !== p.tenantId) throw new NotFoundError("User");
 
     // Un solo LEAD aperto per progetto: lo impone l'indice unico parziale del database
     // (`sys_project_members_one_open_lead_idx`). Meglio dirlo qui con un errore che si
@@ -149,13 +151,20 @@ export const projectsService = {
           "PROJECT_LEAD_ALREADY_SET");
       }
     }
-    await withTransaction(async (client) => {
-      await repo.upsertMember(client, id, userId, p.tenantId, body, a.userId);
-    });
+    try {
+      await withTransaction((client) => repo.upsertMember(client, id, userId, p.tenantId, body, a.userId));
+    } catch (e) {
+      // L'inizio può essere quello già scritto, o oggi: lo sa il database, che rifiuta la finestra.
+      if ((e as { code?: string } | null)?.code === "23514") {
+        throw new ValidationError("La data di fine precede quella di inizio");
+      }
+      throw e;
+    }
     return this.getById(a, id);
   },
 
-  /** Chiude l'appartenenza, non la cancella: la finestra serve a sapere chi c'era quando. */
+  /** Chiude l'appartenenza, non la cancella: la finestra serve a sapere chi c'era quando.
+   *  Sparisce solo quella di chi non ha ancora cominciato. */
   async removeMember(a: ActorContext, id: string, userId: string): Promise<ProjectDetail> {
     await progettoVisibile(a, id);
     await puoGestire(a, id);

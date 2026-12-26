@@ -10,25 +10,30 @@
  * una fine scritta da un'altra strada non si chiude da qui.
  */
 import { pool, withTransaction } from "../../db/client.js";
-import { ConflictError } from "../../errors/index.js";
 import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
-import { applicaAdesso, parseMeta } from "./effects/position-assignment.js";
+import { applicaAdesso, parseMeta, rinunciaAlTrasferimento } from "./effects/position-assignment.js";
 
 export interface EsitoProgrammati { trovati: number; applicati: number; falliti: number }
 
-/** `$1` è il giorno da considerare oggi, o null. L'ultimo giorno di una chiusura è compreso. */
+/** `$1` è il giorno da considerare oggi, o null. In tutti e due i casi `end_date` è l'ultimo giorno
+ *  sulla riga vecchia, compreso: quello scelto per una chiusura, la vigilia per un trasferimento
+ *  (o il giorno stesso, per chi ha cominciato proprio quel giorno). */
 const DOVUTE = `a.user_position_assignment_status = 'ACTIVE'
-  AND to_char(a.user_position_assignment_end_date, 'YYYY-MM-DD')
-      = coalesce(a.user_position_assignment_metadata #>> '{programmato,endDate}',
-                 a.user_position_assignment_metadata #>> '{programmato,startDate}')
   AND CASE a.user_position_assignment_metadata #>> '{programmato,action}'
-        WHEN 'TERMINATE' THEN a.user_position_assignment_end_date < coalesce($1::date, ${OGGI_A_ROMA_SQL})
-        WHEN 'TRANSFER' THEN a.user_position_assignment_end_date <= coalesce($1::date, ${OGGI_A_ROMA_SQL})
+        WHEN 'TERMINATE' THEN
+          a.user_position_assignment_end_date = (a.user_position_assignment_metadata #>> '{programmato,endDate}')::date
+          AND a.user_position_assignment_end_date < coalesce($1::date, ${OGGI_A_ROMA_SQL})
+        WHEN 'TRANSFER' THEN
+          a.user_position_assignment_end_date = greatest(a.user_position_assignment_start_date,
+            (a.user_position_assignment_metadata #>> '{programmato,startDate}')::date - 1)
+          AND (a.user_position_assignment_metadata #>> '{programmato,startDate}')::date <= coalesce($1::date, ${OGGI_A_ROMA_SQL})
         ELSE false
       END`;
 
+type Esito = "applicato" | "rinunciato" | "superato";
+
 /** Una transazione per riga: un incarico che non si può applicare non ferma gli altri. */
-async function applica(id: string, oggi: string | null): Promise<boolean> {
+async function applica(id: string, oggi: string | null): Promise<Esito> {
   return withTransaction(async (client) => {
     // Riletta sotto lock: fra l'elenco e qui può essere arrivata una decisione nuova.
     const r = await client.query<{ tenant_id: string; user_status: string; programmato: Record<string, unknown> }>(
@@ -41,13 +46,25 @@ async function applica(id: string, oggi: string | null): Promise<boolean> {
       [oggi, id],
     );
     const riga = r.rows[0];
-    if (!riga) return false;
+    if (!riga) return "superato";
     const meta = parseMeta(riga.programmato);
-    if (meta.action === "TRANSFER" && riga.user_status !== "ACTIVE") {
-      throw new ConflictError("la persona non e' piu' attiva: il trasferimento programmato non si applica", "APPLY_EFFECT_FAILED");
+    if (meta.action === "TRANSFER") {
+      const attiva = await client.query(
+        `SELECT 1 FROM sys.sys_positions WHERE position_id = $1 AND position_tenant_id = $2 AND position_is_active`,
+        [meta.newPositionId, riga.tenant_id],
+      );
+      const perche = riga.user_status !== "ACTIVE" ? "la persona non è più attiva"
+        : attiva.rowCount !== 1 ? "la nuova posizione non è più attiva" : null;
+      if (perche) {
+        // Una volta sola, non a ogni ora: un trasferimento fallito a febbraio non deve riuscire a maggio.
+        const motivo = `Trasferimento dal ${meta.startDate} non avvenuto: ${perche}`;
+        await rinunciaAlTrasferimento(client, riga.tenant_id, id, motivo, riga.user_status !== "ACTIVE");
+        console.error(`incarico programmato ${id}: ${motivo}`);
+        return "rinunciato";
+      }
     }
     await applicaAdesso(client, riga.tenant_id, meta);
-    return true;
+    return "applicato";
   });
 }
 
@@ -60,7 +77,9 @@ export async function applicaIncarichiProgrammati(oggi: string | null = null): P
   const esito: EsitoProgrammati = { trovati: r.rows.length, applicati: 0, falliti: 0 };
   for (const { id } of r.rows) {
     try {
-      if (await applica(id, oggi)) esito.applicati++;
+      const come = await applica(id, oggi);
+      if (come === "applicato") esito.applicati++;
+      if (come === "rinunciato") esito.falliti++;
     } catch (err) {
       esito.falliti++;
       console.error(`incarico programmato ${id} non applicato: ${(err as Error).message}`);

@@ -34,6 +34,8 @@ export function usePuoGestireProgetti(): boolean {
 function messaggio(err: unknown, t: (k: string) => string): string {
   if (isApiError(err)) {
     if (err.status === 403) return t("projects.gestione.vietato");
+    if (err.code === "PROJECT_LEAD_ALREADY_SET") return t("projects.gestione.capoInCarica");
+    if (err.code === "PROJECT_LEAD_DEMOTION") return t("projects.gestione.capoResta");
     if (err.status === 409) return t("projects.gestione.duplicato");
   }
   return t("projects.gestione.errore");
@@ -113,9 +115,12 @@ export function GestioneProgetto({ progetto }: { progetto: ProjectDetail }) {
   });
   const aggiungi = useMutation({
     mutationFn: async () => {
-      for (const p of persone) await apiFetch(`/v1/projects/${id}/members/${p.userId}`, { method: "PUT", body: { role: ruolo } });
+      for (const p of persone) {
+        await apiFetch(`/v1/projects/${id}/members/${p.userId}`, { method: "PUT", body: { role: ruolo } });
+        setPersone((rimaste) => rimaste.filter((x) => x.userId !== p.userId));
+      }
     },
-    onSuccess: () => { setPersone([]); ricarica(); },
+    onSettled: ricarica,
   });
   const avanzamentoValido = avanzamento.trim() !== "" && Number(avanzamento) >= 0 && Number(avanzamento) <= 100;
   if (!usePuoGestireProgetti() || progetto.canManage === false) return null;

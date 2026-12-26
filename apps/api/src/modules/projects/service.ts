@@ -78,6 +78,8 @@ async function puoGestire(a: ActorContext, id: string): Promise<void> {
   throw new ForbiddenError("Non guidi questo progetto", "PERMISSION_DENIED");
 }
 
+const rifiuto = (motivo: string) => new ValidationError(motivo, motivo);
+
 export const projectsService = {
   async list(a: ActorContext, q: ProjectListQuery): Promise<{ items: Project[]; total: number }> {
     const tenantId = isPlatform(a) ? undefined : requireOwnTenant(a);
@@ -136,30 +138,37 @@ export const projectsService = {
     const p = await progettoVisibile(a, id);
     await puoGestire(a, id);
     // 404 e non 403: una persona di un altro cliente non si conferma che esista (I5).
-    if ((await repo.findUserTenant(pool, userId)) !== p.tenantId) throw new NotFoundError("User");
+    if (!(await repo.personaDelCliente(pool, userId, p.tenantId))) throw new NotFoundError("User");
 
-    // Un solo LEAD aperto per progetto: lo impone l'indice unico parziale del database
-    // (`sys_project_members_one_open_lead_idx`). Meglio dirlo qui con un errore che si
-    // legge, che lasciare arrivare al chiamante un vincolo violato dal driver. E non
-    // chiudo io il capo precedente d'iniziativa: cambiare chi guida un progetto e' una
-    // decisione, non un effetto collaterale di una PUT.
-    if (body.role === "LEAD" && !body.endsOn) {
-      const attuale = await repo.currentLead(pool, id);
-      if (attuale && attuale !== userId) {
+    await withTransaction(async (client) => {
+      const oggi = await repo.bloccaMembri(client, id);
+      const ora = await repo.appartenenzaAperta(client, id, userId);
+      const startsOn = body.startsOn ?? ora?.startsOn ?? oggi;
+      // Una fine non nominata resta com'è: cambiare ruolo non prolunga nessuno. Quella di oggi no:
+      // è di chi è appena stato tolto, e rimetterlo vuol dire che resta.
+      const endsOn = body.endsOn !== undefined ? body.endsOn : ora?.endsOn && ora.endsOn > oggi ? ora.endsOn : null;
+
+      if (endsOn && endsOn < startsOn) throw rifiuto("La data di fine precede quella di inizio");
+      if (endsOn && endsOn < oggi) throw rifiuto("La data di fine è già passata");
+      // Spostare avanti un inizio già avvenuto cancellerebbe chi c'era quando.
+      if (ora && ora.startsOn <= oggi && startsOn > oggi) throw rifiuto("La persona ha già cominciato: l'inizio non si sposta nel futuro");
+
+      // Un solo capo per volta. Non si chiude il precedente d'iniziativa, e non si toglie il ruolo a
+      // chi guida per averlo rimesso nell'elenco: cambiare chi guida un progetto e' una decisione,
+      // non un effetto collaterale di una PUT.
+      if (body.role === "LEAD" && (await repo.altroCapo(client, id, userId, startsOn > oggi ? startsOn : oggi, endsOn))) {
         throw new ConflictError(
           "Il progetto ha gia' un capo in carica: chiudi la sua appartenenza prima di nominarne un altro",
           "PROJECT_LEAD_ALREADY_SET");
       }
-    }
-    try {
-      await withTransaction((client) => repo.upsertMember(client, id, userId, p.tenantId, body, a.userId));
-    } catch (e) {
-      // L'inizio può essere quello già scritto, o oggi: lo sa il database, che rifiuta la finestra.
-      if ((e as { code?: string } | null)?.code === "23514") {
-        throw new ValidationError("La data di fine precede quella di inizio");
+      if (body.role !== "LEAD" && ora?.role === "LEAD" && ora.endsOn === null) {
+        throw new ConflictError(
+          "Questa persona guida il progetto: chiudi la sua appartenenza prima di darle un altro ruolo",
+          "PROJECT_LEAD_DEMOTION");
       }
-      throw e;
-    }
+      await repo.scriviMembro(client, id, userId, p.tenantId,
+        { memberId: ora?.memberId ?? null, role: body.role, startsOn, endsOn }, a.userId);
+    });
     return this.getById(a, id);
   },
 

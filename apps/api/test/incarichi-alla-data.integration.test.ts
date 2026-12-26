@@ -54,6 +54,11 @@ const haAccessi = async (p: Persona) =>
   (await activeDomainsOf(pool, { userId: p.userId, tenantId, roles: ["USER"] })).has("process_owner");
 
 beforeAll(async () => {
+  // i conteggi del rito sono esatti: le decisioni programmate che il database ha già non c'entrano
+  await pool.query(
+    `UPDATE sys.sys_user_position_assignments SET user_position_assignment_metadata = user_position_assignment_metadata - 'programmato'
+      WHERE user_position_assignment_metadata ? 'programmato'`,
+  );
   const r = await pool.query<{ t: string; u: string; p: string; a: string }>(
     `WITH uniche AS (
        SELECT a.user_position_assignment_tenant_id AS t, a.user_position_assignment_user_id AS u,
@@ -73,15 +78,15 @@ beforeAll(async () => {
                            WHERE pp.process_participant_position_id = a.user_position_assignment_position_id))
      SELECT * FROM uniche
       WHERE t = (SELECT t FROM uniche GROUP BY t ORDER BY count(*) DESC LIMIT 1)
-      ORDER BY u LIMIT 9`,
+      ORDER BY u LIMIT 11`,
   );
-  expect(r.rows, "nove persone con un solo incarico attivo").toHaveLength(9);
+  expect(r.rows, "undici persone con un solo incarico attivo").toHaveLength(11);
   tenantId = r.rows[0]!.t;
   persone = r.rows.map((x) => ({ userId: x.u, positionId: x.p, assignmentId: x.a }));
 
   const vuote = await pool.query<{ id: string }>(
     `SELECT p.position_id AS id FROM sys.sys_positions p
-      WHERE p.position_tenant_id = $1
+      WHERE p.position_tenant_id = $1 AND p.position_is_active
         AND NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a WHERE a.user_position_assignment_position_id = p.position_id
                            AND a.user_position_assignment_status = 'ACTIVE')
         AND NOT EXISTS (SELECT 1 FROM sys.sys_process_participants pp WHERE pp.process_participant_position_id = p.position_id)
@@ -154,7 +159,7 @@ describe("trasferire una persona vale dalla data scelta", () => {
     const p = persone[3]!;
     await trasferisci(p, libere[0]!, g(10));
     expect(await righe(p.userId), "nessun incarico nuovo prima del tempo").toMatchObject([
-      { id: p.assignmentId, stato: "ACTIVE", posizione: p.positionId, al: g(10), programmato: true },
+      { id: p.assignmentId, stato: "ACTIVE", posizione: p.positionId, al: g(9), programmato: true },
     ]);
     expect(await haAccessi(p)).toBe(true);
 
@@ -163,7 +168,7 @@ describe("trasferire una persona vale dalla data scelta", () => {
 
     expect(await applicaIncarichiProgrammati(g(10))).toEqual({ trovati: 1, applicati: 1, falliti: 0 });
     expect(await righe(p.userId)).toMatchObject([
-      { id: p.assignmentId, stato: "ENDED", al: g(10), programmato: false },
+      { id: p.assignmentId, stato: "ENDED", al: g(9), programmato: false },
       { stato: "ACTIVE", posizione: libere[0], dal: g(10), al: null, programmato: false },
     ]);
     expect(await haAccessi(p), "gli accessi della vecchia posizione").toBe(false);
@@ -172,10 +177,10 @@ describe("trasferire una persona vale dalla data scelta", () => {
   it("la data di oggi: passa subito", async () => {
     const p = persone[4]!;
     await trasferisci(p, libere[1]!, g(0));
-    expect((await righe(p.userId)).map((x) => [x.stato, x.posizione])).toEqual([["ENDED", p.positionId], ["ACTIVE", libere[1]]]);
+    expect((await righe(p.userId)).map((x) => [x.stato, x.posizione, x.al])).toEqual([["ENDED", p.positionId, g(-1)], ["ACTIVE", libere[1], null]]);
   });
 
-  it("una decisione successiva sostituisce quella programmata", async () => {
+  it("una chiusura sostituisce il trasferimento programmato", async () => {
     const p = persone[5]!;
     await trasferisci(p, libere[0]!, g(10));
     await termina(p, g(20));
@@ -185,13 +190,47 @@ describe("trasferire una persona vale dalla data scelta", () => {
     expect(await righe(p.userId)).toMatchObject([{ stato: "ENDED", al: g(-1), programmato: false }]);
   });
 
-  it("chi quel giorno non è più attivo non riceve l'incarico nuovo, e gli altri passano lo stesso", async () => {
+  it("chi ha una chiusura approvata non si trasferisce: resterebbe in servizio", async () => {
+    const p = persone[9]!;
+    await termina(p, g(20));
+    await expect(trasferisci(p, libere[0]!, g(10))).rejects.toThrow(`una chiusura approvata, con ultimo giorno ${g(20)}`);
+    await expect(trasferisci(p, libere[0]!, g(0))).rejects.toThrow("una chiusura approvata");
+    expect(await righe(p.userId)).toMatchObject([{ stato: "ACTIVE", al: g(20), programmato: true }]);
+
+    // il nuovo incarico principale si può dare dal giorno dopo, e fino ad allora l'errore lo dice
+    const nuovo = { action: "ASSIGN", userId: p.userId, positionId: libere[0], kind: "PRIMARY", fte: 0.5, startDate: g(20), notes: null };
+    await expect(approva(nuovo)).rejects.toThrow(`finisce il ${g(20)}: questa assegnazione si applica dal giorno dopo`);
+    await termina(p, g(-1));
+    await approva(nuovo);
+    expect((await righe(p.userId)).map((x) => x.stato)).toEqual(["ENDED", "ACTIVE"]);
+  });
+
+  it("una posizione disattivata non riceve nessuno: né all'approvazione, né quel giorno", async () => {
+    const p = persone[10]!;
+    const attiva = (si: boolean) => pool.query(`UPDATE sys.sys_positions SET position_is_active = $2 WHERE position_id = $1`, [libere[1], si]);
+    await attiva(false);
+    await expect(trasferisci(p, libere[1]!, g(10))).rejects.toThrow("la nuova posizione non e' piu' attiva");
+    await attiva(true);
+    await trasferisci(p, libere[1]!, g(10));
+    await attiva(false);
+    expect(await applicaIncarichiProgrammati(g(10))).toEqual({ trovati: 1, applicati: 0, falliti: 1 });
+    const [riga, ...altre] = await righe(p.userId);
+    expect(altre).toEqual([]);
+    expect(riga, "resta dov'è, senza fine").toMatchObject({ id: p.assignmentId, stato: "ACTIVE", al: null, programmato: false });
+    expect(riga!.note).toContain("la nuova posizione non è più attiva");
+    await attiva(true);
+    expect(await applicaIncarichiProgrammati(g(11)), "non riprova").toEqual({ trovati: 0, applicati: 0, falliti: 0 });
+  });
+
+  it("chi quel giorno non è più attivo lascia la posizione e non riceve la nuova, e gli altri passano lo stesso", async () => {
     const [ferma, passa] = [persone[6]!, persone[7]!];
     await trasferisci(ferma, libere[0]!, g(10));
-    await termina(passa, g(9));
+    await termina(passa, g(9), null);
     await pool.query(`UPDATE sys.sys_users SET user_status = 'DEACTIVATED' WHERE user_id = $1`, [ferma.userId]);
     expect(await applicaIncarichiProgrammati(g(10))).toEqual({ trovati: 2, applicati: 1, falliti: 1 });
-    expect(await righe(ferma.userId)).toMatchObject([{ id: ferma.assignmentId, stato: "ACTIVE" }]);
+    const sue = await righe(ferma.userId);
+    expect(sue).toMatchObject([{ id: ferma.assignmentId, stato: "ENDED", al: g(9), programmato: false }]);
+    expect(sue[0]!.note).toContain("la persona non è più attiva");
     expect((await righe(passa.userId))[0]!.stato).toBe("ENDED");
   });
 

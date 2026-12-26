@@ -78,7 +78,7 @@ async function assignmentAttivo(userEmail: string): Promise<{ id: string; positi
 async function posizioneLibera(escludi: string[]): Promise<string> {
   const r = await pool.query<{ position_id: string }>(
     `SELECT p.position_id FROM sys.sys_positions p
-      WHERE p.position_tenant_id = $1 AND NOT (p.position_id = ANY($2::uuid[]))
+      WHERE p.position_tenant_id = $1 AND p.position_is_active AND NOT (p.position_id = ANY($2::uuid[]))
         AND NOT EXISTS (
           SELECT 1 FROM sys.sys_user_position_assignments a
            WHERE a.user_position_assignment_position_id = p.position_id
@@ -240,7 +240,8 @@ describe("mandato K, G-1 — assegna/termina/trasferisci via approvazioni (D4=B)
     const letta = await suite.app.inject({
       method: "GET", url: `/v1/user-position-assignments/${persona.id}`, headers: { cookie: ch(hrmsManager.cookies) },
     });
-    expect((letta.json() as { status: string; endDate: string }), letta.body).toMatchObject({ status: "ACTIVE", endDate: fra30 });
+    const vigilia = new Date(Date.parse(fra30) - 86_400_000).toISOString().slice(0, 10);
+    expect((letta.json() as { status: string; endDate: string }), letta.body).toMatchObject({ status: "ACTIVE", endDate: vigilia });
   }, 60_000);
 
   it("controprova — con l'effetto sabotato (chiude senza aprire) il totale NON sale: la prova sa fallire", async () => {

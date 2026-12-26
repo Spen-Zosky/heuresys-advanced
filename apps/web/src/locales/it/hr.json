@@ -1236,6 +1236,8 @@
       "confermaTogli": "Togliere questa persona dal progetto?",
       "vietato": "Non hai il permesso di gestire i progetti.",
       "duplicato": "Esiste già un progetto con questo codice.",
+      "capoInCarica": "Il progetto ha già un capo: toglilo prima di nominarne un altro.",
+      "capoResta": "Questa persona guida il progetto: per darle un altro ruolo, prima toglila.",
       "errore": "Salvataggio non riuscito. Riprova."
     },
     "piano": {

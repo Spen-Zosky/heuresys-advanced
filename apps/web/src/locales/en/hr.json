@@ -1236,6 +1236,8 @@
       "confermaTogli": "Remove this person from the project?",
       "vietato": "You are not allowed to manage projects.",
       "duplicato": "A project with this code already exists.",
+      "capoInCarica": "The project already has a lead: remove them before naming another one.",
+      "capoResta": "This person leads the project: remove them first to give them another role.",
       "errore": "Save failed. Try again."
     },
     "piano": {

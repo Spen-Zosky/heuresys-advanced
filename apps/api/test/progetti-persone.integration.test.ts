@@ -31,9 +31,9 @@ beforeAll(async () => {
   );
   const tenantId = t.rows[0]!.t;
   const r = await pool.query<{ id: string }>(
-    `SELECT user_id AS id FROM sys.sys_users WHERE user_tenant_id = $1 AND user_status = 'ACTIVE' ORDER BY 1 LIMIT 4`, [tenantId]);
+    `SELECT user_id AS id FROM sys.sys_users WHERE user_tenant_id = $1 AND user_status = 'ACTIVE' ORDER BY 1 LIMIT 6`, [tenantId]);
   persone = r.rows.map((x) => x.id);
-  expect(persone).toHaveLength(4);
+  expect(persone).toHaveLength(6);
   const altro = await pool.query<{ id: string }>(
     `SELECT user_id AS id FROM sys.sys_users WHERE user_tenant_id <> $1 ORDER BY 1 LIMIT 1`, [tenantId]);
   altroCliente = altro.rows[0]!.id;
@@ -66,15 +66,53 @@ describe("le persone di un progetto", () => {
     await expect(metti(persone[1]!, { role: "LEAD" })).rejects.toMatchObject({ code: "PROJECT_LEAD_ALREADY_SET" });
   });
 
-  it("chi è di un altro cliente non entra", async () => {
+  it("nemmeno con una scadenza: due capi nello stesso periodo no, uno dopo l'altro sì", async () => {
+    await expect(metti(persone[1]!, { role: "LEAD", endsOn: traUnMese })).rejects.toMatchObject({ code: "PROJECT_LEAD_ALREADY_SET" });
+    await metti(persone[0]!, { role: "LEAD", endsOn: traUnMese });
+    await expect(metti(persone[1]!, { role: "LEAD" })).rejects.toMatchObject({ code: "PROJECT_LEAD_ALREADY_SET" });
+    await metti(persone[1]!, { role: "LEAD", startsOn: traUnMese });
+    await projectsService.removeMember(attore, progetto, persone[1]!);
+    await metti(persone[0]!, { role: "LEAD", endsOn: null });
+  });
+
+  it("chi guida non perde il ruolo per essere stato rimesso nell'elenco", async () => {
+    await expect(metti(persone[0]!, { role: "MEMBER" })).rejects.toMatchObject({ code: "PROJECT_LEAD_DEMOTION" });
+    expect(await membro(persone[0]!)).toMatchObject([{ role: "LEAD", endsOn: null }]);
+  });
+
+  it("tolto il capo, chi c'era già prima si nomina lo stesso giorno", async () => {
+    await metti(persone[4]!, { role: "MEMBER", startsOn: "2024-01-01" });
+    await projectsService.removeMember(attore, progetto, persone[0]!);
+    await metti(persone[4]!, { role: "LEAD" });
+    expect(await membro(persone[4]!)).toMatchObject([{ role: "LEAD", startsOn: "2024-01-01", endsOn: null }]);
+  });
+
+  it("cambiare ruolo non toglie la data di uscita; dirlo sì", async () => {
+    await metti(persone[5]!, { role: "MEMBER", endsOn: traUnMese });
+    await metti(persone[5]!, { role: "OBSERVER" });
+    expect(await membro(persone[5]!)).toMatchObject([{ role: "OBSERVER", endsOn: traUnMese }]);
+    await metti(persone[5]!, { role: "OBSERVER", endsOn: null });
+    expect(await membro(persone[5]!)).toMatchObject([{ endsOn: null }]);
+  });
+
+  it("chi ha già cominciato non si sposta nel futuro: la sua storia si perderebbe", async () => {
+    await expect(metti(persone[4]!, { role: "LEAD", startsOn: traUnMese })).rejects.toMatchObject({ code: "VALIDATION_ERROR" });
+    expect(await membro(persone[4]!)).toMatchObject([{ startsOn: "2024-01-01" }]);
+  });
+
+  it("chi è di un altro cliente, o è disattivato, non entra", async () => {
     await expect(metti(altroCliente, { role: "MEMBER" })).rejects.toMatchObject({ code: "NOT_FOUND" });
     await expect(metti(randomUUID(), { role: "MEMBER" })).rejects.toMatchObject({ code: "NOT_FOUND" });
     expect(await membro(altroCliente)).toEqual([]);
+    await pool.query(`UPDATE sys.sys_users SET user_status = 'DEACTIVATED' WHERE user_id = $1`, [persone[2]]);
+    await expect(metti(persone[2]!, { role: "MEMBER" })).rejects.toMatchObject({ code: "NOT_FOUND" });
+    await pool.query(`UPDATE sys.sys_users SET user_status = 'ACTIVE' WHERE user_id = $1`, [persone[2]]);
   });
 
   it("una fine che precede l'inizio si rifiuta, anche quando l'inizio non è scritto", async () => {
     await expect(metti(persone[1]!, { role: "MEMBER", startsOn: traUnMese, endsOn: oggi })).rejects.toMatchObject({ code: "VALIDATION_ERROR" });
     await expect(metti(persone[1]!, { role: "MEMBER", endsOn: "2020-01-01" })).rejects.toMatchObject({ code: "VALIDATION_ERROR" });
+    await expect(metti(persone[1]!, { role: "MEMBER", startsOn: "2019-01-01", endsOn: "2020-01-01" })).rejects.toMatchObject({ code: "VALIDATION_ERROR" });
     expect(await membro(persone[1]!)).toEqual([]);
   });
 
@@ -82,6 +120,8 @@ describe("le persone di un progetto", () => {
     await metti(persone[2]!, { role: "MEMBER" });
     await projectsService.removeMember(attore, progetto, persone[2]!);
     expect(await membro(persone[2]!)).toMatchObject([{ endsOn: oggi }]);
+    await metti(persone[2]!, { role: "MEMBER" });
+    expect(await membro(persone[2]!), "rimessa lo stesso giorno, resta").toMatchObject([{ endsOn: null }]);
   });
 
   it("togliere chi non ha ancora cominciato: non è mai stato nel progetto", async () => {

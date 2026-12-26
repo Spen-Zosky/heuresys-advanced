@@ -24,7 +24,11 @@ export async function runApprovalSlaCli(): Promise<{
   escalated: number;
   incarichiProgrammati: EsitoProgrammati;
 }> {
-  const incarichiProgrammati = await applicaIncarichiProgrammati();
+  // Un guasto qui non deve togliere i promemoria a chi aspetta una decisione.
+  const incarichiProgrammati = await applicaIncarichiProgrammati().catch((err: unknown): EsitoProgrammati => {
+    console.error("incarichi programmati FAILED:", err);
+    return { trovati: 0, applicati: 0, falliti: 1 };
+  });
   const r = { ...(await runApprovalSla(pool)), incarichiProgrammati };
   console.log(JSON.stringify({ cli: "approvals-sla", ...r }));
   return r;

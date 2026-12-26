@@ -66,15 +66,10 @@ describe("le persone di un progetto", () => {
     await expect(metti(persone[1]!, { role: "LEAD" })).rejects.toMatchObject({ code: "PROJECT_LEAD_ALREADY_SET" });
   });
 
-  it("nemmeno con una scadenza: due capi nello stesso periodo no, uno dopo l'altro sì", async () => {
-    await expect(metti(persone[1]!, { role: "LEAD", endsOn: traUnMese })).rejects.toMatchObject({ code: "PROJECT_LEAD_ALREADY_SET" });
-    await metti(persone[0]!, { role: "LEAD", endsOn: traUnMese });
-    await expect(metti(persone[1]!, { role: "LEAD" })).rejects.toMatchObject({ code: "PROJECT_LEAD_ALREADY_SET" });
-    await expect(metti(persone[0]!, { role: "MEMBER" }), "ha una fine, ma guida ancora").rejects.toMatchObject({ code: "PROJECT_LEAD_DEMOTION" });
-    await metti(persone[3]!, { role: "LEAD", startsOn: traUnMese });
-    await expect(metti(persone[3]!, { role: "LEAD", startsOn: oggi }), "due capi oggi").rejects.toMatchObject({ code: "PROJECT_LEAD_ALREADY_SET" });
-    await pool.query(`DELETE FROM sys.sys_project_members WHERE project_member_project_id = $1 AND project_member_user_id = $2`, [progetto, persone[3]]);
-    await metti(persone[0]!, { role: "LEAD", endsOn: null });
+  it("nemmeno da più avanti, e chi guida non ha una scadenza", async () => {
+    await expect(metti(persone[1]!, { role: "LEAD", startsOn: traUnMese })).rejects.toMatchObject({ code: "PROJECT_LEAD_ALREADY_SET" });
+    await expect(metti(persone[0]!, { role: "LEAD", endsOn: traUnMese })).rejects.toMatchObject({ code: "VALIDATION_ERROR" });
+    expect(await membro(persone[0]!)).toMatchObject([{ role: "LEAD", endsOn: null }]);
   });
 
   it("chi guida non perde il ruolo per essere stato rimesso nell'elenco", async () => {
@@ -139,13 +134,24 @@ describe("le persone di un progetto", () => {
     await expect(projectsService.removeMember(attore, progetto, persone[3]!)).rejects.toMatchObject({ code: "NOT_FOUND" });
   });
 
-  it("chi guida non può rimettersi da solo dopo essere stato tolto", async () => {
+  it("chi guida decide degli altri e non di sé; tolto, non decide più di nessuno", async () => {
     const capo = { ...attore, userId: persone[4]!, roles: ["TEAM_LEADER"] } as ActorContext;
-    const daCapo = (userId: string, body: Parameters<typeof projectsService.upsertMember>[3]) =>
-      projectsService.upsertMember(capo, progetto, userId, body);
-    await daCapo(persone[1]!, { role: "MEMBER" });
+    const daCapo = (userId: string) => projectsService.upsertMember(capo, progetto, userId, { role: "LEAD" });
+    await projectsService.upsertMember(capo, progetto, persone[1]!, { role: "MEMBER" });
+    for (const scritto of [persone[4]!, persone[4]!.toUpperCase()]) {
+      await expect(daCapo(scritto)).rejects.toMatchObject({ code: "PROJECT_SELF_MEMBERSHIP" });
+    }
     await projectsService.removeMember(attore, progetto, persone[4]!);
-    await expect(daCapo(persone[4]!, { role: "LEAD" })).rejects.toMatchObject({ code: "PERMISSION_DENIED" });
-    expect(await membro(persone[4]!)).toMatchObject([{ endsOn: oggi }]);
+    await metti(persone[1]!, { role: "LEAD" });
+    for (const altro of [persone[4]!, persone[5]!]) await expect(daCapo(altro)).rejects.toMatchObject({ code: "PERMISSION_DENIED" });
+    await expect(projectsService.removeMember(capo, progetto, persone[1]!)).rejects.toMatchObject({ code: "PERMISSION_DENIED" });
+    expect(await membro(persone[1]!)).toMatchObject([{ role: "LEAD", endsOn: null }]);
+  });
+
+  it("chi è sospeso resta nel progetto, e il suo ruolo si può cambiare", async () => {
+    await pool.query(`UPDATE sys.sys_users SET user_status = 'SUSPENDED' WHERE user_id = $1`, [persone[5]]);
+    await metti(persone[5]!, { role: "CONTRIBUTOR" });
+    expect(await membro(persone[5]!)).toMatchObject([{ role: "CONTRIBUTOR" }]);
+    await pool.query(`UPDATE sys.sys_users SET user_status = 'ACTIVE' WHERE user_id = $1`, [persone[5]]);
   });
 });

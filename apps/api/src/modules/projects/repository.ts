@@ -15,6 +15,7 @@ import type {
   ProjectUpdateBody,
 } from "@heuresys/shared";
 import { OGGI_A_ROMA_SQL, toDateOnly } from "../../lib/date-only.js";
+import { personaInForza } from "../../lib/scope/persone.js";
 
 type Eseguibile = Pool | PoolClient;
 
@@ -207,6 +208,19 @@ export async function userLeadsProject(
   return r.rowCount === 1;
 }
 
+/** Se guida il progetto anche dopo oggi. Chi è tolto ha oggi come ultimo giorno: vede ancora il
+ *  progetto, ma non decide più chi ci lavora, o ribalterebbe la decisione che lo riguarda. */
+export async function guidaOltreOggi(db: Eseguibile, projectId: string, userId: string): Promise<boolean> {
+  const r = await db.query(
+    `SELECT 1 FROM sys.sys_project_members
+      WHERE project_member_project_id = $1 AND project_member_user_id = $2
+        AND project_member_role = 'LEAD'
+        AND project_member_starts_on <= ${OGGI_A_ROMA_SQL}
+        AND (project_member_ends_on IS NULL OR project_member_ends_on > ${OGGI_A_ROMA_SQL})
+      LIMIT 1`, [projectId, userId]);
+  return r.rowCount === 1;
+}
+
 export async function insertProject(
   db: Eseguibile, tenantId: string, body: ProjectCreateBody, actorId: string,
 ): Promise<string> {
@@ -330,10 +344,10 @@ export async function scriviMembro(
 }
 
 /** Se la persona è in forza presso questo cliente: nessuno entra in un progetto di un altro (I5), e
- *  chi è disattivato non può lavorarci. */
+ *  chi è uscito non può lavorarci. */
 export async function personaDelCliente(db: Eseguibile, userId: string, tenantId: string): Promise<boolean> {
   const r = await db.query(
-    `SELECT 1 FROM sys.sys_users WHERE user_id = $1 AND user_tenant_id = $2 AND user_status = 'ACTIVE'`, [userId, tenantId]);
+    `SELECT 1 FROM sys.sys_users u WHERE u.user_id = $1 AND u.user_tenant_id = $2 AND ${personaInForza("u")}`, [userId, tenantId]);
   return r.rowCount === 1;
 }
 

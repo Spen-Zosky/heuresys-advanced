@@ -1237,6 +1237,8 @@
       "vietato": "You are not allowed to manage projects.",
       "duplicato": "A project with this code already exists.",
       "capoInCarica": "The project already has a lead: remove them before naming another one.",
+      "propriaAppartenenza": "You cannot change your own participation in the project: ask Human Resources.",
+      "nonInForza": "The first person left in the list is not employed: remove them and try again.",
       "capoResta": "This person leads the project: remove them first to give them another role.",
       "errore": "Save failed. Try again."
     },

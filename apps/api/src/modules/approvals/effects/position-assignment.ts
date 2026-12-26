@@ -22,7 +22,7 @@
  * si puo' scrivere in anticipo: quasi tutte le letture, perimetro e accessi compresi, guardano
  * solo `ACTIVE`, e la persona perdeva posizione e accessi il giorno della firma. «Ultimo giorno»
  * e' compreso: una chiusura con la data di oggi vale da domani. Una chiusura sostituisce la
- * decisione programmata; un trasferimento non sostituisce niente, ne' una chiusura (chi se ne va
+ * decisione programmata, e se era un trasferimento avvisa chi l'aveva chiesto e approvato; un trasferimento non sostituisce niente, ne' una chiusura (chi se ne va
  * non resta perche' e' stato applicato dopo uno spostamento proposto prima) ne' un altro
  * trasferimento (sparirebbe senza che nessuno lo sappia).
  */
@@ -30,6 +30,9 @@ import type { PoolClient } from "pg";
 import type { ApprovalRequestRow } from "../repository.js";
 import { ConflictError } from "../../../errors/index.js";
 import { OGGI_A_ROMA_SQL } from "../../../lib/date-only.js";
+import { cognomeNomeSql } from "../../../lib/nome-persona-sql.js";
+import { emitNotification } from "../../../lib/notifications/emit.js";
+import { testoTrasferimentoAnnullato, type CausaTrasferimentoAnnullato } from "../../../lib/notifications/messaggi.js";
 
 export const USER_POSITION_ASSIGNMENT = "USER_POSITION_ASSIGNMENT";
 
@@ -102,7 +105,7 @@ interface AssignmentRow {
   user_position_assignment_kind: string;
   user_position_assignment_fte: string;
   user_position_assignment_status: string;
-  programmato: { action: Action; endDate?: string; startDate?: string } | null;
+  programmato: (Record<string, unknown> & { action: Action; endDate?: string; startDate?: string }) | null;
 }
 
 async function assign(client: PoolClient, tenantId: string, meta: AssignMeta): Promise<void> {
@@ -157,6 +160,37 @@ async function loadActive(client: PoolClient, tenantId: string, assignmentId: st
   if (r.rowCount !== 1 || r.rows[0]!.user_position_assignment_tenant_id !== tenantId) fail("l'incarico non esiste piu' in questo tenant");
   if (r.rows[0]!.user_position_assignment_status !== "ACTIVE") fail("l'incarico non e' piu' ACTIVE: la proposta non descrive piu' la realta'");
   return r.rows[0]!;
+}
+
+/** La richiesta del trasferimento risulta applicata: senza un avviso, chi l'ha proposto e chi l'ha
+ *  approvato non saprebbero che lo spostamento non ci sara'. Torna il testo, per le note. */
+export async function avvisaTrasferimentoAnnullato(
+  client: PoolClient, tenantId: string, programmato: Record<string, unknown>, causa: CausaTrasferimentoAnnullato,
+): Promise<string> {
+  const chi = await client.query<{ persona: string | null; posizione: string | null }>(
+    `SELECT (SELECT ${cognomeNomeSql("u")} FROM sys.sys_user_position_assignments a
+               JOIN sys.sys_users u ON u.user_id = a.user_position_assignment_user_id
+              WHERE a.user_position_assignment_id = $1) AS persona,
+            (SELECT position_title FROM sys.sys_positions WHERE position_id = $2) AS posizione`,
+    [programmato["assignmentId"], programmato["newPositionId"]],
+  );
+  const testo = testoTrasferimentoAnnullato(
+    chi.rows[0]?.persona ?? "", chi.rows[0]?.posizione ?? "", String(programmato["startDate"]), causa);
+  const richiesta = programmato["approvalRequestId"];
+  const r = await client.query<{ user_id: string }>(
+    `SELECT created_by AS user_id FROM sys.sys_approval_requests WHERE approval_request_id = $1 AND created_by IS NOT NULL
+      UNION
+     SELECT approval_step_decided_by FROM sys.sys_approval_steps
+      WHERE approval_step_request_id = $1 AND approval_step_status = 'APPROVED' AND approval_step_decided_by IS NOT NULL`,
+    [richiesta],
+  );
+  // Niente `resourceType`: il vincolo della tabella non conosce le richieste, solo i loro passi.
+  for (const { user_id } of r.rows) {
+    await emitNotification(client, {
+      tenantId, userId: user_id, type: "SYSTEM", ...testo, priority: "HIGH", actionUrl: `/approvals/${String(richiesta)}`,
+    });
+  }
+  return testo.body;
 }
 
 async function terminate(client: PoolClient, tenantId: string, meta: TerminateMeta): Promise<void> {
@@ -288,6 +322,10 @@ export async function applyPositionAssignment(client: PoolClient, request: Appro
     const { programmato } = await loadActive(client, tenantId, meta.assignmentId);
     if (programmato?.action === "TERMINATE") fail(`l'incarico ha una chiusura approvata, con ultimo giorno ${programmato.endDate}`);
     if (programmato) fail(`l'incarico ha gia' un trasferimento approvato, dal ${programmato.startDate}`);
+  }
+  if (meta.action === "TERMINATE") {
+    const { programmato } = await loadActive(client, tenantId, meta.assignmentId);
+    if (programmato?.action === "TRANSFER") await avvisaTrasferimentoAnnullato(client, tenantId, programmato, "CHIUSURA");
   }
   const data = meta.action === "ASSIGN" ? null : await dataFutura(client, meta);
 

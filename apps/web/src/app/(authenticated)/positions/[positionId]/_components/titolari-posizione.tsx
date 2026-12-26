@@ -31,6 +31,8 @@ const TIPI = ["PRIMARY", "SECONDARY", "INTERIM", "ACTING"] as const;
 function messaggio(err: unknown, t: (k: string) => string): string {
   if (isApiError(err)) {
     if (err.status === 403) return t("positions.titolari.vietato");
+    if (err.code === "POSITION_NOT_ACTIVE") return t("positions.titolari.posizioneSpenta");
+    if (err.code === "POSITION_ASSIGNMENT_SCHEDULED") return t("positions.titolari.programmato");
     if (err.status === 409) return t("positions.titolari.conflitto");
   }
   return t("positions.titolari.errore");
@@ -57,7 +59,7 @@ function AzioniIncarico({ incarico, onEsito }: { incarico: UserPositionAssignmen
   const [cerca, setCerca] = useState("");
   const [nuova, setNuova] = useState("");
   const posizioni = useQuery({
-    queryKey: ["positions", "scelta", cerca],
+    queryKey: ["positions", "scelta", "attive", cerca],
     queryFn: () => apiFetch<{ items: { positionId: string; title: string; code: string }[] }>(
       `/v1/positions?limit=50&isActive=true${cerca.trim() ? `&search=${encodeURIComponent(cerca.trim())}` : ""}`),
     enabled: modo === "trasferimento",

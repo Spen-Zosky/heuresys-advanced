@@ -55,6 +55,15 @@ const trasferisci = (p: Persona, newPositionId: string, startDate: string) =>
 const haAccessi = async (p: Persona) =>
   (await activeDomainsOf(pool, { userId: p.userId, tenantId, roles: ["USER"] })).has("process_owner");
 
+/** L'avviso arriva a chi ha proposto e a chi ha approvato, e la posta lo sa dire nelle due lingue. */
+async function sannoTutti(code: string): Promise<void> {
+  const r = await pool.query<{ uid: string; oggetto: string; corpo: string }>(
+    `DELETE FROM sys.sys_inbox_notifications WHERE notification_action_url = $1
+     RETURNING notification_user_id AS uid, notification_subject AS oggetto, notification_body AS corpo`, [`/approvals/${richiesta}`]);
+  expect(r.rows.map((x) => x.uid).sort()).toEqual([persone[0]!.userId, persone[1]!.userId].sort());
+  for (const x of r.rows) expect(messaggioDellAvviso("SYSTEM", x.oggetto, x.corpo)).toMatchObject({ code, params: { from: g(10) } });
+}
+
 beforeAll(async () => {
   // i conteggi del rito sono esatti: le decisioni programmate che il database ha già non c'entrano
   await pool.query(
@@ -80,9 +89,9 @@ beforeAll(async () => {
                            WHERE pp.process_participant_position_id = a.user_position_assignment_position_id))
      SELECT * FROM uniche
       WHERE t = (SELECT t FROM uniche GROUP BY t ORDER BY count(*) DESC LIMIT 1)
-      ORDER BY u LIMIT 14`,
+      ORDER BY u LIMIT 15`,
   );
-  expect(r.rows, "quattordici persone con un solo incarico attivo").toHaveLength(14);
+  expect(r.rows, "quindici persone con un solo incarico attivo").toHaveLength(15);
   tenantId = r.rows[0]!.t;
   persone = r.rows.map((x) => ({ userId: x.u, positionId: x.p, assignmentId: x.a }));
 
@@ -162,6 +171,15 @@ describe("chiudere un incarico vale dalla data scelta", () => {
     expect((await righe(p.userId))[0]).toMatchObject({ stato: "ENDED", al: g(0) });
   });
 
+  it("l'utenza disattivata prima dell'ultimo giorno: la chiusura non aspetta", async () => {
+    const p = persone[14]!;
+    await termina(p, g(20));
+    expect((await applicaIncarichiProgrammati()).applicati).toBe(0);
+    await pool.query(`UPDATE sys.sys_users SET user_status = 'DEACTIVATED' WHERE user_id = $1`, [p.userId]);
+    expect(await applicaIncarichiProgrammati()).toEqual({ trovati: 1, applicati: 1, falliti: 0 });
+    expect((await righe(p.userId))[0]).toMatchObject({ stato: "ENDED", al: g(20) });
+  });
+
   it("come gira in produzione, senza dirgli il giorno: ieri era l'ultimo, oggi finisce", async () => {
     const p = persone[11]!;
     await termina(p, g(1));
@@ -221,6 +239,7 @@ describe("trasferire una persona vale dalla data scelta", () => {
     const p = persone[5]!;
     await trasferisci(p, libere[0]!, g(10));
     await termina(p, g(20));
+    await sannoTutti("TRANSFER_CANCELLED_CHIUSURA");
     await applicaIncarichiProgrammati(g(11));
     expect(await righe(p.userId), "il trasferimento non vale più").toMatchObject([{ stato: "ACTIVE", al: g(20) }]);
     await termina(p, g(-1));
@@ -280,14 +299,7 @@ describe("trasferire una persona vale dalla data scelta", () => {
     await attiva(true);
     expect(await applicaIncarichiProgrammati(g(11)), "non riprova").toEqual({ trovati: 0, applicati: 0, falliti: 0 });
 
-    const avvisi = await pool.query<{ uid: string; oggetto: string; corpo: string }>(
-      `SELECT notification_user_id AS uid, notification_subject AS oggetto, notification_body AS corpo
-         FROM sys.sys_inbox_notifications WHERE notification_resource_id = $1`, [richiesta]);
-    expect(avvisi.rows.map((x) => x.uid).sort(), "lo sa chi l'ha proposto e chi l'ha approvato")
-      .toEqual([persone[0]!.userId, persone[1]!.userId].sort());
-    expect(messaggioDellAvviso("SYSTEM", avvisi.rows[0]!.oggetto, avvisi.rows[0]!.corpo)).toMatchObject({
-      code: "TRANSFER_NOT_DONE_POSITION", params: { from: g(10) },
-    });
+    await sannoTutti("TRANSFER_CANCELLED_POSIZIONE");
   });
 
   it("chi quel giorno non è più attivo lascia la posizione e non riceve la nuova, e gli altri passano lo stesso", async () => {
@@ -299,6 +311,7 @@ describe("trasferire una persona vale dalla data scelta", () => {
     const sue = await righe(ferma.userId);
     expect(sue).toMatchObject([{ id: ferma.assignmentId, stato: "ENDED", al: g(9), programmato: false }]);
     expect(sue[0]!.note).toContain("la persona non è più in forza");
+    await sannoTutti("TRANSFER_CANCELLED_PERSONA");
     expect((await righe(passa.userId))[0]!.stato).toBe("ENDED");
   });
 

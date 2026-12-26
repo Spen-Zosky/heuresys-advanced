@@ -832,6 +832,8 @@
       "avviso": "Level hierarchy warning in unit {{unita}}: {{posto}}. It does not block the proposal.",
       "vietato": "You are not allowed to propose this change.",
       "conflitto": "Another proposal or assignment prevents it.",
+      "posizioneSpenta": "The new position is not active: choose another one.",
+      "programmato": "This assignment already has an approved end or transfer waiting for its date.",
       "errore": "Sending failed. Try again."
     }
   },

@@ -36,8 +36,9 @@ interface MeNotification {
       | "AGENT_SIGNAL_COMPETENZE_NON_RILEVATE"
       | "AGENT_SIGNAL_OBIETTIVO_DI_CARRIERA_IN_ATTESA"
       | "AGENT_SIGNAL_BUCO_A_CATENA"
-      | "TRANSFER_NOT_DONE_PERSON"
-      | "TRANSFER_NOT_DONE_POSITION";
+      | "TRANSFER_CANCELLED_PERSONA"
+      | "TRANSFER_CANCELLED_POSIZIONE"
+      | "TRANSFER_CANCELLED_CHIUSURA";
     params: Record<string, string | number>;
   } | null;
   status: string;

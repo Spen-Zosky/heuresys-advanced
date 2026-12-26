@@ -432,13 +432,17 @@
         "subject": "Signal: chain gap in succession",
         "body": "The holder of “{{position}}” in “{{unit}}” is a candidate for the critical position “{{target}}”, but “{{position}}” has no candidate: if they move up, the post stays uncovered."
       },
-      "TRANSFER_NOT_DONE_PERSON": {
-        "subject": "Transfer not carried out",
-        "body": "The transfer of “{{person}}” to the position “{{position}}”, due from {{from}}, was not carried out: the person is no longer employed. The position they were leaving is vacant."
+      "TRANSFER_CANCELLED_PERSONA": {
+        "subject": "Transfer cancelled",
+        "body": "The transfer of “{{person}}” to the position “{{position}}”, due from {{from}}, will not take place: the person is no longer employed. The position they were leaving is vacant."
       },
-      "TRANSFER_NOT_DONE_POSITION": {
-        "subject": "Transfer not carried out",
-        "body": "The transfer of “{{person}}” to the position “{{position}}”, due from {{from}}, was not carried out: the position is no longer active. The person stays where they are."
+      "TRANSFER_CANCELLED_POSIZIONE": {
+        "subject": "Transfer cancelled",
+        "body": "The transfer of “{{person}}” to the position “{{position}}”, due from {{from}}, will not take place: the position is no longer active. The person stays where they are."
+      },
+      "TRANSFER_CANCELLED_CHIUSURA": {
+        "subject": "Transfer cancelled",
+        "body": "The transfer of “{{person}}” to the position “{{position}}”, due from {{from}}, will not take place: the assignment they were leaving now has an approved end."
       }
     },
     "approvals": {

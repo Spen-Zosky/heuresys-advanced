@@ -78,6 +78,13 @@ async function puoGestire(a: ActorContext, id: string): Promise<void> {
   throw new ForbiddenError("Non guidi questo progetto", "PERMISSION_DENIED");
 }
 
+/** Chi decide i membri: il mandato, oppure chi guida il progetto anche dopo oggi. */
+async function puoGestireMembri(a: ActorContext, id: string): Promise<{ mandato: boolean }> {
+  if (await haVistaPiena(a)) return { mandato: true };
+  if (await repo.guidaOltreOggi(pool, id, a.userId)) return { mandato: false };
+  throw new ForbiddenError("Non guidi questo progetto", "PERMISSION_DENIED");
+}
+
 const rifiuto = (motivo: string) => new ValidationError(motivo, motivo);
 
 export const projectsService = {
@@ -136,18 +143,18 @@ export const projectsService = {
     a: ActorContext, id: string, userId: string, body: ProjectMemberUpsertBody,
   ): Promise<ProjectDetail> {
     const p = await progettoVisibile(a, id);
-    await puoGestire(a, id);
-    // Chi gestisce solo perché guida il progetto non decide di sé stesso: tolto oggi, guiderebbe
-    // ancora fino a mezzanotte, e potrebbe rimettersi senza scadenza.
-    if (userId === a.userId && !isPlatform(a) && !(await haVistaPiena(a))) {
-      throw new ForbiddenError("La propria appartenenza la cambia chi ha il mandato", "PERMISSION_DENIED");
+    const { mandato } = await puoGestireMembri(a, id);
+    // Chi gestisce solo perché guida il progetto non decide di sé stesso. In minuscolo: lo stesso
+    // UUID si può scrivere anche in maiuscolo.
+    if (!mandato && userId.toLowerCase() === a.userId.toLowerCase()) {
+      throw new ForbiddenError("La propria appartenenza la cambia chi ha il mandato", "PROJECT_SELF_MEMBERSHIP");
     }
-    // 404 e non 403: una persona di un altro cliente non si conferma che esista (I5).
-    if (!(await repo.personaDelCliente(pool, userId, p.tenantId))) throw new NotFoundError("User");
 
     await withTransaction(async (client) => {
       const oggi = await repo.bloccaMembri(client, id);
       const ora = await repo.appartenenzaAperta(client, id, userId);
+      // 404 e non 403: una persona di un altro cliente non si conferma che esista (I5).
+      if (!ora && !(await repo.personaDelCliente(client, userId, p.tenantId))) throw new NotFoundError("User");
       const startsOn = body.startsOn ?? ora?.startsOn ?? oggi;
       // Una fine non nominata resta com'è: cambiare ruolo non prolunga nessuno. Quella di oggi no:
       // è di chi è appena stato tolto, e rimetterlo vuol dire che resta.
@@ -158,6 +165,10 @@ export const projectsService = {
       // Spostare avanti un inizio già avvenuto cancellerebbe chi c'era quando.
       if (ora && ora.startsOn <= oggi && startsOn > ora.startsOn) throw rifiuto("La persona ha già cominciato: l'inizio non si sposta in avanti");
 
+      // Un capo con la scadenza lascerebbe il progetto senza guida, e la 000363 pretende che ce ne sia
+      // sempre uno senza fine: si toglie quando c'è chi lo sostituisce.
+      if (body.role === "LEAD" && body.endsOn) throw rifiuto("Chi guida il progetto non ha una data di fine");
+
       // Un solo capo per volta. Non si chiude il precedente d'iniziativa, e non si toglie il ruolo a
       // chi guida per averlo rimesso nell'elenco: cambiare chi guida un progetto e' una decisione,
       // non un effetto collaterale di una PUT.
@@ -166,7 +177,7 @@ export const projectsService = {
           "Il progetto ha gia' un capo in carica: chiudi la sua appartenenza prima di nominarne un altro",
           "PROJECT_LEAD_ALREADY_SET");
       }
-      if (body.role !== "LEAD" && ora?.role === "LEAD" && (ora.endsOn === null || ora.endsOn > oggi)) {
+      if (body.role !== "LEAD" && ora?.role === "LEAD" && ora.startsOn <= oggi && (ora.endsOn === null || ora.endsOn > oggi)) {
         throw new ConflictError(
           "Questa persona guida il progetto: chiudi la sua appartenenza prima di darle un altro ruolo",
           "PROJECT_LEAD_DEMOTION");
@@ -180,7 +191,7 @@ export const projectsService = {
   /** Chiude l'appartenenza, non la cancella: la finestra serve a sapere chi c'era quando. */
   async removeMember(a: ActorContext, id: string, userId: string): Promise<ProjectDetail> {
     await progettoVisibile(a, id);
-    await puoGestire(a, id);
+    await puoGestireMembri(a, id);
     await withTransaction(async (client) => {
       const oggi = await repo.bloccaMembri(client, id);
       if (await repo.closeMember(client, id, userId, a.userId)) return;

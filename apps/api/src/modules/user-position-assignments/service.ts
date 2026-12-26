@@ -115,6 +115,14 @@ export const userPositionAssignmentsService = {
     if (!(await repo.posizioneAttiva(pool, body.newPositionId))) {
       throw new ConflictError("La nuova posizione non e' attiva", "POSITION_NOT_ACTIVE");
     }
+    const programmata = await repo.decisioneProgrammata(pool, riga.assignmentId);
+    if (programmata) {
+      throw new ConflictError(
+        programmata.action === "TERMINATE"
+          ? `L'incarico ha una chiusura approvata, con ultimo giorno ${programmata.data}`
+          : `L'incarico ha gia' un trasferimento approvato, dal ${programmata.data}`,
+        "POSITION_ASSIGNMENT_SCHEDULED");
+    }
     const approvatori = await approversFor(tenantId, actor);
     const richiesta = await approvalService.createRequest(actor, {
       title: `Trasferimento — ${riga.userDisplayName ?? riga.userId} (dal ${body.startDate})`,

@@ -458,13 +458,17 @@
         "subject": "Segnalazione: buco a catena nella successione",
         "body": "Chi occupa «{{position}}» dell'unità «{{unit}}» è candidato alla posizione critica «{{target}}», ma per «{{position}}» non c'è nessun candidato: se sale, il posto resta scoperto."
       },
-      "TRANSFER_NOT_DONE_PERSON": {
-        "subject": "Trasferimento non avvenuto",
-        "body": "Il trasferimento di «{{person}}» sulla posizione «{{position}}», previsto dal {{from}}, non è avvenuto: la persona non è più in forza. La posizione che lasciava è libera."
+      "TRANSFER_CANCELLED_PERSONA": {
+        "subject": "Trasferimento annullato",
+        "body": "Il trasferimento di «{{person}}» sulla posizione «{{position}}», previsto dal {{from}}, non si fa: la persona non è più in forza. La posizione che lasciava è libera."
       },
-      "TRANSFER_NOT_DONE_POSITION": {
-        "subject": "Trasferimento non avvenuto",
-        "body": "Il trasferimento di «{{person}}» sulla posizione «{{position}}», previsto dal {{from}}, non è avvenuto: la posizione non è più attiva. La persona resta dov'è."
+      "TRANSFER_CANCELLED_POSIZIONE": {
+        "subject": "Trasferimento annullato",
+        "body": "Il trasferimento di «{{person}}» sulla posizione «{{position}}», previsto dal {{from}}, non si fa: la posizione non è più attiva. La persona resta dov'è."
+      },
+      "TRANSFER_CANCELLED_CHIUSURA": {
+        "subject": "Trasferimento annullato",
+        "body": "Il trasferimento di «{{person}}» sulla posizione «{{position}}», previsto dal {{from}}, non si fa: l'incarico che la persona lasciava ha ora una chiusura approvata."
       }
     },
     "approvals": {

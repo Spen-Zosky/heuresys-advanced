@@ -24,8 +24,9 @@ export interface MessaggioAvviso {
     | "AGENT_SIGNAL_COMPETENZE_NON_RILEVATE"
     | "AGENT_SIGNAL_OBIETTIVO_DI_CARRIERA_IN_ATTESA"
     | "AGENT_SIGNAL_BUCO_A_CATENA"
-    | "TRANSFER_NOT_DONE_PERSON"
-    | "TRANSFER_NOT_DONE_POSITION";
+    | "TRANSFER_CANCELLED_PERSONA"
+    | "TRANSFER_CANCELLED_POSIZIONE"
+    | "TRANSFER_CANCELLED_CHIUSURA";
   params: Record<string, string | number>;
 }
 
@@ -139,28 +140,31 @@ export function testoSegnalazioneBuco(posizione: string, unita: string, critica:
   };
 }
 
-// Un trasferimento approvato in anticipo che quel giorno non si è potuto fare (`incarichi-programmati.ts`).
-const OGGETTO_TRASFERIMENTO = "Trasferimento non avvenuto";
-const CODA_TRASFERIMENTO = {
+// Un trasferimento approvato in anticipo che non si farà (`approvals/effects/position-assignment.ts`).
+const OGGETTO_TRASFERIMENTO = "Trasferimento annullato";
+const CAUSE_TRASFERIMENTO = {
   PERSONA: "la persona non è più in forza. La posizione che lasciava è libera.",
   POSIZIONE: "la posizione non è più attiva. La persona resta dov'è.",
+  CHIUSURA: "l'incarico che la persona lasciava ha ora una chiusura approvata.",
 } as const;
-const CORPO_TRASFERIMENTO = /^Il trasferimento di «(.*)» sulla posizione «(.*)», previsto dal (\d{4}-\d{2}-\d{2}), non è avvenuto: (.+)$/;
+export type CausaTrasferimentoAnnullato = keyof typeof CAUSE_TRASFERIMENTO;
+const CORPO_TRASFERIMENTO = /^Il trasferimento di «(.*)» sulla posizione «(.*)», previsto dal (\d{4}-\d{2}-\d{2}), non si fa: (.+)$/;
 
-export function testoTrasferimentoNonAvvenuto(
-  persona: string, posizione: string, dal: string, causa: keyof typeof CODA_TRASFERIMENTO,
+export function testoTrasferimentoAnnullato(
+  persona: string, posizione: string, dal: string, causa: CausaTrasferimentoAnnullato,
 ): { subject: string; body: string } {
   return {
     subject: OGGETTO_TRASFERIMENTO,
-    body: `Il trasferimento di «${persona}» sulla posizione «${posizione}», previsto dal ${dal}, non è avvenuto: ${CODA_TRASFERIMENTO[causa]}`,
+    body: `Il trasferimento di «${persona}» sulla posizione «${posizione}», previsto dal ${dal}, non si fa: ${CAUSE_TRASFERIMENTO[causa]}`,
   };
 }
 
 function messaggioTrasferimento(body: string): MessaggioAvviso | null {
   const m = CORPO_TRASFERIMENTO.exec(body);
-  const code = m?.[4] === CODA_TRASFERIMENTO.PERSONA ? "TRANSFER_NOT_DONE_PERSON"
-    : m?.[4] === CODA_TRASFERIMENTO.POSIZIONE ? "TRANSFER_NOT_DONE_POSITION" : null;
-  return m && code ? { code, params: { person: m[1]!, position: m[2]!, from: m[3]! } } : null;
+  const causa = (Object.keys(CAUSE_TRASFERIMENTO) as CausaTrasferimentoAnnullato[]).find((c) => CAUSE_TRASFERIMENTO[c] === m?.[4]);
+  return m && causa
+    ? { code: `TRANSFER_CANCELLED_${causa}`, params: { person: m[1]!, position: m[2]!, from: m[3]! } }
+    : null;
 }
 
 function messaggioSegnalazione(subject: string, body: string): MessaggioAvviso | null {

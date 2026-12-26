@@ -13,7 +13,7 @@ import {
   testoScadenzaApprovazione,
   testoSegnalazioneAmpiezza,
   testoSegnalazioneBuco,
-  testoTrasferimentoNonAvvenuto,
+  testoTrasferimentoAnnullato,
   testoSegnalazioneInAttesa,
   testoSegnalazioneNonRilevate,
   testoSegnalazioneScoperta,
@@ -108,11 +108,11 @@ describe("messaggio strutturato degli avvisi", () => {
     expect(messaggioDellAvviso("SYSTEM", c.subject, "testo cambiato a mano")).toBeNull();
   });
 
-  it("un trasferimento non avvenuto si riconosce con la sua causa", () => {
-    for (const [causa, code] of [["PERSONA", "TRANSFER_NOT_DONE_PERSON"], ["POSIZIONE", "TRANSFER_NOT_DONE_POSITION"]] as const) {
-      const t = testoTrasferimentoNonAvvenuto("Rossi, Alice", "Analista Rischio", "2027-02-01", causa);
+  it("un trasferimento annullato si riconosce con la sua causa", () => {
+    for (const causa of ["PERSONA", "POSIZIONE", "CHIUSURA"] as const) {
+      const t = testoTrasferimentoAnnullato("Rossi, Alice", "Analista Rischio", "2027-02-01", causa);
       expect(messaggioDellAvviso("SYSTEM", t.subject, t.body)).toEqual({
-        code, params: { person: "Rossi, Alice", position: "Analista Rischio", from: "2027-02-01" },
+        code: `TRANSFER_CANCELLED_${causa}`, params: { person: "Rossi, Alice", position: "Analista Rischio", from: "2027-02-01" },
       });
       expect(messaggioDellAvviso("SYSTEM", t.subject, `${t.body} aggiunta a mano`)).toBeNull();
     }

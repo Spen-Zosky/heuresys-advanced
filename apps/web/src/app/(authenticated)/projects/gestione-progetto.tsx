@@ -33,10 +33,12 @@ export function usePuoGestireProgetti(): boolean {
 
 function messaggio(err: unknown, t: (k: string) => string): string {
   if (isApiError(err)) {
+    if (err.code === "PROJECT_SELF_MEMBERSHIP") return t("projects.gestione.propriaAppartenenza");
     if (err.status === 403) return t("projects.gestione.vietato");
     if (err.code === "PROJECT_LEAD_ALREADY_SET") return t("projects.gestione.capoInCarica");
     if (err.code === "PROJECT_LEAD_DEMOTION") return t("projects.gestione.capoResta");
     if (err.status === 409) return t("projects.gestione.duplicato");
+    if (err.status === 404) return t("projects.gestione.nonInForza");
   }
   return t("projects.gestione.errore");
 }

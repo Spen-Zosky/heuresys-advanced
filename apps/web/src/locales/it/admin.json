@@ -832,6 +832,8 @@
       "avviso": "Avviso sulla gerarchia dei livelli nell'unità {{unita}}: {{posto}}. Non blocca la proposta.",
       "vietato": "Non hai il permesso di proporre questo cambiamento.",
       "conflitto": "C'è già una proposta o un incarico che lo impedisce.",
+      "posizioneSpenta": "La nuova posizione non è attiva: scegline un'altra.",
+      "programmato": "Questo incarico ha già una chiusura o un trasferimento approvati, che aspettano la loro data.",
       "errore": "Invio non riuscito. Riprova."
     }
   },

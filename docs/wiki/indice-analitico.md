@@ -54,4 +54,4 @@ Ogni concetto rimanda alle pagine che lo dichiarano nei metadati (`concetti`).
 | turno | [operazioni-infra](domini/operazioni-infra.md) |
 | unità | [processi-organizzazione](domini/processi-organizzazione.md) |
 | visione | [prodotto-visione](domini/prodotto-visione.md) |
-| wiki | [LEGGIMI](LEGGIMI.md) |
+| wiki | [20261221](lint/20261221.md), [LEGGIMI](LEGGIMI.md) |

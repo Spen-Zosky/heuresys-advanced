@@ -23,7 +23,9 @@ export interface MessaggioAvviso {
     | "AGENT_SIGNAL_POSIZIONE_SCOPERTA"
     | "AGENT_SIGNAL_COMPETENZE_NON_RILEVATE"
     | "AGENT_SIGNAL_OBIETTIVO_DI_CARRIERA_IN_ATTESA"
-    | "AGENT_SIGNAL_BUCO_A_CATENA";
+    | "AGENT_SIGNAL_BUCO_A_CATENA"
+    | "TRANSFER_NOT_DONE_PERSON"
+    | "TRANSFER_NOT_DONE_POSITION";
   params: Record<string, string | number>;
 }
 
@@ -137,6 +139,30 @@ export function testoSegnalazioneBuco(posizione: string, unita: string, critica:
   };
 }
 
+// Un trasferimento approvato in anticipo che quel giorno non si è potuto fare (`incarichi-programmati.ts`).
+const OGGETTO_TRASFERIMENTO = "Trasferimento non avvenuto";
+const CODA_TRASFERIMENTO = {
+  PERSONA: "la persona non è più in forza. La posizione che lasciava è libera.",
+  POSIZIONE: "la posizione non è più attiva. La persona resta dov'è.",
+} as const;
+const CORPO_TRASFERIMENTO = /^Il trasferimento di «(.*)» sulla posizione «(.*)», previsto dal (\d{4}-\d{2}-\d{2}), non è avvenuto: (.+)$/;
+
+export function testoTrasferimentoNonAvvenuto(
+  persona: string, posizione: string, dal: string, causa: keyof typeof CODA_TRASFERIMENTO,
+): { subject: string; body: string } {
+  return {
+    subject: OGGETTO_TRASFERIMENTO,
+    body: `Il trasferimento di «${persona}» sulla posizione «${posizione}», previsto dal ${dal}, non è avvenuto: ${CODA_TRASFERIMENTO[causa]}`,
+  };
+}
+
+function messaggioTrasferimento(body: string): MessaggioAvviso | null {
+  const m = CORPO_TRASFERIMENTO.exec(body);
+  const code = m?.[4] === CODA_TRASFERIMENTO.PERSONA ? "TRANSFER_NOT_DONE_PERSON"
+    : m?.[4] === CODA_TRASFERIMENTO.POSIZIONE ? "TRANSFER_NOT_DONE_POSITION" : null;
+  return m && code ? { code, params: { person: m[1]!, position: m[2]!, from: m[3]! } } : null;
+}
+
 function messaggioSegnalazione(subject: string, body: string): MessaggioAvviso | null {
   if (subject === OGGETTO_NON_RILEVATE) {
     const m = CORPO_NON_RILEVATE.exec(body);
@@ -195,6 +221,7 @@ export function messaggioDellAvviso(type: string, subject: string, body: string 
     }
     return null;
   }
+  if (type === "SYSTEM" && subject === OGGETTO_TRASFERIMENTO && body !== null) return messaggioTrasferimento(body);
   if (type === "SYSTEM" && subject.startsWith("Segnalazione: ") && body !== null) {
     return messaggioSegnalazione(subject, body);
   }

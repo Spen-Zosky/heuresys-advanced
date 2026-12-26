@@ -123,6 +123,11 @@ export async function findApproversInTenant(db: DbConnector, tenantId: string, e
   return r.rows.map((x) => x.user_id);
 }
 
+export async function posizioneAttiva(db: DbConnector, positionId: string): Promise<boolean> {
+  const r = await db.query(`SELECT 1 FROM sys.sys_positions WHERE position_id = $1 AND position_is_active`, [positionId]);
+  return r.rowCount === 1;
+}
+
 export async function findPositionTenant(db: DbConnector, positionId: string): Promise<string | null> {
   const r = await db.query<{ position_tenant_id: string }>(
     `SELECT position_tenant_id FROM sys.sys_positions WHERE position_id = $1`,

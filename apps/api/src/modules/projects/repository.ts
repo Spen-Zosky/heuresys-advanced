@@ -338,27 +338,16 @@ export async function personaDelCliente(db: Eseguibile, userId: string, tenantId
 }
 
 /** Chiude l'appartenenza invece di cancellarla: la finestra temporale esiste per sapere
- *  «chi c'era quando», e una DELETE butterebbe via proprio quel dato (F2). Chi non ha ancora
- *  cominciato non c'è mai stato: non ha una finestra da chiudere (finirebbe prima di
- *  cominciare, e il database la rifiuta), e la sua riga si toglie. */
+ *  «chi c'era quando», e una DELETE butterebbe via proprio quel dato (F2). */
 export async function closeMember(
   db: Eseguibile, projectId: string, userId: string, actorId: string,
 ): Promise<boolean> {
   const r = await db.query(
-    `WITH mai_cominciate AS (
-       DELETE FROM sys.sys_project_members
-        WHERE project_member_project_id = $1 AND project_member_user_id = $2
-          AND project_member_starts_on > ${OGGI_A_ROMA_SQL}
-       RETURNING project_member_id
-     ), chiuse AS (
-       UPDATE sys.sys_project_members
-          SET project_member_ends_on = ${OGGI_A_ROMA_SQL}, updated_at = now(), updated_by = $3
-        WHERE project_member_project_id = $1 AND project_member_user_id = $2
-          AND project_member_starts_on <= ${OGGI_A_ROMA_SQL}
-          AND (project_member_ends_on IS NULL OR project_member_ends_on > ${OGGI_A_ROMA_SQL})
-       RETURNING project_member_id
-     )
-     SELECT project_member_id FROM mai_cominciate UNION ALL SELECT project_member_id FROM chiuse`,
+    `UPDATE sys.sys_project_members
+        SET project_member_ends_on = ${OGGI_A_ROMA_SQL}, updated_at = now(), updated_by = $3
+      WHERE project_member_project_id = $1 AND project_member_user_id = $2
+        AND project_member_starts_on <= ${OGGI_A_ROMA_SQL}
+        AND (project_member_ends_on IS NULL OR project_member_ends_on > ${OGGI_A_ROMA_SQL})`,
     [projectId, userId, actorId]);
-  return r.rows.length > 0;
+  return (r.rowCount ?? 0) > 0;
 }

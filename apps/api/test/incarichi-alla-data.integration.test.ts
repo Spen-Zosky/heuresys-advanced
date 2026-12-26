@@ -12,6 +12,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { closePool, pool, withTransaction } from "../src/db/client.js";
 import { OGGI_A_ROMA_SQL } from "../src/lib/date-only.js";
+import { messaggioDellAvviso } from "../src/lib/notifications/messaggi.js";
 import { activeDomainsOf } from "../src/lib/scope/domains.js";
 import { applyPositionAssignment } from "../src/modules/approvals/effects/position-assignment.js";
 import { applicaIncarichiProgrammati } from "../src/modules/approvals/incarichi-programmati.js";
@@ -21,6 +22,7 @@ interface Persona { userId: string; positionId: string; assignmentId: string }
 interface Riga { id: string; posizione: string; stato: string; dal: string; al: string | null; programmato: boolean; note: string | null }
 
 let tenantId = "";
+let richiesta = "";
 let persone: Persona[] = [];
 let libere: string[] = [];
 const giorno = new Map<number, string>();
@@ -45,7 +47,7 @@ async function righe(userId: string): Promise<Riga[]> {
 
 const approva = (metadata: Record<string, unknown>) =>
   withTransaction((client) =>
-    applyPositionAssignment(client, { approvalRequestId: "00000000-0000-4000-8000-000000000001", tenantId, metadata } as ApprovalRequestRow));
+    applyPositionAssignment(client, { approvalRequestId: richiesta, tenantId, metadata } as ApprovalRequestRow));
 const termina = (p: Persona, endDate: string, notes: string | null = null) =>
   approva({ action: "TERMINATE", assignmentId: p.assignmentId, endDate, notes });
 const trasferisci = (p: Persona, newPositionId: string, startDate: string) =>
@@ -78,11 +80,24 @@ beforeAll(async () => {
                            WHERE pp.process_participant_position_id = a.user_position_assignment_position_id))
      SELECT * FROM uniche
       WHERE t = (SELECT t FROM uniche GROUP BY t ORDER BY count(*) DESC LIMIT 1)
-      ORDER BY u LIMIT 11`,
+      ORDER BY u LIMIT 14`,
   );
-  expect(r.rows, "undici persone con un solo incarico attivo").toHaveLength(11);
+  expect(r.rows, "quattordici persone con un solo incarico attivo").toHaveLength(14);
   tenantId = r.rows[0]!.t;
   persone = r.rows.map((x) => ({ userId: x.u, positionId: x.p, assignmentId: x.a }));
+
+  const q = await pool.query<{ id: string }>(
+    `INSERT INTO sys.sys_approval_requests (approval_request_tenant_id, approval_request_title, approval_request_status, created_by)
+     VALUES ($1, 'prova incarichi alla data', 'APPLIED', $2) RETURNING approval_request_id AS id`,
+    [tenantId, persone[0]!.userId],
+  );
+  richiesta = q.rows[0]!.id;
+  await pool.query(
+    `INSERT INTO sys.sys_approval_steps
+       (approval_step_request_id, approval_step_tenant_id, approval_step_approver_user_id, approval_step_status, approval_step_decided_by, approval_step_decided_at)
+     VALUES ($1, $2, $3, 'APPROVED', $3, now())`,
+    [richiesta, tenantId, persone[1]!.userId],
+  );
 
   const vuote = await pool.query<{ id: string }>(
     `SELECT p.position_id AS id FROM sys.sys_positions p
@@ -147,6 +162,28 @@ describe("chiudere un incarico vale dalla data scelta", () => {
     expect((await righe(p.userId))[0]).toMatchObject({ stato: "ENDED", al: g(0) });
   });
 
+  it("come gira in produzione, senza dirgli il giorno: ieri era l'ultimo, oggi finisce", async () => {
+    const p = persone[11]!;
+    await termina(p, g(1));
+    await pool.query(
+      `UPDATE sys.sys_user_position_assignments
+          SET user_position_assignment_end_date = $2::date,
+              user_position_assignment_metadata = jsonb_set(user_position_assignment_metadata, '{programmato,endDate}', to_jsonb($2::text))
+        WHERE user_position_assignment_id = $1`,
+      [p.assignmentId, g(-1)],
+    );
+    await applicaIncarichiProgrammati();
+    expect((await righe(p.userId))[0]).toMatchObject({ stato: "ENDED", al: g(-1) });
+  });
+
+  it("un incarico che non è ancora cominciato si disdice subito", async () => {
+    const p = persone[12]!;
+    await pool.query(`UPDATE sys.sys_user_position_assignments SET user_position_assignment_start_date = $2 WHERE user_position_assignment_id = $1`,
+      [p.assignmentId, g(10)]);
+    await termina(p, g(10));
+    expect((await righe(p.userId))[0]).toMatchObject({ stato: "ENDED", al: g(10), programmato: false });
+  });
+
   it("una data passata: finisce subito", async () => {
     const p = persone[2]!;
     await termina(p, g(-1));
@@ -205,6 +242,28 @@ describe("trasferire una persona vale dalla data scelta", () => {
     expect((await righe(p.userId)).map((x) => x.stato)).toEqual(["ENDED", "ACTIVE"]);
   });
 
+  it("un secondo trasferimento non cancella quello già approvato", async () => {
+    const p = persone[8]!;
+    await trasferisci(p, libere[0]!, g(10));
+    await expect(trasferisci(p, libere[1]!, g(20))).rejects.toThrow(`gia' un trasferimento approvato, dal ${g(10)}`);
+    await pool.query(
+      `UPDATE sys.sys_user_position_assignments
+          SET user_position_assignment_end_date = NULL, user_position_assignment_metadata = user_position_assignment_metadata - 'programmato'
+        WHERE user_position_assignment_id = $1`, [p.assignmentId]);
+  });
+
+  it("chi è sospeso si sposta lo stesso: è ancora in forza", async () => {
+    const p = persone[8]!;
+    const stato = (s: string) => pool.query(`UPDATE sys.sys_users SET user_status = $2 WHERE user_id = $1`, [p.userId, s]);
+    const prima = (await pool.query<{ p: string }>(
+      `SELECT position_id AS p FROM sys.sys_positions WHERE position_id = $1`, [libere[1]])).rows[0]!.p;
+    await trasferisci(p, prima, g(10));
+    await stato("SUSPENDED");
+    expect(await applicaIncarichiProgrammati(g(10))).toEqual({ trovati: 1, applicati: 1, falliti: 0 });
+    expect((await righe(p.userId)).map((x) => [x.stato, x.posizione])).toEqual([["ENDED", p.positionId], ["ACTIVE", prima]]);
+    await stato("ACTIVE");
+  });
+
   it("una posizione disattivata non riceve nessuno: né all'approvazione, né quel giorno", async () => {
     const p = persone[10]!;
     const attiva = (si: boolean) => pool.query(`UPDATE sys.sys_positions SET position_is_active = $2 WHERE position_id = $1`, [libere[1], si]);
@@ -217,9 +276,18 @@ describe("trasferire una persona vale dalla data scelta", () => {
     const [riga, ...altre] = await righe(p.userId);
     expect(altre).toEqual([]);
     expect(riga, "resta dov'è, senza fine").toMatchObject({ id: p.assignmentId, stato: "ACTIVE", al: null, programmato: false });
-    expect(riga!.note).toContain("la nuova posizione non è più attiva");
+    expect(riga!.note).toContain("la posizione non è più attiva");
     await attiva(true);
     expect(await applicaIncarichiProgrammati(g(11)), "non riprova").toEqual({ trovati: 0, applicati: 0, falliti: 0 });
+
+    const avvisi = await pool.query<{ uid: string; oggetto: string; corpo: string }>(
+      `SELECT notification_user_id AS uid, notification_subject AS oggetto, notification_body AS corpo
+         FROM sys.sys_inbox_notifications WHERE notification_resource_id = $1`, [richiesta]);
+    expect(avvisi.rows.map((x) => x.uid).sort(), "lo sa chi l'ha proposto e chi l'ha approvato")
+      .toEqual([persone[0]!.userId, persone[1]!.userId].sort());
+    expect(messaggioDellAvviso("SYSTEM", avvisi.rows[0]!.oggetto, avvisi.rows[0]!.corpo)).toMatchObject({
+      code: "TRANSFER_NOT_DONE_POSITION", params: { from: g(10) },
+    });
   });
 
   it("chi quel giorno non è più attivo lascia la posizione e non riceve la nuova, e gli altri passano lo stesso", async () => {
@@ -230,12 +298,12 @@ describe("trasferire una persona vale dalla data scelta", () => {
     expect(await applicaIncarichiProgrammati(g(10))).toEqual({ trovati: 2, applicati: 1, falliti: 1 });
     const sue = await righe(ferma.userId);
     expect(sue).toMatchObject([{ id: ferma.assignmentId, stato: "ENDED", al: g(9), programmato: false }]);
-    expect(sue[0]!.note).toContain("la persona non è più attiva");
+    expect(sue[0]!.note).toContain("la persona non è più in forza");
     expect((await righe(passa.userId))[0]!.stato).toBe("ENDED");
   });
 
   it("il rito non tocca una riga che nessuno ha programmato, né una a cui la data è stata cambiata", async () => {
-    const p = persone[8]!;
+    const p = persone[13]!;
     await pool.query(
       `UPDATE sys.sys_user_position_assignments SET user_position_assignment_end_date = ${OGGI_A_ROMA_SQL} - 1 WHERE user_position_assignment_id = $1`,
       [p.assignmentId],

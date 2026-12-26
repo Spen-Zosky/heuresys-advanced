@@ -13,6 +13,7 @@ import {
   testoScadenzaApprovazione,
   testoSegnalazioneAmpiezza,
   testoSegnalazioneBuco,
+  testoTrasferimentoNonAvvenuto,
   testoSegnalazioneInAttesa,
   testoSegnalazioneNonRilevate,
   testoSegnalazioneScoperta,
@@ -105,6 +106,16 @@ describe("messaggio strutturato degli avvisi", () => {
       params: { position: "Responsabile Gestione Rischi", unit: "Direzione Rischi", target: "Responsabile della Funzione Risk Management" },
     });
     expect(messaggioDellAvviso("SYSTEM", c.subject, "testo cambiato a mano")).toBeNull();
+  });
+
+  it("un trasferimento non avvenuto si riconosce con la sua causa", () => {
+    for (const [causa, code] of [["PERSONA", "TRANSFER_NOT_DONE_PERSON"], ["POSIZIONE", "TRANSFER_NOT_DONE_POSITION"]] as const) {
+      const t = testoTrasferimentoNonAvvenuto("Rossi, Alice", "Analista Rischio", "2027-02-01", causa);
+      expect(messaggioDellAvviso("SYSTEM", t.subject, t.body)).toEqual({
+        code, params: { person: "Rossi, Alice", position: "Analista Rischio", from: "2027-02-01" },
+      });
+      expect(messaggioDellAvviso("SYSTEM", t.subject, `${t.body} aggiunta a mano`)).toBeNull();
+    }
   });
 
   it("un avviso di un altro tipo, o con un testo che non e' quello atteso, resta com'e' (null)", () => {

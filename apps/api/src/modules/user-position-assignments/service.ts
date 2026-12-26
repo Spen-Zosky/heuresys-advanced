@@ -111,6 +111,10 @@ export const userPositionAssignmentsService = {
     if (!posizioneTenant || posizioneTenant !== tenantId) {
       throw new NotFoundError("Posizione non trovata", "POSITION_NOT_FOUND");
     }
+    // Approvata non si potrebbe applicare mai: si dice adesso.
+    if (!(await repo.posizioneAttiva(pool, body.newPositionId))) {
+      throw new ConflictError("La nuova posizione non e' attiva", "POSITION_NOT_ACTIVE");
+    }
     const approvatori = await approversFor(tenantId, actor);
     const richiesta = await approvalService.createRequest(actor, {
       title: `Trasferimento — ${riga.userDisplayName ?? riga.userId} (dal ${body.startDate})`,

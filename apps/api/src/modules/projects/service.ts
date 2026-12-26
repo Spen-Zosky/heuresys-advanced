@@ -137,6 +137,11 @@ export const projectsService = {
   ): Promise<ProjectDetail> {
     const p = await progettoVisibile(a, id);
     await puoGestire(a, id);
+    // Chi gestisce solo perché guida il progetto non decide di sé stesso: tolto oggi, guiderebbe
+    // ancora fino a mezzanotte, e potrebbe rimettersi senza scadenza.
+    if (userId === a.userId && !isPlatform(a) && !(await haVistaPiena(a))) {
+      throw new ForbiddenError("La propria appartenenza la cambia chi ha il mandato", "PERMISSION_DENIED");
+    }
     // 404 e non 403: una persona di un altro cliente non si conferma che esista (I5).
     if (!(await repo.personaDelCliente(pool, userId, p.tenantId))) throw new NotFoundError("User");
 
@@ -151,7 +156,7 @@ export const projectsService = {
       if (endsOn && endsOn < startsOn) throw rifiuto("La data di fine precede quella di inizio");
       if (endsOn && endsOn < oggi) throw rifiuto("La data di fine è già passata");
       // Spostare avanti un inizio già avvenuto cancellerebbe chi c'era quando.
-      if (ora && ora.startsOn <= oggi && startsOn > oggi) throw rifiuto("La persona ha già cominciato: l'inizio non si sposta nel futuro");
+      if (ora && ora.startsOn <= oggi && startsOn > ora.startsOn) throw rifiuto("La persona ha già cominciato: l'inizio non si sposta in avanti");
 
       // Un solo capo per volta. Non si chiude il precedente d'iniziativa, e non si toglie il ruolo a
       // chi guida per averlo rimesso nell'elenco: cambiare chi guida un progetto e' una decisione,
@@ -161,7 +166,7 @@ export const projectsService = {
           "Il progetto ha gia' un capo in carica: chiudi la sua appartenenza prima di nominarne un altro",
           "PROJECT_LEAD_ALREADY_SET");
       }
-      if (body.role !== "LEAD" && ora?.role === "LEAD" && ora.endsOn === null) {
+      if (body.role !== "LEAD" && ora?.role === "LEAD" && (ora.endsOn === null || ora.endsOn > oggi)) {
         throw new ConflictError(
           "Questa persona guida il progetto: chiudi la sua appartenenza prima di darle un altro ruolo",
           "PROJECT_LEAD_DEMOTION");
@@ -172,13 +177,18 @@ export const projectsService = {
     return this.getById(a, id);
   },
 
-  /** Chiude l'appartenenza, non la cancella: la finestra serve a sapere chi c'era quando.
-   *  Sparisce solo quella di chi non ha ancora cominciato. */
+  /** Chiude l'appartenenza, non la cancella: la finestra serve a sapere chi c'era quando. */
   async removeMember(a: ActorContext, id: string, userId: string): Promise<ProjectDetail> {
     await progettoVisibile(a, id);
     await puoGestire(a, id);
-    const chiusa = await repo.closeMember(pool, id, userId, a.userId);
-    if (!chiusa) throw new NotFoundError("Project member");
+    await withTransaction(async (client) => {
+      const oggi = await repo.bloccaMembri(client, id);
+      if (await repo.closeMember(client, id, userId, a.userId)) return;
+      const ora = await repo.appartenenzaAperta(client, id, userId);
+      if (!ora || ora.startsOn <= oggi) throw new NotFoundError("Project member");
+      // Non ha una finestra da chiudere: finirebbe prima di cominciare.
+      throw new ConflictError(`La persona comincia il ${ora.startsOn}: non c'e' ancora niente da chiudere`, "PROJECT_MEMBER_NOT_STARTED");
+    });
     return this.getById(a, id);
   },
 

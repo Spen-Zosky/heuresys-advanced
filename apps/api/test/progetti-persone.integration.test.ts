@@ -70,8 +70,10 @@ describe("le persone di un progetto", () => {
     await expect(metti(persone[1]!, { role: "LEAD", endsOn: traUnMese })).rejects.toMatchObject({ code: "PROJECT_LEAD_ALREADY_SET" });
     await metti(persone[0]!, { role: "LEAD", endsOn: traUnMese });
     await expect(metti(persone[1]!, { role: "LEAD" })).rejects.toMatchObject({ code: "PROJECT_LEAD_ALREADY_SET" });
-    await metti(persone[1]!, { role: "LEAD", startsOn: traUnMese });
-    await projectsService.removeMember(attore, progetto, persone[1]!);
+    await expect(metti(persone[0]!, { role: "MEMBER" }), "ha una fine, ma guida ancora").rejects.toMatchObject({ code: "PROJECT_LEAD_DEMOTION" });
+    await metti(persone[3]!, { role: "LEAD", startsOn: traUnMese });
+    await expect(metti(persone[3]!, { role: "LEAD", startsOn: oggi }), "due capi oggi").rejects.toMatchObject({ code: "PROJECT_LEAD_ALREADY_SET" });
+    await pool.query(`DELETE FROM sys.sys_project_members WHERE project_member_project_id = $1 AND project_member_user_id = $2`, [progetto, persone[3]]);
     await metti(persone[0]!, { role: "LEAD", endsOn: null });
   });
 
@@ -96,7 +98,9 @@ describe("le persone di un progetto", () => {
   });
 
   it("chi ha già cominciato non si sposta nel futuro: la sua storia si perderebbe", async () => {
-    await expect(metti(persone[4]!, { role: "LEAD", startsOn: traUnMese })).rejects.toMatchObject({ code: "VALIDATION_ERROR" });
+    for (const startsOn of [traUnMese, oggi]) {
+      await expect(metti(persone[4]!, { role: "LEAD", startsOn })).rejects.toMatchObject({ code: "VALIDATION_ERROR" });
+    }
     expect(await membro(persone[4]!)).toMatchObject([{ startsOn: "2024-01-01" }]);
   });
 
@@ -124,11 +128,24 @@ describe("le persone di un progetto", () => {
     expect(await membro(persone[2]!), "rimessa lo stesso giorno, resta").toMatchObject([{ endsOn: null }]);
   });
 
-  it("togliere chi non ha ancora cominciato: non è mai stato nel progetto", async () => {
+  it("togliere chi non ha ancora cominciato: si rifiuta con un errore che si legge, e niente si perde", async () => {
     await metti(persone[3]!, { role: "MEMBER", startsOn: traUnMese });
     expect(await membro(persone[3]!)).toMatchObject([{ startsOn: traUnMese, isCurrent: false }]);
+    await expect(projectsService.removeMember(attore, progetto, persone[3]!)).rejects.toMatchObject({ code: "PROJECT_MEMBER_NOT_STARTED" });
+    expect(await membro(persone[3]!)).toMatchObject([{ startsOn: traUnMese, endsOn: null }]);
+    await metti(persone[3]!, { role: "MEMBER", startsOn: oggi });
     await projectsService.removeMember(attore, progetto, persone[3]!);
-    expect(await membro(persone[3]!)).toEqual([]);
+    expect(await membro(persone[3]!)).toMatchObject([{ startsOn: oggi, endsOn: oggi }]);
     await expect(projectsService.removeMember(attore, progetto, persone[3]!)).rejects.toMatchObject({ code: "NOT_FOUND" });
+  });
+
+  it("chi guida non può rimettersi da solo dopo essere stato tolto", async () => {
+    const capo = { ...attore, userId: persone[4]!, roles: ["TEAM_LEADER"] } as ActorContext;
+    const daCapo = (userId: string, body: Parameters<typeof projectsService.upsertMember>[3]) =>
+      projectsService.upsertMember(capo, progetto, userId, body);
+    await daCapo(persone[1]!, { role: "MEMBER" });
+    await projectsService.removeMember(attore, progetto, persone[4]!);
+    await expect(daCapo(persone[4]!, { role: "LEAD" })).rejects.toMatchObject({ code: "PERMISSION_DENIED" });
+    expect(await membro(persone[4]!)).toMatchObject([{ endsOn: oggi }]);
   });
 });

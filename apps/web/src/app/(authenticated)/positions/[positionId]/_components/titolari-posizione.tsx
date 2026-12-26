@@ -59,7 +59,7 @@ function AzioniIncarico({ incarico, onEsito }: { incarico: UserPositionAssignmen
   const posizioni = useQuery({
     queryKey: ["positions", "scelta", cerca],
     queryFn: () => apiFetch<{ items: { positionId: string; title: string; code: string }[] }>(
-      `/v1/positions?limit=50${cerca.trim() ? `&search=${encodeURIComponent(cerca.trim())}` : ""}`),
+      `/v1/positions?limit=50&isActive=true${cerca.trim() ? `&search=${encodeURIComponent(cerca.trim())}` : ""}`),
     enabled: modo === "trasferimento",
   });
   const invia = useMutation({

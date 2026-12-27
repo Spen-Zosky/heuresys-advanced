@@ -26,16 +26,22 @@ function tenantOf(actor: ActorContext): string {
   return actor.tenantId;
 }
 
-/** Chi può decidere: né chi propone né la persona di cui si decide l'incarico (`approvals/regole.ts`). */
-async function approversFor(tenantId: string, actor: ActorContext, personaId: string): Promise<string[]> {
-  const approvatori = (await repo.findApproversInTenant(pool, tenantId, actor.userId)).filter((id) => id !== personaId.toLowerCase());
-  if (approvatori.length === 0) {
-    throw new ConflictError(
-      "Nessun altro utente puo' approvare: manca chi detiene user_position_assignment:update in questo tenant",
-      "POSITION_ASSIGNMENT_NO_APPROVER",
-    );
-  }
-  return approvatori;
+function nessunApprovatore(): never {
+  throw new ConflictError(
+    "Nessun altro utente puo' approvare: manca chi detiene user_position_assignment:update in questo tenant",
+    "POSITION_ASSIGNMENT_NO_APPROVER",
+  );
+}
+
+async function approversFor(tenantId: string, actor: ActorContext): Promise<string[]> {
+  const approvatori = await repo.findApproversInTenant(pool, tenantId, actor.userId);
+  return approvatori.length === 0 ? nessunApprovatore() : approvatori;
+}
+
+/** Nemmeno la persona di cui si decide l'incarico è un approvatore (`approvals/regole.ts`). */
+function tranne(approvatori: string[], personaId: string): string[] {
+  const altri = approvatori.filter((id) => id !== personaId.toLowerCase());
+  return altri.length === 0 ? nessunApprovatore() : altri;
 }
 
 export const userPositionAssignmentsService = {
@@ -60,14 +66,14 @@ export const userPositionAssignmentsService = {
     if (!posizioneTenant || posizioneTenant !== tenantId) {
       throw new NotFoundError("Posizione non trovata", "POSITION_NOT_FOUND");
     }
-    const approvatori = await approversFor(tenantId, actor, body.userId);
+    const approvatori = await approversFor(tenantId, actor);
     const richiesta = await approvalService.createRequest(actor, {
       title: `Assegnazione — persona → posizione (dal ${body.startDate})`,
       body: body.notes ?? null,
       resourceType: USER_POSITION_ASSIGNMENT,
       decisionPolicy: "ANY_OF",
       priority: "MEDIUM",
-      approverUserIds: approvatori,
+      approverUserIds: tranne(approvatori, body.userId),
       metadata: {
         action: "ASSIGN",
         userId: body.userId,
@@ -88,7 +94,7 @@ export const userPositionAssignmentsService = {
     const tenantId = tenantOf(actor);
     const riga = await repo.findAssignmentById(pool, id);
     if (!riga || riga.tenantId !== tenantId) throw new NotFoundError("Assegnazione non trovata", "ASSIGNMENT_NOT_FOUND");
-    const approvatori = await approversFor(tenantId, actor, riga.userId);
+    const approvatori = await approversFor(tenantId, actor);
     const richiesta = await approvalService.createRequest(actor, {
       title: `Termine incarico — ${riga.userDisplayName ?? riga.userId} (al ${body.endDate})`,
       body: body.notes ?? null,
@@ -96,7 +102,7 @@ export const userPositionAssignmentsService = {
       resourceId: riga.assignmentId,
       decisionPolicy: "ANY_OF",
       priority: "MEDIUM",
-      approverUserIds: approvatori,
+      approverUserIds: tranne(approvatori, riga.userId),
       metadata: { action: "TERMINATE", assignmentId: riga.assignmentId, endDate: body.endDate, notes: body.notes ?? null },
     }, { tipoRiservato: true });
     // Terminare un incarico non può introdurre un livello più alto sotto uno più basso: nessun avviso da calcolare.
@@ -112,7 +118,7 @@ export const userPositionAssignmentsService = {
     if (!posizioneTenant || posizioneTenant !== tenantId) {
       throw new NotFoundError("Posizione non trovata", "POSITION_NOT_FOUND");
     }
-    const approvatori = await approversFor(tenantId, actor, riga.userId);
+    const approvatori = await approversFor(tenantId, actor);
     const richiesta = await approvalService.createRequest(actor, {
       title: `Trasferimento — ${riga.userDisplayName ?? riga.userId} (dal ${body.startDate})`,
       body: body.notes ?? null,
@@ -120,7 +126,7 @@ export const userPositionAssignmentsService = {
       resourceId: riga.assignmentId,
       decisionPolicy: "ANY_OF",
       priority: "MEDIUM",
-      approverUserIds: approvatori,
+      approverUserIds: tranne(approvatori, riga.userId),
       metadata: {
         action: "TRANSFER",
         assignmentId: riga.assignmentId,

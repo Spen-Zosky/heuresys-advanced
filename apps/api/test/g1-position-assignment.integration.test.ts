@@ -78,7 +78,7 @@ async function assignmentAttivo(userEmail: string): Promise<{ id: string; positi
 async function posizioneLibera(escludi: string[]): Promise<string> {
   const r = await pool.query<{ position_id: string }>(
     `SELECT p.position_id FROM sys.sys_positions p
-      WHERE p.position_tenant_id = $1 AND NOT (p.position_id = ANY($2::uuid[]))
+      WHERE p.position_tenant_id = $1 AND p.position_is_active AND NOT (p.position_id = ANY($2::uuid[]))
         AND NOT EXISTS (
           SELECT 1 FROM sys.sys_user_position_assignments a
            WHERE a.user_position_assignment_position_id = p.position_id
@@ -207,10 +207,19 @@ describe("mandato K, G-1 — assegna/termina/trasferisci via approvazioni (D4=B)
     const nuova = await posizioneLibera([persona.positionId]);
     const prima = await totaleRighe();
 
-    const submit = await suite.app.inject({
+    const proponi = () => suite.app.inject({
       method: "POST", url: `/v1/user-position-assignments/${persona.id}/transfer`,
       headers: headers(peopleManager), payload: { newPositionId: nuova, startDate: oggi() },
     });
+    // Chi e' uscito non si trasferisce: approvata, la richiesta non si potrebbe applicare mai.
+    const stato = (s: string) => pool.query(`UPDATE sys.sys_users SET user_status = $1 WHERE user_email = 'alberto.messina@rtl-bank.org'`, [s]);
+    await stato("DEACTIVATED");
+    const uscita = await proponi();
+    await stato("ACTIVE");
+    expect(uscita.statusCode, uscita.body).toBe(409);
+    expect((uscita.json() as { error: { code: string } }).error.code).toBe("POSITION_ASSIGNMENT_PERSON_LEFT");
+
+    const submit = await proponi();
     expect(submit.statusCode).toBe(201);
     // Nessuna decisione, nessun apply: la riga resta esattamente com'era.
     expect(await totaleRighe()).toBe(prima);
@@ -221,6 +230,28 @@ describe("mandato K, G-1 — assegna/termina/trasferisci via approvazioni (D4=B)
     );
     expect(ancoraAttiva.rowCount).toBe(1);
   }, 30_000);
+
+  it("(f) un trasferimento approvato in anticipo non cambia niente fino a quel giorno", async () => {
+    // Le regole della data stanno in `incarichi-alla-data.integration.test.ts`; qui il giro HTTP intero.
+    const persona = await assignmentAttivo("alberto.messina@rtl-bank.org");
+    const nuova = await posizioneLibera([persona.positionId]);
+    const prima = await totaleRighe();
+    const fra30 = new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10);
+
+    const apply = await proponiApprovaApplica(
+      `/v1/user-position-assignments/${persona.id}/transfer`,
+      { newPositionId: nuova, startDate: fra30 },
+    );
+    expect(apply.statusCode, apply.body).toBe(200);
+    expect(await assignmentAttivo("alberto.messina@rtl-bank.org")).toEqual(persona);
+    expect(await totaleRighe(), "la posizione nuova si apre quel giorno, non prima").toBe(prima);
+
+    const letta = await suite.app.inject({
+      method: "GET", url: `/v1/user-position-assignments/${persona.id}`, headers: { cookie: ch(hrmsManager.cookies) },
+    });
+    const vigilia = new Date(Date.parse(fra30) - 86_400_000).toISOString().slice(0, 10);
+    expect((letta.json() as { status: string; endDate: string }), letta.body).toMatchObject({ status: "ACTIVE", endDate: vigilia });
+  }, 60_000);
 
   it("controprova — con l'effetto sabotato (chiude senza aprire) il totale NON sale: la prova sa fallire", async () => {
     const persona = await assignmentAttivo("alessandro.gatti@rtl-bank.org");

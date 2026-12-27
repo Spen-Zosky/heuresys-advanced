@@ -161,7 +161,7 @@ export async function applyTenantImportRun(client: PoolClient, request: Approval
       await client.query(
         `UPDATE sys.sys_user_position_assignments
             SET user_position_assignment_status = 'ENDED',
-                user_position_assignment_end_date = GREATEST(user_position_assignment_start_date, ${OGGI_A_ROMA_SQL}),
+                user_position_assignment_end_date = GREATEST(user_position_assignment_start_date, ${OGGI_A_ROMA_SQL} - 1),
                 updated_at = now()
           WHERE user_position_assignment_id = $1`,
         [occupante.assignment_id],

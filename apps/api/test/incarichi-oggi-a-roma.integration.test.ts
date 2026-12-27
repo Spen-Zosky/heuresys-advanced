@@ -222,7 +222,8 @@ describe.each(FUSI)("incarichi e progetti contano i giorni di Roma anche quando 
     const chi = caso.get(nome)!.userId;
     await spostaLaSessione(ore);
     expect(await progetti.userInProject(pool, progetto.inCorso, chi)).toBe(vale);
-    expect(await progetti.userLeadsProject(pool, progetto.inCorso, chi), "lo guida").toBe(vale);
+    // un capo non ha una scadenza: se finisce oggi è appena stato tolto, e non guida più
+    expect(await progetti.userLeadsProject(pool, progetto.inCorso, chi), "lo guida").toBe(vale && nome !== "finisce oggi");
 
     const miei = await progetti.listProjects(pool, { tenantId, memberUserId: chi, limit: 200, offset: 0 });
     expect(miei.items.some((x) => x.projectId === progetto.inCorso), "lo vede nel suo elenco").toBe(vale);

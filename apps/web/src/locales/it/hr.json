@@ -1207,6 +1207,7 @@
     "overview": "In sintesi",
     "purpose": "Scopo",
     "since": "dal {{date}}",
+    "lastDay": "oggi è l'ultimo giorno",
     "status": {
       "PLANNED": "Pianificato",
       "ACTIVE": "In corso",
@@ -1236,6 +1237,10 @@
       "confermaTogli": "Togliere questa persona dal progetto?",
       "vietato": "Non hai il permesso di gestire i progetti.",
       "duplicato": "Esiste già un progetto con questo codice.",
+      "capoInCarica": "Il progetto ha già un responsabile: toglilo prima di nominarne un altro.",
+      "propriaAppartenenza": "Non puoi cambiare la tua partecipazione al progetto: chiedilo alle Risorse Umane.",
+      "nonInForza": "La prima persona rimasta nell'elenco non è in forza, o la sua utenza non è attiva: toglila e riprova.",
+      "capoResta": "Questa persona guida il progetto: per darle un altro ruolo, prima toglila.",
       "errore": "Salvataggio non riuscito. Riprova."
     },
     "piano": {

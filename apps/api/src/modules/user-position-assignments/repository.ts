@@ -7,6 +7,7 @@ import type { Pool, PoolClient } from "pg";
 import { cognomeNomeSql } from "../../lib/nome-persona-sql.js";
 import type { UserPositionAssignmentListQuery } from "@heuresys/shared";
 import { toDateOnly } from "../../lib/date-only.js";
+import { personaInForza } from "../../lib/scope/persone.js";
 
 export type DbConnector = Pool | PoolClient;
 
@@ -121,6 +122,28 @@ export async function findApproversInTenant(db: DbConnector, tenantId: string, e
     [tenantId, excludeUserId],
   );
   return r.rows.map((x) => x.user_id);
+}
+
+/** La decisione gia' approvata che aspetta il suo giorno su questo incarico, con la sua data. */
+export async function decisioneProgrammata(db: DbConnector, assignmentId: string): Promise<{ action: string; data: string } | null> {
+  const r = await db.query<{ action: string; data: string }>(
+    `SELECT p ->> 'action' AS action, coalesce(p ->> 'endDate', p ->> 'startDate') AS data
+       FROM (SELECT user_position_assignment_metadata -> 'programmato' AS p FROM sys.sys_user_position_assignments
+              WHERE user_position_assignment_id = $1) x
+      WHERE p IS NOT NULL`,
+    [assignmentId],
+  );
+  return r.rows[0] ?? null;
+}
+
+export async function posizioneAttiva(db: DbConnector, positionId: string): Promise<boolean> {
+  const r = await db.query(`SELECT 1 FROM sys.sys_positions WHERE position_id = $1 AND position_is_active`, [positionId]);
+  return r.rowCount === 1;
+}
+
+export async function inForza(db: DbConnector, userId: string): Promise<boolean> {
+  const r = await db.query(`SELECT 1 FROM sys.sys_users u WHERE u.user_id = $1 AND ${personaInForza("u")}`, [userId]);
+  return r.rowCount === 1;
 }
 
 export async function findPositionTenant(db: DbConnector, positionId: string): Promise<string | null> {

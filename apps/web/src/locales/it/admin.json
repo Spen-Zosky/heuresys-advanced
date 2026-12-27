@@ -811,10 +811,11 @@
     },
     "titolari": {
       "titolo": "Chi occupa la posizione",
-      "spiegazione": "Assegnare, terminare o trasferire un incarico crea una richiesta di approvazione: l'incarico cambia solo quando è approvata.",
+      "spiegazione": "Assegnare, terminare o trasferire un incarico crea una richiesta di approvazione: l'incarico cambia solo quando è approvata. Una chiusura o un trasferimento valgono dalla data scelta.",
       "vuoto": "Nessun incarico attivo su questa posizione.",
       "fte": "quota {{fte}}",
       "dal": "dal {{data}}",
+      "al": "al {{data}}",
       "termina": "Termina",
       "trasferisci": "Trasferisci",
       "cercaPosizione": "Cerca la posizione",
@@ -831,6 +832,9 @@
       "avviso": "Avviso sulla gerarchia dei livelli nell'unità {{unita}}: {{posto}}. Non blocca la proposta.",
       "vietato": "Non hai il permesso di proporre questo cambiamento.",
       "conflitto": "C'è già una proposta o un incarico che lo impedisce.",
+      "posizioneSpenta": "La nuova posizione non è attiva: scegline un'altra.",
+      "personaUscita": "La persona non è più in forza: non si può trasferire. Per chiudere l'incarico usa «Termina».",
+      "programmato": "Questo incarico ha già una chiusura o un trasferimento approvati, che aspettano la loro data.",
       "errore": "Invio non riuscito. Riprova."
     }
   },

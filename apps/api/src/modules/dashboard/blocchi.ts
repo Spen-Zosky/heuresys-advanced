@@ -224,7 +224,7 @@ const companyAndamentoOrganico: Fornitore = async (q, p) => {
      )
      SELECT mesi.bucket, count(r.uid) AS value
        FROM mesi
-       LEFT JOIN rapporti r ON r.dal <= mesi.fine AND (r.al IS NULL OR r.al > mesi.fine)
+       LEFT JOIN rapporti r ON r.dal <= mesi.fine AND (r.al IS NULL OR r.al >= mesi.fine)
       GROUP BY 1 ORDER BY 1`,
     P(p),
   );

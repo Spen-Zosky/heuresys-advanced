@@ -811,10 +811,11 @@
     },
     "titolari": {
       "titolo": "Who holds the position",
-      "spiegazione": "Assigning, ending or transferring an assignment creates an approval request: the assignment changes only once it is approved.",
+      "spiegazione": "Assigning, ending or transferring an assignment creates an approval request: the assignment changes only once it is approved. An ending or a transfer takes effect on the chosen date.",
       "vuoto": "No active assignment on this position.",
       "fte": "FTE {{fte}}",
       "dal": "since {{data}}",
+      "al": "until {{data}}",
       "termina": "End",
       "trasferisci": "Transfer",
       "cercaPosizione": "Search the position",
@@ -831,6 +832,9 @@
       "avviso": "Level hierarchy warning in unit {{unita}}: {{posto}}. It does not block the proposal.",
       "vietato": "You are not allowed to propose this change.",
       "conflitto": "Another proposal or assignment prevents it.",
+      "posizioneSpenta": "The new position is not active: choose another one.",
+      "personaUscita": "This person is no longer employed: they cannot be transferred. To end the assignment use “End”.",
+      "programmato": "This assignment already has an approved end or transfer waiting for its date.",
       "errore": "Sending failed. Try again."
     }
   },

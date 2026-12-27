@@ -75,7 +75,7 @@ export function ProgettiDelTenant() {
   });
   const capo = new Map<string, { id: string; nome: string | null }>();
   dettagli.forEach((d) => {
-    const lead = d.data?.members.find((m) => m.role === "LEAD" && m.isCurrent);
+    const lead = d.data?.members.find((m) => m.role === "LEAD" && m.isCurrent && !m.isLastDay);
     if (d.data && lead) capo.set(d.data.projectId, { id: lead.userId, nome: lead.fullName });
   });
   const caricaCapi = dettagli.some((d) => d.isLoading);

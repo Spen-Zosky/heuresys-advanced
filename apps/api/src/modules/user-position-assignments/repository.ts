@@ -7,6 +7,7 @@ import type { Pool, PoolClient } from "pg";
 import { cognomeNomeSql } from "../../lib/nome-persona-sql.js";
 import type { UserPositionAssignmentListQuery } from "@heuresys/shared";
 import { toDateOnly } from "../../lib/date-only.js";
+import { personaInForza } from "../../lib/scope/persone.js";
 
 export type DbConnector = Pool | PoolClient;
 
@@ -137,6 +138,11 @@ export async function decisioneProgrammata(db: DbConnector, assignmentId: string
 
 export async function posizioneAttiva(db: DbConnector, positionId: string): Promise<boolean> {
   const r = await db.query(`SELECT 1 FROM sys.sys_positions WHERE position_id = $1 AND position_is_active`, [positionId]);
+  return r.rowCount === 1;
+}
+
+export async function inForza(db: DbConnector, userId: string): Promise<boolean> {
+  const r = await db.query(`SELECT 1 FROM sys.sys_users u WHERE u.user_id = $1 AND ${personaInForza("u")}`, [userId]);
   return r.rowCount === 1;
 }
 

@@ -1208,7 +1208,6 @@
     "purpose": "Scopo",
     "since": "dal {{date}}",
     "lastDay": "oggi è l'ultimo giorno",
-    "thenRole": "dal {{date}}: {{role}}",
     "status": {
       "PLANNED": "Pianificato",
       "ACTIVE": "In corso",

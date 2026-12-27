@@ -159,19 +159,16 @@ export const projectsService = {
     const ricontrolla = await puoGestireMembro(a, id, userId);
 
     await withTransaction(async (client) => {
-      const { oggi, domani } = await repo.bloccaMembri(client, id);
+      const oggi = await repo.bloccaMembri(client, id);
       await ricontrolla(client);
       // 404 e non 403: una persona di un altro cliente non si conferma che esista (I5).
       if (!(await repo.personaDelCliente(client, userId, p.tenantId, body.role === "LEAD"))) {
         throw new NotFoundError("User", "PROJECT_PERSON_NOT_AVAILABLE");
       }
-      const aperta = await repo.appartenenzaAperta(client, id, userId);
-      // Chi ha guidato fino a oggi e resta con un altro ruolo comincia domani: riscrivere il periodo
-      // appena chiuso cancellerebbe chi ha guidato il progetto e quando.
-      const eraCapo = aperta?.role === "LEAD" && aperta.endsOn === oggi && aperta.startsOn < oggi && body.role !== "LEAD";
-      const ora = eraCapo ? null : aperta;
-      const chiesta = body.startsOn ?? ora?.startsOn ?? oggi;
-      const startsOn = eraCapo && chiesta < domani ? domani : chiesta;
+      // Una persona ha una sola appartenenza aperta, e il ruolo e' quello di adesso: cambiarlo riscrive
+      // la riga, anche per chi e' stato tolto oggi. Dei ruoli passati non si tiene la storia.
+      const ora = await repo.appartenenzaAperta(client, id, userId);
+      const startsOn = body.startsOn ?? ora?.startsOn ?? oggi;
       // Una fine non nominata resta com'è: cambiare ruolo non prolunga nessuno. Quella di oggi no:
       // è di chi è appena stato tolto, e rimetterlo vuol dire che resta.
       // Chi diventa capo perde la scadenza che aveva: un progetto non resta senza guida da solo.
@@ -211,7 +208,7 @@ export const projectsService = {
     await progettoVisibile(a, id);
     const ricontrolla = await puoGestireMembro(a, id, userId);
     await withTransaction(async (client) => {
-      const { oggi } = await repo.bloccaMembri(client, id);
+      const oggi = await repo.bloccaMembri(client, id);
       await ricontrolla(client);
       if (await repo.closeMember(client, id, userId, a.userId)) return;
       const ora = await repo.appartenenzaAperta(client, id, userId);

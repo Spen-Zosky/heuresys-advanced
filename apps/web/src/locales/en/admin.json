@@ -833,6 +833,7 @@
       "vietato": "You are not allowed to propose this change.",
       "conflitto": "Another proposal or assignment prevents it.",
       "posizioneSpenta": "The new position is not active: choose another one.",
+      "personaUscita": "This person is no longer employed: they cannot be transferred. To end the assignment use “End”.",
       "programmato": "This assignment already has an approved end or transfer waiting for its date.",
       "errore": "Sending failed. Try again."
     }

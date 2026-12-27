@@ -32,6 +32,7 @@ function messaggio(err: unknown, t: (k: string) => string): string {
   if (isApiError(err)) {
     if (err.status === 403) return t("positions.titolari.vietato");
     if (err.code === "POSITION_NOT_ACTIVE") return t("positions.titolari.posizioneSpenta");
+    if (err.code === "POSITION_ASSIGNMENT_PERSON_LEFT") return t("positions.titolari.personaUscita");
     if (err.code === "POSITION_ASSIGNMENT_SCHEDULED") return t("positions.titolari.programmato");
     if (err.status === 409) return t("positions.titolari.conflitto");
   }

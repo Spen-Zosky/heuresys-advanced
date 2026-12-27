@@ -207,10 +207,19 @@ describe("mandato K, G-1 — assegna/termina/trasferisci via approvazioni (D4=B)
     const nuova = await posizioneLibera([persona.positionId]);
     const prima = await totaleRighe();
 
-    const submit = await suite.app.inject({
+    const proponi = () => suite.app.inject({
       method: "POST", url: `/v1/user-position-assignments/${persona.id}/transfer`,
       headers: headers(peopleManager), payload: { newPositionId: nuova, startDate: oggi() },
     });
+    // Chi e' uscito non si trasferisce: approvata, la richiesta non si potrebbe applicare mai.
+    const stato = (s: string) => pool.query(`UPDATE sys.sys_users SET user_status = $1 WHERE user_email = 'alberto.messina@rtl-bank.org'`, [s]);
+    await stato("DEACTIVATED");
+    const uscita = await proponi();
+    await stato("ACTIVE");
+    expect(uscita.statusCode, uscita.body).toBe(409);
+    expect((uscita.json() as { error: { code: string } }).error.code).toBe("POSITION_ASSIGNMENT_PERSON_LEFT");
+
+    const submit = await proponi();
     expect(submit.statusCode).toBe(201);
     // Nessuna decisione, nessun apply: la riga resta esattamente com'era.
     expect(await totaleRighe()).toBe(prima);

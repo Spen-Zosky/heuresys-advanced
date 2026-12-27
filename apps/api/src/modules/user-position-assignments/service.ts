@@ -115,6 +115,9 @@ export const userPositionAssignmentsService = {
     if (!(await repo.posizioneAttiva(pool, body.newPositionId))) {
       throw new ConflictError("La nuova posizione non e' attiva", "POSITION_NOT_ACTIVE");
     }
+    if (!(await repo.inForza(pool, riga.userId))) {
+      throw new ConflictError("La persona non e' piu' in forza", "POSITION_ASSIGNMENT_PERSON_LEFT");
+    }
     const programmata = await repo.decisioneProgrammata(pool, riga.assignmentId);
     if (programmata) {
       throw new ConflictError(

@@ -1208,7 +1208,6 @@
     "purpose": "Purpose",
     "since": "since {{date}}",
     "lastDay": "today is the last day",
-    "thenRole": "from {{date}}: {{role}}",
     "status": {
       "PLANNED": "Planned",
       "ACTIVE": "Active",

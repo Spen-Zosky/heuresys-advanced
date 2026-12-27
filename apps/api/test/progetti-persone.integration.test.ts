@@ -18,7 +18,6 @@ let progetto = "";
 let persone: string[] = [];
 let altroCliente = "";
 let oggi = "";
-let domani = "";
 let traUnMese = "";
 
 const membro = async (userId: string) => (await repo.loadProjectMembers(pool, progetto)).filter((m) => m.userId === userId);
@@ -41,10 +40,9 @@ beforeAll(async () => {
   const altro = await pool.query<{ id: string }>(
     `SELECT user_id AS id FROM sys.sys_users WHERE user_tenant_id <> $1 ORDER BY 1 LIMIT 1`, [tenantId]);
   altroCliente = altro.rows[0]!.id;
-  const d = await pool.query<{ oggi: string; domani: string; poi: string }>(
-    `SELECT to_char(${OGGI_A_ROMA_SQL}, 'YYYY-MM-DD') AS oggi, to_char(${OGGI_A_ROMA_SQL} + 1, 'YYYY-MM-DD') AS domani, to_char(${OGGI_A_ROMA_SQL} + 30, 'YYYY-MM-DD') AS poi`);
+  const d = await pool.query<{ oggi: string; poi: string }>(
+    `SELECT to_char(${OGGI_A_ROMA_SQL}, 'YYYY-MM-DD') AS oggi, to_char(${OGGI_A_ROMA_SQL} + 30, 'YYYY-MM-DD') AS poi`);
   oggi = d.rows[0]!.oggi;
-  domani = d.rows[0]!.domani;
   traUnMese = d.rows[0]!.poi;
   attore = { userId: persone[0]!, tenantId, roles: ["PLATFORM_ADMIN"] } as ActorContext;
   const codice = `persone-${randomUUID().slice(0, 8)}`;
@@ -97,7 +95,7 @@ describe("le persone di un progetto", () => {
     expect(await membro(persone[5]!)).toMatchObject([{ endsOn: null }]);
   });
 
-  it("chi era in scadenza e diventa responsabile non scade più; chi ha guidato fino a oggi resta con un altro ruolo da domani", async () => {
+  it("chi era in scadenza e diventa responsabile non scade più; chi ha guidato fino a oggi resta con un altro ruolo", async () => {
     await metti(persone[5]!, { role: "OBSERVER", endsOn: traUnMese });
     await projectsService.removeMember(attore, progetto, persone[4]!);
     await metti(persone[5]!, { role: "LEAD" });
@@ -107,16 +105,10 @@ describe("le persone di un progetto", () => {
     await metti(persone[5]!, { role: "MEMBER" });
     expect(await membro(persone[5]!), "cominciato oggi: non c'è storia da perdere").toMatchObject([{ role: "MEMBER", startsOn: oggi, endsOn: null }]);
 
-    const ieriCapo = { role: "LEAD", startsOn: "2024-01-01", endsOn: oggi, isLastDay: true, isCurrent: true };
-    for (const role of ["MEMBER", "OBSERVER"] as const) {
-      const p = await metti(persone[4]!, { role });
-      expect(await membro(persone[4]!), "chi ha guidato, e fino a quando, resta scritto").toMatchObject([
-        ieriCapo, { role, startsOn: domani, endsOn: null, isLastDay: false, isCurrent: false },
-      ]);
-      expect(p.memberCount, "oggi conta una volta").toBe(p.members.filter((m) => m.isCurrent).length);
-    }
-    await pool.query(`DELETE FROM sys.sys_project_members WHERE project_member_project_id = $1 AND project_member_user_id = $2 AND project_member_starts_on = $3`,
-      [progetto, persone[4], domani]);
+    // una riga per persona, qualunque sia la strada: il ruolo è quello di adesso
+    const p = await metti(persone[4]!, { role: "MEMBER" });
+    expect(await membro(persone[4]!)).toMatchObject([{ role: "MEMBER", startsOn: "2024-01-01", endsOn: null, isLastDay: false }]);
+    expect(p.memberCount).toBe(p.members.filter((m) => m.isCurrent).length);
     await metti(persone[4]!, { role: "LEAD" });
     expect(await membro(persone[4]!), "rimesso a guidare: come se non fosse stato tolto").toMatchObject([
       { role: "LEAD", startsOn: "2024-01-01", endsOn: null, isLastDay: false }]);

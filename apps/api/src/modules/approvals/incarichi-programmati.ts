@@ -70,8 +70,19 @@ async function applica(id: string, oggi: string | null): Promise<Esito> {
         return "rinunciato";
       }
     }
-    // Una chiusura tiene il giorno approvato anche quando non aspetta, come fa la 000188.
-    await applicaAdesso(client, riga.tenant_id, meta);
+    if (meta.action !== "TERMINATE" || meta.endDate === riga.ultimo) {
+      await applicaAdesso(client, riga.tenant_id, meta);
+      return "applicato";
+    }
+    // Chiusa prima del tempo, finisce oggi: con la data approvata, futura, uscirebbe dall'organico
+    // senza comparire fra le uscite. Il giorno approvato resta nelle note.
+    await applicaAdesso(client, riga.tenant_id, { ...meta, endDate: riga.ultimo });
+    await client.query(
+      `UPDATE sys.sys_user_position_assignments
+          SET user_position_assignment_notes = concat_ws(' | ', user_position_assignment_notes, $2::text)
+        WHERE user_position_assignment_id = $1`,
+      [id, `Ultimo giorno approvato: ${meta.endDate}. Chiuso prima perché l'utenza è disattivata.`],
+    );
     return "applicato";
   });
 }

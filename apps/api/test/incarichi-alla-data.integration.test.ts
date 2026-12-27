@@ -171,12 +171,11 @@ describe("chiudere un incarico vale dalla data scelta", () => {
     expect((await righe(p.userId))[0]).toMatchObject({ stato: "ENDED", al: g(0) });
   });
 
-  it("l'utenza disattivata prima non cambia l'ultimo giorno approvato", async () => {
+  it("l'utenza disattivata prima: l'incarico non resta attivo, e l'ultimo giorno è quello approvato", async () => {
     const p = persone[14]!;
     await termina(p, g(20));
     await pool.query(`UPDATE sys.sys_users SET user_status = 'DEACTIVATED' WHERE user_id = $1`, [p.userId]);
-    expect(await applicaIncarichiProgrammati()).toEqual({ trovati: 0, applicati: 0, falliti: 0 });
-    expect(await applicaIncarichiProgrammati(g(21))).toEqual({ trovati: 1, applicati: 1, falliti: 0 });
+    expect(await applicaIncarichiProgrammati()).toEqual({ trovati: 1, applicati: 1, falliti: 0 });
     expect((await righe(p.userId))[0]).toMatchObject({ stato: "ENDED", al: g(20), programmato: false });
   });
 
@@ -269,8 +268,8 @@ describe("trasferire una persona vale dalla data scelta", () => {
     expect(await righe(p.userId)).toMatchObject([{ stato: "ACTIVE", al: g(20), programmato: true }]);
 
     // il nuovo incarico principale si può dare dal giorno dopo, e fino ad allora l'errore lo dice
-    const nuovo = { action: "ASSIGN", userId: p.userId, positionId: libere[0], kind: "PRIMARY", fte: 0.5, startDate: g(20), notes: null };
-    await expect(approva(nuovo)).rejects.toThrow(`finisce il ${g(20)}: questa assegnazione si applica dal giorno dopo`);
+    const nuovo = { action: "ASSIGN", userId: p.userId, positionId: libere[0], kind: "PRIMARY", fte: 0.5, startDate: g(21), notes: null };
+    await expect(approva(nuovo)).rejects.toThrow(`finisce il ${g(20)}: serve una proposta che cominci dal giorno dopo`);
     await expect(approva(nuovo)).rejects.toMatchObject({ code: "POSITION_ASSIGNMENT_ENDING" });
     await termina(p, g(-1));
     await approva(nuovo);
@@ -331,23 +330,18 @@ describe("trasferire una persona vale dalla data scelta", () => {
     await sannoTutti("TRANSFER_CANCELLED_POSIZIONE");
   });
 
-  it("chi quel giorno non è più attivo lascia la posizione e non riceve la nuova, e gli altri passano lo stesso", async () => {
+  it("chi non è più attivo lascia la posizione e non riceve la nuova, e gli altri passano lo stesso", async () => {
     const [ferma, passa] = [persone[6]!, persone[7]!];
     await trasferisci(ferma, libere[0]!, g(10));
     await termina(passa, g(9), null);
     await pool.query(`UPDATE sys.sys_users SET user_status = 'DEACTIVATED' WHERE user_id = $1`, [ferma.userId]);
-    expect(await applicaIncarichiProgrammati(), "il giorno non è ancora venuto").toEqual({ trovati: 0, applicati: 0, falliti: 0 });
-    expect(await applicaIncarichiProgrammati(g(10))).toEqual({ trovati: 2, applicati: 1, falliti: 1 });
+    expect(await applicaIncarichiProgrammati(), "non aspetta la data dello spostamento").toEqual({ trovati: 1, applicati: 0, falliti: 1 });
+    expect(await applicaIncarichiProgrammati(g(10))).toEqual({ trovati: 1, applicati: 1, falliti: 0 });
     const sue = await righe(ferma.userId);
-    expect(sue).toMatchObject([{ id: ferma.assignmentId, stato: "ENDED", al: g(9), programmato: false }]);
+    expect(sue).toMatchObject([{ id: ferma.assignmentId, stato: "ENDED", al: g(0), programmato: false }]);
     expect(sue[0]!.note).toContain("la persona non è più in forza");
     await sannoTutti("TRANSFER_CANCELLED_PERSONA");
     await pool.query(`UPDATE sys.sys_users SET user_status = 'ACTIVE' WHERE user_id = $1`, [ferma.userId]);
-
-    const uscita = persone[13]!;
-    await pool.query(`UPDATE sys.sys_users SET user_status = 'DEACTIVATED' WHERE user_id = $1`, [uscita.userId]);
-    for (const dal of [g(0), g(10)]) await expect(trasferisci(uscita, libere[0]!, dal)).rejects.toThrow("non e' piu' in forza");
-    await pool.query(`UPDATE sys.sys_users SET user_status = 'ACTIVE' WHERE user_id = $1`, [uscita.userId]);
     expect((await righe(passa.userId))[0]!.stato).toBe("ENDED");
   });
 
@@ -369,5 +363,23 @@ describe("trasferire una persona vale dalla data scelta", () => {
       await applicaIncarichiProgrammati(g(11));
       expect((await righe(p.userId))[0]).toMatchObject({ stato: "ACTIVE", al: altra });
     }
+  });
+
+  it("chi quel giorno è uscito, con l'utenza ancora attiva, lascia la posizione alla vigilia", async () => {
+    const p = persone[13]!;
+    await pool.query(
+      `UPDATE sys.sys_user_position_assignments
+          SET user_position_assignment_end_date = NULL, user_position_assignment_metadata = user_position_assignment_metadata - 'programmato'
+        WHERE user_position_assignment_id = $1`, [p.assignmentId]);
+    await trasferisci(p, libere[0]!, g(10));
+    await pool.query(
+      `WITH c AS (UPDATE sys.sys_user_employment SET user_employment_termination_date = ${OGGI_A_ROMA_SQL} - 1
+                   WHERE user_employment_user_id = $1 RETURNING 1)
+       INSERT INTO sys.sys_user_employment (user_employment_user_id, user_employment_tenant_id, user_employment_termination_date)
+       SELECT $1, $2, ${OGGI_A_ROMA_SQL} - 1 WHERE NOT EXISTS (SELECT 1 FROM c)`, [p.userId, tenantId]);
+    expect(await applicaIncarichiProgrammati()).toEqual({ trovati: 0, applicati: 0, falliti: 0 });
+    expect(await applicaIncarichiProgrammati(g(10))).toEqual({ trovati: 1, applicati: 0, falliti: 1 });
+    expect(await righe(p.userId)).toMatchObject([{ id: p.assignmentId, stato: "ENDED", al: g(9), programmato: false }]);
+    await sannoTutti("TRANSFER_CANCELLED_PERSONA");
   });
 });

@@ -281,16 +281,17 @@ export async function altroCapo(
 
 /** Ferma le altre scritture sui membri di questo progetto finché la transazione non finisce, e dice
  *  che giorno è a Roma. */
-export async function bloccaMembri(db: Eseguibile, projectId: string): Promise<string> {
-  const r = await db.query<{ oggi: string }>(
-    `SELECT to_char(${OGGI_A_ROMA_SQL}, 'YYYY-MM-DD') AS oggi FROM sys.sys_projects WHERE project_id = $1 FOR UPDATE`, [projectId]);
-  return r.rows[0]!.oggi;
+export async function bloccaMembri(db: Eseguibile, projectId: string): Promise<{ oggi: string; domani: string }> {
+  const r = await db.query<{ oggi: string; domani: string }>(
+    `SELECT to_char(${OGGI_A_ROMA_SQL}, 'YYYY-MM-DD') AS oggi, to_char(${OGGI_A_ROMA_SQL} + 1, 'YYYY-MM-DD') AS domani
+       FROM sys.sys_projects WHERE project_id = $1 FOR UPDATE`, [projectId]);
+  return r.rows[0]!;
 }
 
 export interface Appartenenza { memberId: string; role: string; startsOn: string; endsOn: string | null }
 
 /** L'appartenenza non ancora finita di una persona, in corso o futura: la prima che comincia. Quella
- *  che finisce oggi viene per ultima. */
+ *  che finisce oggi viene per ultima: chi ha guidato fino a oggi può averne un'altra da domani. */
 export async function appartenenzaAperta(
   db: Eseguibile, projectId: string, userId: string,
 ): Promise<Appartenenza | null> {

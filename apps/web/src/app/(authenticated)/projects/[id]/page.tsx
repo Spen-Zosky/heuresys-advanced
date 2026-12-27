@@ -63,6 +63,11 @@ export default function ProjectDetailPage() {
 
   const p = q.data;
   const correnti = p.members.filter((m) => m.isCurrent);
+  // Chi ha guidato fino a oggi può restare da domani con un altro ruolo.
+  const ruoloDopo = (userId: string) => {
+    const poi = p.members.find((m) => m.userId === userId && !m.isCurrent && m.endsOn === null);
+    return poi ? ` · ${t("projects.thenRole", { date: fmt.data(poi.startsOn), role: t(`projects.role.${poi.role}`) })}` : "";
+  };
 
   return (
     <div data-testid="project-detail-page" className="mx-auto max-w-6xl space-y-8 px-6 pb-8">
@@ -111,7 +116,7 @@ export default function ProjectDetailPage() {
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {t("projects.since", { date: fmt.data(m.startsOn) })}
-                    {m.isLastDay && ` · ${t("projects.lastDay")}`}
+                    {m.isLastDay && ` · ${t("projects.lastDay")}${ruoloDopo(m.userId)}`}
                   </p>
                 </div>
                 <span className="flex items-center gap-2">

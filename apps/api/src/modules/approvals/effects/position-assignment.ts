@@ -22,7 +22,8 @@
  * si puo' scrivere in anticipo: quasi tutte le letture, perimetro e accessi compresi, guardano
  * solo `ACTIVE`, e la persona perdeva posizione e accessi il giorno della firma. «Ultimo giorno»
  * e' compreso: una chiusura con la data di oggi vale da domani. Una chiusura sostituisce la
- * decisione programmata, e se era un trasferimento avvisa chi l'aveva chiesto e approvato; un trasferimento non sostituisce niente, ne' una chiusura (chi se ne va
+ * decisione programmata, e se era un trasferimento, anche proposto dopo di lei, avvisa chi l'aveva
+ * chiesto e approvato; un trasferimento non sostituisce niente, ne' una chiusura (chi se ne va
  * non resta perche' e' stato applicato dopo uno spostamento proposto prima) ne' un altro
  * trasferimento (sparirebbe senza che nessuno lo sappia).
  */
@@ -31,7 +32,6 @@ import type { ApprovalRequestRow } from "../repository.js";
 import { ConflictError } from "../../../errors/index.js";
 import { OGGI_A_ROMA_SQL } from "../../../lib/date-only.js";
 import { cognomeNomeSql } from "../../../lib/nome-persona-sql.js";
-import { personaInForza } from "../../../lib/scope/persone.js";
 import { emitNotification } from "../../../lib/notifications/emit.js";
 import { testoTrasferimentoAnnullato, type CausaTrasferimentoAnnullato } from "../../../lib/notifications/messaggi.js";
 
@@ -134,7 +134,7 @@ async function assign(client: PoolClient, tenantId: string, meta: AssignMeta): P
       [meta.userId],
     );
     const chiusura = gia.rows[0]?.chiusura;
-    if (chiusura) fail(`l'incarico PRIMARY di adesso finisce il ${chiusura}: questa assegnazione si applica dal giorno dopo`, "POSITION_ASSIGNMENT_ENDING");
+    if (chiusura) fail(`l'incarico PRIMARY di adesso finisce il ${chiusura}: serve una proposta che cominci dal giorno dopo, e si applica da quel giorno`, "POSITION_ASSIGNMENT_ENDING");
     if ((gia.rowCount ?? 0) > 0) fail("l'utente ha gia' un incarico PRIMARY attivo: usa TRANSFER, non ASSIGN");
   }
 
@@ -222,9 +222,6 @@ async function verificaTrasferimento(client: PoolClient, tenantId: string, meta:
   );
   if (posizione.rowCount !== 1 || posizione.rows[0]!.position_tenant_id !== tenantId) fail("la nuova posizione non esiste piu' in questo tenant");
   if (!posizione.rows[0]!.position_is_active) fail("la nuova posizione non e' piu' attiva");
-  const inForza = await client.query(
-    `SELECT 1 FROM sys.sys_users u WHERE u.user_id = $1 AND ${personaInForza("u")}`, [riga.user_position_assignment_user_id]);
-  if (inForza.rowCount !== 1) fail("la persona non e' piu' in forza");
   return riga;
 }
 

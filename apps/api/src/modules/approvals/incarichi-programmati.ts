@@ -16,24 +16,18 @@ import { applicaAdesso, avvisaTrasferimentoAnnullato, parseMeta, rinunciaAlTrasf
 
 export interface EsitoProgrammati { trovati: number; applicati: number; falliti: number }
 
-const DISATTIVATA = `EXISTS (SELECT 1 FROM sys.sys_users d
-                           WHERE d.user_id = a.user_position_assignment_user_id AND d.user_status = 'DEACTIVATED')`;
-
 /** `$1` è il giorno da considerare oggi, o null. In tutti e due i casi `end_date` è l'ultimo giorno
  *  sulla riga vecchia, compreso: quello scelto per una chiusura, la vigilia per un trasferimento
- *  (o il giorno stesso, per chi ha cominciato proprio quel giorno). Se l'utenza è già
- *  stata disattivata la riga non aspetta: nessuno ci lavora più, e
- *  `v_deactivated_user_active_assignment` la vuole chiusa. */
+ *  (o il giorno stesso, per chi ha cominciato proprio quel giorno). */
 const DOVUTE = `a.user_position_assignment_status = 'ACTIVE'
   AND CASE a.user_position_assignment_metadata #>> '{programmato,action}'
         WHEN 'TERMINATE' THEN
           a.user_position_assignment_end_date = (a.user_position_assignment_metadata #>> '{programmato,endDate}')::date
-          AND (a.user_position_assignment_end_date < coalesce($1::date, ${OGGI_A_ROMA_SQL}) OR ${DISATTIVATA})
+          AND (a.user_position_assignment_end_date < coalesce($1::date, ${OGGI_A_ROMA_SQL}))
         WHEN 'TRANSFER' THEN
           a.user_position_assignment_end_date = greatest(a.user_position_assignment_start_date,
             (a.user_position_assignment_metadata #>> '{programmato,startDate}')::date - 1)
-          AND ((a.user_position_assignment_metadata #>> '{programmato,startDate}')::date <= coalesce($1::date, ${OGGI_A_ROMA_SQL})
-               OR ${DISATTIVATA})
+          AND (a.user_position_assignment_metadata #>> '{programmato,startDate}')::date <= coalesce($1::date, ${OGGI_A_ROMA_SQL})
         ELSE false
       END`;
 
@@ -45,8 +39,7 @@ async function applica(id: string, oggi: string | null): Promise<Esito> {
     // Riletta sotto lock: fra l'elenco e qui può essere arrivata una decisione nuova.
     const r = await client.query<{ tenant_id: string; in_forza: boolean; ultimo: string; programmato: Record<string, unknown> }>(
       `SELECT a.user_position_assignment_tenant_id AS tenant_id, ${personaInForza("u")} AS in_forza,
-              to_char(greatest(a.user_position_assignment_start_date,
-                least(a.user_position_assignment_end_date, coalesce($1::date, ${OGGI_A_ROMA_SQL}))), 'YYYY-MM-DD') AS ultimo,
+              to_char(a.user_position_assignment_end_date, 'YYYY-MM-DD') AS ultimo,
               a.user_position_assignment_metadata -> 'programmato' AS programmato
          FROM sys.sys_user_position_assignments a
          JOIN sys.sys_users u ON u.user_id = a.user_position_assignment_user_id
@@ -71,9 +64,7 @@ async function applica(id: string, oggi: string | null): Promise<Esito> {
         return "rinunciato";
       }
     }
-    // Chiusa prima del tempo, finisce oggi: con la data approvata, futura, uscirebbe dall'organico
-    // senza comparire fra le uscite.
-    await applicaAdesso(client, riga.tenant_id, meta.action === "TERMINATE" ? { ...meta, endDate: riga.ultimo } : meta);
+    await applicaAdesso(client, riga.tenant_id, meta);
     return "applicato";
   });
 }

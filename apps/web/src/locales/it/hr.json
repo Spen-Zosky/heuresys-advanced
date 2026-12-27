@@ -1207,6 +1207,7 @@
     "overview": "In sintesi",
     "purpose": "Scopo",
     "since": "dal {{date}}",
+    "lastDay": "oggi è l'ultimo giorno",
     "status": {
       "PLANNED": "Pianificato",
       "ACTIVE": "In corso",
@@ -1240,6 +1241,7 @@
       "propriaAppartenenza": "Non puoi cambiare la tua partecipazione al progetto: chiedilo alle Risorse Umane.",
       "nonInForza": "La prima persona rimasta nell'elenco non è in forza, o la sua utenza non è attiva: toglila e riprova.",
       "capoResta": "Questa persona guida il progetto: per darle un altro ruolo, prima toglila.",
+      "toltaOggi": "Questa persona è stata tolta dal progetto oggi: con un altro ruolo può rientrare da domani.",
       "errore": "Salvataggio non riuscito. Riprova."
     },
     "piano": {

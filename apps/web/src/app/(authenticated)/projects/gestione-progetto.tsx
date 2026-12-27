@@ -37,6 +37,7 @@ function messaggio(err: unknown, t: (k: string) => string): string {
     if (err.status === 403) return t("projects.gestione.vietato");
     if (err.code === "PROJECT_LEAD_ALREADY_SET") return t("projects.gestione.capoInCarica");
     if (err.code === "PROJECT_LEAD_DEMOTION") return t("projects.gestione.capoResta");
+    if (err.code === "PROJECT_MEMBER_LAST_DAY") return t("projects.gestione.toltaOggi");
     if (err.status === 409) return t("projects.gestione.duplicato");
     if (err.code === "PROJECT_PERSON_NOT_AVAILABLE") return t("projects.gestione.nonInForza");
   }
@@ -178,7 +179,7 @@ export function GestioneProgetto({ progetto }: { progetto: ProjectDetail }) {
 }
 
 /** Toglie una persona dal progetto, con conferma. */
-export function TogliMembro({ projectId, userId, puoGestire = true }: { projectId: string; userId: string; puoGestire?: boolean }) {
+export function TogliMembro({ projectId, userId, puoGestire }: { projectId: string; userId: string; puoGestire: boolean }) {
   const { t } = useTranslation("hr");
   const qc = useQueryClient();
   const puo = usePuoGestireProgetti();

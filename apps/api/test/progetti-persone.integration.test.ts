@@ -95,7 +95,7 @@ describe("le persone di un progetto", () => {
     expect(await membro(persone[5]!)).toMatchObject([{ endsOn: null }]);
   });
 
-  it("chi era in scadenza e diventa responsabile non scade più; tolto e rimesso, la storia resta", async () => {
+  it("chi era in scadenza e diventa responsabile non scade più; il responsabile tolto oggi rientra con un altro ruolo da domani", async () => {
     await metti(persone[5]!, { role: "OBSERVER", endsOn: traUnMese });
     await projectsService.removeMember(attore, progetto, persone[4]!);
     await metti(persone[5]!, { role: "LEAD" });
@@ -103,14 +103,14 @@ describe("le persone di un progetto", () => {
 
     await projectsService.removeMember(attore, progetto, persone[5]!);
     await metti(persone[5]!, { role: "MEMBER" });
-    expect(await membro(persone[5]!)).toMatchObject([
-      { role: "LEAD", startsOn: oggi, endsOn: oggi }, { role: "MEMBER", startsOn: oggi, endsOn: null },
+    expect(await membro(persone[5]!), "cominciato oggi: non c'è storia da perdere").toMatchObject([{ role: "MEMBER", startsOn: oggi, endsOn: null }]);
+
+    await expect(metti(persone[4]!, { role: "MEMBER" })).rejects.toMatchObject({ code: "PROJECT_MEMBER_LAST_DAY" });
+    expect(await membro(persone[4]!), "chi ha guidato, e fino a quando, resta scritto").toMatchObject([
+      { role: "LEAD", startsOn: "2024-01-01", endsOn: oggi, isLastDay: true },
     ]);
-    const p = await metti(persone[5]!, { role: "OBSERVER" });
-    expect((await membro(persone[5]!)).map((m) => m.role), "da qui in poi cambia il periodo nuovo").toEqual(["LEAD", "OBSERVER"]);
-    expect(p.memberCount, "una persona conta una volta").toBe(new Set(p.members.filter((m) => m.isCurrent).map((m) => m.userId)).size);
     await metti(persone[4]!, { role: "LEAD" });
-    expect((await membro(persone[4]!)).at(-1)).toMatchObject({ role: "LEAD", startsOn: "2024-01-01", endsOn: null });
+    expect(await membro(persone[4]!)).toMatchObject([{ role: "LEAD", startsOn: "2024-01-01", endsOn: null, isLastDay: false }]);
   });
 
   it("chi ha già cominciato non si sposta nel futuro: la sua storia si perderebbe", async () => {
@@ -153,7 +153,9 @@ describe("le persone di un progetto", () => {
     await metti(persone[3]!, { role: "MEMBER", startsOn: oggi });
     await projectsService.removeMember(attore, progetto, persone[3]!);
     expect(await membro(persone[3]!)).toMatchObject([{ startsOn: oggi, endsOn: oggi }]);
-    await expect(projectsService.removeMember(attore, progetto, persone[3]!)).rejects.toMatchObject({ code: "NOT_FOUND" });
+    await projectsService.removeMember(attore, progetto, persone[3]!);
+    expect(await membro(persone[3]!), "chiederlo due volte non cambia niente").toMatchObject([{ startsOn: oggi, endsOn: oggi }]);
+    await expect(projectsService.removeMember(attore, progetto, altroCliente)).rejects.toMatchObject({ code: "NOT_FOUND" });
   });
 
   it("chi guida decide degli altri e non di sé; tolto, non decide più di nessuno", async () => {
@@ -164,9 +166,16 @@ describe("le persone di un progetto", () => {
       await expect(daCapo(scritto)).rejects.toMatchObject({ code: "PROJECT_SELF_MEMBERSHIP" });
       await expect(projectsService.removeMember(capo, progetto, scritto)).rejects.toMatchObject({ code: "PROJECT_SELF_MEMBERSHIP" });
     }
-    expect((await projectsService.getById(capo, progetto)).canManage).toBe(true);
+    // la pagina offre «Togli» solo dove riesce: non su di sé, non su chi è già stato tolto oggi
+    const siToglie = async (chi: ActorContext) => (await projectsService.getById(chi, progetto)).members
+      .filter((m) => m.isCurrent && m.canRemove).map((m) => m.userId).sort();
+    const presenti = (await repo.loadProjectMembers(pool, progetto)).filter((m) => m.isCurrent && m.endsOn !== oggi).map((m) => m.userId);
+    expect(presenti).toContain(persone[4]);
+    expect(await siToglie(attore)).toEqual([...presenti].sort());
+    expect(await siToglie(capo)).toEqual(presenti.filter((x) => x !== persone[4]).sort());
     await projectsService.removeMember(attore, progetto, persone[4]!);
     expect((await projectsService.getById(capo, progetto)).canManage, "la pagina non gli offre più niente").toBe(false);
+    expect(await siToglie(capo)).toEqual([]);
     await metti(persone[1]!, { role: "LEAD" });
     for (const altro of [persone[4]!, persone[5]!]) await expect(daCapo(altro)).rejects.toMatchObject({ code: "PERMISSION_DENIED" });
     await expect(projectsService.removeMember(capo, progetto, persone[1]!)).rejects.toMatchObject({ code: "PERMISSION_DENIED" });

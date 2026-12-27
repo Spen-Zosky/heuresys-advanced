@@ -114,11 +114,15 @@ export const projectsService = {
    *  finestra: e' deliberatamente tutto cio' che l'asse funzionale concede (I18). */
   async getById(a: ActorContext, id: string): Promise<ProjectDetail> {
     const p = await progettoVisibile(a, id);
-    const [members, canManage] = await Promise.all([
+    const [members, canManage, mandato] = await Promise.all([
       repo.loadProjectMembers(pool, id),
       puoGestire(a, id).then(() => true, () => false),
+      haVistaPiena(a),
     ]);
-    return { ...p, members, canManage };
+    // Le stesse condizioni di `removeMember`: il comando non si offre a chi riceverebbe un rifiuto.
+    const togli = (m: ProjectDetail["members"][number]) =>
+      canManage && m.isCurrent && !m.isLastDay && (mandato || m.userId !== a.userId);
+    return { ...p, members: members.map((m) => ({ ...m, canRemove: togli(m) })), canManage };
   },
 
   async create(a: ActorContext, body: ProjectCreateBody): Promise<ProjectDetail> {
@@ -191,12 +195,13 @@ export const projectsService = {
           "Questa persona guida il progetto: chiudi la sua appartenenza prima di darle un altro ruolo",
           "PROJECT_LEAD_DEMOTION");
       }
-      // Tolto e rimesso lo stesso giorno con un altro ruolo: il periodo finito resta com'era, e quello
-      // nuovo comincia oggi. Riscriverlo cancellerebbe chi ha guidato il progetto e quando.
-      const altroPeriodo = ora !== null && ora.endsOn === oggi && ora.role !== body.role;
-      await repo.scriviMembro(client, id, userId, p.tenantId, altroPeriodo
-        ? { memberId: null, role: body.role, startsOn: oggi, endsOn }
-        : { memberId: ora?.memberId ?? null, role: body.role, startsOn, endsOn }, a.userId);
+      // Tolta oggi, con un altro ruolo rientra domani: riscrivere il periodo appena chiuso cancellerebbe
+      // che cosa ha fatto fino a oggi, e aprirne un secondo la conterebbe due volte.
+      if (ora && ora.endsOn === oggi && ora.role !== body.role && ora.startsOn < oggi) {
+        throw new ConflictError("La persona e' stata tolta oggi: con un altro ruolo rientra da domani", "PROJECT_MEMBER_LAST_DAY");
+      }
+      await repo.scriviMembro(client, id, userId, p.tenantId,
+        { memberId: ora?.memberId ?? null, role: body.role, startsOn, endsOn }, a.userId);
     });
     return this.getById(a, id);
   },
@@ -210,6 +215,7 @@ export const projectsService = {
       await ricontrolla(client);
       if (await repo.closeMember(client, id, userId, a.userId)) return;
       const ora = await repo.appartenenzaAperta(client, id, userId);
+      if (ora?.endsOn === oggi) return; // gia' tolta oggi: chiederlo due volte non e' un errore
       if (!ora || ora.startsOn <= oggi) throw new NotFoundError("Project member");
       // Non ha una finestra da chiudere: finirebbe prima di cominciare.
       throw new ConflictError(`La persona comincia il ${ora.startsOn}: non c'e' ancora niente da chiudere`, "PROJECT_MEMBER_NOT_STARTED");

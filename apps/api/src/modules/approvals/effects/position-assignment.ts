@@ -31,6 +31,7 @@ import type { ApprovalRequestRow } from "../repository.js";
 import { ConflictError } from "../../../errors/index.js";
 import { OGGI_A_ROMA_SQL } from "../../../lib/date-only.js";
 import { cognomeNomeSql } from "../../../lib/nome-persona-sql.js";
+import { personaInForza } from "../../../lib/scope/persone.js";
 import { emitNotification } from "../../../lib/notifications/emit.js";
 import { testoTrasferimentoAnnullato, type CausaTrasferimentoAnnullato } from "../../../lib/notifications/messaggi.js";
 
@@ -70,8 +71,8 @@ interface TransferMeta {
 }
 export type Meta = AssignMeta | TerminateMeta | TransferMeta;
 
-function fail(msg: string): never {
-  throw new ConflictError(`USER_POSITION_ASSIGNMENT apply failed: ${msg}`, "APPLY_EFFECT_FAILED");
+function fail(msg: string, code = "APPLY_EFFECT_FAILED"): never {
+  throw new ConflictError(`USER_POSITION_ASSIGNMENT apply failed: ${msg}`, code);
 }
 
 export function parseMeta(m: Record<string, unknown>): Meta {
@@ -133,7 +134,7 @@ async function assign(client: PoolClient, tenantId: string, meta: AssignMeta): P
       [meta.userId],
     );
     const chiusura = gia.rows[0]?.chiusura;
-    if (chiusura) fail(`l'incarico PRIMARY di adesso finisce il ${chiusura}: questa assegnazione si applica dal giorno dopo`);
+    if (chiusura) fail(`l'incarico PRIMARY di adesso finisce il ${chiusura}: questa assegnazione si applica dal giorno dopo`, "POSITION_ASSIGNMENT_ENDING");
     if ((gia.rowCount ?? 0) > 0) fail("l'utente ha gia' un incarico PRIMARY attivo: usa TRANSFER, non ASSIGN");
   }
 
@@ -221,6 +222,9 @@ async function verificaTrasferimento(client: PoolClient, tenantId: string, meta:
   );
   if (posizione.rowCount !== 1 || posizione.rows[0]!.position_tenant_id !== tenantId) fail("la nuova posizione non esiste piu' in questo tenant");
   if (!posizione.rows[0]!.position_is_active) fail("la nuova posizione non e' piu' attiva");
+  const inForza = await client.query(
+    `SELECT 1 FROM sys.sys_users u WHERE u.user_id = $1 AND ${personaInForza("u")}`, [riga.user_position_assignment_user_id]);
+  if (inForza.rowCount !== 1) fail("la persona non e' piu' in forza");
   return riga;
 }
 
@@ -280,7 +284,7 @@ const ULTIMO_GIORNO = {
 
 /** Scrive la decisione sulla riga e la lascia ACTIVE fino a quel giorno. */
 async function programma(
-  client: PoolClient, tenantId: string, meta: TerminateMeta | TransferMeta, data: string, approvalRequestId: string,
+  client: PoolClient, tenantId: string, meta: TerminateMeta | TransferMeta, data: string, request: ApprovalRequestRow,
 ): Promise<void> {
   // Un trasferimento che salta rimette la fine che l'incarico aveva gia'.
   const decisione = meta.action === "TERMINATE"
@@ -289,12 +293,12 @@ async function programma(
   const upd = await client.query(
     `UPDATE sys.sys_user_position_assignments
         SET user_position_assignment_end_date = ${ULTIMO_GIORNO[meta.action]},
-            user_position_assignment_metadata = user_position_assignment_metadata || jsonb_build_object('programmato', $3::jsonb || jsonb_build_object('decisaIl', now())),
+            user_position_assignment_metadata = user_position_assignment_metadata || jsonb_build_object('programmato', $3::jsonb),
             updated_at = now()
       WHERE user_position_assignment_id = $1
         AND user_position_assignment_status = 'ACTIVE'
         AND user_position_assignment_start_date <= $2::date`,
-    [meta.assignmentId, data, JSON.stringify({ ...decisione, approvalRequestId })],
+    [meta.assignmentId, data, JSON.stringify({ ...decisione, approvalRequestId: request.approvalRequestId, propostaIl: request.createdAt })],
   );
   if (upd.rowCount !== 1) fail("la data non si e' potuta programmare (precede l'inizio dell'incarico, o lo stato e' cambiato nel frattempo)");
 }
@@ -308,7 +312,8 @@ export async function rinunciaAlTrasferimento(
   await client.query(
     `UPDATE sys.sys_user_position_assignments
         SET user_position_assignment_status = CASE WHEN $3::date IS NULL THEN 'ACTIVE' ELSE 'ENDED' END,
-            user_position_assignment_end_date = coalesce($3::date, $4::date),
+            -- una fine gia' passata non si rimette: chi resta ne uscirebbe senza che nessuno l'abbia chiuso
+            user_position_assignment_end_date = coalesce($3::date, CASE WHEN $4::date >= ${OGGI_A_ROMA_SQL} THEN $4::date END),
             user_position_assignment_notes = concat_ws(' | ', user_position_assignment_notes, $2::text),
             user_position_assignment_metadata = user_position_assignment_metadata - 'programmato',
             updated_at = now()
@@ -323,21 +328,21 @@ export async function applyPositionAssignment(client: PoolClient, request: Appro
   const meta = parseMeta(request.metadata);
   if (meta.action === "TRANSFER") {
     const { programmato } = await loadActive(client, tenantId, meta.assignmentId);
-    if (programmato?.action === "TERMINATE") fail(`l'incarico ha una chiusura approvata, con ultimo giorno ${programmato.endDate}`);
-    if (programmato) fail(`l'incarico ha gia' un trasferimento approvato, dal ${programmato.startDate}`);
+    if (programmato?.action === "TERMINATE") fail(`l'incarico ha una chiusura approvata, con ultimo giorno ${programmato.endDate}`, "POSITION_ASSIGNMENT_SCHEDULED");
+    if (programmato) fail(`l'incarico ha gia' un trasferimento approvato, dal ${programmato.startDate}`, "POSITION_ASSIGNMENT_SCHEDULED");
   }
   if (meta.action === "TERMINATE") {
     const { programmato } = await loadActive(client, tenantId, meta.assignmentId);
     if (programmato?.action === "TRANSFER") await avvisaTrasferimentoAnnullato(client, tenantId, programmato, "CHIUSURA");
-    // La data di una chiusura si sposta con una proposta nuova, non applicando una rimasta indietro.
-    const decisaIl = programmato?.["decisaIl"];
-    if (programmato?.action === "TERMINATE" && typeof decisaIl === "string" && Date.parse(request.createdAt) < Date.parse(decisaIl)) {
-      fail(`questa proposta e' precedente alla chiusura gia' approvata, con ultimo giorno ${programmato.endDate}: se la data cambia, va riproposta`);
+    // Fra due chiusure vale quella proposta dopo, anche quando le si applica nell'ordine contrario.
+    const propostaIl = programmato?.["propostaIl"];
+    if (programmato?.action === "TERMINATE" && typeof propostaIl === "string" && Date.parse(request.createdAt) < Date.parse(propostaIl)) {
+      fail(`questa proposta e' precedente alla chiusura gia' approvata, con ultimo giorno ${programmato.endDate}: se la data cambia, va riproposta`, "POSITION_ASSIGNMENT_SUPERSEDED");
     }
   }
   const data = meta.action === "ASSIGN" ? null : await dataFutura(client, meta);
 
-  if (meta.action !== "ASSIGN" && data) await programma(client, tenantId, meta, data, request.approvalRequestId);
+  if (meta.action !== "ASSIGN" && data) await programma(client, tenantId, meta, data, request);
   else await applicaAdesso(client, tenantId, meta);
 }
 

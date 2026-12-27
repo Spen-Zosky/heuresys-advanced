@@ -28,7 +28,7 @@ const COLONNE = `
   p.project_status, p.project_starts_on, p.project_ends_on,
   p.project_progress_pct, p.project_origin_team_id, p.project_metadata,
   p.created_at, p.updated_at,
-  (SELECT count(DISTINCT m.project_member_user_id) FROM sys.sys_project_members m
+  (SELECT count(*) FROM sys.sys_project_members m
     WHERE m.project_member_project_id = p.project_id
       AND m.project_member_starts_on <= ${OGGI_A_ROMA_SQL}
       AND (m.project_member_ends_on IS NULL OR m.project_member_ends_on >= ${OGGI_A_ROMA_SQL})
@@ -154,6 +154,7 @@ export async function loadProjectMembers(db: Eseguibile, id: string): Promise<Pr
     project_member_starts_on: Date | string;
     project_member_ends_on: Date | string | null;
     is_current: boolean;
+    is_last_day: boolean;
   }>(
     `SELECT m.project_member_id, m.project_member_user_id, m.project_member_role,
             u.user_email AS email,
@@ -161,7 +162,8 @@ export async function loadProjectMembers(db: Eseguibile, id: string): Promise<Pr
             m.project_member_starts_on, m.project_member_ends_on,
             (m.project_member_starts_on <= ${OGGI_A_ROMA_SQL}
              AND (m.project_member_ends_on IS NULL
-                  OR m.project_member_ends_on >= ${OGGI_A_ROMA_SQL})) AS is_current
+                  OR m.project_member_ends_on >= ${OGGI_A_ROMA_SQL})) AS is_current,
+            m.project_member_ends_on IS NOT DISTINCT FROM ${OGGI_A_ROMA_SQL} AS is_last_day
        FROM sys.sys_project_members m
        LEFT JOIN sys.sys_users u ON u.user_id = m.project_member_user_id
       WHERE m.project_member_project_id = $1
@@ -176,6 +178,7 @@ export async function loadProjectMembers(db: Eseguibile, id: string): Promise<Pr
     startsOn: toDateOnly(x.project_member_starts_on) ?? "",
     endsOn: toDateOnly(x.project_member_ends_on),
     isCurrent: x.is_current,
+    isLastDay: x.is_last_day,
   }));
 }
 
@@ -287,7 +290,7 @@ export async function bloccaMembri(db: Eseguibile, projectId: string): Promise<s
 export interface Appartenenza { memberId: string; role: string; startsOn: string; endsOn: string | null }
 
 /** L'appartenenza non ancora finita di una persona, in corso o futura: la prima che comincia. Quella
- *  che finisce oggi viene per ultima: chi ha cambiato ruolo oggi ne ha due. */
+ *  che finisce oggi viene per ultima. */
 export async function appartenenzaAperta(
   db: Eseguibile, projectId: string, userId: string,
 ): Promise<Appartenenza | null> {

@@ -6,7 +6,7 @@
  * prodotto riconosce, cioè che approvato scrive qualcosa o fa fede altrove. Ogni tipo così dichiara qui:
  *
  *   - `creazione`: MODULO, la richiesta nasce solo dal modulo che ne controlla la forma e sceglie gli
- *     approvatori; PIATTAFORMA, nasce anche dalla rotta generica, ma solo per mano di PLATFORM_ADMIN;
+ *     approvatori; PIATTAFORMA, nasce anche dalla rotta generica, ma la apre e la applica solo la piattaforma;
  *   - `decisione`: UN_ALTRO, non decide né chi ha chiesto né chi ne è il destinatario; ANCHE_CHI_CHIEDE, la
  *     stessa persona può chiedere e decidere, e accanto alla dichiarazione sta scritto perché.
  *
@@ -20,7 +20,6 @@ type Db = Pick<Pool | PoolClient, "query">;
 
 /** Ciò che serve di una richiesta, nata o ancora da creare, per sapere chi coinvolge. */
 export interface RichiestaDaGiudicare {
-  tenantId: string;
   createdBy: string | null;
   resourceId: string | null;
   metadata: Record<string, unknown>;

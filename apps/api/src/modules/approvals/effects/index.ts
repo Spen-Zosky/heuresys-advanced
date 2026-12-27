@@ -21,9 +21,9 @@ import { TENANT_IMPORT_RUN, applyTenantImportRun } from "./tenant-import-run.js"
 import { USER_POSITION_ASSIGNMENT, applyPositionAssignment } from "./position-assignment.js";
 import { KPI_DEFINITION, applyKpiDefinition } from "./kpi-definition.js";
 
-// Le aziende: le richieste si aprono anche dalla rotta generica, ma solo dalla piattaforma, che ha già le
-// rotte dirette per gli stessi atti (tenant:update, tenant_materialization:execute). Per questo la stessa
-// persona può chiedere e decidere: la firma lascia traccia, non aggiunge un potere.
+// Le aziende: le richieste si aprono anche dalla rotta generica, ma le apre e le applica solo la piattaforma,
+// che fa già gli stessi atti con le rotte dirette (tenants, tenant-materialization). Per questo la stessa persona
+// può chiedere e decidere: la firma lascia traccia, non aggiunge un potere.
 registerApplyEffect(TENANT_ACTIVATION, applyTenantActivation, { creazione: "PIATTAFORMA", decisione: "ANCHE_CHI_CHIEDE" });
 registerApplyEffect(TENANT_MATERIALIZATION, applyTenantMaterialization, { creazione: "PIATTAFORMA", decisione: "ANCHE_CHI_CHIEDE" });
 // Il fascicolo: gli approvatori li sceglie il modulo fra chi ha tenant_blueprint:approve, compreso chi

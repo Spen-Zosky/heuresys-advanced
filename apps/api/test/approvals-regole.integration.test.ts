@@ -50,6 +50,7 @@ async function chiama(email: string, method: "GET" | "POST", url: string, payloa
 const codice = (r: { json(): unknown }) => (r.json() as { error?: { code?: string } }).error?.code;
 const attore = (p: Attore): ActorContext => ({ userId: p.userId, tenantId, roles: ["MANAGER"] });
 const oggi = () => new Date().toISOString().slice(0, 10);
+const fra = (giorni: number) => new Date(Date.now() + giorni * 86_400_000).toISOString().slice(0, 10);
 
 async function titolare(): Promise<string[]> {
   const r = await pool.query<{ p: string }>(
@@ -67,14 +68,14 @@ const spostamento = () => ({
 
 /** Una richiesta già scritta nel database, com'è chi la trova: non passa dai controlli di creazione. */
 async function richiestaScritta(o: {
-  tipo: string; metadata: Record<string, unknown>; creata: string; approvatore: string; decisaDa?: string;
+  tipo: string; metadata: Record<string, unknown>; creata: string; approvatore: string; decisaDa?: string; risorsa?: string;
 }): Promise<{ id: string; passo: string }> {
   const r = await pool.query<{ id: string }>(
     `INSERT INTO sys.sys_approval_requests
        (approval_request_tenant_id, approval_request_title, approval_request_resource_type, approval_request_metadata,
-        approval_request_status, created_by)
-     VALUES ($1, 'TEST-REGOLE', $2, $3, $4, $5) RETURNING approval_request_id AS id`,
-    [tenantId, o.tipo, JSON.stringify(o.metadata), o.decisaDa ? "APPROVED" : "PENDING", o.creata],
+        approval_request_status, created_by, approval_request_resource_id)
+     VALUES ($1, 'TEST-REGOLE', $2, $3, $4, $5, $6) RETURNING approval_request_id AS id`,
+    [tenantId, o.tipo, JSON.stringify(o.metadata), o.decisaDa ? "APPROVED" : "PENDING", o.creata, o.risorsa ?? null],
   );
   const id = r.rows[0]!.id;
   const s = await pool.query<{ id: string }>(
@@ -151,6 +152,18 @@ describe("chi fa nascere una richiesta", () => {
         expect(codice(r)).toBe("RESOURCE_TYPE_RESERVED");
       }
     }
+    // E il servizio, da solo, non lo concede a nessun ruolo che non sia di piattaforma.
+    const ruoli = await pool.query<{ r: ActorContext["roles"][number] }>(
+      `SELECT auth_role_code AS r FROM sys.sys_auth_roles WHERE auth_role_code <> 'PLATFORM_ADMIN'`);
+    expect(ruoli.rows.length).toBeGreaterThan(10);
+    for (const { r } of ruoli.rows) {
+      for (const tipo of tipiConRegola()) {
+        await expect(
+          approvalService.createRequest({ ...attore(chiede), roles: [r] }, { title: "TEST-REGOLE", resourceType: tipo, approverUserIds: [decide.userId] }),
+          `${r} ${tipo}`,
+        ).rejects.toMatchObject({ code: "RESOURCE_TYPE_RESERVED" });
+      }
+    }
     const nate = await pool.query(`SELECT 1 FROM sys.sys_approval_requests WHERE approval_request_title = 'TEST-REGOLE'`);
     expect(nate.rowCount).toBe(0);
   }, 60_000);
@@ -166,6 +179,18 @@ describe("chi fa nascere una richiesta", () => {
     expect(tipiConRegola().filter((x) => regolaDi(x)!.creazione === "PIATTAFORMA"))
       .toEqual(["TENANT_ACTIVATION", "TENANT_MATERIALIZATION"]);
   }, 60_000);
+
+  it("una richiesta sulle aziende già approvata la applica solo la piattaforma", async () => {
+    for (const tipo of ["TENANT_ACTIVATION", "TENANT_MATERIALIZATION"]) {
+      const r = await richiestaScritta({ tipo, metadata: {}, creata: chiede.userId, approvatore: chiede.userId, decisaDa: chiede.userId });
+      for (const email of [chiede.email, HR]) {
+        const a = await chiama(email, "POST", `/v1/approvals/${r.id}/apply`);
+        expect(a.statusCode, `${tipo}: ${a.body.slice(0, 200)}`).toBe(403);
+        expect(codice(a)).toBe("PERMISSION_DENIED");
+      }
+      expect(await stato(r.id)).toBe("APPROVED");
+    }
+  });
 
   it("una richiesta libera resta libera, anche con sé stessi come approvatore", async () => {
     const r = await chiama(chiede.email, "POST", "/v1/approvals", { title: "TEST-REGOLE libera", approverUserIds: [chiede.userId] });
@@ -189,8 +214,9 @@ describe("dove decide un'altra persona", () => {
       const corpo = { title: "TEST-REGOLE approvatore", resourceType: tipo, metadata, approverUserIds: [chiede.userId] };
       // Il destinatario, quando a chiedere è un altro…
       await expect(approvalService.createRequest(attore(decide), corpo, CREA), tipo).rejects.toMatchObject({ code: "APPROVER_IS_INVOLVED" });
-      // …e chi chiede.
-      await expect(approvalService.createRequest(attore(chiede), corpo, CREA), tipo).rejects.toMatchObject({ code: "APPROVER_IS_INVOLVED" });
+      // …e chi chiede, anche quando il destinatario è un altro.
+      await expect(approvalService.createRequest(attore(decide), { ...corpo, approverUserIds: [decide.userId] }, CREA), tipo)
+        .rejects.toMatchObject({ code: "APPROVER_IS_INVOLVED" });
     }
   });
 
@@ -230,32 +256,53 @@ describe("dove decide un'altra persona", () => {
     }
   }, 60_000);
 
-  it("nemmeno attraverso un delegato", async () => {
+  it("le ferie dello storico indicano la persona con la riga di ferie", async () => {
+    const f = (await pool.query<{ id: string; persona: string; email: string }>(
+      `SELECT t.request_id AS id, u.user_id AS persona, u.user_email AS email FROM sys.sys_time_off_requests t
+         JOIN sys.sys_users u ON u.user_id = t.request_subject_user_id
+        WHERE u.user_tenant_id = $1 AND u.user_status = 'ACTIVE' AND u.user_id <> $2 ORDER BY t.request_id LIMIT 1`,
+      [tenantId, decide.userId],
+    )).rows[0]!;
+    const r = await richiestaScritta({ tipo: "TIME_OFF_REQUEST", metadata: {}, risorsa: f.id, creata: decide.userId, approvatore: f.persona });
+    await expect(approvalService.decideStep(attore({ userId: f.persona, email: f.email }), r.id, r.passo, { decision: "APPROVE" }))
+      .rejects.toMatchObject({ code: "OWN_REQUEST_DECISION" });
+  });
+
+  it("nemmeno attraverso un delegato, né un delegato per sé", async () => {
     const capo = await unCapoConSottoposti(pool);
     const sotto = await unSottopostoOrganizzativo(pool, capo.userId);
     const d = await chiama(capo.email, "POST", "/v1/me/delegations", {
-      delegateUserId: sotto.userId, scope: "APPROVALS", requestType: "TIME_OFF_REQUEST", startsOn: oggi(), endsOn: oggi(),
+      delegateUserId: sotto.userId, scope: "APPROVALS", requestType: "TIME_OFF_REQUEST", startsOn: oggi(), endsOn: fra(7),
     });
     expect(d.statusCode, d.body.slice(0, 300)).toBe(201);
-    const r = await richiestaScritta({
-      tipo: "TIME_OFF_REQUEST", metadata: { subjectUserId: capo.userId }, creata: capo.userId, approvatore: capo.userId,
-    });
-    const esito = await chiama(sotto.email, "POST", `/v1/me/delegations/approvals/${r.id}/steps/${r.passo}/decide`, { decision: "APPROVE" });
-    expect(esito.statusCode, esito.body.slice(0, 300)).toBe(403);
-    expect(codice(esito)).toBe("OWN_REQUEST_DECISION");
+    // Le ferie del capo che ha delegato, e poi quelle del delegato stesso, chieste da un altro.
+    for (const [subjectUserId, creata] of [[capo.userId, capo.userId], [sotto.userId, decide.userId]] as const) {
+      const r = await richiestaScritta({ tipo: "TIME_OFF_REQUEST", metadata: { subjectUserId }, creata, approvatore: capo.userId });
+      const esito = await chiama(sotto.email, "POST", `/v1/me/delegations/approvals/${r.id}/steps/${r.passo}/decide`, { decision: "APPROVE" });
+      expect(esito.statusCode, esito.body.slice(0, 300)).toBe(403);
+      expect(codice(esito)).toBe("OWN_REQUEST_DECISION");
+    }
   }, 60_000);
 
   it("una richiesta approvata senza un'altra persona non si applica, e non cambia niente", async () => {
     const prima = await titolare();
-    const r = await richiestaScritta({
-      tipo: "USER_POSITION_ASSIGNMENT", metadata: spostamento(), creata: chiede.userId, approvatore: chiede.userId, decisaDa: chiede.userId,
-    });
-    for (const email of [chiede.email, HR]) {
-      const a = await chiama(email, "POST", `/v1/approvals/${r.id}/apply`);
-      expect(a.statusCode, a.body.slice(0, 200)).toBe(409);
-      expect(codice(a)).toBe("DECISION_NOT_INDEPENDENT");
+    // Da sé; con il proprio passo deciso da un altro; decidendo il passo di un altro.
+    for (const [approvatore, decisaDa] of [
+      [chiede.userId, chiede.userId], [chiede.userId, decide.userId], [decide.userId, chiede.userId],
+    ] as const) {
+      const r = await richiestaScritta({
+        tipo: "USER_POSITION_ASSIGNMENT", metadata: spostamento(), creata: chiede.userId, approvatore, decisaDa,
+      });
+      for (const email of [chiede.email, HR]) {
+        const a = await chiama(email, "POST", `/v1/approvals/${r.id}/apply`);
+        expect(a.statusCode, a.body.slice(0, 200)).toBe(409);
+        expect(codice(a)).toBe("DECISION_NOT_INDEPENDENT");
+      }
+      expect(await stato(r.id)).toBe("APPROVED");
+      // Approvata senza nessun passo approvato: non c'è una decisione da leggere.
+      await pool.query(`UPDATE sys.sys_approval_steps SET approval_step_status = 'SKIPPED' WHERE approval_step_id = $1`, [r.passo]);
+      expect(codice(await chiama(HR, "POST", `/v1/approvals/${r.id}/apply`))).toBe("DECISION_NOT_INDEPENDENT");
     }
-    expect(await stato(r.id)).toBe("APPROVED");
     expect(await titolare()).toEqual(prima);
   });
 

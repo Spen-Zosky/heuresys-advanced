@@ -39,6 +39,7 @@ import * as repo from "./repository.js";
 import { getApplyEffect } from "./effects/index.js";
 import { regolaDi, personeCoinvolte } from "./regole.js";
 import { resolveActivityScope } from "../../lib/scope/resolver.js";
+import { haMandatoPiattaforma } from "../../lib/scope/mandati.js";
 import { isInFunctionalScope } from "../../lib/scope/functional.js";
 
 export type { ActorContext };
@@ -161,7 +162,7 @@ export const approvalService = {
     // la forma, sceglie gli approvatori e verifica chi chiede. Dalla rotta generica passano i tipi liberi e, per la
     // sola piattaforma, quelli che lo dichiarano.
     const regola = regolaDi(body.resourceType);
-    if (regola && !interno.tipoRiservato && !(regola.creazione === "PIATTAFORMA" && isPlatform(a))) {
+    if (regola && !interno.tipoRiservato && !(regola.creazione === "PIATTAFORMA" && haMandatoPiattaforma(a))) {
       throw new ForbiddenError(`resourceType ${body.resourceType} si crea solo dalla sua rotta dedicata`, "RESOURCE_TYPE_RESERVED");
     }
     // Normalize to canonical ordered levels (slice-1 flat approverUserIds = a single level).
@@ -192,7 +193,7 @@ export const approvalService = {
 
     // Un passo che il suo approvatore non potrebbe decidere non deve nascere: resterebbe fermo.
     const coinvolte = await personeCoinvolte(pool, regola, {
-      tenantId: requestTenant, createdBy: a.userId, resourceId: body.resourceId ?? null, metadata: body.metadata ?? {},
+      createdBy: a.userId, resourceId: body.resourceId ?? null, metadata: body.metadata ?? {},
     });
     if (approvers.some((u) => coinvolte.has(u.userId))) {
       throw new ConflictError("Chi chiede o è il destinatario della richiesta non può esserne l'approvatore", "APPROVER_IS_INVOLVED");
@@ -398,6 +399,11 @@ export const approvalService = {
     if (current.status !== "APPROVED") {
       throw new ConflictError("Request is not in APPROVED state", "NOT_APPROVED");
     }
+    // Ciò che solo la piattaforma può chiedere, solo la piattaforma lo porta a effetto, anche se la richiesta c'era già.
+    const regola = regolaDi(current.resourceType);
+    if (regola?.creazione === "PIATTAFORMA" && !haMandatoPiattaforma(a)) {
+      throw new ForbiddenError(`resourceType ${current.resourceType} lo applica solo la piattaforma`, "PERMISSION_DENIED");
+    }
     // slice-3a: markApplied + the dispatched apply-effect run in ONE transaction — a
     // handler throw rolls back the APPLIED flip (atomic). An unknown/null resource_type
     // has no handler → the apply stays a pure marker (backward-compatible).
@@ -406,7 +412,7 @@ export const approvalService = {
       if (!row) return null;
       // La stessa regola della decisione, ricontrollata prima dell'effetto: vale anche per ciò che è stato
       // approvato prima che la regola esistesse o per una strada diversa da `decideStep`.
-      const coinvolte = await personeCoinvolte(client, regolaDi(row.resourceType), row);
+      const coinvolte = await personeCoinvolte(client, regola, row);
       if (coinvolte.size > 0) {
         const decisi = (await repo.loadSteps(client, id)).filter((s) => s.status === "APPROVED");
         const daSolo = decisi.some((s) => [s.decidedBy, s.approverUserId].some((u) => u !== null && coinvolte.has(u)));

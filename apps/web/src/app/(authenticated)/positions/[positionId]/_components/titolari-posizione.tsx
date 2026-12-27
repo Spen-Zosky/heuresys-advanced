@@ -31,6 +31,9 @@ const TIPI = ["PRIMARY", "SECONDARY", "INTERIM", "ACTING"] as const;
 function messaggio(err: unknown, t: (k: string) => string): string {
   if (isApiError(err)) {
     if (err.status === 403) return t("positions.titolari.vietato");
+    if (err.code === "POSITION_NOT_ACTIVE") return t("positions.titolari.posizioneSpenta");
+    if (err.code === "POSITION_ASSIGNMENT_PERSON_LEFT") return t("positions.titolari.personaUscita");
+    if (err.code === "POSITION_ASSIGNMENT_SCHEDULED") return t("positions.titolari.programmato");
     if (err.status === 409) return t("positions.titolari.conflitto");
   }
   return t("positions.titolari.errore");
@@ -57,9 +60,9 @@ function AzioniIncarico({ incarico, onEsito }: { incarico: UserPositionAssignmen
   const [cerca, setCerca] = useState("");
   const [nuova, setNuova] = useState("");
   const posizioni = useQuery({
-    queryKey: ["positions", "scelta", cerca],
+    queryKey: ["positions", "scelta", "attive", cerca],
     queryFn: () => apiFetch<{ items: { positionId: string; title: string; code: string }[] }>(
-      `/v1/positions?limit=50${cerca.trim() ? `&search=${encodeURIComponent(cerca.trim())}` : ""}`),
+      `/v1/positions?limit=50&isActive=true${cerca.trim() ? `&search=${encodeURIComponent(cerca.trim())}` : ""}`),
     enabled: modo === "trasferimento",
   });
   const invia = useMutation({
@@ -147,6 +150,7 @@ export function TitolariPosizione({ positionId }: { positionId: string }) {
                   <span className="font-medium"><NomeOppure nome={a.userDisplayName} id={a.userId} /></span>
                   <span className="text-xs text-muted-foreground">
                     {" · "}{enumLabel("assignmentKind", a.kind)} · {t("positions.titolari.fte", { fte: a.fte })} · {t("positions.titolari.dal", { data: fmt.data(a.startDate) })}
+                    {a.endDate && <>{" "}{t("positions.titolari.al", { data: fmt.data(a.endDate) })}</>}
                   </span>
                 </span>
                 {puoCambiare && <AzioniIncarico incarico={a} onEsito={setEsito} />}

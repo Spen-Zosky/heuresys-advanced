@@ -483,7 +483,7 @@ export const tenantBlueprintsService = {
       resourceId: v.tenantBlueprintVersionId,
       approverUserIds: approvatori.map((x) => x.userId),
       priority: "MEDIUM",
-    });
+    }, { tipoRiservato: true });
 
     // Lo stato si muove SOLO dopo che la richiesta esiste: se la creazione
     // fallisse, una versione IN_APPROVAL senza richiesta sarebbe bloccata per
@@ -651,7 +651,7 @@ export const tenantBlueprintsService = {
       resourceId: v.tenantBlueprintVersionId,
       approverUserIds: approvatori.map((x) => x.userId),
       priority: "HIGH",
-    });
+    }, { tipoRiservato: true });
     return {
       approvalRequestId: richiesta.approvalRequestId,
       versionId: v.tenantBlueprintVersionId,

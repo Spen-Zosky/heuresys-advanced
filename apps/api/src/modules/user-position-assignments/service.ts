@@ -26,8 +26,9 @@ function tenantOf(actor: ActorContext): string {
   return actor.tenantId;
 }
 
-async function approversFor(tenantId: string, actor: ActorContext): Promise<string[]> {
-  const approvatori = await repo.findApproversInTenant(pool, tenantId, actor.userId);
+/** Chi può decidere: né chi propone né la persona di cui si decide l'incarico (`approvals/regole.ts`). */
+async function approversFor(tenantId: string, actor: ActorContext, personaId: string): Promise<string[]> {
+  const approvatori = (await repo.findApproversInTenant(pool, tenantId, actor.userId)).filter((id) => id !== personaId.toLowerCase());
   if (approvatori.length === 0) {
     throw new ConflictError(
       "Nessun altro utente puo' approvare: manca chi detiene user_position_assignment:update in questo tenant",
@@ -59,7 +60,7 @@ export const userPositionAssignmentsService = {
     if (!posizioneTenant || posizioneTenant !== tenantId) {
       throw new NotFoundError("Posizione non trovata", "POSITION_NOT_FOUND");
     }
-    const approvatori = await approversFor(tenantId, actor);
+    const approvatori = await approversFor(tenantId, actor, body.userId);
     const richiesta = await approvalService.createRequest(actor, {
       title: `Assegnazione — persona → posizione (dal ${body.startDate})`,
       body: body.notes ?? null,
@@ -76,7 +77,7 @@ export const userPositionAssignmentsService = {
         startDate: body.startDate,
         notes: body.notes ?? null,
       },
-    });
+    }, { tipoRiservato: true });
     // Principio gerarchia-livelli (#265): cosa succederebbe all'organigramma se la proposta fosse approvata. Avvisa, non blocca.
     const avvisiGerarchiaLivelli = await avvisiDiUnaAssegnazione(tenantId, { userId: body.userId, positionId: body.positionId });
     return { approvalRequestId: richiesta.approvalRequestId, status: richiesta.status, action: "ASSIGN" as const, avvisiGerarchiaLivelli };
@@ -87,7 +88,7 @@ export const userPositionAssignmentsService = {
     const tenantId = tenantOf(actor);
     const riga = await repo.findAssignmentById(pool, id);
     if (!riga || riga.tenantId !== tenantId) throw new NotFoundError("Assegnazione non trovata", "ASSIGNMENT_NOT_FOUND");
-    const approvatori = await approversFor(tenantId, actor);
+    const approvatori = await approversFor(tenantId, actor, riga.userId);
     const richiesta = await approvalService.createRequest(actor, {
       title: `Termine incarico — ${riga.userDisplayName ?? riga.userId} (al ${body.endDate})`,
       body: body.notes ?? null,
@@ -97,7 +98,7 @@ export const userPositionAssignmentsService = {
       priority: "MEDIUM",
       approverUserIds: approvatori,
       metadata: { action: "TERMINATE", assignmentId: riga.assignmentId, endDate: body.endDate, notes: body.notes ?? null },
-    });
+    }, { tipoRiservato: true });
     // Terminare un incarico non può introdurre un livello più alto sotto uno più basso: nessun avviso da calcolare.
     return { approvalRequestId: richiesta.approvalRequestId, status: richiesta.status, action: "TERMINATE" as const, avvisiGerarchiaLivelli: [] };
   },
@@ -111,7 +112,7 @@ export const userPositionAssignmentsService = {
     if (!posizioneTenant || posizioneTenant !== tenantId) {
       throw new NotFoundError("Posizione non trovata", "POSITION_NOT_FOUND");
     }
-    const approvatori = await approversFor(tenantId, actor);
+    const approvatori = await approversFor(tenantId, actor, riga.userId);
     const richiesta = await approvalService.createRequest(actor, {
       title: `Trasferimento — ${riga.userDisplayName ?? riga.userId} (dal ${body.startDate})`,
       body: body.notes ?? null,
@@ -127,7 +128,7 @@ export const userPositionAssignmentsService = {
         startDate: body.startDate,
         notes: body.notes ?? null,
       },
-    });
+    }, { tipoRiservato: true });
     const avvisiGerarchiaLivelli = await avvisiDiUnaAssegnazione(tenantId, { userId: riga.userId, positionId: body.newPositionId, trasferimento: true });
     return { approvalRequestId: richiesta.approvalRequestId, status: richiesta.status, action: "TRANSFER" as const, avvisiGerarchiaLivelli };
   },

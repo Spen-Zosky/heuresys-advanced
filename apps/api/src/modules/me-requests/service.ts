@@ -69,7 +69,7 @@ export const meRequestsService = {
       priority: "MEDIUM",
       metadata: { subjectUserId: actor.userId, ...body },
       levels: [{ approverUserIds: approvatori, policy: "ANY_OF" }],
-    });
+    }, { tipoRiservato: true });
     return {
       approvalRequestId: creata.approvalRequestId,
       status: creata.status,

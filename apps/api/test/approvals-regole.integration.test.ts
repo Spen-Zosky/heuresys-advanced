@@ -88,6 +88,16 @@ async function richiestaScritta(o: {
   );
   return { id, passo: s.rows[0]!.id };
 }
+async function altroPasso(id: string, approvatore: string, stato: "APPROVED" | "SKIPPED"): Promise<void> {
+  await pool.query(
+    `INSERT INTO sys.sys_approval_steps
+       (approval_step_request_id, approval_step_tenant_id, approval_step_approver_user_id, approval_step_ordinal,
+        approval_step_status, approval_step_decided_by, approval_step_decided_at)
+     VALUES ($1, $2, $3::uuid, 1, $4::varchar, CASE WHEN $4::varchar = 'APPROVED' THEN $3::uuid END,
+             CASE WHEN $4::varchar = 'APPROVED' THEN now() END)`,
+    [id, tenantId, approvatore, stato],
+  );
+}
 async function stato(id: string): Promise<string> {
   const r = await pool.query<{ s: string }>(
     `SELECT approval_request_status AS s FROM sys.sys_approval_requests WHERE approval_request_id = $1`, [id],
@@ -138,6 +148,8 @@ describe("chi fa nascere una richiesta", () => {
       "EMPLOYEE_REQUEST", "TENANT_ACTIVATION", "TENANT_BLUEPRINT_APPLICATION", "TENANT_BLUEPRINT_APPROVAL",
       "TENANT_IMPORT_RUN", "TENANT_MATERIALIZATION", "TIME_OFF_REQUEST", "USER_POSITION_ASSIGNMENT", "kpi_definition",
     ]);
+    expect(tipiConRegola().filter((x) => regolaDi(x)!.decisione === "UN_ALTRO"))
+      .toEqual(["EMPLOYEE_REQUEST", "TIME_OFF_REQUEST", "USER_POSITION_ASSIGNMENT"]);
     // L'unico senza effetto: la sua approvazione fa fede nell'area personale.
     expect(tipiConRegola().filter((x) => !getApplyEffect(x))).toEqual(["EMPLOYEE_REQUEST"]);
   });
@@ -271,6 +283,7 @@ describe("dove decide un'altra persona", () => {
   it("nemmeno attraverso un delegato, né un delegato per sé", async () => {
     const capo = await unCapoConSottoposti(pool);
     const sotto = await unSottopostoOrganizzativo(pool, capo.userId);
+    expect(new Set([capo.userId, sotto.userId, decide.userId]).size, "servono tre persone diverse").toBe(3);
     const d = await chiama(capo.email, "POST", "/v1/me/delegations", {
       delegateUserId: sotto.userId, scope: "APPROVALS", requestType: "TIME_OFF_REQUEST", startsOn: oggi(), endsOn: fra(7),
     });
@@ -306,12 +319,22 @@ describe("dove decide un'altra persona", () => {
     expect(await titolare()).toEqual(prima);
   });
 
+  it("con due approvazioni ne basta una di chi è coinvolto perché non si applichi", async () => {
+    const r = await richiestaScritta({
+      tipo: "USER_POSITION_ASSIGNMENT", metadata: spostamento(), creata: chiede.userId, approvatore: chiede.userId, decisaDa: chiede.userId,
+    });
+    await altroPasso(r.id, decide.userId, "APPROVED");
+    expect(codice(await chiama(HR, "POST", `/v1/approvals/${r.id}/apply`))).toBe("DECISION_NOT_INDEPENDENT");
+  });
+
   it("decisa da un'altra persona, la stessa richiesta si applica", async () => {
     const r = await richiestaScritta({
       tipo: "USER_POSITION_ASSIGNMENT", metadata: spostamento(), creata: chiede.userId, approvatore: decide.userId,
     });
     const d = await chiama(decide.email, "POST", `/v1/approvals/${r.id}/steps/${r.passo}/decide`, { decision: "APPROVE" });
     expect(d.statusCode, d.body.slice(0, 300)).toBe(200);
+    // Un passo saltato di chi è coinvolto non è una sua approvazione.
+    await altroPasso(r.id, chiede.userId, "SKIPPED");
     const a = await chiama(decide.email, "POST", `/v1/approvals/${r.id}/apply`);
     expect(a.statusCode, a.body.slice(0, 300)).toBe(200);
     expect(await titolare()).toEqual([posizioneNuova]);

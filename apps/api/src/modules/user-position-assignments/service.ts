@@ -26,15 +26,22 @@ function tenantOf(actor: ActorContext): string {
   return actor.tenantId;
 }
 
+function nessunApprovatore(): never {
+  throw new ConflictError(
+    "Nessun altro utente puo' approvare: manca chi detiene user_position_assignment:update in questo tenant",
+    "POSITION_ASSIGNMENT_NO_APPROVER",
+  );
+}
+
 async function approversFor(tenantId: string, actor: ActorContext): Promise<string[]> {
   const approvatori = await repo.findApproversInTenant(pool, tenantId, actor.userId);
-  if (approvatori.length === 0) {
-    throw new ConflictError(
-      "Nessun altro utente puo' approvare: manca chi detiene user_position_assignment:update in questo tenant",
-      "POSITION_ASSIGNMENT_NO_APPROVER",
-    );
-  }
-  return approvatori;
+  return approvatori.length === 0 ? nessunApprovatore() : approvatori;
+}
+
+/** Nemmeno la persona di cui si decide l'incarico è un approvatore (`approvals/regole.ts`). */
+function tranne(approvatori: string[], personaId: string): string[] {
+  const altri = approvatori.filter((id) => id !== personaId.toLowerCase());
+  return altri.length === 0 ? nessunApprovatore() : altri;
 }
 
 export const userPositionAssignmentsService = {
@@ -66,7 +73,7 @@ export const userPositionAssignmentsService = {
       resourceType: USER_POSITION_ASSIGNMENT,
       decisionPolicy: "ANY_OF",
       priority: "MEDIUM",
-      approverUserIds: approvatori,
+      approverUserIds: tranne(approvatori, body.userId),
       metadata: {
         action: "ASSIGN",
         userId: body.userId,
@@ -76,7 +83,7 @@ export const userPositionAssignmentsService = {
         startDate: body.startDate,
         notes: body.notes ?? null,
       },
-    });
+    }, { tipoRiservato: true });
     // Principio gerarchia-livelli (#265): cosa succederebbe all'organigramma se la proposta fosse approvata. Avvisa, non blocca.
     const avvisiGerarchiaLivelli = await avvisiDiUnaAssegnazione(tenantId, { userId: body.userId, positionId: body.positionId });
     return { approvalRequestId: richiesta.approvalRequestId, status: richiesta.status, action: "ASSIGN" as const, avvisiGerarchiaLivelli };
@@ -95,9 +102,9 @@ export const userPositionAssignmentsService = {
       resourceId: riga.assignmentId,
       decisionPolicy: "ANY_OF",
       priority: "MEDIUM",
-      approverUserIds: approvatori,
+      approverUserIds: tranne(approvatori, riga.userId),
       metadata: { action: "TERMINATE", assignmentId: riga.assignmentId, endDate: body.endDate, notes: body.notes ?? null },
-    });
+    }, { tipoRiservato: true });
     // Terminare un incarico non può introdurre un livello più alto sotto uno più basso: nessun avviso da calcolare.
     return { approvalRequestId: richiesta.approvalRequestId, status: richiesta.status, action: "TERMINATE" as const, avvisiGerarchiaLivelli: [] };
   },
@@ -134,7 +141,7 @@ export const userPositionAssignmentsService = {
       resourceId: riga.assignmentId,
       decisionPolicy: "ANY_OF",
       priority: "MEDIUM",
-      approverUserIds: approvatori,
+      approverUserIds: tranne(approvatori, riga.userId),
       metadata: {
         action: "TRANSFER",
         assignmentId: riga.assignmentId,
@@ -142,7 +149,7 @@ export const userPositionAssignmentsService = {
         startDate: body.startDate,
         notes: body.notes ?? null,
       },
-    });
+    }, { tipoRiservato: true });
     const avvisiGerarchiaLivelli = await avvisiDiUnaAssegnazione(tenantId, { userId: riga.userId, positionId: body.newPositionId, trasferimento: true });
     return { approvalRequestId: richiesta.approvalRequestId, status: richiesta.status, action: "TRANSFER" as const, avvisiGerarchiaLivelli };
   },

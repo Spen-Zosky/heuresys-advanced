@@ -137,7 +137,7 @@ export const timeOffService = {
         reason: body.reason ?? null,
       },
       approverUserIds: [managerId],
-    });
+    }, { tipoRiservato: true });
 
     return {
       approvalRequestId: created.approvalRequestId,

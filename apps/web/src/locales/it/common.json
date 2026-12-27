@@ -1014,6 +1014,9 @@
       "default": "Si è verificato un errore."
     },
     "code": {
+      "OWN_REQUEST_DECISION": "Una richiesta che hai fatto tu o che ti riguarda la decide un'altra persona.",
+      "DECISION_NOT_INDEPENDENT": "La richiesta non è stata approvata da una persona diversa da chi l'ha fatta o ne è il destinatario: non si può applicare, ne serve una nuova.",
+      "APPROVER_IS_INVOLVED": "Chi fa la richiesta e chi ne è il destinatario non possono approvarla: scegli un'altra persona.",
       "FORBIDDEN": "Il tuo profilo non permette questa operazione.",
       "CSRF_FAIL": "La pagina è rimasta aperta troppo a lungo: ricaricala e riprova.",
       "ORIGIN_MISMATCH": "La richiesta arriva da un indirizzo che il server non riconosce: è un problema di configurazione del servizio, non del tuo profilo. Avvisa chi lo gestisce.",

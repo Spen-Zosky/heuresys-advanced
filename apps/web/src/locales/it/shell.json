@@ -247,7 +247,8 @@
     "label": "Navigazione sezione"
   },
   "session": {
-    "error": "Non riesco a caricare la tua sessione. Riprova tra qualche istante."
+    "error": "Non riesco a caricare la tua sessione. Riprova tra qualche istante.",
+    "permissionsError": "Non riesco a leggere i tuoi permessi: alcuni pulsanti possono mancare."
   },
   "logout": "Esci",
   "language": {

@@ -45,6 +45,13 @@ describe("V-12 — la copia di sessione", () => {
     expect(leggiCopia("auth-me")).toBeUndefined();
   });
 
+  it("un valore assente non si scrive, e una copia già scritta così non vale", () => {
+    scriviCopia("me-interfaces", null);
+    expect(window.sessionStorage.getItem("hrx-sessione:me-interfaces")).toBeNull();
+    window.sessionStorage.setItem("hrx-sessione:me-interfaces", JSON.stringify({ data: null, savedAt: Date.now() }));
+    expect(leggiCopia("me-interfaces")).toBeUndefined();
+  });
+
   it("svuotare toglie solo le copie di sessione", () => {
     window.sessionStorage.setItem("altro", "resta");
     scriviCopia("me-interfaces", { routes: [] });

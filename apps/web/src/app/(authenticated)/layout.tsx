@@ -185,7 +185,7 @@ import {
   University,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { PAGINA_SCELTA_PROFILO, useCurrentUser, useLogout, useMyInterfaces, useMyPreferences, useUpdateMyPreferences } from "../../lib/api/auth";
+import { PAGINA_SCELTA_PROFILO, useCurrentUser, useCurrentUserPermissions, useLogout, useMyInterfaces, useMyPreferences, useUpdateMyPreferences } from "../../lib/api/auth";
 import { isApiError, SessionExpiredError } from "../../lib/api/errors";
 import { setLocale } from "../../lib/i18n";
 import { primaryRoleOf } from "../../lib/role-precedence";
@@ -447,6 +447,7 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   const pathname = usePathname() ?? "";
   const me = useCurrentUser();
   const ifaces = useMyInterfaces();
+  const permessi = useCurrentUserPermissions();
   const struttura = useStrutturaPubblicata();
   const puoModificare = useHaMandatoPiattaforma();
   const logout = useLogout();
@@ -478,21 +479,23 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
       </main>
     );
   }
+  const sessioneNonLetta = (riprova: () => void) => (
+    <main className="flex min-h-screen items-center justify-center px-6">
+      <div data-testid="app-error" className="max-w-md text-center">
+        <p className="text-sm text-danger">{t("shell:session.error")}</p>
+        <button type="button" onClick={riprova} className="mt-3 rounded-control border border-border px-3 py-1.5 text-sm hover:bg-muted">
+          {t("common:retry")}
+        </button>
+      </div>
+    </main>
+  );
   if (me.isError) {
     if (me.error instanceof SessionExpiredError || (isApiError(me.error) && me.error.status === 401)) {
       router.replace("/login");
       return null;
     }
-    return (
-      <main className="flex min-h-screen items-center justify-center px-6">
-        <div data-testid="app-error" className="max-w-md text-center">
-          <p className="text-sm text-danger">{t("shell:session.error")}</p>
-          <button type="button" onClick={() => void me.refetch()} className="mt-3 rounded-control border border-border px-3 py-1.5 text-sm hover:bg-muted">
-            {t("common:retry")}
-          </button>
-        </div>
-      </main>
-    );
+    // Una rilettura fallita non toglie l'identità che c'è già.
+    if (!me.data) return sessioneNonLetta(() => void me.refetch());
   }
   const user = me.data;
   if (!user) {
@@ -508,13 +511,17 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
 
   // S-1: senza il registro la guardia non può decidere, e una pagina aperta alla cieca è
   // proprio il difetto che la guardia toglie. Si mostra l'errore, non la pagina.
-  if (ifaces.isError) {
-    return (
-      <main className="min-h-screen flex items-center justify-center">
-        <span data-testid="app-error" className="text-sm text-danger">{t("shell:session.error")}</span>
-      </main>
-    );
-  }
+  if (!ifaces.data) return sessioneNonLetta(() => void ifaces.refetch());
+
+  // Senza i permessi i pulsanti restano nascosti (useCan): si dice, invece di lasciarli mancare.
+  const avvisoPermessi = permessi.isError && !permessi.data && (
+    <div role="alert" data-testid="permessi-non-letti" className="mx-6 mt-4 flex flex-wrap items-center gap-3 rounded-control border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">
+      <span>{permessi.error instanceof SessionExpiredError ? permessi.error.message : t("shell:session.permissionsError")}</span>
+      <Button variant="outline" size="sm" onClick={() => void permessi.refetch()}>
+        {t("common:retry")}
+      </Button>
+    </div>
+  );
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
@@ -710,6 +717,7 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
       <main aria-label={t("shell:ui.content")} className="min-h-screen bg-background" data-incorniciata="">
         <PreferencesApplier />
         <StepUpDialog />
+        {avvisoPermessi}
         {verdict.kind === "denied" ? paginaNegata : (
           <ContestoAgenteProvider>
             <NavigazioneProvider gruppi={gruppiBarra} nomeRamo={nomeRamo} voceAccesa={activeRoute} incorniciata>
@@ -827,6 +835,7 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
           the session is known. Renders nothing. */}
       <PreferencesApplier />
       <StepUpDialog />
+      {avvisoPermessi}
       {/* Navigazione A + C (7/12): ritorno, filo e schede del sottogruppo, sopra il contenuto (NavigazionePagina). */}
       {verdict.kind === "denied" ? (
         paginaNegata

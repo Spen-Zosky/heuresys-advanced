@@ -247,7 +247,8 @@
     "label": "Section navigation"
   },
   "session": {
-    "error": "Your session could not be loaded. Please try again in a moment."
+    "error": "Your session could not be loaded. Please try again in a moment.",
+    "permissionsError": "Your permissions could not be loaded: some buttons may be missing."
   },
   "logout": "Sign out",
   "language": {

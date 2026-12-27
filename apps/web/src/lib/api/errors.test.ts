@@ -8,7 +8,7 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import i18next from "i18next";
 import commonIt from "../../locales/it/common.json";
-import { ApiError, testoErrore, testoPerLaPersona } from "./errors";
+import { ApiError, NetworkError, SessionExpiredError, riprovaLetturaDiSessione, testoErrore, testoPerLaPersona } from "./errors";
 
 beforeAll(async () => {
   if (!i18next.isInitialized) {
@@ -56,5 +56,19 @@ describe("F-4 — le tabelle mostrano il testo dell'errore, non un generico «im
   it("un errore qualunque lascia il testo generico della pagina", () => {
     expect(testoPerLaPersona(new Error("boom"))).toBeUndefined();
     expect(testoPerLaPersona(null)).toBeUndefined();
+  });
+});
+
+describe("le letture di sessione si ripetono solo se il guasto può passare", () => {
+  const api = (stato: number) => new ApiError(stato, { error: { code: "X", message: "x" } });
+  it("rete e 5xx: due tentativi in più, poi basta", () => {
+    for (const e of [new NetworkError("rete"), api(500), api(503)]) {
+      expect([0, 1, 2].map((n) => riprovaLetturaDiSessione(n, e))).toEqual([true, true, false]);
+    }
+  });
+  it("sessione scaduta, permesso negato e limite di frequenza non si ripetono", () => {
+    for (const e of [new SessionExpiredError(), api(401), api(403), api(429)]) {
+      expect(riprovaLetturaDiSessione(0, e)).toBe(false);
+    }
   });
 });

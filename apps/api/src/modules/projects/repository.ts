@@ -28,7 +28,7 @@ const COLONNE = `
   p.project_status, p.project_starts_on, p.project_ends_on,
   p.project_progress_pct, p.project_origin_team_id, p.project_metadata,
   p.created_at, p.updated_at,
-  (SELECT count(*) FROM sys.sys_project_members m
+  (SELECT count(DISTINCT m.project_member_user_id) FROM sys.sys_project_members m
     WHERE m.project_member_project_id = p.project_id
       AND m.project_member_starts_on <= ${OGGI_A_ROMA_SQL}
       AND (m.project_member_ends_on IS NULL OR m.project_member_ends_on >= ${OGGI_A_ROMA_SQL})
@@ -193,24 +193,13 @@ export async function userInProject(
   return r.rowCount === 1;
 }
 
-/** Se questa persona GUIDA adesso il progetto. Il capo si legge dall'appartenenza: non
- *  esiste nessuna colonna da interrogare, ed e' la decisione di F2. */
+/** Se questa persona GUIDA il progetto. Il capo si legge dall'appartenenza: non esiste nessuna
+ *  colonna da interrogare, ed e' la decisione di F2. Un capo non ha una scadenza: se finisce oggi e'
+ *  perche' qualcuno lo ha appena tolto. Vede il progetto fino a mezzanotte, come chiunque ne esce, ma
+ *  non lo gestisce piu', o ribalterebbe la decisione che lo riguarda. */
 export async function userLeadsProject(
   db: Eseguibile, projectId: string, userId: string,
 ): Promise<boolean> {
-  const r = await db.query(
-    `SELECT 1 FROM sys.sys_project_members
-      WHERE project_member_project_id = $1 AND project_member_user_id = $2
-        AND project_member_role = 'LEAD'
-        AND project_member_starts_on <= ${OGGI_A_ROMA_SQL}
-        AND (project_member_ends_on IS NULL OR project_member_ends_on >= ${OGGI_A_ROMA_SQL})
-      LIMIT 1`, [projectId, userId]);
-  return r.rowCount === 1;
-}
-
-/** Se guida il progetto anche dopo oggi. Chi è tolto ha oggi come ultimo giorno: vede ancora il
- *  progetto, ma non decide più chi ci lavora, o ribalterebbe la decisione che lo riguarda. */
-export async function guidaOltreOggi(db: Eseguibile, projectId: string, userId: string): Promise<boolean> {
   const r = await db.query(
     `SELECT 1 FROM sys.sys_project_members
       WHERE project_member_project_id = $1 AND project_member_user_id = $2
@@ -297,7 +286,8 @@ export async function bloccaMembri(db: Eseguibile, projectId: string): Promise<s
 
 export interface Appartenenza { memberId: string; role: string; startsOn: string; endsOn: string | null }
 
-/** L'appartenenza non ancora finita di una persona, in corso o futura: la prima che comincia. */
+/** L'appartenenza non ancora finita di una persona, in corso o futura: la prima che comincia. Quella
+ *  che finisce oggi viene per ultima: chi ha cambiato ruolo oggi ne ha due. */
 export async function appartenenzaAperta(
   db: Eseguibile, projectId: string, userId: string,
 ): Promise<Appartenenza | null> {
@@ -308,7 +298,8 @@ export async function appartenenzaAperta(
        FROM sys.sys_project_members
       WHERE project_member_project_id = $1 AND project_member_user_id = $2
         AND (project_member_ends_on IS NULL OR project_member_ends_on >= ${OGGI_A_ROMA_SQL})
-      ORDER BY project_member_starts_on, project_member_id LIMIT 1`, [projectId, userId]);
+      ORDER BY project_member_ends_on IS NOT DISTINCT FROM ${OGGI_A_ROMA_SQL}, project_member_starts_on, project_member_id
+      LIMIT 1`, [projectId, userId]);
   return r.rows[0] ?? null;
 }
 
@@ -344,10 +335,11 @@ export async function scriviMembro(
 }
 
 /** Se la persona è in forza presso questo cliente: nessuno entra in un progetto di un altro (I5), e
- *  chi è uscito non può lavorarci. */
-export async function personaDelCliente(db: Eseguibile, userId: string, tenantId: string): Promise<boolean> {
+ *  chi è uscito non può lavorarci. Per guidarlo serve anche un'utenza attiva: chi è sospeso non entra. */
+export async function personaDelCliente(db: Eseguibile, userId: string, tenantId: string, guida: boolean): Promise<boolean> {
   const r = await db.query(
-    `SELECT 1 FROM sys.sys_users u WHERE u.user_id = $1 AND u.user_tenant_id = $2 AND ${personaInForza("u")}`, [userId, tenantId]);
+    `SELECT 1 FROM sys.sys_users u WHERE u.user_id = $1 AND u.user_tenant_id = $2 AND ${personaInForza("u")}
+        AND (NOT $3 OR u.user_status = 'ACTIVE')`, [userId, tenantId, guida]);
   return r.rowCount === 1;
 }
 

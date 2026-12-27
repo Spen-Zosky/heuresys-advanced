@@ -31,7 +31,10 @@ beforeAll(async () => {
   );
   const tenantId = t.rows[0]!.t;
   const r = await pool.query<{ id: string }>(
-    `SELECT user_id AS id FROM sys.sys_users WHERE user_tenant_id = $1 AND user_status = 'ACTIVE' ORDER BY 1 LIMIT 6`, [tenantId]);
+    `SELECT user_id AS id FROM sys.sys_users WHERE user_tenant_id = $1 AND user_status = 'ACTIVE' AND user_type IS DISTINCT FROM 'SERVICE'
+        AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment e
+                         WHERE e.user_employment_user_id = user_id AND e.user_employment_termination_date IS NOT NULL)
+      ORDER BY 1 LIMIT 6`, [tenantId]);
   persone = r.rows.map((x) => x.id);
   expect(persone).toHaveLength(6);
   const altro = await pool.query<{ id: string }>(
@@ -92,6 +95,24 @@ describe("le persone di un progetto", () => {
     expect(await membro(persone[5]!)).toMatchObject([{ endsOn: null }]);
   });
 
+  it("chi era in scadenza e diventa responsabile non scade più; tolto e rimesso, la storia resta", async () => {
+    await metti(persone[5]!, { role: "OBSERVER", endsOn: traUnMese });
+    await projectsService.removeMember(attore, progetto, persone[4]!);
+    await metti(persone[5]!, { role: "LEAD" });
+    expect(await membro(persone[5]!)).toMatchObject([{ role: "LEAD", endsOn: null }]);
+
+    await projectsService.removeMember(attore, progetto, persone[5]!);
+    await metti(persone[5]!, { role: "MEMBER" });
+    expect(await membro(persone[5]!)).toMatchObject([
+      { role: "LEAD", startsOn: oggi, endsOn: oggi }, { role: "MEMBER", startsOn: oggi, endsOn: null },
+    ]);
+    const p = await metti(persone[5]!, { role: "OBSERVER" });
+    expect((await membro(persone[5]!)).map((m) => m.role), "da qui in poi cambia il periodo nuovo").toEqual(["LEAD", "OBSERVER"]);
+    expect(p.memberCount, "una persona conta una volta").toBe(new Set(p.members.filter((m) => m.isCurrent).map((m) => m.userId)).size);
+    await metti(persone[4]!, { role: "LEAD" });
+    expect((await membro(persone[4]!)).at(-1)).toMatchObject({ role: "LEAD", startsOn: "2024-01-01", endsOn: null });
+  });
+
   it("chi ha già cominciato non si sposta nel futuro: la sua storia si perderebbe", async () => {
     for (const startsOn of [traUnMese, oggi]) {
       await expect(metti(persone[4]!, { role: "LEAD", startsOn })).rejects.toMatchObject({ code: "VALIDATION_ERROR" });
@@ -100,11 +121,12 @@ describe("le persone di un progetto", () => {
   });
 
   it("chi è di un altro cliente, o è disattivato, non entra", async () => {
-    await expect(metti(altroCliente, { role: "MEMBER" })).rejects.toMatchObject({ code: "NOT_FOUND" });
-    await expect(metti(randomUUID(), { role: "MEMBER" })).rejects.toMatchObject({ code: "NOT_FOUND" });
+    const assente = { code: "PROJECT_PERSON_NOT_AVAILABLE" };
+    await expect(metti(altroCliente, { role: "MEMBER" })).rejects.toMatchObject(assente);
+    await expect(metti(randomUUID(), { role: "MEMBER" })).rejects.toMatchObject(assente);
     expect(await membro(altroCliente)).toEqual([]);
     await pool.query(`UPDATE sys.sys_users SET user_status = 'DEACTIVATED' WHERE user_id = $1`, [persone[2]]);
-    await expect(metti(persone[2]!, { role: "MEMBER" })).rejects.toMatchObject({ code: "NOT_FOUND" });
+    await expect(metti(persone[2]!, { role: "MEMBER" })).rejects.toMatchObject(assente);
     await pool.query(`UPDATE sys.sys_users SET user_status = 'ACTIVE' WHERE user_id = $1`, [persone[2]]);
   });
 
@@ -140,18 +162,23 @@ describe("le persone di un progetto", () => {
     await projectsService.upsertMember(capo, progetto, persone[1]!, { role: "MEMBER" });
     for (const scritto of [persone[4]!, persone[4]!.toUpperCase()]) {
       await expect(daCapo(scritto)).rejects.toMatchObject({ code: "PROJECT_SELF_MEMBERSHIP" });
+      await expect(projectsService.removeMember(capo, progetto, scritto)).rejects.toMatchObject({ code: "PROJECT_SELF_MEMBERSHIP" });
     }
+    expect((await projectsService.getById(capo, progetto)).canManage).toBe(true);
     await projectsService.removeMember(attore, progetto, persone[4]!);
+    expect((await projectsService.getById(capo, progetto)).canManage, "la pagina non gli offre più niente").toBe(false);
     await metti(persone[1]!, { role: "LEAD" });
     for (const altro of [persone[4]!, persone[5]!]) await expect(daCapo(altro)).rejects.toMatchObject({ code: "PERMISSION_DENIED" });
     await expect(projectsService.removeMember(capo, progetto, persone[1]!)).rejects.toMatchObject({ code: "PERMISSION_DENIED" });
-    expect(await membro(persone[1]!)).toMatchObject([{ role: "LEAD", endsOn: null }]);
+    expect((await membro(persone[1]!)).at(-1)).toMatchObject({ role: "LEAD", endsOn: null });
   });
 
-  it("chi è sospeso resta nel progetto, e il suo ruolo si può cambiare", async () => {
+  it("chi è sospeso resta nel progetto e il suo ruolo si può cambiare, ma non può guidarlo", async () => {
     await pool.query(`UPDATE sys.sys_users SET user_status = 'SUSPENDED' WHERE user_id = $1`, [persone[5]]);
     await metti(persone[5]!, { role: "CONTRIBUTOR" });
-    expect(await membro(persone[5]!)).toMatchObject([{ role: "CONTRIBUTOR" }]);
+    expect((await membro(persone[5]!)).at(-1)).toMatchObject({ role: "CONTRIBUTOR" });
+    await projectsService.removeMember(attore, progetto, persone[1]!);
+    await expect(metti(persone[5]!, { role: "LEAD" })).rejects.toMatchObject({ code: "PROJECT_PERSON_NOT_AVAILABLE" });
     await pool.query(`UPDATE sys.sys_users SET user_status = 'ACTIVE' WHERE user_id = $1`, [persone[5]]);
   });
 });

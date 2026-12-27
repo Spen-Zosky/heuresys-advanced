@@ -1238,7 +1238,7 @@
       "duplicato": "Esiste già un progetto con questo codice.",
       "capoInCarica": "Il progetto ha già un responsabile: toglilo prima di nominarne un altro.",
       "propriaAppartenenza": "Non puoi cambiare la tua partecipazione al progetto: chiedilo alle Risorse Umane.",
-      "nonInForza": "La prima persona rimasta nell'elenco non è in forza: toglila e riprova.",
+      "nonInForza": "La prima persona rimasta nell'elenco non è in forza, o la sua utenza non è attiva: toglila e riprova.",
       "capoResta": "Questa persona guida il progetto: per darle un altro ruolo, prima toglila.",
       "errore": "Salvataggio non riuscito. Riprova."
     },

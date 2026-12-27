@@ -105,6 +105,7 @@ interface AssignmentRow {
   user_position_assignment_kind: string;
   user_position_assignment_fte: string;
   user_position_assignment_status: string;
+  fine: string | null;
   programmato: (Record<string, unknown> & { action: Action; endDate?: string; startDate?: string }) | null;
 }
 
@@ -151,7 +152,8 @@ async function loadActive(client: PoolClient, tenantId: string, assignmentId: st
   const r = await client.query<AssignmentRow>(
     `SELECT user_position_assignment_id, user_position_assignment_tenant_id, user_position_assignment_user_id,
             user_position_assignment_position_id, user_position_assignment_kind, user_position_assignment_fte,
-            user_position_assignment_status, user_position_assignment_metadata -> 'programmato' AS programmato
+            user_position_assignment_status, to_char(user_position_assignment_end_date, 'YYYY-MM-DD') AS fine,
+            user_position_assignment_metadata -> 'programmato' AS programmato
        FROM sys.sys_user_position_assignments
       WHERE user_position_assignment_id = $1
         FOR UPDATE`,
@@ -280,13 +282,14 @@ const ULTIMO_GIORNO = {
 async function programma(
   client: PoolClient, tenantId: string, meta: TerminateMeta | TransferMeta, data: string, approvalRequestId: string,
 ): Promise<void> {
-  if (meta.action === "TRANSFER") await verificaTrasferimento(client, tenantId, meta);
-  else await loadActive(client, tenantId, meta.assignmentId);
-  const decisione = meta.action === "TERMINATE" ? { ...meta, endDate: data } : { ...meta, startDate: data };
+  // Un trasferimento che salta rimette la fine che l'incarico aveva gia'.
+  const decisione = meta.action === "TERMINATE"
+    ? { ...meta, endDate: data }
+    : { ...meta, startDate: data, finePrecedente: (await verificaTrasferimento(client, tenantId, meta)).fine };
   const upd = await client.query(
     `UPDATE sys.sys_user_position_assignments
         SET user_position_assignment_end_date = ${ULTIMO_GIORNO[meta.action]},
-            user_position_assignment_metadata = user_position_assignment_metadata || jsonb_build_object('programmato', $3::jsonb),
+            user_position_assignment_metadata = user_position_assignment_metadata || jsonb_build_object('programmato', $3::jsonb || jsonb_build_object('decisaIl', now())),
             updated_at = now()
       WHERE user_position_assignment_id = $1
         AND user_position_assignment_status = 'ACTIVE'
@@ -299,18 +302,18 @@ async function programma(
 /** Un trasferimento che quel giorno non si puo' fare: la decisione esce dalla coda e il motivo resta
  *  nelle note. Chi non e' piu' in forza lascia comunque la posizione; chi lo e' resta dov'e'. */
 export async function rinunciaAlTrasferimento(
-  client: PoolClient, tenantId: string, assignmentId: string, motivo: string, chiudi: boolean,
+  client: PoolClient, tenantId: string, assignmentId: string, motivo: string, chiudiAl: string | null,
 ): Promise<void> {
-  await loadActive(client, tenantId, assignmentId);
+  const { programmato } = await loadActive(client, tenantId, assignmentId);
   await client.query(
     `UPDATE sys.sys_user_position_assignments
-        SET user_position_assignment_status = CASE WHEN $3 THEN 'ENDED' ELSE 'ACTIVE' END,
-            user_position_assignment_end_date = CASE WHEN $3 THEN user_position_assignment_end_date END,
+        SET user_position_assignment_status = CASE WHEN $3::date IS NULL THEN 'ACTIVE' ELSE 'ENDED' END,
+            user_position_assignment_end_date = coalesce($3::date, $4::date),
             user_position_assignment_notes = concat_ws(' | ', user_position_assignment_notes, $2::text),
             user_position_assignment_metadata = user_position_assignment_metadata - 'programmato',
             updated_at = now()
       WHERE user_position_assignment_id = $1`,
-    [assignmentId, motivo, chiudi],
+    [assignmentId, motivo, chiudiAl, programmato?.["finePrecedente"] ?? null],
   );
 }
 
@@ -326,6 +329,11 @@ export async function applyPositionAssignment(client: PoolClient, request: Appro
   if (meta.action === "TERMINATE") {
     const { programmato } = await loadActive(client, tenantId, meta.assignmentId);
     if (programmato?.action === "TRANSFER") await avvisaTrasferimentoAnnullato(client, tenantId, programmato, "CHIUSURA");
+    // La data di una chiusura si sposta con una proposta nuova, non applicando una rimasta indietro.
+    const decisaIl = programmato?.["decisaIl"];
+    if (programmato?.action === "TERMINATE" && typeof decisaIl === "string" && Date.parse(request.createdAt) < Date.parse(decisaIl)) {
+      fail(`questa proposta e' precedente alla chiusura gia' approvata, con ultimo giorno ${programmato.endDate}: se la data cambia, va riproposta`);
+    }
   }
   const data = meta.action === "ASSIGN" ? null : await dataFutura(client, meta);
 

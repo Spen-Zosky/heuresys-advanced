@@ -38,7 +38,7 @@ function messaggio(err: unknown, t: (k: string) => string): string {
     if (err.code === "PROJECT_LEAD_ALREADY_SET") return t("projects.gestione.capoInCarica");
     if (err.code === "PROJECT_LEAD_DEMOTION") return t("projects.gestione.capoResta");
     if (err.status === 409) return t("projects.gestione.duplicato");
-    if (err.status === 404) return t("projects.gestione.nonInForza");
+    if (err.code === "PROJECT_PERSON_NOT_AVAILABLE") return t("projects.gestione.nonInForza");
   }
   return t("projects.gestione.errore");
 }
@@ -188,9 +188,12 @@ export function TogliMembro({ projectId, userId, puoGestire = true }: { projectI
   });
   if (!puo || !puoGestire) return null;
   return (
-    <Button type="button" size="sm" variant="outline" data-testid="project-member-remove" disabled={togli.isPending}
-      onClick={() => { if (window.confirm(t("projects.gestione.confermaTogli"))) togli.mutate(); }}>
-      {togli.isPending ? t("common:saving") : t("projects.gestione.togli")}
-    </Button>
+    <span className="flex items-center gap-2">
+      <Button type="button" size="sm" variant="outline" data-testid="project-member-remove" disabled={togli.isPending}
+        onClick={() => { if (window.confirm(t("projects.gestione.confermaTogli"))) togli.mutate(); }}>
+        {togli.isPending ? t("common:saving") : t("projects.gestione.togli")}
+      </Button>
+      {togli.isError && <span role="alert" className="text-xs text-danger">{messaggio(togli.error, t)}</span>}
+    </span>
   );
 }

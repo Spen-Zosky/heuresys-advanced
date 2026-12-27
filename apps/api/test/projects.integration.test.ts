@@ -302,7 +302,9 @@ describe("/v1/projects/* integration (#143 F4)", () => {
     const nuovo = await pool.query<{ id: string }>(
       `SELECT u.user_id AS id FROM sys.sys_users u
          JOIN sys.sys_projects p ON p.project_id = $1 AND p.project_tenant_id = u.user_tenant_id
-        WHERE u.user_status = 'ACTIVE'
+        WHERE u.user_status = 'ACTIVE' AND u.user_type IS DISTINCT FROM 'SERVICE'
+          AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment e
+                           WHERE e.user_employment_user_id = u.user_id AND e.user_employment_termination_date IS NOT NULL)
           AND NOT EXISTS (SELECT 1 FROM sys.sys_project_members m
                            WHERE m.project_member_project_id = $1 AND m.project_member_user_id = u.user_id)
         ORDER BY 1 LIMIT 1`, [ledProjectId]);

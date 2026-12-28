@@ -29,6 +29,7 @@ Il wiki segue il modello llm-wiki: fonti grezze (codice, ADR, registri), pagine 
 | Pagina | Dominio | Sintesi | Aggiornata il |
 |---|---|---|---|
 | [LEGGIMI](LEGGIMI.md) | governo | Lo schema del wiki: come si scrivono, si aggiornano e si controllano le pagine | 2026-11-25 |
+| [20261228](lint/20261228.md) | qualita-verifica | Controllo di verità del wiki del 20261228 | 2026-12-28 |
 
 ## Altro
 

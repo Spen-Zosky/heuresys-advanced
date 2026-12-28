@@ -49,6 +49,13 @@ function joinUrl(base: string, path: string): string {
   return `${b}${p}`;
 }
 
+function erroreDiRete(causa: unknown): NetworkError {
+  return new NetworkError(
+    i18next.isInitialized ? i18next.t("common:apiErrors.network") : "Unable to reach the API",
+    causa,
+  );
+}
+
 async function attemptRefresh(baseUrl: string): Promise<boolean> {
   try {
     const csrf = csrfStore.get();
@@ -178,10 +185,7 @@ export async function apiFetch<T = unknown>(
       ...(signal ? { signal } : {}),
     });
   } catch (err) {
-    throw new NetworkError(
-      i18next.isInitialized ? i18next.t("common:apiErrors.network") : "Unable to reach the API",
-      err,
-    );
+    throw erroreDiRete(err);
   }
 
   // Silent refresh on 401 (once, single-flight). Non per una sessione ristretta (scelta del
@@ -206,11 +210,16 @@ export async function apiFetch<T = unknown>(
     return undefined as unknown as T;
   }
 
-  let parsed: unknown;
+  let parsed: unknown = null;
   try {
-    parsed = await response.json();
-  } catch {
-    parsed = null;
+    const testo = await response.text();
+    if (testo) parsed = JSON.parse(testo);
+  } catch (err) {
+    // Una lettura 200 col corpo interrotto (chi cambia pagina mentre arriva, una rete che cade) non
+    // è una risposta: data per buona come `null` finiva nella copia di sessione, e per cinque minuti
+    // mancavano il menu o i pulsanti senza nessun errore. Una scrittura 200 invece è già avvenuta:
+    // un errore inviterebbe a ripeterla.
+    if (response.ok && method === "GET") throw erroreDiRete(err);
   }
 
   if (!response.ok) {

@@ -15,6 +15,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { UserPreference, UpdateUserPreferenceBody } from "@heuresys/shared";
 import { apiFetch } from "./fetch";
 import { csrfStore } from "./csrf-store";
+import { riprovaLetturaDiSessione } from "./errors";
 import { haUnaSessioneNota, registraEsitoAccesso, segnaSessioneDiIscrizione } from "./sessione-nota";
 import { FRESCHEZZA_MS, leggiCopia, scriviCopia, svuotaCopiaDiSessione } from "./session-cache";
 
@@ -115,7 +116,7 @@ export function useCurrentUser(opzioni?: { abilitata?: boolean }) {
     ...daCopia<AuthMeUser>("auth-me"),
     // 401 is handled by apiFetch silent-refresh; if it still bubbles up here,
     // the user is genuinely unauthenticated — render the login redirect.
-    retry: 0,
+    retry: riprovaLetturaDiSessione,
   });
 }
 
@@ -152,7 +153,7 @@ export function useCurrentUserPermissions(opzioni?: { abilitata?: boolean }) {
     // Parte solo a profilo scelto (ADR-0066 D2). La pagina di accesso la usa come sonda («ho già
     // una sessione?») e la spegne del tutto quando non c'è traccia di sessione (useSondaDiSessione).
     enabled: pronta,
-    retry: 0,
+    retry: riprovaLetturaDiSessione,
   });
 }
 
@@ -216,7 +217,7 @@ export function useMyInterfaces() {
     enabled: pronta,
     queryFn: async ({ signal }) => scriviCopia("me-interfaces", await apiFetch<MyInterfaces>("/v1/me/interfaces", { signal })),
     ...daCopia<MyInterfaces>("me-interfaces"),
-    retry: 0,
+    retry: riprovaLetturaDiSessione,
   });
 }
 

@@ -75,6 +75,18 @@ export function isApiError(e: unknown): e is ApiError {
   return e instanceof ApiError;
 }
 
+/** Le attese di `retry` delle letture di sessione: due tentativi in piu', solo dove ripetere puo' servire. */
+const TENTATIVI_IN_PIU = 2;
+
+/**
+ * `retry` delle letture di sessione (identita', menu, permessi). Si ripete un guasto passeggero: la
+ * rete o un 5xx. Un 401 o un 403 non cambia ripetendo, e un 429 ripetuto consuma altro limite.
+ */
+export function riprovaLetturaDiSessione(tentativiFalliti: number, error: unknown): boolean {
+  if (tentativiFalliti >= TENTATIVI_IN_PIU) return false;
+  return error instanceof NetworkError || (error instanceof ApiError && error.status >= 500);
+}
+
 /**
  * Il testo che un errore della chiamata porta gia' nella lingua della persona (con il riferimento
  * da citare, se c'e'), oppure niente per un errore che non viene dall'API: allora la pagina usa

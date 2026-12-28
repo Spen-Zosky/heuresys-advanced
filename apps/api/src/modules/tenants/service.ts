@@ -10,6 +10,7 @@
 import { pool } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
 import { isPlatform, perimetroClienti, puoVedereCliente } from "../../lib/actor.js";
+import { haMandatoPiattaforma } from "../../lib/scope/mandati.js";
 
 export type { ActorContext };
 import {
@@ -111,10 +112,22 @@ export const tenantsService = {
     if (!puoVedereCliente(actor, id)) {
       throw new NotFoundError("Tenant");
     }
+    let modifiche = patch;
+    if (patch.tenantStatus !== undefined && !haMandatoPiattaforma(actor)) {
+      // Lo stato lo decide la piattaforma, come la nascita, l'attivazione e l'archiviazione: chi amministra
+      // l'azienda non la riattiva dopo una sospensione. Un modulo che rimanda lo stato com'è passa, ma lo
+      // stato non si riscrive: una sospensione arrivata nel frattempo resta.
+      const attuale = await repo.findTenantById(pool, id);
+      if (!attuale) throw new NotFoundError("Tenant");
+      if (patch.tenantStatus !== attuale.tenantStatus) {
+        throw new ForbiddenError("Lo stato dell'azienda lo cambia solo la piattaforma", "PERMISSION_DENIED");
+      }
+      modifiche = { ...patch, tenantStatus: undefined };
+    }
     if (patch.tenantIndustryCode !== undefined) {
       await assertIndustryCode(patch.tenantIndustryCode);
     }
-    const updated = await repo.updateTenantPartial(pool, id, patch);
+    const updated = await repo.updateTenantPartial(pool, id, modifiche);
     if (!updated) throw new NotFoundError("Tenant");
     return updated;
   },

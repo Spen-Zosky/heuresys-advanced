@@ -17,6 +17,7 @@ import { apiFetch } from "@/lib/api/fetch";
 import { useCurrentUserPermissions } from "@/lib/api/auth";
 import { useEnumLabel } from "@/lib/enum-labels";
 import { useFormat } from "@/lib/format";
+import { useHaMandatoPiattaforma } from "@/lib/scrive-in-piattaforma";
 import { PersonPicker } from "@/components/person-picker";
 import { cognomeNome } from "@/lib/person-label";
 
@@ -30,6 +31,8 @@ export function ModificaTenant({ tenant, settori }: { tenant: Tenant; settori: I
   const enumLabel = useEnumLabel();
   const qc = useQueryClient();
   const puo = (useCurrentUserPermissions().data?.permissions ?? []).includes("tenant:update");
+  // Lo stato lo cambia solo la piattaforma: chi amministra l'azienda lo legge nella testata e nella panoramica.
+  const cambiaStati = useHaMandatoPiattaforma();
   const [v, setV] = useState({
     name: tenant.tenantName, legal: tenant.tenantLegalName ?? "", country: tenant.tenantCountryCode ?? "",
     industry: tenant.tenantIndustryCode ?? "", size: tenant.tenantSizeBand ?? "", status: tenant.tenantStatus,
@@ -39,13 +42,14 @@ export function ModificaTenant({ tenant, settori }: { tenant: Tenant; settori: I
       method: "PATCH",
       body: {
         tenantName: v.name.trim(), tenantLegalName: v.legal.trim() || null, tenantCountryCode: v.country.trim().toUpperCase() || null,
-        ...(v.industry ? { tenantIndustryCode: v.industry } : {}), tenantSizeBand: (v.size || null) as TenantSizeBand | null, tenantStatus: v.status,
+        ...(v.industry ? { tenantIndustryCode: v.industry } : {}), tenantSizeBand: (v.size || null) as TenantSizeBand | null,
+        ...(cambiaStati ? { tenantStatus: v.status } : {}),
       },
     }),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ["tenants"] }),
   });
   if (!puo) return null;
-  const cambiaStato = v.status !== tenant.tenantStatus;
+  const cambiaStato = cambiaStati && v.status !== tenant.tenantStatus;
   return (
     <Card data-testid="tenant-edit">
       <CardHeader><CardTitle as="h2">{t("tenants.gestione.modifica")}</CardTitle></CardHeader>
@@ -65,10 +69,10 @@ export function ModificaTenant({ tenant, settori }: { tenant: Tenant; settori: I
             <option value="">{t("tenants.gestione.nonDichiarata")}</option>
             {TAGLIE.map((s) => <option key={s} value={s}>{enumLabel("sizeBand", s)}</option>)}
           </select></label>
-        <label className="text-sm font-medium text-foreground">{t("tenants.detail.fields.status")}
+        {cambiaStati && <label className="text-sm font-medium text-foreground">{t("tenants.detail.fields.status")}
           <select className={SELECT_CLASS} value={v.status} onChange={(e) => setV({ ...v, status: e.target.value as TenantStatus })} data-testid="tenant-edit-status">
             {STATI.map((s) => <option key={s} value={s}>{enumLabel("tenantStatus", s)}</option>)}
-          </select></label>
+          </select></label>}
         <div className="flex items-center gap-3 md:col-span-3">
           <Button type="button" data-testid="tenant-edit-save" disabled={!v.name.trim() || salva.isPending}
             onClick={() => { if (!cambiaStato || window.confirm(t("tenants.gestione.confermaStato", { stato: enumLabel("tenantStatus", v.status) }))) salva.mutate(); }}>

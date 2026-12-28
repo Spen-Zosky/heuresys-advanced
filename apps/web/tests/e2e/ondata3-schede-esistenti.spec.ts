@@ -89,6 +89,18 @@ test.describe("Amministrazione della piattaforma", () => {
     const elenco = await leggi<{ items: { tenantId: string }[] }>(request, "/v1/tenants?limit=1");
     await page.goto(`/tenants/${elenco.items[0]!.tenantId}`, { waitUntil: "domcontentloaded", timeout: 60_000 });
     await expect(page.getByTestId("tenant-edit")).toBeVisible({ timeout: 45_000 });
+    await expect(page.getByTestId("tenant-edit-status")).toBeVisible();
     await expect(page.getByTestId("tenant-platform-assignments")).toBeVisible();
+  });
+});
+
+test.describe("Amministrazione dell'azienda", () => {
+  test.use({ storageState: storageStateFor("tenantAdmin") });
+
+  test("tenant: chi amministra l'azienda ne corregge i dati, ma non trova il comando dello stato", async ({ page, request }) => {
+    const elenco = await leggi<{ items: { tenantId: string }[] }>(request, "/v1/tenants?limit=1");
+    await page.goto(`/tenants/${elenco.items[0]!.tenantId}`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await expect(page.getByTestId("tenant-edit-name")).toBeVisible({ timeout: 45_000 });
+    await expect(page.getByTestId("tenant-edit-status")).toHaveCount(0);
   });
 });

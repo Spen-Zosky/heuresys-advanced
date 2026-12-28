@@ -26,8 +26,9 @@ import { KPI_DEFINITION, applyKpiDefinition } from "./kpi-definition.js";
 // può chiedere e decidere: la firma lascia traccia, non aggiunge un potere.
 registerApplyEffect(TENANT_ACTIVATION, applyTenantActivation, { creazione: "PIATTAFORMA", decisione: "ANCHE_CHI_CHIEDE" });
 registerApplyEffect(TENANT_MATERIALIZATION, applyTenantMaterialization, { creazione: "PIATTAFORMA", decisione: "ANCHE_CHI_CHIEDE" });
-// Il fascicolo: gli approvatori li sceglie il modulo fra chi ha tenant_blueprint:approve, compreso chi
-// sottopone (oggi un solo amministratore di piattaforma): vietarglielo lascerebbe la richiesta ferma.
+// Il fascicolo: gli approvatori li sceglie il modulo fra chi ha tenant_blueprint:approve, gli amministratori
+// dell'azienda o, se non ne ha, la piattaforma: allora può essere chi sottopone (oggi un solo amministratore
+// di piattaforma), e vietarglielo lascerebbe la richiesta ferma.
 registerApplyEffect(TENANT_BLUEPRINT_APPROVAL, applyTenantBlueprintApproval, { creazione: "MODULO", decisione: "ANCHE_CHI_CHIEDE" });
 // #198 T5 — l'atto che applica il fascicolo: APPROVED → APPLIED, costruzione, registro
 // dell'origine e proiezione dell'identità, tutto nella stessa transazione.

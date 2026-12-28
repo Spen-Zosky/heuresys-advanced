@@ -21,6 +21,7 @@ import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { senzaCacheDiSessione } from "./helpers/session-cache.js";
 import { pool } from "../src/db/client.js";
+import { approvalService } from "../src/modules/approvals/service.js";
 import { COOKIES, type RoleCode } from "../src/config/constants.js";
 import { MANDATE_ROLES } from "../src/lib/scope/mandati.js";
 import { ruoliDellaRichiesta } from "../src/middleware/auth.js";
@@ -307,12 +308,13 @@ describe("L9 A-5 — una delega vera, usata da un agente del delegato", () => {
     expect(d.statusCode, d.body).toBe(201);
     const delegationId = (d.json() as { delegationId: string }).delegationId;
 
-    const admin = await accedi(AMMINISTRA);
-    const rq = await chiama(admin, "POST", "/v1/approvals", {
+    // Dal servizio, come fa il modulo delle ferie: dalla rotta generica questo tipo non si apre (approvals/regole.ts).
+    const chi = await pool.query<{ userId: string; tenantId: string }>(
+      `SELECT user_id AS "userId", user_tenant_id AS "tenantId" FROM sys.sys_users WHERE user_email = $1`, [AMMINISTRA],
+    );
+    const { approvalRequestId: requestId } = await approvalService.createRequest({ ...chi.rows[0]!, roles: ["HRMS_MANAGER"] }, {
       title: "Ferie di prova L9 A-5", resourceType: "TIME_OFF_REQUEST", approverUserIds: [capo.userId],
-    });
-    expect(rq.statusCode, rq.body).toBe(200);
-    const requestId = (rq.json() as { approvalRequestId: string }).approvalRequestId;
+    }, { tipoRiservato: true });
     const stepId = (await pool.query<{ id: string }>(
       `SELECT approval_step_id AS id FROM sys.sys_approval_steps WHERE approval_step_request_id = $1`, [requestId],
     )).rows[0]!.id;

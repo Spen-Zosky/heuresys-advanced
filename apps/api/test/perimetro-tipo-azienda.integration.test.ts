@@ -204,6 +204,16 @@ describe("2 — ciò che l'azienda usa resta visibile, sempre", () => {
     expect(perse.rows).toEqual([]);
   });
 
+  it("una competenza comune nuova, scritta dalla piattaforma senza codice ESCO, l'azienda la vede subito", async () => {
+    const r = await suite.app.inject({
+      method: "POST", url: "/v1/skills", headers: piattaforma,
+      payload: { code: MARCA, name: `Competenza ${MARCA}`, isGlobal: true },
+    });
+    expect(r.statusCode, r.body).toBe(201);
+    const lista = await get(`/v1/skills?search=${MARCA}&limit=5`, hr);
+    expect((lista.json() as { total: number }).total).toBe(1);
+  });
+
   it("le voci proprie di un'azienda non passano a un'altra", async () => {
     const altre = await pool.query(
       `SELECT s.skill_id FROM sys.sys_skills s WHERE s.skill_tenant_id IS NOT NULL AND s.skill_tenant_id <> $1
@@ -249,7 +259,10 @@ describe("3 — la regola vale per qualunque tipo di azienda", () => {
       `INSERT INTO sys.sys_blueprint_content_perimeters
          (blueprint_content_perimeter_version_id, blueprint_content_perimeter_scheme, blueprint_content_perimeter_code)
        VALUES ($1, 'ESCO_COMPETENZA', $2)`, [modello.variantVersionId, uri]);
-    const vede = await pool.query<{ id: string }>(`SELECT skill_id AS id FROM sys.fn_perimetro_competenze($1)`, [t]);
+    // le voci scritte dalla piattaforma (senza codice ESCO) sono di tutti: qui si guardano quelle di ESCO
+    const vede = await pool.query<{ id: string }>(
+      `SELECT p.skill_id AS id FROM sys.fn_perimetro_competenze($1) p JOIN sys.sys_skills s ON s.skill_id = p.skill_id
+        WHERE s.skill_esco_uri LIKE 'http%'`, [t]);
     expect(vede.rows.map((x) => x.id)).toEqual([estranea.id]);
   });
 });

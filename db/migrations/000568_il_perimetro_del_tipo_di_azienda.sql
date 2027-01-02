@@ -703,6 +703,9 @@ RETURNS TABLE (skill_id uuid) LANGUAGE sql STABLE AS $f$
       OR (s.skill_is_global
           AND (NOT EXISTS (SELECT 1 FROM voci)
                OR s.skill_esco_uri IN (SELECT codice FROM voci)
+               -- una competenza comune che la piattaforma ha scritto da sé non sta in ESCO e nessuna professione
+               -- la chiede: è di tutti, altrimenti una voce nuova non la vedrebbe nessuna azienda
+               OR s.skill_esco_uri IS NULL OR s.skill_esco_uri LIKE 'CUSTOM::%'
                OR s.skill_id IN (SELECT id FROM usate)))
 $f$;
 COMMENT ON FUNCTION sys.fn_perimetro_competenze(uuid) IS

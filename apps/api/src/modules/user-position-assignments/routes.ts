@@ -13,6 +13,8 @@ import {
   TerminatePositionAssignmentBodySchema,
   TransferPositionAssignmentBodySchema,
   PositionAssignmentProposalSubmittedSchema,
+  ScheduledPositionDecisionListSchema,
+  ScheduledPositionDecisionQuerySchema,
 } from "@heuresys/shared";
 import { actorFromRequest as actor } from "../../lib/actor.js";
 import { requirePermission } from "../../middleware/rbac.js";
@@ -23,6 +25,11 @@ export const userPositionAssignmentsRoutes: FastifyPluginAsyncZod = async (app) 
     preHandler: [requirePermission("user_position_assignment:list")],
     schema: { querystring: UserPositionAssignmentListQuerySchema, response: { 200: UserPositionAssignmentListResponseSchema } },
   }, async (req) => svc.list(actor(req), req.query));
+
+  app.get("/scheduled", {
+    preHandler: [requirePermission("user_position_assignment:list")],
+    schema: { querystring: ScheduledPositionDecisionQuerySchema, response: { 200: ScheduledPositionDecisionListSchema } },
+  }, async (req) => svc.scheduled(actor(req), req.query.positionId));
 
   app.get("/:id", {
     preHandler: [requirePermission("user_position_assignment:read")],

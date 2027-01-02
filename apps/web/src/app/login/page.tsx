@@ -145,6 +145,10 @@ export default function LoginPage() {
         setFormError(t("auth.login.mfa.invalid"));
         return;
       }
+      if (e.code === "TENANT_SUSPENDED") {
+        setFormError(t("auth.login.errors.tenantSuspended"));
+        return;
+      }
       if (e.code === "LOGIN_INVALID" || e.status === 401) {
         setFormError(t("auth.login.errors.invalid"));
         return;

@@ -9,6 +9,7 @@
  */
 import { pool } from "../../db/client.js";
 import { isPlatform, type ActorContext } from "../../lib/actor.js";
+import { haMandatoPiattaforma } from "../../lib/scope/mandati.js";
 import { NotFoundError, ForbiddenError, ConflictError } from "../../errors/index.js";
 import type {
   UserPositionAssignmentListQuery,
@@ -51,6 +52,11 @@ export const userPositionAssignmentsService = {
     return { items: res.items, total: res.total, limit: query.limit, offset: query.offset };
   },
 
+  /** Le decisioni approvate che aspettano la loro data e toccano questa posizione. */
+  async scheduled(actor: ActorContext, positionId: string) {
+    return { items: await repo.decisioniInAttesa(pool, haMandatoPiattaforma(actor) ? null : tenantOf(actor), positionId) };
+  },
+
   async get(actor: ActorContext, id: string) {
     const row = await repo.findAssignmentById(pool, id);
     if (!row || (!isPlatform(actor) && row.tenantId !== tenantOf(actor))) {
@@ -65,6 +71,9 @@ export const userPositionAssignmentsService = {
     const posizioneTenant = await repo.findPositionTenant(pool, body.positionId);
     if (!posizioneTenant || posizioneTenant !== tenantId) {
       throw new NotFoundError("Posizione non trovata", "POSITION_NOT_FOUND");
+    }
+    if (!(await repo.posizioneAttiva(pool, body.positionId))) {
+      throw new ConflictError("La posizione non e' attiva", "POSITION_NOT_ACTIVE");
     }
     const approvatori = await approversFor(tenantId, actor);
     const richiesta = await approvalService.createRequest(actor, {

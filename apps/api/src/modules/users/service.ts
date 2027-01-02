@@ -6,8 +6,10 @@
  * non-privileged actors on PATCH.
  */
 
-import { pool } from "../../db/client.js";
+import { pool, withTransaction } from "../../db/client.js";
+import { insertLoginEvent, revokeAllRefreshTokensForUser } from "../auth/repository.js";
 import type { ActorContext } from "../../lib/actor.js";
+import type { PoolClient } from "pg";
 
 export type { ActorContext };
 import {
@@ -21,6 +23,7 @@ import type {
   UserDossier,
   UserListQuery,
   UserListResponse,
+  UserAccess,
   CreateUserBody,
   UpdateUserBody,
   RoleGrant,
@@ -130,8 +133,11 @@ async function ensureTargetRankAllowed(actor: ActorContext, target: User): Promi
   }
 }
 
+/** Il mandato sulle utenze: chi vede una persona senza averlo non ne tocca gli accessi. */
+const amministraUtenze = (a: ActorContext): boolean => isPlatformAdmin(a) || haMandatoUtenze(a);
+
 function ensureFieldsAllowed(actor: ActorContext, patch: UpdateUserBody): void {
-  if (isPlatformAdmin(actor) || haMandatoUtenze(actor)) return;
+  if (amministraUtenze(actor)) return;
   for (const k of Object.keys(patch)) {
     if (!NON_PRIVILEGED_FIELDS.has(k)) {
       throw new ForbiddenError(
@@ -140,6 +146,34 @@ function ensureFieldsAllowed(actor: ActorContext, patch: UpdateUserBody): void {
       );
     }
   }
+}
+
+async function utenzaVisibile(actor: ActorContext, id: string): Promise<User> {
+  const target = await repo.findUserById(pool, id);
+  if (!target || !(await canActOnTarget(actor, target, "read"))) throw new NotFoundError("User");
+  return target;
+}
+
+/** Chi può togliere o ridare gli accessi: il mandato, non su di sé, non su chi ha un grado pari o superiore. */
+async function utenzaDaAmministrare(actor: ActorContext, id: string): Promise<User> {
+  const target = await utenzaVisibile(actor, id);
+  if (!amministraUtenze(actor)) {
+    throw new ForbiddenError("Only who administers the accounts can change a person's access", "PERMISSION_DENIED");
+  }
+  if (target.userId === actor.userId) throw new ConflictError("Cannot change your own access", "SELF_ACCESS_CHANGE");
+  await ensureTargetRankAllowed(actor, target);
+  return target;
+}
+
+/** La traccia: un evento del registro degli accessi, che dice il gesto, il motivo e chi l'ha fatto. */
+async function registraAccesso(
+  client: PoolClient, target: User, actor: ActorContext,
+  details: { action: "REMOVED" | "RESTORED"; reason: string },
+): Promise<void> {
+  await insertLoginEvent(client, {
+    userId: target.userId, tenantId: target.tenantId, type: "ACCOUNT_LOCKED", ip: null, userAgent: null,
+    details: { ...details, actorUserId: actor.userId, at: new Date().toISOString() },
+  });
 }
 
 export const usersService = {
@@ -346,9 +380,62 @@ export const usersService = {
       }
     }
 
-    const updated = await repo.updateUserPartial(pool, id, patch);
+    const updated = await withTransaction(async (client) => {
+      // Gli accessi tolti non tornano da qui: un modulo aperto prima rimanderebbe lo stato di allora, e la
+      // persona rientrerebbe senza che nessuno l'abbia deciso. Riletto sotto lock, non da `target`.
+      if (patch.status !== undefined && patch.status !== "SUSPENDED" && patch.status !== "DEACTIVATED" &&
+          (await repo.lockUserStatus(client, id)) === "SUSPENDED") {
+        throw new ConflictError("The access of this user was removed: give it back with its own command", "ACCESS_REMOVED");
+      }
+      return repo.updateUserPartial(client, id, patch);
+    });
     if (!updated) throw new NotFoundError("User");
     return updated;
+  },
+
+  /** Gli accessi di una persona e la storia di chi li ha tolti o ridati. */
+  async access(actor: ActorContext, id: string): Promise<UserAccess> {
+    const target = await utenzaVisibile(actor, id);
+    if (!amministraUtenze(actor)) return { status: target.status, canChange: false, items: [] };
+    const canChange = (target.status === "ACTIVE" || target.status === "SUSPENDED") && await utenzaDaAmministrare(actor, id).then(() => true, (e: unknown) => {
+      if (e instanceof ForbiddenError || e instanceof ConflictError) return false;
+      throw e;
+    });
+    return { status: target.status, canChange, items: await repo.listAccessChanges(pool, id) };
+  },
+
+  /**
+   * «Togli subito gli accessi»: sospende l'utenza, chiude le sessioni e scrive il motivo, in un atto
+   * solo. Vale dalla richiesta dopo (`lib/accesso.ts`). Non tocca incarichi e rapporto di lavoro: è il
+   * gesto dell'urgenza, non l'uscita, e si può annullare.
+   */
+  async removeAccess(actor: ActorContext, id: string, reason: string): Promise<UserAccess> {
+    const target = await utenzaDaAmministrare(actor, id);
+    await withTransaction(async (client) => {
+      if ((await repo.lockUserStatus(client, id)) !== "ACTIVE") {
+        throw new ConflictError("This account has no access to remove", "ACCESS_NOT_ACTIVE");
+      }
+      await repo.setUserStatus(client, id, "SUSPENDED");
+      await revokeAllRefreshTokensForUser(client, id, "REVOKED_BY_ADMIN");
+      await registraAccesso(client, target, actor, { action: "REMOVED", reason });
+    });
+    return this.access(actor, id);
+  },
+
+  /** Ridà gli accessi a chi li ha sospesi: è la sola strada, così il ritorno ha sempre un motivo e una
+   *  traccia. Le sessioni di prima restano chiuse. */
+  async restoreAccess(actor: ActorContext, id: string, reason: string): Promise<UserAccess> {
+    const target = await utenzaDaAmministrare(actor, id);
+    await withTransaction(async (client) => {
+      if ((await repo.lockUserStatus(client, id)) !== "SUSPENDED") {
+        throw new ConflictError("The access of this user was not removed", "ACCESS_NOT_REMOVED");
+      }
+      await repo.setUserStatus(client, id, "ACTIVE");
+      // anche se la sospensione è arrivata dalla scheda, che le sessioni non le chiude
+      await revokeAllRefreshTokensForUser(client, id, "REVOKED_BY_ADMIN");
+      await registraAccesso(client, target, actor, { action: "RESTORED", reason });
+    });
+    return this.access(actor, id);
   },
 
   async deactivate(actor: ActorContext, id: string): Promise<void> {

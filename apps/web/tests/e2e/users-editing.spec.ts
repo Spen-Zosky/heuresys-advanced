@@ -17,7 +17,7 @@
  */
 
 import { test, expect, type Page } from "@playwright/test";
-import { storageStateFor, gotoAuthenticated, API_BASE } from "./fixtures";
+import { storageStateFor, gotoAuthenticated, API_BASE, PERSONAS } from "./fixtures";
 
 test.describe.configure({ retries: 1 });
 
@@ -179,6 +179,40 @@ test.describe("scheda persona — anagrafica e ruoli si modificano dall'interfac
             });
           }
         }
+      }
+    }
+  });
+
+  test("toglie subito gli accessi a una persona con un motivo, e glieli ridà", async ({ page, request }) => {
+    const cookie = await cookieHeader(page);
+    // Non una delle persone con cui entrano le altre prove: le sessioni di chi si sceglie si chiudono.
+    const lista = await request.get(`${API_BASE}/v1/users?limit=100`, { headers: { cookie } });
+    const persone = ((await lista.json()).items as Array<{ userId: string; email: string; status: string }>)
+      .filter((u) => u.status === "ACTIVE" && !Object.values(PERSONAS).some((p) => p.email === u.email));
+    let userId = "";
+    for (const u of persone.slice(0, 20)) {
+      const r = await request.get(`${API_BASE}/v1/users/${u.userId}/access`, { headers: { cookie } });
+      if (r.ok() && (await r.json()).canChange) { userId = u.userId; break; }
+    }
+    expect(userId, "nessuna persona a cui si possano togliere gli accessi").toBeTruthy();
+    const stato = async () =>
+      (await (await request.get(`${API_BASE}/v1/users/${userId}`, { headers: { cookie } })).json()).status as string;
+
+    try {
+      await gotoAuthenticated(page, `/users/${userId}`);
+      const scheda = page.getByTestId("user-access");
+      await expect(scheda).toBeVisible({ timeout: 45_000 });
+      for (const [motivo, atteso] of [["Prova: dispositivo smarrito", "SUSPENDED"], ["Prova: dispositivo ritrovato", "ACTIVE"]] as const) {
+        await scheda.getByTestId("user-access-open").click();
+        await expect(scheda.getByTestId("user-access-confirm"), "senza motivo non si conferma").toBeDisabled();
+        await scheda.getByTestId("user-access-reason").fill(motivo);
+        await scheda.getByTestId("user-access-confirm").click();
+        await expect(scheda.getByTestId("user-access-change").first()).toContainText(motivo, { timeout: 15_000 });
+        expect(await stato()).toBe(atteso);
+      }
+    } finally {
+      if ((await stato()) === "SUSPENDED") {
+        await request.post(`${API_BASE}/v1/users/${userId}/access/restore`, { headers: await writeHeaders(page), data: { reason: "Fine della prova" } });
       }
     }
   });

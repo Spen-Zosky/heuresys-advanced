@@ -350,8 +350,7 @@ describe("/v1/tenants/* integration", () => {
     it("l'amministratore di un'azienda sospesa non la riattiva", async () => {
       await stato("SUSPENDED");
       const r = await correggi(cliente, { tenantStatus: "ACTIVE", tenantLegalName: "Non deve cambiare" });
-      expect(r.statusCode).toBe(403);
-      expect((r.json() as { error: { code: string } }).error.code).toBe("PERMISSION_DENIED");
+      expect(r.statusCode, "in un'azienda sospesa non entra nemmeno chi la amministra").toBe(401);
       const dopo = await stato();
       expect(dopo.s).toBe("SUSPENDED");
       expect(dopo.n).not.toBe("Non deve cambiare"); // il rifiuto vale per tutta la richiesta

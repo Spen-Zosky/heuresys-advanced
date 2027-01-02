@@ -94,7 +94,8 @@ export function IdentityEditor({ userId }: { userId: string }) {
           lastName: orNull(v.lastName),
           email: v.email.trim(),
           externalCode: orNull(v.externalCode),
-          status: v.status,
+          // solo se è cambiato: rimandare quello letto all'apertura annullerebbe ciò che altri hanno deciso intanto
+          ...(v.status !== user.data?.status ? { status: v.status } : {}),
           type: v.type,
           locale: orNull(v.locale),
           timezone: orNull(v.timezone),
@@ -105,6 +106,7 @@ export function IdentityEditor({ userId }: { userId: string }) {
       // Il dossier ripete nome ed email nell'intestazione: va rinfrescato,
       // altrimenti la pagina mostra il vecchio nome sopra il nuovo modulo.
       void qc.invalidateQueries({ queryKey: ["users", userId, "dossier"] });
+      void qc.invalidateQueries({ queryKey: ["users", userId, "access"] });
       void qc.invalidateQueries({ queryKey: ["users", "list"] });
     },
   });
@@ -116,6 +118,8 @@ export function IdentityEditor({ userId }: { userId: string }) {
   const saveError = save.isError
     ? isApiError(save.error) && save.error.status === 403
       ? t("users.detail.edit.forbidden")
+      : isApiError(save.error) && save.error.code === "ACCESS_REMOVED"
+      ? t("users.detail.edit.accessRemoved")
       : t("users.detail.edit.saveError")
     : null;
 

@@ -469,6 +469,18 @@
       "TRANSFER_CANCELLED_CHIUSURA": {
         "subject": "Trasferimento annullato",
         "body": "Il trasferimento di «{{person}}» sulla posizione «{{position}}», previsto dal {{from}}, non si fa: l'incarico che la persona lasciava ha ora una chiusura approvata."
+      },
+      "ASSIGNMENT_CANCELLED_PERSONA": {
+        "subject": "Assegnazione annullata",
+        "body": "L'assegnazione di «{{person}}» alla posizione «{{position}}», prevista dal {{from}}, non si fa: la persona non è più in forza."
+      },
+      "ASSIGNMENT_CANCELLED_POSIZIONE": {
+        "subject": "Assegnazione annullata",
+        "body": "L'assegnazione di «{{person}}» alla posizione «{{position}}», prevista dal {{from}}, non si fa: la posizione non è più attiva."
+      },
+      "ASSIGNMENT_CANCELLED_INCARICO": {
+        "subject": "Assegnazione annullata",
+        "body": "L'assegnazione di «{{person}}» alla posizione «{{position}}», prevista dal {{from}}, non si fa: la persona ha già un altro incarico principale."
       }
     },
     "approvals": {

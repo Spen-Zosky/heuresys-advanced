@@ -1,18 +1,18 @@
 # ATLAS — mappa cross-layer heuresys-advanced (GENERATO)
 
-> Generato da `docs/kb/tools/build_atlas.py` @ commit `20ed08699` (2026-12-28T03:12:33+01:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
+> Generato da `docs/kb/tools/build_atlas.py` @ commit `c7d235b38` (2027-01-02T03:44:26+01:00). **Non editare a mano** — la sintesi curata vive in `ATLAS_CURATED.md`. Ruolo SoT: atlas = SoT interrogabile; graphify-out/ e wiki-graph = viste esplorative parallele, mai autoritative.
 
 ## Conteggi
 
 | Layer | Valore |
 |---|---|
 | Moduli API | 140 |
-| Route API | 819 |
+| Route API | 823 |
 | Pagine web | 190 |
 | Schemi shared | 158 |
 | Tabelle DB | 489 (vuote: 43) |
 | Viste / matview | 102 / 0 |
-| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 378 |
+| Endpoint API senza consumer web (server-side/CLI/ESS-fetch indiretto) | 381 |
 
 ## Moduli API
 
@@ -146,10 +146,10 @@
 | training-initiatives | /v1/training-initiatives | 4 | 4 | 3 | 1 |
 | ui-structure | /v1/ui-structure | 8 | 0 | 3 | 1 |
 | user-career-plans | /v1/user-career-plans | 5 | 4 | 4 | 2 |
-| user-position-assignments | /v1/user-position-assignments | 5 | 4 | 6 | 0 |
+| user-position-assignments | /v1/user-position-assignments | 6 | 4 | 7 | 0 |
 | user-target-positions | /v1/user-target-positions | 6 | 4 | 3 | 1 |
 | user-timeline | /v1/user-timeline | 2 | 1 | 1 | 1 |
-| users | /v1/users | 10 | 5 | 8 | 1 |
+| users | /v1/users | 13 | 5 | 9 | 1 |
 | visualization-edges | /v1/visualization-edges | 4 | 3 | 3 | 1 |
 | visualization-exports | /v1/visualization-exports | 4 | 2 | 2 | 1 |
 | visualization-graphs | /v1/visualization-graphs | 10 | 4 | 8 | 1 |

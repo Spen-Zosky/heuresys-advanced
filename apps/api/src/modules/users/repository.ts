@@ -9,6 +9,7 @@
 
 import type { Pool, PoolClient } from "pg";
 import { personaInForza, soloPersone } from "../../lib/scope/persone.js";
+import { cognomeNomeSql } from "../../lib/nome-persona-sql.js";
 import type {
   User,
   UserListItem,
@@ -16,6 +17,7 @@ import type {
   CreateUserBody,
   UpdateUserBody,
   RoleGrant,
+  UserAccess,
   UserStatus,
   UserType,
 } from "@heuresys/shared";
@@ -310,6 +312,35 @@ export async function deactivateUser(
     [userId],
   );
   return (res.rowCount ?? 0) === 1;
+}
+
+/* === Accessi tolti e ridati ============================================ */
+
+export async function lockUserStatus(client: PoolClient, userId: string): Promise<UserStatus | null> {
+  const r = await client.query<{ s: UserStatus }>(
+    `SELECT user_status AS s FROM sys.sys_users WHERE user_id = $1 FOR NO KEY UPDATE`, [userId]);
+  return r.rows[0]?.s ?? null;
+}
+
+export async function setUserStatus(client: PoolClient, userId: string, status: UserStatus): Promise<void> {
+  await client.query(`UPDATE sys.sys_users SET user_status = $2, updated_at = now() WHERE user_id = $1`, [userId, status]);
+}
+
+/** La traccia sta nel registro degli accessi: `ACCOUNT_LOCKED` con `action` nei dettagli (gli eventi
+ *  senza `action` sono i blocchi che la piattaforma fa da sé). `auth-housekeeping.sh` non la pota. */
+export async function listAccessChanges(q: DbConnector, userId: string): Promise<UserAccess["items"]> {
+  const r = await q.query<{ action: "REMOVED" | "RESTORED"; reason: string; at: string; by_name: string | null }>(
+    `SELECT e.auth_login_event_details ->> 'action' AS action, e.auth_login_event_details ->> 'reason' AS reason,
+            e.auth_login_event_details ->> 'at' AS at,
+            (SELECT ${cognomeNomeSql("a")} FROM sys.sys_users a
+              WHERE a.user_id::text = e.auth_login_event_details ->> 'actorUserId') AS by_name
+       FROM sys.sys_auth_login_events e
+      WHERE e.auth_login_event_user_id = $1 AND e.auth_login_event_type = 'ACCOUNT_LOCKED'
+        AND e.auth_login_event_details ? 'action'
+      ORDER BY e.auth_login_event_details ->> 'at' DESC LIMIT 50`,
+    [userId],
+  );
+  return r.rows.map((x) => ({ action: x.action, reason: x.reason, at: x.at, byName: x.by_name }));
 }
 
 /* === Hard delete (revoca di creazione) ================================= */

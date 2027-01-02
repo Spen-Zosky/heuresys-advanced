@@ -6,6 +6,7 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { pool, closePool } from "../src/db/client.js";
 import { LENTI } from "../src/modules/quadro/lenti.js";
+import { OGGI_A_ROMA_SQL } from "../src/lib/date-only.js";
 
 afterAll(async () => {
   await closePool();
@@ -22,7 +23,7 @@ describe("quadro: ferie e permessi senza la malattia", () => {
                   + coalesce(b.balance_adjustment_days,0) - coalesce(b.balance_used_days,0))
                  FILTER (WHERE b.balance_leave_type IN ('VACATION','PERSONAL')))::int::text AS senza
          FROM sys.sys_time_off_balances b
-        WHERE b.balance_year = extract(year FROM current_date)::int
+        WHERE b.balance_year = extract(year FROM ${OGGI_A_ROMA_SQL})::int
         GROUP BY 1 HAVING bool_or(b.balance_leave_type = 'SICK') AND bool_or(b.balance_leave_type = 'VACATION')
         ORDER BY 2 DESC LIMIT 1`,
     );

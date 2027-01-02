@@ -530,8 +530,8 @@ export async function getDashboardTrends(
       `WITH wk AS (
          SELECT least((w + interval '6 days')::date, ${OGGI_A_ROMA_SQL}) AS d
            FROM generate_series(
-             date_trunc('week', now()) - ($1::int - 1) * interval '1 week',
-             date_trunc('week', now()),
+             date_trunc('week', ${OGGI_A_ROMA_SQL}::timestamp) - ($1::int - 1) * interval '1 week',
+             date_trunc('week', ${OGGI_A_ROMA_SQL}::timestamp),
              interval '1 week'
            ) AS w
        )

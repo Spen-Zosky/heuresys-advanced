@@ -17,6 +17,7 @@ import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
+import { OGGI_A_ROMA_SQL } from "../src/lib/date-only.js";
 
 interface S { cookies: Map<string, string>; csrfToken: string; tenantId: string }
 function ch(c: Map<string, string>) { return [...c.entries()].map(([n, v]) => `${n}=${v}`).join("; "); }
@@ -110,11 +111,11 @@ describe("/v1/ghost-units integration", () => {
       `WITH RECURSIVE t AS (
          SELECT organization_unit_id, 0 AS l FROM sys.sys_organization_units u
           WHERE organization_unit_tenant_id = $1 AND organization_unit_is_active
-            AND (organization_unit_effective_to IS NULL OR organization_unit_effective_to >= current_date)
+            AND (organization_unit_effective_to IS NULL OR organization_unit_effective_to >= ${OGGI_A_ROMA_SQL})
             AND u.organization_unit_parent_id IS NULL
          UNION ALL
          SELECT c.organization_unit_id, t.l + 1 FROM sys.sys_organization_units c JOIN t ON c.organization_unit_parent_id = t.organization_unit_id
-          WHERE c.organization_unit_is_active AND (c.organization_unit_effective_to IS NULL OR c.organization_unit_effective_to >= current_date) AND t.l < 2)
+          WHERE c.organization_unit_is_active AND (c.organization_unit_effective_to IS NULL OR c.organization_unit_effective_to >= ${OGGI_A_ROMA_SQL}) AND t.l < 2)
        SELECT count(*)::text AS n FROM t`,
       [s.tenantId],
     );
@@ -129,13 +130,13 @@ describe("/v1/ghost-units integration", () => {
          SELECT organization_unit_id AS id, organization_unit_type AS tipo, 0 AS l, NULL::uuid AS anc
            FROM sys.sys_organization_units u
           WHERE organization_unit_tenant_id = $1 AND organization_unit_is_active
-            AND (organization_unit_effective_to IS NULL OR organization_unit_effective_to >= current_date)
+            AND (organization_unit_effective_to IS NULL OR organization_unit_effective_to >= ${OGGI_A_ROMA_SQL})
             AND u.organization_unit_parent_id IS NULL
          UNION ALL
          SELECT c.organization_unit_id, c.organization_unit_type, t.l + 1,
                 CASE WHEN t.l + 1 = 2 THEN c.organization_unit_id ELSE t.anc END
            FROM sys.sys_organization_units c JOIN t ON c.organization_unit_parent_id = t.id
-          WHERE c.organization_unit_is_active AND (c.organization_unit_effective_to IS NULL OR c.organization_unit_effective_to >= current_date) AND t.l < 64)
+          WHERE c.organization_unit_is_active AND (c.organization_unit_effective_to IS NULL OR c.organization_unit_effective_to >= ${OGGI_A_ROMA_SQL}) AND t.l < 64)
        SELECT anc, id AS unit FROM t WHERE l >= 3 AND tipo = 'BRANCH'`,
       [s.tenantId],
     );

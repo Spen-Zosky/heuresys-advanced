@@ -4,6 +4,7 @@ import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { managerAndReport, userWithRole } from "./helpers/actors.js";
 import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
+import { OGGI_A_ROMA_SQL } from "../src/lib/date-only.js";
 
 /**
  * F3b-2 del piano Heuresys AI-driven (ADR-0063 D5): le rotte del motore degli scenari.
@@ -45,8 +46,8 @@ beforeAll(async () => {
        JOIN sys.sys_succession_pools sp ON sp.succession_pool_position_id = a.user_position_assignment_position_id
         AND sp.succession_pool_status = 'ACTIVE'
       WHERE a.user_position_assignment_tenant_id = $1 AND a.user_position_assignment_kind = 'PRIMARY'
-        AND a.user_position_assignment_status = 'ACTIVE' AND a.user_position_assignment_start_date <= current_date
-        AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= current_date)
+        AND a.user_position_assignment_status = 'ACTIVE' AND a.user_position_assignment_start_date <= ${OGGI_A_ROMA_SQL}
+        AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= ${OGGI_A_ROMA_SQL})
       ORDER BY a.user_position_assignment_user_id LIMIT 1`,
     [tenantId],
   );

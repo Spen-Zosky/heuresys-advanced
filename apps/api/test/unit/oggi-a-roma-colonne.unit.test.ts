@@ -13,7 +13,7 @@ import { describe, expect, it } from "vitest";
 
 const SRC = fileURLToPath(new URL("../../src/", import.meta.url));
 
-const SBAGLIATA = /\bcurrent_date\b|\bnow\(\)::date\b/i;
+const SBAGLIATA = /\bcurrent_date\b|\b(now\(\)|current_timestamp)::date\b|\bcast\(\s*(now\(\)|current_timestamp)\s+as\s+date\b/i;
 const COMMENTO = /^\s*(\*|\/\/|\/\*|--)/;
 
 function righeSbagliate(testo: string): number[] {
@@ -26,6 +26,7 @@ describe("il servizio conta i giorni di Roma", () => {
     expect(righeSbagliate("SET project_member_ends_on = CURRENT_DATE")).toEqual([1]);
     expect(righeSbagliate("AND a.user_position_assignment_end_date >= ${OGGI_A_ROMA_SQL}")).toEqual([]);
     expect(righeSbagliate("WHERE c.created_at > now()::date")).toEqual([1]);
+    expect(righeSbagliate("WHERE c.created_at > CAST(now() AS date)")).toEqual([1]);
     expect(righeSbagliate(" * mai `CURRENT_DATE`, che segue il fuso della sessione")).toEqual([]);
   });
 

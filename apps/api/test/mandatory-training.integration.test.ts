@@ -12,6 +12,7 @@ import { loginRaw } from "./helpers/login.js";
 import { closePool, pool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 import type { MandatoryTrainingResponse } from "@heuresys/shared";
+import { OGGI_A_ROMA_SQL } from "../src/lib/date-only.js";
 
 const RTL_BANK = "86ba7a65-217f-48ba-8ce5-5c09b40a66b0";
 const HRMS_MANAGER_EMAIL = "maria.colombo@rtl-bank.org";
@@ -67,7 +68,7 @@ describe("/v1/mandatory-training — la formazione obbligatoria", () => {
 
   it("una scadenza passata e non completata risulta SCADUTA", async () => {
     const p = await pool.query<{ id: string }>(
-      `UPDATE sys.sys_user_learning_assignments SET user_learning_assignment_deadline = current_date - 3,
+      `UPDATE sys.sys_user_learning_assignments SET user_learning_assignment_deadline = ${OGGI_A_ROMA_SQL} - 3,
               user_learning_assignment_status = 'IN_PROGRESS'
         WHERE user_learning_assignment_id = (
           SELECT user_learning_assignment_id FROM sys.sys_user_learning_assignments

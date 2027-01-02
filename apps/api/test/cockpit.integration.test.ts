@@ -22,6 +22,7 @@ import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 import { cockpitService, spia, spiaObiettivo } from "../src/modules/cockpit/service.js";
 import { PERSONE_SENZA_MODELLO, VALUTAZIONI, holderScope } from "../src/modules/cockpit/repository.js";
 import type { CockpitIndicator, CockpitRolesResponse, CockpitTodayResponse } from "@heuresys/shared";
+import { OGGI_A_ROMA_SQL } from "../src/lib/date-only.js";
 
 interface S { cookies: Map<string, string>; tenantId: string }
 function ch(c: Map<string, string>) { return [...c.entries()].map(([n, v]) => `${n}=${v}`).join("; "); }
@@ -107,7 +108,7 @@ describe("/v1/cockpit integration", () => {
     expect(per("HR.AMM.APPROVED_NOT_APPLIED").value).toBe(Number(ap.rows[0]?.n));
     const fe = await pool.query<{ n: string }>(
       `SELECT count(*) AS n FROM sys.sys_time_off_requests
-        WHERE request_tenant_id = $1 AND request_status = 'PENDING' AND request_start_date < current_date`, [s.tenantId]);
+        WHERE request_tenant_id = $1 AND request_status = 'PENDING' AND request_start_date < ${OGGI_A_ROMA_SQL}`, [s.tenantId]);
     expect(per("HR.AMM.LEAVE_PENDING_STARTED").value).toBe(Number(fe.rows[0]?.n));
     const sc = await pool.query<{ n: string }>(
       `SELECT count(*) AS n FROM sys.sys_scenarios WHERE scenario_tenant_id = $1 AND scenario_status = 'APERTO'`, [s.tenantId]);
@@ -155,20 +156,20 @@ describe("/v1/cockpit integration", () => {
          LEFT JOIN sys.sys_user_position_assignments a
                 ON a.user_position_assignment_position_id = p.position_id
                AND a.user_position_assignment_status = 'ACTIVE'
-               AND a.user_position_assignment_start_date <= current_date
-               AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= current_date)
+               AND a.user_position_assignment_start_date <= ${OGGI_A_ROMA_SQL}
+               AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= ${OGGI_A_ROMA_SQL})
                AND EXISTS (SELECT 1 FROM sys.sys_users u WHERE u.user_id = a.user_position_assignment_user_id
                              AND u.user_type IS DISTINCT FROM 'SERVICE' AND u.user_status IS DISTINCT FROM 'DEACTIVATED'
                              AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment e
                                               WHERE e.user_employment_user_id = u.user_id
-                                                AND e.user_employment_termination_date <= current_date))
+                                                AND e.user_employment_termination_date <= ${OGGI_A_ROMA_SQL}))
         WHERE p.position_tenant_id = $1 AND p.position_is_active`, [s.tenantId]);
     const filled = per("HR.ORG.POSITIONS_FILLED");
     expect(filled.numerator).toBe(Number(pos.rows[0]?.num));
     expect(filled.denominator).toBe(Number(pos.rows[0]?.den));
 
     const goals = await pool.query<{ num: string; den: string }>(
-      `SELECT count(*) FILTER (WHERE goal_due_date < current_date) AS num, count(*) AS den
+      `SELECT count(*) FILTER (WHERE goal_due_date < ${OGGI_A_ROMA_SQL}) AS num, count(*) AS den
          FROM sys.sys_goals WHERE goal_tenant_id = $1 AND goal_status NOT IN ('COMPLETED', 'CANCELLED')`, [s.tenantId]);
     const overdue = per("HR.OBV.GOALS_OVERDUE");
     expect(overdue.numerator).toBe(Number(goals.rows[0]?.num));
@@ -219,7 +220,7 @@ describe("/v1/cockpit integration", () => {
     const i = per("HR.OBV.REVIEW_CYCLE_COMPLETION");
     const avviato = await pool.query(
       `SELECT 1 FROM sys.sys_review_cycles WHERE review_cycle_tenant_id = $1 AND review_cycle_type = 'ANNUAL'
-          AND review_cycle_status NOT IN ('DRAFT', 'CANCELLED') AND review_cycle_period_start <= current_date`, [s.tenantId]);
+          AND review_cycle_status NOT IN ('DRAFT', 'CANCELLED') AND review_cycle_period_start <= ${OGGI_A_ROMA_SQL}`, [s.tenantId]);
     if ((avviato.rowCount ?? 0) > 0) {
       expect(i.reference).not.toBeNull();
       return;
@@ -400,7 +401,7 @@ describe("/v1/cockpit integration", () => {
          UNION
          SELECT o.organization_unit_id FROM sys.sys_organization_units o JOIN a ON o.organization_unit_parent_id = a.id
           WHERE o.organization_unit_is_active
-            AND (o.organization_unit_effective_to IS NULL OR o.organization_unit_effective_to >= current_date))
+            AND (o.organization_unit_effective_to IS NULL OR o.organization_unit_effective_to >= ${OGGI_A_ROMA_SQL}))
        SELECT id FROM a`, [s.tenantId, ghost]);
     return r.rows.map((x) => x.id);
   }
@@ -504,7 +505,7 @@ describe("/v1/cockpit integration", () => {
       `SELECT k.kpi_target_id AS id FROM sys.sys_kpi_targets k
          JOIN sys.sys_positions p ON p.position_id = k.kpi_target_position_id AND p.position_is_active
         WHERE k.kpi_target_tenant_id = $1 AND p.position_organization_unit_id = ANY($2::uuid[])
-          AND k.kpi_target_period_start <= current_date AND k.kpi_target_period_end >= current_date`,
+          AND k.kpi_target_period_start <= ${OGGI_A_ROMA_SQL} AND k.kpi_target_period_end >= ${OGGI_A_ROMA_SQL}`,
       [s.tenantId, unita]);
     expect(body.unitKpis.map((k) => k.targetId).sort()).toEqual(attesi.rows.map((x) => x.id).sort());
     // la squadra è quella dell'aggancio del cockpit del tenant (000564), altrimenti gli obiettivi dell'unità
@@ -641,7 +642,7 @@ describe("/v1/cockpit integration", () => {
          JOIN sys.sys_users u ON u.user_id = o.organization_unit_manager_user_id
         WHERE f.tenant_id = $1 AND u.user_type IS DISTINCT FROM 'SERVICE' AND u.user_status IS DISTINCT FROM 'DEACTIVATED'
           AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment e
-                           WHERE e.user_employment_user_id = u.user_id AND e.user_employment_termination_date <= current_date)`,
+                           WHERE e.user_employment_user_id = u.user_id AND e.user_employment_termination_date <= ${OGGI_A_ROMA_SQL})`,
       [s.tenantId]);
     expect(new Set(g.holders.map((h) => h.userId))).toEqual(new Set(attesi.rows.map((x) => x.id)));
     expect(g.viewedAs).toBeNull();
@@ -664,7 +665,7 @@ describe("/v1/cockpit integration", () => {
          UNION
          SELECT o.organization_unit_id FROM sys.sys_organization_units o JOIN a ON o.organization_unit_parent_id = a.id
           WHERE o.organization_unit_is_active
-            AND (o.organization_unit_effective_to IS NULL OR o.organization_unit_effective_to >= current_date))
+            AND (o.organization_unit_effective_to IS NULL OR o.organization_unit_effective_to >= ${OGGI_A_ROMA_SQL}))
        SELECT count(*) AS n,
               (SELECT count(*) FROM sys.sys_positions p WHERE p.position_organization_unit_id IN (SELECT id FROM a) AND p.position_is_active) AS p
          FROM a`, [s.tenantId, uno.userId]);

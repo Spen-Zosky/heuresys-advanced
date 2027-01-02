@@ -375,8 +375,8 @@ const criticalNoSuccessor: Calculator = async (q, t, s) => conto(await uno(q,
 
 /** Giorni dall'ultimo calcolo salvato della copertura dei ruoli critici. */
 const coverageCalcAge: Calculator = async (q, t) => media(await uno(q,
-  `SELECT (${OGGI_A_ROMA_SQL} - max(critical_role_coverage_computed_at)::date) AS val, count(*) AS den,
-          to_char(max(critical_role_coverage_computed_at), 'YYYY-MM-DD') AS as_of
+  `SELECT (${OGGI_A_ROMA_SQL} - (max(critical_role_coverage_computed_at) AT TIME ZONE 'Europe/Rome')::date) AS val, count(*) AS den,
+          to_char(max(critical_role_coverage_computed_at) AT TIME ZONE 'Europe/Rome', 'YYYY-MM-DD') AS as_of
      FROM sys.sys_critical_role_coverage_status WHERE critical_role_coverage_status_tenant_id = $1`, t), 0);
 
 /**

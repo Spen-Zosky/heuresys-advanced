@@ -16,6 +16,7 @@ import { pool, closePool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 import { unEstraneoOrganizzativo, unManagerConPosizioniAttive } from "./helpers/org-actors.js";
 import { CONTESTO_RU_VALUES, type RisorseUmaneResponse } from "@heuresys/shared";
+import { OGGI_A_ROMA_SQL } from "../src/lib/date-only.js";
 
 function ch(c: Map<string, string>) {
   return [...c.entries()].map(([n, v]) => `${n}=${v}`).join("; ");
@@ -59,7 +60,7 @@ describe("GET /v1/contesti/risorse-umane", () => {
       `SELECT count(*) AS n FROM sys.sys_users u
         WHERE u.user_tenant_id = $1 AND u.user_type IS DISTINCT FROM 'SERVICE' AND u.user_status IS DISTINCT FROM 'DEACTIVATED'
           AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment e WHERE e.user_employment_user_id = u.user_id
-                           AND e.user_employment_termination_date <= current_date)`, [tenantId]);
+                           AND e.user_employment_termination_date <= ${OGGI_A_ROMA_SQL})`, [tenantId]);
     expect(b.tenantId).toBe(tenantId);
     expect(b.limitatoAllaCatena).toBe(false);
     expect(b.organico.persone).toBe(Number(atteso.rows[0]!.n));
@@ -87,13 +88,13 @@ describe("GET /v1/contesti/risorse-umane", () => {
     const conUnita = await pool.query<{ n: string }>(
       `SELECT count(DISTINCT u.user_id) AS n FROM sys.sys_users u
          JOIN sys.sys_user_position_assignments a ON a.user_position_assignment_user_id = u.user_id
-              AND a.user_position_assignment_status = 'ACTIVE' AND a.user_position_assignment_start_date <= current_date
-              AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= current_date)
+              AND a.user_position_assignment_status = 'ACTIVE' AND a.user_position_assignment_start_date <= ${OGGI_A_ROMA_SQL}
+              AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= ${OGGI_A_ROMA_SQL})
          JOIN sys.sys_positions p ON p.position_id = a.user_position_assignment_position_id AND p.position_organization_unit_id IS NOT NULL
          JOIN sys.sys_organization_units o ON o.organization_unit_id = p.position_organization_unit_id AND o.organization_unit_is_active
         WHERE u.user_tenant_id = $1 AND u.user_type IS DISTINCT FROM 'SERVICE' AND u.user_status IS DISTINCT FROM 'DEACTIVATED'
           AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment e WHERE e.user_employment_user_id = u.user_id
-                           AND e.user_employment_termination_date <= current_date)`, [tenantId]);
+                           AND e.user_employment_termination_date <= ${OGGI_A_ROMA_SQL})`, [tenantId]);
     expect(sede.organico.persone + filiali.organico.persone).toBe(Number(conUnita.rows[0]!.n));
   });
 

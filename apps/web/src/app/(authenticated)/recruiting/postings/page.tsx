@@ -16,6 +16,7 @@ import {
   usePostings, useRequisitions,
 } from "@/lib/recruiting";
 import { Leggibile } from "@/lib/leggibile";
+import { oggiARoma } from "@/lib/oggi-a-roma";
 
 const SELECT_CLASS =
   "w-full rounded-control border border-border bg-card px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -80,7 +81,7 @@ export default function PostingsPage() {
         method: "PATCH",
         // pubblicare senza una data di pubblicazione e' un annuncio senza «da quando»
         body: v.status === "PUBLISHED"
-          ? { status: v.status, publishedOn: new Date().toISOString().slice(0, 10) }
+          ? { status: v.status, publishedOn: oggiARoma() }
           : { status: v.status },
       }),
     onSuccess: (p) => {

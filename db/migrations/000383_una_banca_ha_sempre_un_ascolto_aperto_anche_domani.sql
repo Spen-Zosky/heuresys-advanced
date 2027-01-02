@@ -74,7 +74,7 @@ RETURNS TABLE (rinnovate int, tag varchar)
 LANGUAGE plpgsql AS $$
 DECLARE
   c_natural  text        := 'STORIA36-ENG-IN-CORSO';
-  v_tag      varchar(16) := 'RIC-' || to_char(CURRENT_DATE, 'YYYYMMDD');
+  v_tag      varchar(16) := 'RIC-' || to_char((now() AT TIME ZONE 'Europe/Rome')::date, 'YYYYMMDD');
   v_aperte   int;
   v_id       uuid;
   v_altre_prima  int;
@@ -91,7 +91,7 @@ BEGIN
      AND s.survey_status = 'active'
      AND s.survey_start_date IS NOT NULL
      AND s.survey_end_date   IS NOT NULL
-     AND CURRENT_DATE BETWEEN s.survey_start_date AND s.survey_end_date;
+     AND (now() AT TIME ZONE 'Europe/Rome')::date BETWEEN s.survey_start_date AND s.survey_end_date;
 
   IF v_aperte > 0 THEN
     RAISE NOTICE 'ascolto: niente da fare (% rilevazioni aperte coprono oggi)', v_aperte;
@@ -131,8 +131,8 @@ BEGIN
   -- la finestra scorre in avanti, con la stessa ampiezza del seed (20 giorni)
   UPDATE sys.sys_surveys s
      SET survey_status     = 'active',
-         survey_start_date = CURRENT_DATE - 6,
-         survey_end_date   = CURRENT_DATE + 14,
+         survey_start_date = (now() AT TIME ZONE 'Europe/Rome')::date - 6,
+         survey_end_date   = (now() AT TIME ZONE 'Europe/Rome')::date + 14,
          updated_at        = now()
    WHERE s.survey_id = v_id;
   GET DIAGNOSTICS v_n = ROW_COUNT;
@@ -146,12 +146,12 @@ BEGIN
 
   IF NOT EXISTS (SELECT 1 FROM sys.sys_surveys s
                   WHERE s.survey_id = v_id AND s.survey_status = 'active'
-                    AND CURRENT_DATE BETWEEN s.survey_start_date AND s.survey_end_date) THEN
+                    AND (now() AT TIME ZONE 'Europe/Rome')::date BETWEEN s.survey_start_date AND s.survey_end_date) THEN
     RAISE EXCEPTION 'ascolto: dopo la scrittura la finestra ancora non copre oggi: annullo';
   END IF;
 
   RAISE NOTICE 'ascolto: rilevazione «%» riaperta (% → %), tag %',
-    c_natural, CURRENT_DATE - 6, CURRENT_DATE + 14, v_tag;
+    c_natural, (now() AT TIME ZONE 'Europe/Rome')::date - 6, (now() AT TIME ZONE 'Europe/Rome')::date + 14, v_tag;
   RETURN QUERY SELECT v_n, v_tag;
 END $$;
 
@@ -192,7 +192,7 @@ BEGIN
   SELECT count(*) INTO v_aperte
     FROM sys.sys_surveys s
    WHERE s.survey_type = 'engagement' AND s.survey_status = 'active'
-     AND CURRENT_DATE BETWEEN s.survey_start_date AND s.survey_end_date;
+     AND (now() AT TIME ZONE 'Europe/Rome')::date BETWEEN s.survey_start_date AND s.survey_end_date;
   SELECT count(*) INTO v_tot FROM sys.sys_surveys;
 
   IF v_aperte < 1 THEN

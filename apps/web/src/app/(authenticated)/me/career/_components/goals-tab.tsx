@@ -10,6 +10,7 @@ import { Field, ProfileSection, fmtDate } from "../../profile/_components/field"
 import { GoalTimelineDialog } from "@/components/goal-timeline-dialog";
 import { useEnumLabel } from "@/lib/enum-labels";
 import { useFormat } from "@/lib/format";
+import { oggiARoma } from "@/lib/oggi-a-roma";
 
 /** Obiettivi — the caller's own goals (read-only), lazy on tab open. */
 export function GoalsTab() {
@@ -48,7 +49,7 @@ export function GoalsTab() {
             <Field label={t("career.goals.priority")} value={enumLabel("goalPriority", g.priority)} />
             <Field label={t("career.goals.weight")} value={g.weight != null ? fmt.numero(g.weight, 2) : null} />
             <Field label={t("career.goals.type")} value={g.type ? enumLabel("goalType", g.type) : g.category} />
-            <Field label={t("career.goals.due")} value={g.dueDate && g.dueDate < new Date().toISOString().slice(0, 10) && g.status !== "COMPLETED" && g.status !== "CANCELLED" ? `${fmtDate(g.dueDate)} · ${t("career.goals.overdue")}` : fmtDate(g.dueDate)} />
+            <Field label={t("career.goals.due")} value={g.dueDate && g.dueDate < oggiARoma() && g.status !== "COMPLETED" && g.status !== "CANCELLED" ? `${fmtDate(g.dueDate)} · ${t("career.goals.overdue")}` : fmtDate(g.dueDate)} />
           </ProfileSection>
         ))}
       </div>

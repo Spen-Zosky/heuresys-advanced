@@ -64,7 +64,7 @@ SELECT c.user_contract_id, u.user_email, c.user_contract_type,
   JOIN sys.sys_users u ON u.user_id = c.user_contract_user_id
  WHERE u.user_status = 'ACTIVE'
    AND c.user_contract_end_date IS NOT NULL
-   AND c.user_contract_end_date < CURRENT_DATE
+   AND c.user_contract_end_date < (now() AT TIME ZONE 'Europe/Rome')::date
    AND EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
                 WHERE a.user_position_assignment_user_id = u.user_id
                   AND a.user_position_assignment_status = 'ACTIVE')
@@ -94,7 +94,7 @@ BEGIN
     JOIN sys.sys_users u ON u.user_id = c.user_contract_user_id
    WHERE u.user_status = 'ACTIVE'
      AND c.user_contract_end_date IS NOT NULL
-     AND c.user_contract_end_date < CURRENT_DATE
+     AND c.user_contract_end_date < (now() AT TIME ZONE 'Europe/Rome')::date
      AND EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
                   WHERE a.user_position_assignment_user_id = u.user_id
                     AND a.user_position_assignment_status = 'ACTIVE');
@@ -117,7 +117,7 @@ UPDATE sys.sys_user_contracts c
    SET user_contract_type     = 'permanent',
        user_contract_end_date = NULL,
        user_contract_notes    = coalesce(c.user_contract_notes || ' | ', '') ||
-         'Trasformato a tempo indeterminato il ' || CURRENT_DATE ||
+         'Trasformato a tempo indeterminato il ' || (now() AT TIME ZONE 'Europe/Rome')::date ||
          ' (mig 000311): rapporto in corso con contratto scaduto il ' || c.user_contract_end_date,
        updated_at             = now()
   FROM sys.sys_users u
@@ -125,7 +125,7 @@ UPDATE sys.sys_user_contracts c
    AND u.user_status = 'ACTIVE'
    AND c.user_contract_type = 'fixed_term'
    AND c.user_contract_end_date IS NOT NULL
-   AND c.user_contract_end_date < CURRENT_DATE
+   AND c.user_contract_end_date < (now() AT TIME ZONE 'Europe/Rome')::date
    AND EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
                 WHERE a.user_position_assignment_user_id = u.user_id
                   AND a.user_position_assignment_status = 'ACTIVE');
@@ -134,7 +134,7 @@ UPDATE sys.sys_user_contracts c
 UPDATE sys.sys_user_contracts c
    SET user_contract_end_date = NULL,
        user_contract_notes    = coalesce(c.user_contract_notes || ' | ', '') ||
-         'Data di fine rimossa il ' || CURRENT_DATE ||
+         'Data di fine rimossa il ' || (now() AT TIME ZONE 'Europe/Rome')::date ||
          ' (mig 000311): un contratto a tempo indeterminato non ha scadenza',
        updated_at             = now()
   FROM sys.sys_users u
@@ -142,7 +142,7 @@ UPDATE sys.sys_user_contracts c
    AND u.user_status = 'ACTIVE'
    AND c.user_contract_type <> 'fixed_term'
    AND c.user_contract_end_date IS NOT NULL
-   AND c.user_contract_end_date < CURRENT_DATE
+   AND c.user_contract_end_date < (now() AT TIME ZONE 'Europe/Rome')::date
    AND EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
                 WHERE a.user_position_assignment_user_id = u.user_id
                   AND a.user_position_assignment_status = 'ACTIVE');
@@ -150,7 +150,7 @@ UPDATE sys.sys_user_contracts c
 -- ③ adeguamento al livello: solo verso l'ALTO e solo sotto il pavimento CCNL dichiarato.
 --    Oggi tocca zero righe (tutte e sette sono congrue) — il meccanismo resta per domani.
 UPDATE sys.sys_user_contracts c
-   SET user_contract_gross_annual_salary = round(staging.storia36_floor_at(c.user_contract_ccnl_level, CURRENT_DATE), 2),
+   SET user_contract_gross_annual_salary = round(staging.storia36_floor_at(c.user_contract_ccnl_level, (now() AT TIME ZONE 'Europe/Rome')::date), 2),
        user_contract_notes = coalesce(c.user_contract_notes || ' | ', '') ||
          'Retribuzione portata al minimo CCNL del livello ' || c.user_contract_ccnl_level || ' (mig 000311)',
        updated_at = now()
@@ -158,8 +158,8 @@ UPDATE sys.sys_user_contracts c
  WHERE u.user_contract_id = c.user_contract_id
    AND u.migrazione = '000311'
    AND c.user_contract_ccnl_level IS NOT NULL
-   AND staging.storia36_floor_at(c.user_contract_ccnl_level, CURRENT_DATE) IS NOT NULL
-   AND c.user_contract_gross_annual_salary < staging.storia36_floor_at(c.user_contract_ccnl_level, CURRENT_DATE);
+   AND staging.storia36_floor_at(c.user_contract_ccnl_level, (now() AT TIME ZONE 'Europe/Rome')::date) IS NOT NULL
+   AND c.user_contract_gross_annual_salary < staging.storia36_floor_at(c.user_contract_ccnl_level, (now() AT TIME ZONE 'Europe/Rome')::date);
 
 -- ④ la vista: la sua forma definitiva sta nella 000310, emendata alla fonte (ADR-0035).
 --    Ripeterla qui la farebbe litigare con se stessa alla seconda passata della catena.

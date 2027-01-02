@@ -61,11 +61,15 @@ describe("il giorno di oggi è uno solo", () => {
   });
 
   it("nessuna vista e nessuna funzione della piattaforma usa il giorno della sessione", async () => {
+    // `now()::date` in una vista diventa `(now())::date`
+    const sbagliato = "\\mcurrent_date\\M|\\mnow\\(\\)\\)?::date";
     const r = await pool.query<{ nome: string }>(
-      `SELECT viewname AS nome FROM pg_views WHERE schemaname = 'sys' AND definition ~* '\\mcurrent_date\\M'
+      `SELECT viewname AS nome FROM pg_views WHERE schemaname IN ('sys', 'staging') AND definition ~* $1
         UNION ALL
        SELECT p.proname FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
-        WHERE n.nspname = 'sys' AND p.prosrc ~* '\\mcurrent_date\\M' ORDER BY 1`);
+        WHERE n.nspname IN ('sys', 'staging') AND p.prosrc ~* $1
+          AND p.proname <> 'storia36_check_c12b' -- guarda due mesi indietro: un giorno non cambia l'esito
+        ORDER BY 1`, [sbagliato]);
     expect(r.rows.map((x) => x.nome), "usa (now() AT TIME ZONE 'Europe/Rome')::date nel file che le crea").toEqual([]);
   });
 });

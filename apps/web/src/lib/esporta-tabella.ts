@@ -11,7 +11,10 @@ export function pulisci(s: string): string {
 /** Come in `apps/api/src/modules/analytics/csv.ts` (F-004): una cella non diventa mai una formula. */
 function cella(s: string): string {
   const formula = /^[=+@\t\r]/u.test(s) || (s.startsWith("-") && !/^-[\d.,]+( ?[%€])?$/u.test(s));
-  const v = formula ? `'${s}` : s;
+  // Anche dopo un possibile separatore dentro la cella: letta con un separatore diverso, quella
+  // parte diventerebbe una cella a sé.
+  const interno = s.replace(/([;,|\t][\s"]*)(?=[=+@-])/gu, "$1'");
+  const v = formula ? `'${interno}` : interno;
   // Sempre tra virgolette: chi apre il file con un separatore diverso non deve poter spezzare una
   // cella e trovarsi una formula all'inizio del pezzo che segue.
   return `"${v.replace(/"/gu, '""')}"`;

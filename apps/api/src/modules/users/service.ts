@@ -133,8 +133,11 @@ async function ensureTargetRankAllowed(actor: ActorContext, target: User): Promi
   }
 }
 
+/** Il mandato sulle utenze: chi vede una persona senza averlo non ne tocca gli accessi. */
+const amministraUtenze = (a: ActorContext): boolean => isPlatformAdmin(a) || haMandatoUtenze(a);
+
 function ensureFieldsAllowed(actor: ActorContext, patch: UpdateUserBody): void {
-  if (isPlatformAdmin(actor) || haMandatoUtenze(actor)) return;
+  if (amministraUtenze(actor)) return;
   for (const k of Object.keys(patch)) {
     if (!NON_PRIVILEGED_FIELDS.has(k)) {
       throw new ForbiddenError(
@@ -144,9 +147,6 @@ function ensureFieldsAllowed(actor: ActorContext, patch: UpdateUserBody): void {
     }
   }
 }
-
-/** Il mandato sulle utenze: chi vede una persona senza averlo non ne tocca gli accessi. */
-const amministraUtenze = (a: ActorContext): boolean => isPlatformAdmin(a) || haMandatoUtenze(a);
 
 async function utenzaVisibile(actor: ActorContext, id: string): Promise<User> {
   const target = await repo.findUserById(pool, id);

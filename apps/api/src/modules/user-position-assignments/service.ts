@@ -9,6 +9,7 @@
  */
 import { pool } from "../../db/client.js";
 import { isPlatform, type ActorContext } from "../../lib/actor.js";
+import { haMandatoPiattaforma } from "../../lib/scope/mandati.js";
 import { NotFoundError, ForbiddenError, ConflictError } from "../../errors/index.js";
 import type {
   UserPositionAssignmentListQuery,
@@ -53,7 +54,7 @@ export const userPositionAssignmentsService = {
 
   /** Le decisioni approvate che aspettano la loro data e toccano questa posizione. */
   async scheduled(actor: ActorContext, positionId: string) {
-    return { items: await repo.decisioniInAttesa(pool, isPlatform(actor) ? null : tenantOf(actor), positionId) };
+    return { items: await repo.decisioniInAttesa(pool, haMandatoPiattaforma(actor) ? null : tenantOf(actor), positionId) };
   },
 
   async get(actor: ActorContext, id: string) {

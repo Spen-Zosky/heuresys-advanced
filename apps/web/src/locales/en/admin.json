@@ -854,7 +854,7 @@
       "vietato": "You are not allowed to propose this change.",
       "conflitto": "Another proposal or assignment prevents it.",
       "posizioneSpenta": "The position is not active: choose another one.",
-      "personaUscita": "This person is no longer employed: they cannot be transferred. To end the assignment use “End”.",
+      "personaUscita": "This person is no longer employed: you can only end their assignment, with “End”.",
       "inAttesa": "Already approved, waiting for their date",
       "attesaErrore": "The changes already approved could not be read. Try again.",
       "attesa": {

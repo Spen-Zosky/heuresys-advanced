@@ -142,7 +142,7 @@ export const PERSONA_USCITA = "POSITION_ASSIGNMENT_PERSON_LEFT";
 export const POSIZIONE_SPENTA = "POSITION_NOT_ACTIVE";
 export const SUCCESSIVO_APPROVATO = "POSITION_ASSIGNMENT_NEXT_SCHEDULED";
 const SUPERATA = "POSITION_ASSIGNMENT_SUPERSEDED";
-const NON_IN_ATTESA = "POSITION_ASSIGNMENT_NOT_SCHEDULED";
+export const NON_IN_ATTESA = "POSITION_ASSIGNMENT_NOT_SCHEDULED";
 
 /** L'ultimo giorno di un incarico principale già finito che arriva fino a `dal` o oltre; `null` se non ce n'è.
  *  Un incarico disdetto prima di cominciare non ha occupato nessun giorno. */
@@ -360,15 +360,16 @@ async function terminate(client: PoolClient, tenantId: string, meta: TerminateMe
 /** L'incarico da lasciare e la posizione da prendere, riletti: valgono all'approvazione e il giorno. */
 async function verificaTrasferimento(client: PoolClient, tenantId: string, meta: TransferMeta): Promise<AssignmentRow> {
   const riga = await loadActive(client, tenantId, meta.assignmentId);
+  // Prima la persona, come nel rito: chi è uscito libera il posto, qualunque cosa sia della posizione nuova.
+  const inForza = await client.query(
+    `SELECT 1 FROM sys.sys_users u WHERE u.user_id = $1 AND ${personaInForza("u")}`, [riga.user_position_assignment_user_id]);
+  if (inForza.rowCount !== 1) fail("la persona non e' piu' in forza", PERSONA_USCITA);
   const posizione = await client.query<{ position_tenant_id: string; position_is_active: boolean }>(
     `SELECT position_tenant_id, position_is_active FROM sys.sys_positions WHERE position_id = $1`,
     [meta.newPositionId],
   );
   if (posizione.rowCount !== 1 || posizione.rows[0]!.position_tenant_id !== tenantId) fail("la nuova posizione non esiste piu' in questo tenant", POSIZIONE_SPENTA);
   if (!posizione.rows[0]!.position_is_active) fail("la nuova posizione non e' piu' attiva", POSIZIONE_SPENTA);
-  const inForza = await client.query(
-    `SELECT 1 FROM sys.sys_users u WHERE u.user_id = $1 AND ${personaInForza("u")}`, [riga.user_position_assignment_user_id]);
-  if (inForza.rowCount !== 1) fail("la persona non e' piu' in forza", PERSONA_USCITA);
   return riga;
 }
 
@@ -568,6 +569,8 @@ async function chiudiSenzaEffetto(client: PoolClient, tenantId: string, request:
   }
   const causa = DEFINITIVI.TRANSFER.get(codice);
   if (!causa) return false;
+  // Il savepoint ha lasciato il lock: se intanto è arrivata un'altra decisione, questa richiesta aspetta.
+  if (causa === "PERSONA" && (await loadActive(client, tenantId, meta.assignmentId)).programmato) return false;
   const motivo = await avvisaTrasferimentoAnnullato(client, tenantId, { ...meta, approvalRequestId: richiesta }, causa);
   if (causa === "PERSONA") {
     // come nel rito: chi non è più in forza lascia comunque la posizione

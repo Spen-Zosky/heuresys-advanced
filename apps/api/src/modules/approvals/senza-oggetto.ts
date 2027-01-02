@@ -16,7 +16,7 @@ import * as repo from "./repository.js";
 /** I tipi che decidono su una versione di fascicolo: quelli di cui si sa dire se l'oggetto c'è ancora. */
 const TIPI = [TENANT_BLUEPRINT_APPROVAL, TENANT_BLUEPRINT_APPLICATION];
 
-const SENZA_OGGETTO = `q.approval_request_status = 'PENDING' AND q.approval_request_resource_type = ANY($1::text[])
+const SENZA_OGGETTO = `q.approval_request_status IN ('PENDING', 'APPROVED') AND q.approval_request_resource_type = ANY($1::text[])
   AND q.approval_request_resource_id IS NOT NULL
   AND NOT EXISTS (SELECT 1 FROM sys.sys_tenant_blueprint_versions v WHERE v.tenant_blueprint_version_id = q.approval_request_resource_id)`;
 

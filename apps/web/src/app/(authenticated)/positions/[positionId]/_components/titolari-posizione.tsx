@@ -40,6 +40,7 @@ const RIFIUTI: Record<string, string> = {
   POSITION_ASSIGNMENT_NEXT_SCHEDULED: "successivoApprovato",
   CANCELLATION_PENDING: "annullamentoProposto",
   SCHEDULED_DECISION_NOT_FOUND: "nonPiuInAttesa",
+  POSITION_ASSIGNMENT_NOT_SCHEDULED: "nonPiuInAttesa",
 };
 
 function messaggio(err: unknown, t: (k: string) => string): string {
@@ -180,7 +181,7 @@ function InAttesa({ positionId, puoCambiare, onEsito }: {
             </span>
             {d.cancelRequestId
               ? <Link href={`/approvals/${d.cancelRequestId}`} data-testid="scheduled-cancel-pending" className="text-xs text-warning hover:underline">{t("positions.titolari.annullamentoInAttesa")}</Link>
-              : puoCambiare && <AnnullaDecisione decisione={d} onEsito={onEsito} />}
+              : puoCambiare && d.canCancel && <AnnullaDecisione decisione={d} onEsito={onEsito} />}
           </li>
         ))}
       </ul>

@@ -42,6 +42,8 @@ afterAll(async () => {
 describe("le richieste su un fascicolo che non c'è più", () => {
   it("si chiudono una volta sola, con il motivo e senza un decisore inventato", async () => {
     const orfane = [await richiesta("TENANT_BLUEPRINT_APPROVAL", randomUUID()), await richiesta("TENANT_BLUEPRINT_APPLICATION", randomUUID())];
+    // approvata e mai applicata: applicarla finirebbe in un errore, per sempre
+    await pool.query(`UPDATE sys.sys_approval_requests SET approval_request_status = 'APPROVED' WHERE approval_request_id = $1`, [orfane[1]]);
     expect(await chiudiRichiesteSenzaOggetto()).toBe(2);
     for (const id of orfane) {
       const s = await stato(id);

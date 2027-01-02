@@ -73,8 +73,25 @@ export function trovaColonna(nomi: readonly string[], cercato: string): number |
   return parziale >= 0 ? parziale : undefined;
 }
 
+const MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+/** Una data come la scrive la pagina («02/01/2027, 14:30», «ago 2023»), in forma ordinabile. */
+function istante(s: string): number | null {
+  const t = s.trim();
+  const g = /^(\d{2})\/(\d{2})\/(\d{4})(?:,? (\d{2}):(\d{2}))?$/u.exec(t);
+  if (g) return Number(`${g[3]}${g[2]}${g[1]}${g[4] ?? "00"}${g[5] ?? "00"}`);
+  const m = /^(\p{L}{3,4})\.? (\d{4})$/u.exec(t);
+  if (!m) return null;
+  const nome = m[1]!.toLocaleLowerCase("it").slice(0, 3);
+  const mese = MESI.indexOf(nome) >= 0 ? MESI.indexOf(nome) : MONTHS.indexOf(nome);
+  return mese < 0 ? null : Number(`${m[2]}${String(mese + 1).padStart(2, "0")}000000`);
+}
+
 /** Il valore per ordinare: un numero se il testo lo è (anche con le migliaia all'italiana), se no il testo. */
 function chiave(s: string): string | number {
+  const quando = istante(s);
+  if (quando !== null) return quando;
   const t = s.replace(/[\s€%]/gu, "");
   // «1.250» e «1.250,5» all'italiana; «80,5» con la virgola; «80.5» col punto.
   const n = /^-?\d{1,3}(\.\d{3})+(,\d+)?$/u.test(t)

@@ -24,6 +24,9 @@ import { useMemo, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { apiFetch } from "@/lib/api/fetch";
 
+/** Righe per richiesta quando si legge tutto l'elenco: il massimo che ogni elenco accetta. */
+const BLOCCO_COMPLETO = 100;
+
 export interface PaginatedList<TRow> {
   items: TRow[];
   total: number;
@@ -52,6 +55,10 @@ export interface ServerPagination {
   onPageSizeChange: (size: number) => void;
   /** Il percorso API dell'elenco (A-14): la tabella ne mostra l'origine del dato. */
   apiPath?: string;
+  /** Tutte le righe dell'elenco con gli stessi filtri: servono per ordinare ed esportare. */
+  caricaTutte?: (avanzamento?: (lette: number, totale: number) => void) => Promise<unknown[]>;
+  /** La chiave di cache di quelle righe: sotto la chiave dell'elenco, così le modifiche la invalidano. */
+  chiaveTutte?: readonly unknown[];
 }
 
 export function usePaginatedList<TRow>(options: UsePaginatedListOptions) {
@@ -87,6 +94,19 @@ export function usePaginatedList<TRow>(options: UsePaginatedListOptions) {
     enabled,
   });
 
+  const caricaTutte = async (avanzamento?: (lette: number, totale: number) => void) => {
+    const tutte: TRow[] = [];
+    const sp = new URLSearchParams(search);
+    sp.set("limit", String(BLOCCO_COMPLETO));
+    for (;;) {
+      sp.set("offset", String(tutte.length));
+      const pagina = await apiFetch<PaginatedList<TRow>>(`${path}?${sp.toString()}`);
+      tutte.push(...pagina.items);
+      avanzamento?.(tutte.length, pagina.total);
+      if (pagina.items.length === 0 || tutte.length >= pagina.total) return tutte;
+    }
+  };
+
   const total = query.data?.total ?? 0;
   const pageCount = Math.max(1, Math.ceil(total / pageSize));
   // Clamp: a filter shrank the set below the current page (server total is authoritative).
@@ -96,6 +116,8 @@ export function usePaginatedList<TRow>(options: UsePaginatedListOptions) {
 
   const server: ServerPagination = {
     apiPath: path,
+    caricaTutte,
+    chiaveTutte: [...queryKey, "tutte", paramsKey],
     total,
     pageIndex,
     pageSize,

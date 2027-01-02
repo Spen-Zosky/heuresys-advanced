@@ -27,6 +27,13 @@
     "na": "N/A"
   },
   "table": {
+    "esporta": "Export",
+    "esportaSpiegazione": "Download a CSV file with the rows and columns you see, including other pages",
+    "esportazioneInCorso": "Preparing the file…",
+    "esportazioneFallita": "Export failed. Please try again.",
+    "ordinaPer": "Sort by {{colonna}}",
+    "ordinamentoInCorso": "Reading the whole list to sort it: {{lette}} of {{totale}}",
+    "ordinamentoFallito": "The whole list could not be read: the order applies to this page only.",
     "name": "Name",
     "code": "Code",
     "status": "Status",

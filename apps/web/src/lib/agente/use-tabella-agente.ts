@@ -36,17 +36,27 @@ export interface TabellaAgente<T> {
   stato: StatoVistaTabella;
   nomiColonne: string[];
   azzera: () => void;
+  /** L'ordine in vigore, chiesto dall'intestazione o dall'assistente. */
+  ordine: StatoVistaTabella["ordine"];
+  /** L'ordine chiesto dall'intestazione: crescente, decrescente, poi com'era. */
+  alterna: (colonna: number) => void;
+  /** Se l'ordine in vigore è quello dell'intestazione. */
+  ordineDaIntestazione: boolean;
+  /** Le stesse ricerca, filtro e ordine su un altro insieme di righe (per l'esportazione). */
+  applica: (righe: readonly T[]) => T[];
 }
 
 export function useTabellaAgente<T>(
   columns: readonly Colonna<T>[],
   rows: T[],
   server?: { total: number },
+  leggi?: (nodo: ReactNode) => ReactNode,
 ): TabellaAgente<T> {
   const { i18n } = useTranslation();
   const lingua = i18n.language;
   const [stato, setStato] = useState<StatoVistaTabella>({});
   const statoRef = useRef(stato);
+  const [mio, setMio] = useState<StatoVistaTabella["ordine"]>(undefined);
   useEffect(() => {
     statoRef.current = stato;
   }, [stato]);
@@ -55,10 +65,12 @@ export function useTabellaAgente<T>(
   // le persone si cercano e si ordinano come si leggono, «Cognome, Nome» dalla rubrica (K22)
   const rubrica = useRubrica().data;
   const persona = useMemo<EtichettaPersona>(() => (id) => etichettaDaRubrica(rubrica, id), [rubrica]);
-  const celle = useMemo(() => (r: T) => columns.map((c) => testoDi(c.cell(r), persona)), [columns, persona]);
+  const celle = useMemo(() => (r: T) => columns.map((c) => testoDi(leggi ? leggi(c.cell(r)) : c.cell(r), persona)), [columns, persona, leggi]);
+  const ordine = stato.ordine ?? mio;
+  const vista = useMemo<StatoVistaTabella>(() => (ordine ? { ...stato, ordine } : stato), [stato, ordine]);
 
   // Senza un comando dell'assistente le righe restano le stesse, anche come riferimento.
-  const righe = useMemo(() => (vistaAttiva(stato) ? applicaVista(rows, celle, stato) : rows), [rows, celle, stato]);
+  const righe = useMemo(() => (vistaAttiva(vista) ? applicaVista(rows, celle, vista) : rows), [rows, celle, vista]);
 
   const totale = server ? server.total : rows.length;
   const dichiarata = useMemo<VistaDichiarata>(() => {
@@ -79,6 +91,7 @@ export function useTabellaAgente<T>(
         if (r.esito.stato === "rifiutata") return r.esito;
         statoRef.current = r.stato;
         setStato(r.stato);
+        if (r.stato.ordine || nome === "tabella.azzera") setMio(undefined);
         const mostrate = vistaAttiva(r.stato) ? applicaVista(rows, celle, r.stato).length : rows.length;
         const conto = testo(lingua, "esitoAgente.righeMostrate", { mostrate, caricate: rows.length });
         return { ...r.esito, dettaglio: r.esito.dettaglio ? `${r.esito.dettaglio} ${conto}` : conto };
@@ -87,7 +100,22 @@ export function useTabellaAgente<T>(
   }, [nomiColonne, server, rows, righe.length, totale, stato, celle, lingua]);
   useVistaAgente(dichiarata);
 
-  return { righe, stato, nomiColonne, azzera: () => setStato({}) };
+  const alterna = (colonna: number) => {
+    setMio(ordine?.colonna !== colonna ? { colonna, verso: "crescente" } : ordine.verso === "crescente" ? { colonna, verso: "decrescente" } : undefined);
+    if (stato.ordine) {
+      const resto = { ...stato };
+      delete resto.ordine;
+      statoRef.current = resto;
+      setStato(resto);
+    }
+  };
+  const azzera = () => {
+    setStato({});
+    setMio(undefined);
+  };
+  const applica = (altre: readonly T[]) => applicaVista(altre, celle, vista);
+
+  return { righe, stato, nomiColonne, azzera, ordine, alterna, ordineDaIntestazione: stato.ordine === undefined && mio !== undefined, applica };
 }
 
 /** Che cosa ha cambiato l'assistente, in parole: per il modello e per la riga sopra la tabella. */

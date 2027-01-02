@@ -3,6 +3,7 @@
 import { MODALE } from "@/lib/modale";
 import type { KeyboardEvent, ReactNode } from "react";
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Badge, Button, DataTableWithCrossHair, Dialog, DialogContent, DialogDescription, DialogTitle } from "@heuresys/ui";
 import { colonnaTitolo } from "@/lib/titolo-riga";
 import { ETICHETTA_DA_ATTRIBUTO, RIPIEGABILE, visibiliSuMobile } from "@/lib/colonne-mobile";
@@ -16,6 +17,7 @@ import { ConSpiegazione } from "@/components/spiegazione";
 import { useLeggibile } from "@/lib/leggibile";
 import { VUOTO } from "@/lib/format";
 import { cellaVuota, colonnaVuotaOvunque } from "@/lib/celle-tabella";
+import { EsportazioneTabella } from "@/components/esportazione-tabella";
 
 /**
  * Canonical list-page composition (brand-component-contract.md: "Data table /
@@ -118,27 +120,54 @@ export function EntityTable<T>(props: EntityTableProps<T>) {
     pageSize: pageSizeProp, server, originPath, livelloTitoloStati,
   } = props;
   const percorsoOrigine = originPath ?? server?.apiPath;
-  // La tabella si dichiara all'assistente e ne esegue i comandi della vista (cerca, filtra,
-  // ordina): cambiano solo le righe mostrate, e la riga sopra la tabella dice che cosa è cambiato.
-  const agente = useTabellaAgente(columns, righeRicevute, server);
-  const rows = agente.righe;
-
   const [pageIndex, setPageIndex] = useState(0);
   // C12: una riga senza pagina di dettaglio apre la sua scheda (tutte le colonne, con le persone,
   // posizioni e unità che aprono a loro volta la propria). Nessuna riga «che sembra cliccabile e
   // non apre niente», e nessuna tabella che obbliga a leggere di traverso una riga lunga.
   const [rigaAperta, setRigaAperta] = useState<T | null>(null);
-  const [pageSize, setPageSize] = useState(pageSizeProp ?? 25);
-  const [trackedRows, setTrackedRows] = useState(rows);
+  const [pageSize, setPageSize] = useState(pageSizeProp ?? server?.pageSize ?? 25);
+  // A-14: se le righe portano la loro origine (`origineDato`, X-2), la si mostra in colonna.
+  const conOrigine = typeof (righeRicevute[0] as Record<string, unknown> | undefined)?.origineDato === "string";
+  const colonnaOrigine: DataColumn<T> = {
+    header: t("origine.colonna"),
+    cell: (r: T) => {
+      const v = (r as Record<string, unknown>).origineDato;
+      return typeof v === "string" ? <OrigineDellaRiga valore={v} /> : null;
+    },
+  };
+  // Prima della colonna delle azioni (intestazione vuota) e prima dello stato, che chiude la
+  // riga (repertorio interfacce, R3): l'origine è un dato come gli altri, lo stato resta in coda.
+  let coda = columns.length;
+  if (coda > 0 && columns[coda - 1]!.header === "") coda--;
+  const penultima = columns[coda - 1];
+  if (penultima && typeof penultima.header === "string" && INTESTAZIONE_STATO.test(penultima.header.trim())) coda--;
+  const colonne: DataColumn<T>[] = !conOrigine
+    ? columns
+    : [...columns.slice(0, coda), colonnaOrigine, ...columns.slice(coda)];
 
-  // Reset to the first page whenever the row set changes (a new fetch resolves or a
-  // filter shrinks the result set → new array reference). Adjust-state-during-render
-  // (the React-recommended pattern) instead of a setState-in-effect, which
-  // react-hooks/set-state-in-effect (eslint-config-next@16) flags.
-  // Server mode: page changes legitimately swap the rows array — never reset there
-  // (the hook owns the reset-on-filter-change).
-  if (!server && trackedRows !== rows) {
-    setTrackedRows(rows);
+  // Con la paginazione del server, ordinare dall'intestazione chiede tutto l'elenco: ordinare la
+  // sola pagina in vista darebbe un risultato falso.
+  const [tutteRichieste, setTutteRichieste] = useState(false);
+  const [lette, setLette] = useState<{ lette: number; totale: number } | null>(null);
+  const tutte = useQuery({
+    queryKey: server?.chiaveTutte ?? ["tabella", "tutte"],
+    queryFn: () => server!.caricaTutte!((n, totale) => setLette({ lette: n, totale })),
+    enabled: tutteRichieste && server?.caricaTutte !== undefined,
+  });
+  const complete = tutteRichieste ? (tutte.data as T[] | undefined) : undefined;
+  const serverVivo = complete ? undefined : server;
+  const sorgente = complete ?? righeRicevute;
+  // La tabella si dichiara all'assistente e ne esegue i comandi della vista (cerca, filtra,
+  // ordina): cambiano solo le righe mostrate, e la riga sopra la tabella dice che cosa è cambiato.
+  const agente = useTabellaAgente(colonne, sorgente, serverVivo, leggi.nodo);
+  const rows = agente.righe;
+
+  // Si torna alla prima pagina quando cambiano le righe ricevute o la vista. Server mode: il
+  // cambio pagina cambia legittimamente l'array; lì l'azzeramento è dell'hook.
+  const impronta = JSON.stringify([agente.stato, agente.ordine]);
+  const [tracciato, setTracciato] = useState({ sorgente, impronta });
+  if (!serverVivo && (tracciato.sorgente !== sorgente || tracciato.impronta !== impronta)) {
+    setTracciato({ sorgente, impronta });
     setPageIndex(0);
   }
 
@@ -166,33 +195,14 @@ export function EntityTable<T>(props: EntityTableProps<T>) {
       />
     );
   }
-  const total = server ? server.total : rows.length;
-  const effPageSize = server ? server.pageSize : pageSize;
+  const total = serverVivo ? serverVivo.total : rows.length;
+  const effPageSize = serverVivo ? serverVivo.pageSize : pageSize;
   const pageCount = Math.max(1, Math.ceil(total / effPageSize));
-  const safePageIndex = Math.min(server ? server.pageIndex : pageIndex, pageCount - 1);
+  const safePageIndex = Math.min(serverVivo ? serverVivo.pageIndex : pageIndex, pageCount - 1);
   const showPagination = total > effPageSize;
   const start = safePageIndex * effPageSize;
-  const visibleRows = server ? rows : showPagination ? rows.slice(start, start + effPageSize) : rows;
-  const end = server ? start + rows.length : Math.min(start + effPageSize, total);
-  // A-14: se le righe portano la loro origine (`origineDato`, X-2), la si mostra in colonna.
-  const primaRiga = visibleRows[0] as Record<string, unknown> | undefined;
-  const conOrigine = typeof primaRiga?.origineDato === "string";
-  const colonnaOrigine: DataColumn<T> = {
-    header: t("origine.colonna"),
-    cell: (r: T) => {
-      const v = (r as Record<string, unknown>).origineDato;
-      return typeof v === "string" ? <OrigineDellaRiga valore={v} /> : null;
-    },
-  };
-  // Prima della colonna delle azioni (intestazione vuota) e prima dello stato, che chiude la
-  // riga (repertorio interfacce, R3): l'origine è un dato come gli altri, lo stato resta in coda.
-  let coda = columns.length;
-  if (coda > 0 && columns[coda - 1]!.header === "") coda--;
-  const penultima = columns[coda - 1];
-  if (penultima && typeof penultima.header === "string" && INTESTAZIONE_STATO.test(penultima.header.trim())) coda--;
-  const colonne: DataColumn<T>[] = !conOrigine
-    ? columns
-    : [...columns.slice(0, coda), colonnaOrigine, ...columns.slice(coda)];
+  const visibleRows = serverVivo ? rows : showPagination ? rows.slice(start, start + effPageSize) : rows;
+  const end = serverVivo ? start + rows.length : Math.min(start + effPageSize, total);
   // In tabella le colonne del lavoro; nella scheda della riga tutte (C2, C3).
   // C9: una colonna vuota in tutte le righe in vista non dice niente; esce dalla tabella e resta
   // nella scheda della riga. K15: vale anche per la colonna dei comandi (intestazione vuota), che
@@ -217,11 +227,12 @@ export function EntityTable<T>(props: EntityTableProps<T>) {
   const from = total === 0 ? 0 : start + 1;
   const to = end;
   const goToPage = (i: number) =>
-    server ? server.onPageIndexChange(i) : setPageIndex(i);
+    serverVivo ? serverVivo.onPageIndexChange(i) : setPageIndex(i);
   const changePageSize = (s: number) => {
-    if (server) {
-      server.onPageSizeChange(s);
+    if (serverVivo) {
+      serverVivo.onPageSizeChange(s);
     } else {
+      server?.onPageSizeChange(s);
       setPageSize(s);
       setPageIndex(0);
     }
@@ -237,20 +248,65 @@ export function EntityTable<T>(props: EntityTableProps<T>) {
           </Button>
         </div>
       ) : null}
-      {percorsoOrigine ? (
-        <div className="flex justify-end border-b border-border px-3 py-1.5">
-          <OrigineDelDato path={percorsoOrigine} />
+      <div className="flex flex-wrap items-center justify-end gap-3 border-b border-border px-3 py-1.5">
+        {percorsoOrigine ? <OrigineDelDato path={percorsoOrigine} /> : null}
+        <EsportazioneTabella
+          colonne={colonne.filter((c) => c.header !== "")}
+          grezza={grezza}
+          rowKey={rowKey}
+          nome={caption}
+          leggi={leggi.nodo}
+          righe={async (avanzamento) => {
+            if (serverVivo?.caricaTutte) return agente.applica((await serverVivo.caricaTutte(avanzamento)) as T[]);
+            return rows;
+          }}
+        />
+      </div>
+      {tutteRichieste && tutte.isFetching ? (
+        <div role="status" data-testid="ordinamento-in-corso" className="space-y-1 border-b border-border px-3 py-1.5 text-xs text-muted-foreground">
+          <span>{t("table.ordinamentoInCorso", { lette: lette?.lette ?? 0, totale: lette?.totale ?? server?.total ?? 0 })}</span>
+          <progress className="h-1 w-full" max={lette?.totale || server?.total || 1} value={lette?.lette ?? 0} />
         </div>
+      ) : null}
+      {tutteRichieste && tutte.isError ? (
+        <div role="alert" className="border-b border-border px-3 py-1.5 text-xs">{t("table.ordinamentoFallito")}</div>
       ) : null}
       <DataTableWithCrossHair caption={caption} className={`${RIPIEGABILE.tabella} border-collapse`}>
         <thead className={RIPIEGABILE.intestazione}>
           <tr className="border-b border-border bg-muted text-left text-[11px] uppercase tracking-wider text-muted-foreground">
-            {inTabella.map((c, i) => (
-              <th key={i} className={`px-4 py-2 ${c.align === "right" ? "text-right" : ""} ${soloLargo(i)} ${c.headClassName ?? ""}`}>
-                {/* colonna di comandi senza titolo: il nome c'è per i lettori di schermo (axe: empty-table-header) */}
-                {c.header === "" ? <span className="sr-only">{t("table.actions")}</span> : <ConSpiegazione>{c.header}</ConSpiegazione>}
-              </th>
-            ))}
+            {inTabella.map((c, i) => {
+              const indice = colonne.indexOf(c);
+              const verso = agente.ordine?.colonna === indice ? agente.ordine.verso : undefined;
+              return (
+                <th
+                  key={i}
+                  className={`px-4 py-2 ${c.align === "right" ? "text-right" : ""} ${soloLargo(i)} ${c.headClassName ?? ""}`}
+                  {...(verso ? { "aria-sort": verso === "crescente" ? ("ascending" as const) : ("descending" as const) } : {})}
+                >
+                  {/* colonna di comandi senza titolo: il nome c'è per i lettori di schermo (axe: empty-table-header) */}
+                  {c.header === "" ? (
+                    <span className="sr-only">{t("table.actions")}</span>
+                  ) : typeof c.header !== "string" ? (
+                    <ConSpiegazione>{c.header}</ConSpiegazione>
+                  ) : (
+                    <button
+                      type="button"
+                      className="inline-flex cursor-pointer items-center gap-1 uppercase tracking-wider hover:text-foreground"
+                      title={t("table.ordinaPer", { colonna: c.header })}
+                      onClick={() => {
+                        if (server?.caricaTutte && server.total > righeRicevute.length) setTutteRichieste(true);
+                        agente.alterna(indice);
+                      }}
+                    >
+                      <ConSpiegazione>{c.header}</ConSpiegazione>
+                      <span aria-hidden="true" className={verso ? "text-foreground" : "opacity-40"}>
+                        {verso === "crescente" ? "↑" : verso === "decrescente" ? "↓" : "↕"}
+                      </span>
+                    </button>
+                  )}
+                </th>
+              );
+            })}
           </tr>
         </thead>
         <tbody className={RIPIEGABILE.corpo}>

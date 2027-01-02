@@ -27,6 +27,13 @@
     "na": "ND"
   },
   "table": {
+    "esporta": "Esporta",
+    "esportaSpiegazione": "Scarica un file CSV con le righe e le colonne che vedi, anche oltre questa pagina",
+    "esportazioneInCorso": "Preparo il file…",
+    "esportazioneFallita": "Esportazione non riuscita. Riprova.",
+    "ordinaPer": "Ordina per {{colonna}}",
+    "ordinamentoInCorso": "Leggo tutto l'elenco per ordinarlo: {{lette}} di {{totale}}",
+    "ordinamentoFallito": "Non è stato possibile leggere tutto l'elenco: l'ordine vale solo per questa pagina.",
     "name": "Nome",
     "code": "Codice",
     "status": "Stato",

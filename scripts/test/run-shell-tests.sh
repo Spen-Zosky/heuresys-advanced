@@ -110,7 +110,8 @@ if printf '%s' "$o" | grep 'applicherebbe 1 file, salterebbe 0' >/dev/null; then
 
 # Il gemello PowerShell, che si usa da Windows: stesse quattro risposte, con lo stesso psql finto.
 section "migrate.ps1 — un registro che non si legge ferma la catena"
-if command -v pwsh >/dev/null 2>&1; then
+# Solo su Linux: su Windows lo script sceglie lo psql installato, non quello finto.
+if [ "$(uname -s)" = Linux ] && command -v pwsh >/dev/null 2>&1; then
   cp "$UT/bin/psql" "$UT/bin/psql.exe"; cp db/scripts/migrate.ps1 "$UT/una/db/scripts/"
   cp "$UT/modello.sql" "$UT/una/db/migrations/100001_x.sql"
   corsa_ps() { rm -f "$UT/una/toccato"; UT_ALBERO="$UT/una" PATH="$UT/bin:$PATH" pwsh -NoProfile -File "$UT/una/db/scripts/migrate.ps1" -EnvFile "$UT/una/.env" 2>&1; }

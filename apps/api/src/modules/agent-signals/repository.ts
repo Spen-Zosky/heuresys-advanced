@@ -5,6 +5,7 @@
  * tabella in cui si scrive è `sys.sys_agent_signals` (000522), la cui guardia nel database
  * rifiuta ogni destinatario fuori perimetro.
  */
+import { posizioneAttesa } from "../../lib/scope/incarichi-in-attesa.js";
 import { nelRegistroCritiche } from "../../lib/posizioni-critiche.js";
 import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 import type { Pool, PoolClient } from "pg";
@@ -114,7 +115,7 @@ export interface PosizioneScoperta {
   ever_assigned: boolean;
 }
 
-/** Posizioni attive senza titolare da più di `giorni` (dall'ultima assegnazione finita, o dalla creazione). */
+/** Posizioni attive senza titolare da più di `giorni` (dall'ultima assegnazione finita, o dalla creazione), dove nessuno è già atteso. */
 export async function posizioniScoperte(db: Db, giorni: number): Promise<PosizioneScoperta[]> {
   const r = await db.query<PosizioneScoperta>(
     `SELECT p.position_tenant_id::text AS tenant_id, p.position_id::text AS position_id, p.position_title,
@@ -134,6 +135,7 @@ export async function posizioniScoperte(db: Db, giorni: number): Promise<Posizio
         AND NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
                          WHERE a.user_position_assignment_position_id = p.position_id
                            AND a.user_position_assignment_status = 'ACTIVE')
+        AND NOT ${posizioneAttesa("p")}
         AND ${OGGI_A_ROMA_SQL} - x.since > $1
       ORDER BY 1, 7 DESC, 2`,
     [giorni],

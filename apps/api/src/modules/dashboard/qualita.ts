@@ -28,6 +28,7 @@ import { pool } from "../../db/client.js";
 import { puoVedereCliente, type ActorContext } from "../../lib/actor.js";
 import { haMandatoPiattaforma } from "../../lib/scope/mandati.js";
 import { ForbiddenError, NotFoundError } from "../../errors/index.js";
+import { personaAttesa } from "../../lib/scope/incarichi-in-attesa.js";
 import { personaInForza } from "../../lib/scope/persone.js";
 import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
@@ -93,7 +94,8 @@ const COMPLETEZZA: Completezza[] = [
     code: "persone-con-posizione",
     link: "/users",
     misura: `SELECT count(*) FILTER (WHERE EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
-                                                  WHERE a.user_position_assignment_user_id = u.user_id AND ${ASSEGNAZIONE_ATTIVA}))::int AS buone,
+                                                  WHERE a.user_position_assignment_user_id = u.user_id AND ${ASSEGNAZIONE_ATTIVA})
+                                            OR ${personaAttesa("u")})::int AS buone,
                     count(*)::int AS totale
                FROM sys.sys_users u WHERE u.user_tenant_id = $1 AND ${personaInForza("u")}`,
     righe: `SELECT u.user_id AS _id,
@@ -103,6 +105,7 @@ const COMPLETEZZA: Completezza[] = [
              WHERE u.user_tenant_id = $1 AND ${personaInForza("u")}
                AND NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
                                 WHERE a.user_position_assignment_user_id = u.user_id AND ${ASSEGNAZIONE_ATTIVA})
+               AND NOT ${personaAttesa("u")}
              ORDER BY u.user_last_name, u.user_first_name LIMIT $2`,
     colonne: ["persona", "stato"],
     linkRiga: (r) => (typeof r._id === "string" ? `/users/${r._id}` : null),

@@ -87,6 +87,7 @@ export interface EsitoIniezione {
  * L'incarico di chi sarà assunto più avanti: una richiesta già approvata da chi ha firmato la corsa, con la decisione
  * in attesa della sua data. Da lì in poi è un'assegnazione programmata come le altre: si vede sulla posizione, si può
  * annullare, e se quel giorno non si può fare lo sanno chi ha chiesto la corsa e chi l'ha firmata.
+ * È nata quando è nata la corsa da firmare: una decisione non può avere la stessa ora della domanda (controllo G4 dello storico).
  */
 async function programmaIncarico(
   client: PoolClient, tenantId: string, persona: string, meta: AssignMeta, firma: ApprovalRequestRow, firmatario: string | null,
@@ -94,19 +95,19 @@ async function programmaIncarico(
   const r = await client.query<{ id: string }>(
     `INSERT INTO sys.sys_approval_requests
        (approval_request_tenant_id, approval_request_title, approval_request_resource_type, approval_request_decision_policy,
-        approval_request_status, approval_request_resolved_at, approval_request_applied_at, approval_request_metadata, created_by)
-     VALUES ($1, $2, '${USER_POSITION_ASSIGNMENT}', 'ANY_OF', 'APPLIED', now(), now(), $3::jsonb, $4)
+        approval_request_status, approval_request_resolved_at, approval_request_applied_at, approval_request_metadata, created_by, created_at)
+     VALUES ($1, $2, '${USER_POSITION_ASSIGNMENT}', 'ANY_OF', 'APPLIED', now(), now(), $3::jsonb, $4, $5)
      RETURNING approval_request_id AS id`,
     [tenantId, `Assegnazione — ${persona} (dal ${meta.startDate})`,
-     JSON.stringify({ ...meta, importApprovalRequestId: firma.approvalRequestId, programmata: meta }), firma.createdBy],
+     JSON.stringify({ ...meta, importApprovalRequestId: firma.approvalRequestId, programmata: meta }), firma.createdBy, firma.createdAt],
   );
   if (!firmatario) return;
   await client.query(
     `INSERT INTO sys.sys_approval_steps
        (approval_step_request_id, approval_step_tenant_id, approval_step_approver_user_id, approval_step_approver_snapshot,
-        approval_step_status, approval_step_decided_by, approval_step_decided_at)
-     SELECT $1, $2, u.user_id, u.user_email, 'APPROVED', u.user_id, now() FROM sys.sys_users u WHERE u.user_id = $3`,
-    [r.rows[0]!.id, tenantId, firmatario],
+        approval_step_status, approval_step_decided_by, approval_step_decided_by_snapshot, approval_step_decided_at, created_at)
+     SELECT $1, $2, u.user_id, u.user_email, 'APPROVED', u.user_id, u.user_email, now(), $4 FROM sys.sys_users u WHERE u.user_id = $3`,
+    [r.rows[0]!.id, tenantId, firmatario, firma.createdAt],
   );
 }
 

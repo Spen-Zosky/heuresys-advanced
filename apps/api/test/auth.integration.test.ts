@@ -165,6 +165,11 @@ describe("/v1/auth/* integration", () => {
     );
     const full = resp.json() as { firstName: string | null; lastName: string | null; displayName: string | null };
     expect({ f: full.firstName, l: full.lastName, d: full.displayName }).toEqual(rows[0]);
+    // Il tenant della persona c'è anche quando tenantId è vuoto per il mandato di piattaforma: le
+    // pagine con la scelta del cliente partono dal primo cliente, non dal tenant della piattaforma.
+    const casa = await pool.query<{ t: string }>(
+      "SELECT user_tenant_id t FROM sys.sys_users WHERE lower(user_email) = lower($1)", [ADMIN_EMAIL]);
+    expect((resp.json() as { homeTenantId: string | null }).homeTenantId).toBe(casa.rows[0]?.t);
   });
 
   /* -------------------------------------------------- refresh */

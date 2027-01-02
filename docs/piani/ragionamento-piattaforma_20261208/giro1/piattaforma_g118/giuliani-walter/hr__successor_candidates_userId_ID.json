@@ -1,0 +1,30 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/successor-candidates?userId=4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T14:49:29.205Z",
+ "corpo": {
+  "items": [
+   {
+    "successorCandidateId": "c24b1a95-f552-5187-8eab-f621f4f7b6c2",
+    "poolId": "8f6098d5-1678-5f89-9028-7b382a089509",
+    "poolName": "Successione — Responsabile della Funzione Risk Management",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+    "userName": "Giuliani, Walter",
+    "status": "CANDIDATE",
+    "readinessLevel": "READY_2_YEARS",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-08-07T10:54:55.320Z",
+    "updatedAt": "2026-08-07T10:54:55.320Z"
+   }
+  ],
+  "total": 1
+ }
+}

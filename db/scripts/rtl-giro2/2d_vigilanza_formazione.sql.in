@@ -1,0 +1,189 @@
+-- Giro 2, onda 2d (Enzo 13/12/2026): la vigilanza nel dato e la formazione obbligatoria per ruolo, in RTL Bank.
+-- GENERATO da genera_2d.py a partire da questo modello (2d_vigilanza_formazione.sql.in) e dalla fotografia dati/*.psv: non si modifica a mano.
+-- Regole D1-D4 in testa a genera_2d.py. Giornale: staging.rtl_giro2_undo (onda '2d'); ritorno: 2d_ritorno.sql.
+-- Non cambia: persone, posizioni (salvo position_metadata.giro2_regolamentare), moduli, completamenti esistenti, percorsi esistenti.
+\set ON_ERROR_STOP on
+\set rtl '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+BEGIN;
+SET LOCAL TimeZone = 'Europe/Rome';
+
+CREATE TABLE IF NOT EXISTS staging.rtl_giro2_undo (
+  salvato_il timestamptz NOT NULL DEFAULT now(),
+  onda       text NOT NULL,
+  tabella    text NOT NULL,
+  chiave     uuid NOT NULL,
+  campo      text NOT NULL,
+  prima      jsonb,
+  dopo       jsonb,
+  PRIMARY KEY (onda, tabella, chiave, campo)
+);
+
+CREATE TEMP TABLE g2d_obbl(codice text PRIMARY KEY, nome text, norma text, validita int, modulo uuid, equivalenti text) ON COMMIT DROP;
+INSERT INTO g2d_obbl VALUES
+@@OBBLIGHI@@;
+CREATE TEMP TABLE g2d_pos(posizione uuid PRIMARY KEY, reg jsonb) ON COMMIT DROP;
+INSERT INTO g2d_pos VALUES
+@@POSIZIONI@@;
+CREATE TEMP TABLE g2d_plr(posizione uuid, codice text, PRIMARY KEY (posizione, codice)) ON COMMIT DROP;
+INSERT INTO g2d_plr VALUES
+@@PLR@@;
+CREATE TEMP TABLE g2d_per(utente uuid, codice text, stato text, scadenza date, fatto date, evidenza_nuova boolean, PRIMARY KEY (utente, codice)) ON COMMIT DROP;
+INSERT INTO g2d_per VALUES
+@@PERSONE@@;
+CREATE TEMP TABLE g2d_ev(utente uuid, codice text, modulo uuid, giorno date, punteggio int, PRIMARY KEY (utente, codice)) ON COMMIT DROP;
+INSERT INTO g2d_ev VALUES
+@@EVIDENZE@@;
+CREATE TEMP TABLE g2d_svi(id uuid) ON COMMIT DROP;
+INSERT INTO g2d_svi VALUES
+@@SVILUPPO@@;
+DELETE FROM g2d_svi WHERE id IS NULL;
+CREATE TEMP TABLE g2d_plrs(id uuid) ON COMMIT DROP;
+INSERT INTO g2d_plrs VALUES
+@@PLR_SPENTI@@;
+DELETE FROM g2d_plrs WHERE id IS NULL;
+
+CREATE TEMP TABLE g2d_intatto ON COMMIT DROP AS
+SELECT (SELECT count(*) FROM sys.sys_users WHERE user_tenant_id = :'rtl') AS persone,
+       (SELECT count(*) FROM sys.sys_positions WHERE position_tenant_id = :'rtl') AS posizioni,
+       (SELECT count(*) FROM sys.sys_learning_modules) AS moduli,
+       (SELECT count(*) FROM sys.sys_user_learning_evidence e WHERE e.user_learning_evidence_tenant_id = :'rtl'
+           AND NOT (e.user_learning_evidence_metadata ? 'giro2')) AS completamenti;
+
+DO $g$ DECLARE n int; BEGIN
+  SELECT count(*) INTO n FROM sys.sys_positions WHERE position_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0' AND position_is_active;
+  IF n <> @@N_ATTIVE@@ THEN RAISE EXCEPTION '2d: RTL ha % posizioni attive, il modello @@N_ATTIVE@@: rifare la fotografia', n; END IF;
+  SELECT count(*) INTO n FROM g2d_pos g JOIN sys.sys_positions p ON p.position_id = g.posizione AND p.position_is_active;
+  IF n <> @@N_ATTIVE@@ THEN RAISE EXCEPTION '2d: posizioni del modello attive % su @@N_ATTIVE@@: rifare la fotografia', n; END IF;
+  SELECT count(DISTINCT g.utente) INTO n FROM g2d_per g JOIN sys.sys_user_position_assignments a
+      ON a.user_position_assignment_user_id = g.utente AND a.user_position_assignment_status = 'ACTIVE';
+  IF n <> @@N_PERSONE@@ THEN RAISE EXCEPTION '2d: persone con un incarico attivo % su @@N_PERSONE@@: rifare la fotografia', n; END IF;
+  SELECT count(*) INTO n FROM g2d_obbl o WHERE NOT EXISTS (SELECT 1 FROM sys.sys_learning_modules m WHERE m.learning_module_id = o.modulo);
+  IF n > 0 THEN RAISE EXCEPTION '2d: % moduli degli obblighi mancanti', n; END IF;
+  SELECT count(*) INTO n FROM g2d_svi s WHERE NOT EXISTS (SELECT 1 FROM sys.sys_user_learning_assignments a WHERE a.user_learning_assignment_id = s.id);
+  IF n > 0 THEN RAISE EXCEPTION '2d: % assegnazioni della fotografia non ci sono più: rifare la fotografia', n; END IF;
+END $g$;
+
+-- 1. Un percorso per obbligo (D2), con il modulo da assegnare come passo.
+CREATE TEMP TABLE g2d_perc ON COMMIT DROP AS
+SELECT o.*, uuid_generate_v5('6f1d2c3a-9b0e-4c55-8a51-2a7e3f0c1d20'::uuid, 'giro2:2d:percorso:' || o.codice) AS percorso FROM g2d_obbl o;
+WITH nuovi AS (
+  INSERT INTO sys.sys_learning_paths(learning_path_id, learning_path_tenant_id, learning_path_code, learning_path_name, learning_path_description,
+         learning_path_target_outcome, learning_path_is_global, learning_path_metadata)
+  SELECT g.percorso, :'rtl', 'OBB-' || g.codice, 'Obbligo: ' || g.nome,
+         'Formazione obbligatoria. Norma: ' || g.norma || '. Validità: ' || g.validita || ' mesi.',
+         'Obbligo assolto e in corso di validità', false,
+         jsonb_build_object('giro2', jsonb_build_object('onda', '2d', 'obbligo', g.codice, 'norma', g.norma, 'validita_mesi', g.validita,
+                            'moduli_equivalenti', g.equivalenti::jsonb))
+    FROM g2d_perc g WHERE NOT EXISTS (SELECT 1 FROM sys.sys_learning_paths p WHERE p.learning_path_id = g.percorso)
+  RETURNING learning_path_id)
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo) SELECT '2d', 'sys_learning_paths', learning_path_id, 'ins' FROM nuovi
+ON CONFLICT DO NOTHING;
+WITH nuovi AS (
+  INSERT INTO sys.sys_learning_path_steps(learning_path_step_id, learning_path_step_path_id, learning_path_step_module_id, learning_path_step_ordinal,
+         learning_path_step_metadata)
+  SELECT uuid_generate_v5('6f1d2c3a-9b0e-4c55-8a51-2a7e3f0c1d20'::uuid, 'giro2:2d:passo:' || g.codice), g.percorso, g.modulo, 1,
+         jsonb_build_object('giro2', '2d')
+    FROM g2d_perc g
+   WHERE NOT EXISTS (SELECT 1 FROM sys.sys_learning_path_steps s WHERE s.learning_path_step_path_id = g.percorso AND s.learning_path_step_ordinal = 1)
+  RETURNING learning_path_step_id)
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo) SELECT '2d', 'sys_learning_path_steps', learning_path_step_id, 'ins' FROM nuovi
+ON CONFLICT DO NOTHING;
+
+-- 2. Gli attributi di vigilanza delle posizioni (D1).
+CREATE TEMP TABLE g2d_pos_t ON COMMIT DROP AS
+SELECT p.position_id, p.position_metadata -> 'giro2_regolamentare' AS prima, g.reg AS dopo
+  FROM g2d_pos g JOIN sys.sys_positions p ON p.position_id = g.posizione;
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2d', 'sys_positions', position_id, 'position_metadata.giro2_regolamentare', prima, dopo FROM g2d_pos_t WHERE prima IS DISTINCT FROM dopo
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_positions p SET position_metadata = coalesce(p.position_metadata, '{}'::jsonb) || jsonb_build_object('giro2_regolamentare', t.dopo)
+  FROM g2d_pos_t t WHERE p.position_id = t.position_id AND t.prima IS DISTINCT FROM t.dopo;
+
+-- 3. Le assegnazioni di prima sono formazione di sviluppo (D2).
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2d', 'sys_user_learning_assignments', a.user_learning_assignment_id, 'user_learning_assignment_is_mandatory', 'true'::jsonb, 'false'::jsonb
+  FROM sys.sys_user_learning_assignments a JOIN g2d_svi s ON s.id = a.user_learning_assignment_id
+ WHERE a.user_learning_assignment_is_mandatory
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_user_learning_assignments a SET user_learning_assignment_is_mandatory = false
+  FROM g2d_svi s WHERE s.id = a.user_learning_assignment_id AND a.user_learning_assignment_is_mandatory;
+
+-- 4. I requisiti formativi delle posizioni (D4): obbligatori solo i percorsi degli obblighi.
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2d', 'sys_position_learning_requirements', r.position_learning_requirement_id, 'is_mandatory', 'true'::jsonb, 'false'::jsonb
+  FROM sys.sys_position_learning_requirements r JOIN g2d_plrs s ON s.id = r.position_learning_requirement_id
+ WHERE r.is_mandatory
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_position_learning_requirements r SET is_mandatory = false
+  FROM g2d_plrs s WHERE s.id = r.position_learning_requirement_id AND r.is_mandatory;
+WITH nuovi AS (
+  INSERT INTO sys.sys_position_learning_requirements(position_learning_requirement_id, position_id, position_learning_requirement_tenant_id,
+         learning_path_id, is_mandatory, deadline_rule, position_learning_requirement_metadata)
+  SELECT uuid_generate_v5('6f1d2c3a-9b0e-4c55-8a51-2a7e3f0c1d20'::uuid, 'giro2:2d:requisito:' || g.posizione || ':' || g.codice), g.posizione, :'rtl',
+         c.percorso, true, jsonb_build_object('validita_mesi', c.validita, 'entro_mesi_dall_ingresso', 6),
+         jsonb_build_object('giro2', jsonb_build_object('onda', '2d', 'obbligo', g.codice))
+    FROM g2d_plr g JOIN g2d_perc c ON c.codice = g.codice
+   WHERE NOT EXISTS (SELECT 1 FROM sys.sys_position_learning_requirements r WHERE r.position_id = g.posizione AND r.learning_path_id = c.percorso)
+  RETURNING position_learning_requirement_id)
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo) SELECT '2d', 'sys_position_learning_requirements', position_learning_requirement_id, 'ins' FROM nuovi
+ON CONFLICT DO NOTHING;
+
+-- 5. I completamenti nuovi (D3), sul modulo dell'obbligo.
+WITH nuovi AS (
+  INSERT INTO sys.sys_user_learning_evidence(user_learning_evidence_id, user_learning_evidence_user_id, user_learning_evidence_tenant_id,
+         user_learning_evidence_module_id, user_learning_evidence_completed_at, user_learning_evidence_score, user_learning_evidence_metadata)
+  SELECT uuid_generate_v5('6f1d2c3a-9b0e-4c55-8a51-2a7e3f0c1d20'::uuid, 'giro2:2d:completamento:' || e.utente || ':' || e.codice), e.utente, :'rtl',
+         e.modulo, (e.giorno + time '11:00') AT TIME ZONE 'Europe/Rome', e.punteggio,
+         jsonb_build_object('giro2', jsonb_build_object('onda', '2d', 'obbligo', e.codice))
+    FROM g2d_ev e
+   WHERE NOT EXISTS (SELECT 1 FROM sys.sys_user_learning_evidence x
+                      WHERE x.user_learning_evidence_id = uuid_generate_v5('6f1d2c3a-9b0e-4c55-8a51-2a7e3f0c1d20'::uuid, 'giro2:2d:completamento:' || e.utente || ':' || e.codice))
+  RETURNING user_learning_evidence_id)
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo) SELECT '2d', 'sys_user_learning_evidence', user_learning_evidence_id, 'ins' FROM nuovi
+ON CONFLICT DO NOTHING;
+
+-- 6. Un'assegnazione obbligatoria per persona e obbligo (D3).
+CREATE TEMP TABLE g2d_ass ON COMMIT DROP AS
+SELECT uuid_generate_v5('6f1d2c3a-9b0e-4c55-8a51-2a7e3f0c1d20'::uuid, 'giro2:2d:obbligo:' || g.utente || ':' || g.codice) AS id, g.*, c.percorso, c.validita, c.norma,
+       CASE WHEN g.evidenza_nuova THEN uuid_generate_v5('6f1d2c3a-9b0e-4c55-8a51-2a7e3f0c1d20'::uuid, 'giro2:2d:completamento:' || g.utente || ':' || g.codice) END AS evidenza
+  FROM g2d_per g JOIN g2d_perc c ON c.codice = g.codice;
+WITH nuove AS (
+  INSERT INTO sys.sys_user_learning_assignments(user_learning_assignment_id, user_learning_assignment_tenant_id, user_learning_assignment_user_id,
+         user_learning_assignment_path_id, user_learning_assignment_is_mandatory, user_learning_assignment_deadline, user_learning_assignment_status,
+         user_learning_assignment_metadata)
+  SELECT a.id, :'rtl', a.utente, a.percorso, true, a.scadenza, a.stato,
+         jsonb_build_object('giro2', jsonb_build_object('onda', '2d', 'obbligo', a.codice, 'norma', a.norma, 'validita_mesi', a.validita,
+                            'completato_il', a.fatto, 'evidenza', a.evidenza))
+    FROM g2d_ass a WHERE NOT EXISTS (SELECT 1 FROM sys.sys_user_learning_assignments x WHERE x.user_learning_assignment_id = a.id)
+  RETURNING user_learning_assignment_id)
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo) SELECT '2d', 'sys_user_learning_assignments', user_learning_assignment_id, 'ins' FROM nuove
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_user_learning_assignments x
+   SET user_learning_assignment_deadline = a.scadenza, user_learning_assignment_status = a.stato, user_learning_assignment_is_mandatory = true
+  FROM g2d_ass a
+ WHERE x.user_learning_assignment_id = a.id
+   AND (x.user_learning_assignment_deadline, x.user_learning_assignment_status, x.user_learning_assignment_is_mandatory)
+       IS DISTINCT FROM (a.scadenza, a.stato, true);
+
+DO $g$ DECLARE d record; n int; BEGIN
+  SELECT i.persone = (SELECT count(*) FROM sys.sys_users WHERE user_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0') AS p,
+         i.posizioni = (SELECT count(*) FROM sys.sys_positions WHERE position_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0') AS q,
+         i.moduli = (SELECT count(*) FROM sys.sys_learning_modules) AS m,
+         i.completamenti = (SELECT count(*) FROM sys.sys_user_learning_evidence e WHERE e.user_learning_evidence_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+           AND NOT (e.user_learning_evidence_metadata ? 'giro2')) AS c
+    INTO d FROM g2d_intatto i;
+  IF NOT (d.p AND d.q AND d.m AND d.c) THEN
+    RAISE EXCEPTION '2d: è cambiato ciò che non doveva (persone %, posizioni %, moduli %, completamenti di prima %)', d.p, d.q, d.m, d.c;
+  END IF;
+  SELECT count(*) INTO n FROM sys.sys_user_learning_assignments a
+   WHERE a.user_learning_assignment_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0' AND a.user_learning_assignment_is_mandatory
+     AND NOT EXISTS (SELECT 1 FROM g2d_ass g WHERE g.id = a.user_learning_assignment_id);
+  IF n > 0 THEN RAISE EXCEPTION '2d: % assegnazioni obbligatorie fuori dalla matrice degli obblighi', n; END IF;
+END $g$;
+
+SELECT '2d ok' AS esito,
+       (SELECT count(*) FROM staging.rtl_giro2_undo WHERE onda = '2d') AS righe_giornale,
+       (SELECT count(*) FROM g2d_ass) AS obblighi_persona,
+       (SELECT count(*) FROM g2d_ass WHERE stato <> 'COMPLETED') AS aperti,
+       (SELECT count(*) FROM g2d_ev) AS completamenti_nuovi;
+COMMIT;

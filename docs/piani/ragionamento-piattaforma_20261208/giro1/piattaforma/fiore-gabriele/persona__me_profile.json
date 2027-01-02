@@ -1,0 +1,39 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Fiore, Gabriele",
+ "metodo": "GET",
+ "path": "/v1/me/profile",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T06:22:07.368Z",
+ "corpo": {
+  "userId": "b4499c61-10d5-4a91-b81f-cc4205376d2e",
+  "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+  "email": "gabriele.fiore@rtl-bank.org",
+  "displayName": "Gabriele Fiore",
+  "locale": "it-IT",
+  "timezone": "Europe/Rome",
+  "roles": [
+   "USER"
+  ],
+  "bio": null,
+  "pictureUri": null,
+  "phone": "+39 316 002 3854",
+  "linkedinUri": null,
+  "contactPrefs": {},
+  "metadata": {
+   "source": "ws1-rederive",
+   "phone_work": "+39 02 5701",
+   "address_city": "Brescia",
+   "phone_mobile": "+39 316 002 3854",
+   "address_country": "IT",
+   "legacy_employee_id": "507637ff-9102-439d-ab19-a27fb261a134",
+   "emergency_contact_name": "Marco Fiore",
+   "emergency_contact_phone": "+39 335 538 0537",
+   "emergency_contact_relationship": "sibling"
+  },
+  "createdAt": "2026-06-01T19:50:37.084Z",
+  "updatedAt": "2026-06-01T19:50:37.084Z"
+ }
+}

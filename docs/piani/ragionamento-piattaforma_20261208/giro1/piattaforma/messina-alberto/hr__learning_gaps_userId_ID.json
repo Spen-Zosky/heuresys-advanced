@@ -1,0 +1,149 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=20b9f687-8b9a-41b9-a677-ec6d55fe2de2",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T06:20:11.866Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "4ede8433-b461-4f55-b57f-c098306911d7",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "20b9f687-8b9a-41b9-a677-ec6d55fe2de2",
+    "userName": "Messina, Alberto",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Regulatory Knowledge",
+      "currentLevel": 2,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Customer Insight",
+      "currentLevel": 1,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Risk Management",
+      "currentLevel": 2,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Stakeholder Communication",
+      "currentLevel": 2,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "moderate"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 57.23,
+    "severity": "HIGH",
+    "detectedAt": "2025-05-26T10:57:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "fec13f3a-b6cc-4d8b-b700-629c6b17a8bb",
+      "skill_gaps": [
+       {
+        "skill_name": "Regulatory Knowledge",
+        "gap_severity": "minor",
+        "target_level": 4,
+        "current_level": 2
+       },
+       {
+        "skill_name": "Customer Insight",
+        "gap_severity": "minor",
+        "target_level": 5,
+        "current_level": 1
+       },
+       {
+        "skill_name": "Risk Management",
+        "gap_severity": "minor",
+        "target_level": 3,
+        "current_level": 2
+       },
+       {
+        "skill_name": "Stakeholder Communication",
+        "gap_severity": "moderate",
+        "target_level": 4,
+        "current_level": 2
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "team_benchmark",
+      "coverage_score": 77.15,
+      "proficiency_score": 56.25
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   },
+   {
+    "learningGapId": "540b29e5-2d11-4b99-a7e4-b826f0ef0647",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "20b9f687-8b9a-41b9-a677-ec6d55fe2de2",
+    "userName": "Messina, Alberto",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 2,
+      "gapSeverity": null
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 1,
+      "gapSeverity": null
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 80.5,
+    "severity": "MEDIUM",
+    "detectedAt": "2025-05-23T12:56:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "a5afef7b-e359-4ce3-8961-afd7673261c7",
+      "skill_gaps": [
+       {
+        "gap": 2,
+        "skill": "Leadership"
+       },
+       {
+        "gap": 1,
+        "skill": "Project Management"
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "individual",
+      "coverage_score": 97.1,
+      "proficiency_score": 63.4
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   }
+  ],
+  "total": 2
+ }
+}

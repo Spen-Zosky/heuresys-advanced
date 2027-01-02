@@ -33,6 +33,7 @@ import { pool, withTransaction } from "../../db/client.js";
 import { ConflictError, InternalError, NotFoundError, UnprocessableEntityError } from "../../errors/index.js";
 import { BLUEPRINT_CONTENT_KEY } from "../tenant-materialization/blueprint-build-source.js";
 import type { DbConnector } from "./repository.js";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
 const exec = promisify(execFile);
 const QUI = path.dirname(fileURLToPath(import.meta.url));
@@ -238,7 +239,7 @@ export async function registraCorsa(
         blueprint_run_description, blueprint_run_executed_from, blueprint_run_executed_to,
         blueprint_run_variant_version_id, blueprint_run_model_label, blueprint_run_model_loaded_at, created_by)
      SELECT $1, $2, $3, $4, $5, $6, $7, vv.blueprint_variant_version_id,
-            -- il nome della variante del datastore è la descrizione intera: basta la parte prima dei due punti
+            -- il nome della variante del datastore può contenere dei due punti: basta la parte che li precede
             left(format('%s — versione %s', coalesce(nullif(trim(split_part(v.blueprint_variant_name, ':', 1)), ''), v.blueprint_variant_code),
                         vv.blueprint_variant_version_number), 250),
             vv.created_at, $9
@@ -446,7 +447,7 @@ export async function rendiDefinitiva(tenantId: string, runId: string, userId: s
         await c.query(
           `UPDATE sys.sys_blueprint_activations
               SET blueprint_activation_status = 'RETIRED',
-                  blueprint_activation_effective_to = greatest(current_date, blueprint_activation_effective_from),
+                  blueprint_activation_effective_to = greatest(${OGGI_A_ROMA_SQL}, blueprint_activation_effective_from),
                   updated_by = $2
             WHERE blueprint_activation_id = $1`,
           [a.id, userId],
@@ -456,7 +457,7 @@ export async function rendiDefinitiva(tenantId: string, runId: string, userId: s
         `INSERT INTO sys.sys_blueprint_activations
            (blueprint_activation_tenant_id, blueprint_activation_variant_id, blueprint_activation_variant_version_id,
             blueprint_activation_status, blueprint_activation_effective_from, blueprint_activation_metadata, created_by, updated_by)
-         VALUES ($1, $2, $3, 'ACTIVE', current_date, jsonb_build_object('origine', 'registro delle corse', 'corsa', $4::text), $5, $5)`,
+         VALUES ($1, $2, $3, 'ACTIVE', ${OGGI_A_ROMA_SQL}, jsonb_build_object('origine', 'registro delle corse', 'corsa', $4::text), $5, $5)`,
         [tenantId, r.variante, r.ver, runId, userId],
       );
     }

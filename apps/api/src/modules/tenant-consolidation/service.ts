@@ -603,19 +603,32 @@ export const tenantConsolidationService = {
     return withTransaction(async (client) => {
       const s = await repo.getConsolidation(client, tenantId, id, true);
       if (!s) throw new NotFoundError("Sessione di consolidamento non trovata", "CONSOLIDATION_NOT_FOUND");
+      // La bozza di una proposta è la coda della sua catena di decisioni: dall'ultima decisione
+      // (quella che nessuna sostituisce) si risale lungo `supersedes` finché non si incontra una
+      // decisione già approvata (con un legame). Quella e tutto ciò che sta prima restano: sono la
+      // storia. Un'unica DELETE toglie l'intera coda, così nessuna riga resta riferita da un'altra.
       const r = await client.query(
-        `DELETE FROM sys.sys_tenant_consolidation_decisions d
-          USING sys.sys_tenant_consolidation_proposals p
-          WHERE p.tenant_consolidation_proposal_id = d.tenant_consolidation_decision_proposal_id
-            AND p.tenant_consolidation_proposal_consolidation_id = $1
-            AND d.tenant_consolidation_decision_tenant_id = $2
-            AND ($3::uuid[] IS NULL OR p.tenant_consolidation_proposal_id = ANY($3::uuid[]))
-            AND NOT EXISTS (SELECT 1 FROM sys.sys_tenant_consolidation_links l
-                             WHERE l.tenant_consolidation_link_decision_id = d.tenant_consolidation_decision_id)
-            AND NOT EXISTS (SELECT 1 FROM sys.sys_tenant_consolidation_decisions x
-                              JOIN sys.sys_tenant_consolidation_links l2
-                                ON l2.tenant_consolidation_link_decision_id = x.tenant_consolidation_decision_id
-                             WHERE x.tenant_consolidation_decision_supersedes_id = d.tenant_consolidation_decision_id)`,
+        `WITH RECURSIVE bozza(decision_id, supersedes_id) AS (
+           SELECT d.tenant_consolidation_decision_id, d.tenant_consolidation_decision_supersedes_id
+             FROM sys.sys_tenant_consolidation_decisions d
+             JOIN sys.sys_tenant_consolidation_proposals p
+               ON p.tenant_consolidation_proposal_id = d.tenant_consolidation_decision_proposal_id
+            WHERE p.tenant_consolidation_proposal_consolidation_id = $1
+              AND d.tenant_consolidation_decision_tenant_id = $2
+              AND ($3::uuid[] IS NULL OR p.tenant_consolidation_proposal_id = ANY($3::uuid[]))
+              AND NOT EXISTS (SELECT 1 FROM sys.sys_tenant_consolidation_decisions s
+                               WHERE s.tenant_consolidation_decision_supersedes_id = d.tenant_consolidation_decision_id)
+              AND NOT EXISTS (SELECT 1 FROM sys.sys_tenant_consolidation_links l
+                               WHERE l.tenant_consolidation_link_decision_id = d.tenant_consolidation_decision_id)
+           UNION ALL
+           SELECT q.tenant_consolidation_decision_id, q.tenant_consolidation_decision_supersedes_id
+             FROM sys.sys_tenant_consolidation_decisions q
+             JOIN bozza b ON q.tenant_consolidation_decision_id = b.supersedes_id
+            WHERE NOT EXISTS (SELECT 1 FROM sys.sys_tenant_consolidation_links l
+                               WHERE l.tenant_consolidation_link_decision_id = q.tenant_consolidation_decision_id)
+         )
+         DELETE FROM sys.sys_tenant_consolidation_decisions d
+          USING bozza b WHERE d.tenant_consolidation_decision_id = b.decision_id`,
         [id, tenantId, proposalIds ? [...proposalIds] : null],
       );
       return { discarded: r.rowCount ?? 0 };
@@ -637,6 +650,25 @@ export const tenantConsolidationService = {
       [da.map((x) => x.decisionId)],
     );
     return { pending: da.length, consolidationId: aperta.consolidationId, since: rows[0]?.t ? rows[0].t.toISOString() : null };
+  },
+
+  /**
+   * Una proposta, con i nomi delle sue voci e la decisione che ha oggi. La legge la scheda di
+   * conferma dell'assistente (F1 di ADR-0063): chi conferma una decisione deve vedere su quale
+   * proposta, e se ne ha già una, non soltanto un identificativo.
+   */
+  async proposal(actor: ActorContext, proposalId: string): Promise<ConsolidationProposal> {
+    const tenantId = tenantDi(actor);
+    const leggibili = await gruppiLeggibili(actor);
+    const [p] = await repo.getProposals(pool, tenantId, [proposalId]);
+    if (!p) throw new NotFoundError("Proposta non trovata", "CONSOLIDATION_PROPOSAL_NOT_FOUND");
+    if (leggibili !== null && !leggibili.includes(p.group)) {
+      throw new ForbiddenError("La proposta è fuori dai gruppi della delega", "PERMISSION_DENIED");
+    }
+    const { decisionId: _decisionId, status: _status, ...proposta } = p;
+    const s = await sessione(tenantId, p.consolidationId);
+    const [conIlNome] = await conNomi(tenantId, s, [proposta]);
+    return conIlNome!;
   },
 
   /** La cascata di una proposta, con i nomi delle voci, prima di decidere. */

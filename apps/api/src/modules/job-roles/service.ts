@@ -19,10 +19,11 @@
 import { pool } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
 import { isPlatform } from "../../lib/actor.js";
+import { haMandatoPiattaforma } from "../../lib/scope/mandati.js";
 import { perimetroDelCliente, perimetroDiCatalogo } from "../../lib/scope/profilo.js";
 
 export type { ActorContext };
-import { NotFoundError, ConflictError } from "../../errors/index.js";
+import { NotFoundError, ConflictError, ForbiddenError } from "../../errors/index.js";
 import type {
   JobRole,
   JobRoleListQuery,
@@ -78,6 +79,15 @@ export const jobRolesService = {
       pool, id, await perimetroDiCatalogo(pool, actor, "job_roles"),
     );
     if (!target) throw new NotFoundError("JobRole");
+    // Le voci del catalogo comune (proprietario NULL) le scrive solo il mandato di piattaforma:
+    // il cliente le LEGGE dal suo profilo, ma una modifica le cambierebbe per tutti i clienti.
+    // Si guarda il proprietario sulla riga, non il perimetro (che include il catalogo).
+    if (!haMandatoPiattaforma(actor) && (await repo.proprietarioDelRuolo(pool, id)) === null) {
+      throw new ForbiddenError(
+        "Only PLATFORM_ADMIN may edit common-catalog job roles",
+        "GLOBAL_JOB_ROLE_EDIT_FORBIDDEN",
+      );
+    }
     if (patch.jobFamilyId && !(await repo.jobFamilyExists(pool, patch.jobFamilyId))) {
       throw new NotFoundError("JobFamily");
     }

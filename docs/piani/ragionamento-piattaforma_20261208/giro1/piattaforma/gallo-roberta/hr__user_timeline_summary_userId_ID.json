@@ -1,0 +1,41 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/user-timeline/summary?userId=69a302ac-46fb-4428-8b1f-b94e80a5e048",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T06:19:50.730Z",
+ "corpo": {
+  "items": [
+   {
+    "type": "COURSE_COMPLETED",
+    "count": 11
+   },
+   {
+    "type": "CERTIFICATION_EARNED",
+    "count": 3
+   },
+   {
+    "type": "HIRE",
+    "count": 1
+   },
+   {
+    "type": "LEVEL_CHANGE",
+    "count": 1
+   },
+   {
+    "type": "REVIEW_COMPLETED",
+    "count": 1
+   },
+   {
+    "type": "SALARY_CHANGE",
+    "count": 1
+   }
+  ],
+  "total": 18,
+  "firstEventAt": "2017-09-05T00:00:00.000Z",
+  "lastEventAt": "2026-04-15T17:54:29.444Z"
+ }
+}

@@ -52,8 +52,12 @@ DECLARE
   c_to    date;
   v_n     bigint := 0;
   v_tot   bigint := 0;
+  v_costruita boolean;
 BEGIN
   SELECT staging.storia36_c4_frontier() INTO STRICT c_to;
+  -- la storia e' gia' stata costruita se questo seed ha gia' girato almeno una volta
+  SELECT EXISTS (SELECT 1 FROM staging.storia36_runs WHERE seed_file = '04b_safety.sql')
+    INTO v_costruita;
   IF c_to IS NULL THEN
     RAISE EXCEPTION 'storia36 C4/sicurezza: nessuna presenza nel tenant RTL — eseguire prima il C1';
   END IF;
@@ -100,8 +104,16 @@ BEGIN
   SELECT x.user_id, s.hire, x.nome
     FROM (
       SELECT sp.user_id, f.nome,
+             -- chi e' gia' addetto (attestato valido alla frontiera) resta addetto: la squadra
+             -- non cambia ne' cresce a ogni variazione della sede; il caso sceglie solo i
+             -- posti liberi (revisione di #760, platee che crescevano per hash)
              row_number() OVER (PARTITION BY sp.branch_code, f.nome
-                                ORDER BY pg_temp.h(sp.user_id::text || f.nome)) AS rango
+                                ORDER BY EXISTS (
+                                           SELECT 1 FROM sys.sys_user_certifications c
+                                            WHERE c.user_certification_user_id = sp.user_id
+                                              AND c.user_certification_name = f.nome
+                                              AND c.user_certification_expires_date >= c_to) DESC,
+                                         pg_temp.h(sp.user_id::text || f.nome)) AS rango
         FROM staging.storia36_sede_personale sp
         CROSS JOIN (VALUES
           ('Addetto antincendio - rischio basso (DM 02/09/2021)'),
@@ -113,38 +125,91 @@ BEGIN
   -- --------------------------------------------------------------------------
   -- Le catene: un anello per ciclo, dal ciclo che precede la finestra fino a
   -- superare la frontiera della storia.
+  --
+  -- DUE ORIGINI (2026-12-06, revisione di #760). Alla COSTRUZIONE la catena
+  -- copre la finestra intera, come se la figura ci fosse sempre stata. Dopo, il
+  -- seed gira ogni notte con l'avanzamento, e un obbligo che nasce dopo (una
+  -- persona che diventa addetta della sua sede perche' le sedi sono state
+  -- ri-ancorate, un nuovo preposto) non ha un passato: la sua catena parte dalla
+  -- frontiera, con chiave propria (::NUOVO::) e l'ancora letta dal primo anello
+  -- gia' scritto, cosi' la seconda corsa riscrive le stesse righe (0 nuove). Se
+  -- le sedi tornano come prima, quelle abilitazioni restano vere: la formazione
+  -- c'e' stata, dal giorno in cui e' nata.
+  --
+  -- NESSUN ANELLO DOPPIO (R1). Lo stesso periodo puo' averlo gia' coperto un'altra
+  -- fonte: il rinnovo dell'avanzamento (13_avanzamento.sql, chiave ::CERT::), una
+  -- migrazione (000291), una corsa precedente con un'altra ancora. Un anello non
+  -- si scrive se la persona ha gia' un attestato dello stesso schema e dello
+  -- stesso ente che scade entro mezzo ciclo dalla scadenza di questo.
   -- --------------------------------------------------------------------------
   INSERT INTO sys.sys_user_certifications (
     user_certification_id, user_certification_user_id, user_certification_tenant_id,
     user_certification_name, user_certification_issuer,
     user_certification_issued_date, user_certification_expires_date,
     user_certification_credential_id, user_certification_metadata)
-  SELECT uuid_generate_v5(c_ns, 'STORIA36::C4::SIC::' || o.user_id || '::' || o.nome || '::' || g.n),
-         o.user_id, c_rtl, o.nome, 'INAIL',
-         -- rilasciata prima della scadenza precedente, mai prima dell'assunzione
-         GREATEST(o.hire, (o.inizio + ((g.n - 1) * o.cad_days))::date
-                            - (pg_temp.h(o.user_id::text || o.nome || g.n || 'I') % 20)),
-         (o.inizio + (g.n * o.cad_days))::date,
-         'ATT-' || upper(substr(md5(o.user_id::text || o.nome || g.n), 1, 10)),
-         jsonb_build_object('storia36', 'C4', 'blocco', 'sicurezza', 'progressivo', g.n)
+  SELECT k.id, k.user_id, c_rtl, k.nome, 'INAIL', k.rilascio, k.scadenza, k.credenziale, k.meta
     FROM (
-      SELECT ob.user_id, ob.hire, ob.nome,
-             round(staging.storia36_cert_validity_di_legge(ob.nome) * 365)::int AS cad_days,
-             GREATEST(ob.hire,
-                      c_start - round(staging.storia36_cert_validity_di_legge(ob.nome) * 365)::int
-             ) AS inizio
-        FROM _obbligo ob
-       WHERE staging.storia36_cert_validity_di_legge(ob.nome) IS NOT NULL
-         -- chi possiede gia' quello schema dal legacy tiene la propria storia:
-         -- la sua catena la estende il seed 04 (INAIL e' schema abilitante)
-         AND NOT EXISTS (
-           SELECT 1 FROM sys.sys_user_certifications c
-            WHERE c.user_certification_user_id = ob.user_id
-              AND c.user_certification_name = ob.nome
-              AND c.user_certification_metadata->>'storia36' IS NULL)
-    ) o
-    CROSS JOIN generate_series(1, 12) AS g(n)
-   WHERE (o.inizio + ((g.n - 1) * o.cad_days))::date < c_to
+      SELECT uuid_generate_v5(c_ns, 'STORIA36::C4::SIC::'
+                                    || CASE WHEN o.nuovo THEN 'NUOVO::' ELSE '' END
+                                    || o.user_id || '::' || o.nome || '::' || g.n) AS id,
+             o.user_id, o.nome, o.cad_days,
+             -- rilasciata prima della scadenza precedente, mai prima dell'assunzione;
+             -- il primo anello di una catena nuova cade esattamente sull'ancora
+             CASE WHEN o.nuovo AND g.n = 1 THEN o.inizio
+                  ELSE GREATEST(o.hire, (o.inizio + ((g.n - 1) * o.cad_days))::date
+                                         - (pg_temp.h(o.user_id::text || o.nome || g.n || 'I') % 20))
+             END AS rilascio,
+             (o.inizio + (g.n * o.cad_days))::date AS scadenza,
+             'ATT-' || upper(substr(md5(o.user_id::text || o.nome || g.n
+                                        || CASE WHEN o.nuovo THEN 'N' ELSE '' END), 1, 10)) AS credenziale,
+             jsonb_build_object('storia36', 'C4', 'blocco', 'sicurezza', 'progressivo', g.n)
+               || CASE WHEN o.nuovo THEN jsonb_build_object('designazione', 'avanzamento')
+                       ELSE '{}'::jsonb END AS meta,
+             g.n, o.inizio
+        FROM (
+          SELECT ob.user_id, ob.hire, ob.nome, cad.d AS cad_days, nv.nuovo,
+                 CASE WHEN nv.nuovo
+                      THEN COALESCE(
+                             (SELECT min(c.user_certification_issued_date)
+                                FROM sys.sys_user_certifications c
+                               WHERE c.user_certification_user_id = ob.user_id
+                                 AND c.user_certification_name = ob.nome
+                                 AND c.user_certification_metadata->>'designazione' = 'avanzamento'),
+                             GREATEST(ob.hire, c_to - (pg_temp.h(ob.user_id::text || ob.nome || 'N') % 20)))
+                      ELSE GREATEST(ob.hire, c_start - cad.d)
+                 END AS inizio
+            FROM _obbligo ob
+            CROSS JOIN LATERAL (
+              SELECT round(staging.storia36_cert_validity_di_legge(ob.nome) * 365)::int AS d) cad
+            CROSS JOIN LATERAL (
+              -- un obbligo e' NUOVO se la storia e' gia' stata costruita e la persona non
+              -- ha nessun attestato di quello schema fuori dalle catene nuove
+              SELECT v_costruita AND NOT EXISTS (
+                       SELECT 1 FROM sys.sys_user_certifications c
+                        WHERE c.user_certification_user_id = ob.user_id
+                          AND c.user_certification_name = ob.nome
+                          AND c.user_certification_metadata->>'designazione' IS DISTINCT FROM 'avanzamento')
+                     AS nuovo) nv
+           WHERE cad.d IS NOT NULL
+             -- chi possiede gia' quello schema dal legacy tiene la propria storia:
+             -- la sua catena la estende il seed 04 (INAIL e' schema abilitante)
+             AND NOT EXISTS (
+               SELECT 1 FROM sys.sys_user_certifications c
+                WHERE c.user_certification_user_id = ob.user_id
+                  AND c.user_certification_name = ob.nome
+                  AND c.user_certification_metadata->>'storia36' IS NULL)
+        ) o
+        CROSS JOIN generate_series(1, 12) AS g(n)
+       WHERE (o.inizio + ((g.n - 1) * o.cad_days))::date < c_to
+    ) k
+   WHERE NOT EXISTS (
+     SELECT 1 FROM sys.sys_user_certifications c
+      WHERE c.user_certification_user_id = k.user_id
+        AND c.user_certification_name = k.nome
+        AND c.user_certification_issuer = 'INAIL'
+        AND c.user_certification_id <> k.id
+        AND c.user_certification_expires_date BETWEEN k.scadenza - (k.cad_days / 2)
+                                                  AND k.scadenza + (k.cad_days / 2))
   ON CONFLICT DO NOTHING;
   GET DIAGNOSTICS v_n = ROW_COUNT; v_tot := v_tot + v_n;
   RAISE NOTICE 'storia36 C4/sicurezza: abilitazioni inserite %', v_n;

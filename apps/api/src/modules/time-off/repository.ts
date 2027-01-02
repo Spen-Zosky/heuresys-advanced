@@ -361,6 +361,41 @@ export async function findDirectManagerUserId(q: DbConnector, userId: string): P
   return res.rows[0]?.manager_user_id ?? null;
 }
 
+/**
+ * Chi approva le richieste di una persona, ferie e note spese (giro 1 del ragionamento, G1-13, 8/12/2026). Il capo per riporto fra
+ * posizioni resta l'approvatore quando può leggere la persona, cioè quando guida un'unità sopra
+ * (o uguale a) quella della posizione della persona (albero delle unità, ADR-0036). Altrimenti
+ * approva il capo d'unità più vicino salendo. Prima 35 approvatori su 154 non potevano vedere la
+ * persona che approvavano (RT-01). Quale albero valga in generale si decide nel giro 3.
+ */
+export async function findPersonApproverUserId(q: DbConnector, userId: string): Promise<string | null> {
+  const perRiporto = await findDirectManagerUserId(q, userId);
+  const catena = await q.query<{ manager_user_id: string }>(
+    `WITH RECURSIVE su AS (
+       SELECT p.position_organization_unit_id AS ou, 0 AS depth
+         FROM sys.sys_user_position_assignments upa
+         JOIN sys.sys_positions p ON p.position_id = upa.user_position_assignment_position_id
+        WHERE upa.user_position_assignment_user_id = $1
+          AND upa.user_position_assignment_status = 'ACTIVE'
+          AND upa.user_position_assignment_kind = 'PRIMARY'
+       UNION ALL
+       SELECT o.organization_unit_parent_id, su.depth + 1
+         FROM sys.sys_organization_units o JOIN su ON o.organization_unit_id = su.ou
+        WHERE o.organization_unit_parent_id IS NOT NULL AND su.depth < 64
+     )
+     SELECT o.organization_unit_manager_user_id::text AS manager_user_id
+       FROM su
+       JOIN sys.sys_organization_units o ON o.organization_unit_id = su.ou
+       JOIN sys.sys_users u ON u.user_id = o.organization_unit_manager_user_id AND u.user_status = 'ACTIVE'
+      WHERE o.organization_unit_is_active AND o.organization_unit_manager_user_id <> $1
+      ORDER BY su.depth`,
+    [userId],
+  );
+  const capi = catena.rows.map((r) => r.manager_user_id);
+  if (perRiporto && capi.includes(perRiporto)) return perRiporto;
+  return capi[0] ?? perRiporto;
+}
+
 export interface LeaveBalanceAvailability {
   balanceId: string;
   availableDays: number;

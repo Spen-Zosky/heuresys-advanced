@@ -75,18 +75,18 @@ test.beforeEach(async ({ context }) => {
 /** ns → representative page + an EN chrome string that is NOT equal to its IT source. */
 const CASES = [
   { ns: "shell", path: "/dashboard", en: "Sign out" }, // IT: "Esci"
-  { ns: "admin", path: "/users", en: "Tenant users with status and type." }, // IT differs
+  { ns: "admin", path: "/users", en: "The people of the organization with the role they hold and the site they work at." }, // IT differs
   {
     ns: "hr",
     path: "/skills",
-    en: "Skills visible in the catalogue, both global and tenant-scoped.",
+    en: "Skills visible in the catalog, both global and tenant-scoped.",
   },
   { ns: "blueprints", path: "/blueprints", en: "Blueprint variants with family and industry." },
-  { ns: "ess", path: "/me", en: "My area" }, // IT: "Area personale"
+  { ns: "ess", path: "/me", en: "My HR" }, // IT: "Area personale"
   {
     ns: "analytics",
     path: "/analytics/workforce",
-    en: "Headcount distribution by organizational unit and role within your scope.",
+    en: "How many people are in each organizational unit and under each position title, in your scope.",
   },
 ] as const;
 

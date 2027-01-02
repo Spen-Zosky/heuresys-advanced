@@ -23,7 +23,7 @@ import {
   type ReviewCycleStatus,
 } from "@heuresys/shared";
 
-const HR_EMAIL = "federica.marchetti@rtl-bank.org";
+const HR_EMAIL = "responsabile-hr@collaudo.invalid"; // HRMS_MANAGER di RTL (000560: TENANT_ADMIN non gestisce i cicli di valutazione)
 const PREFISSO = `IT_F4_${randomUUID().slice(0, 8).toUpperCase()}`;
 
 let t: TestApp;

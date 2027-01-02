@@ -144,7 +144,8 @@ COMMENT ON COLUMN sys.sys_organization_units.organization_unit_relation IS
 UPDATE sys.sys_organization_units
    SET organization_unit_relation = 'STAFF',
        updated_at                 = now()
- WHERE organization_unit_name = 'Direzione Internal Audit';
+ WHERE organization_unit_name = 'Direzione Internal Audit'
+   AND organization_unit_relation IS DISTINCT FROM 'STAFF';
 
 -- ───────────────────────────────────────────────────────────────────────────────
 -- E. CHIUSURA DEL TIPO

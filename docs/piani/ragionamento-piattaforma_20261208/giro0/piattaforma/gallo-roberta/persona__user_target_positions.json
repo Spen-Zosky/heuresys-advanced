@@ -1,0 +1,17 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Gallo, Roberta",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions",
+ "stato": 403,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T04:05:33.831Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "de4f9a85-3bce-4af5-8713-411b692733cd"
+  }
+ }
+}

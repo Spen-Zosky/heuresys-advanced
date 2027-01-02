@@ -1,0 +1,81 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Mariani, Elisa",
+ "metodo": "GET",
+ "path": "/v1/me/skills",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T04:08:26.072Z",
+ "corpo": {
+  "items": [
+   {
+    "userSkillEvidenceId": "7602ab8b-93f9-4fb7-879d-5b95c001e3be",
+    "skillId": "63999215-d581-4511-878a-2aeb49f01370",
+    "skillCode": "ESCO::d924297c-1279-4bcc-b4d8-681c610a6800",
+    "skillName": "attuare strategie di vendita",
+    "declaredProficiency": "EXPERT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2025-06-17T16:45:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "c20b5174-6277-4aa3-a7c9-0dd2e1530dd3",
+    "skillId": "0c12a7f8-1212-440f-8d6a-c60ca5af82bd",
+    "skillCode": "ESCO::29650d5e-f3c6-47b8-98f6-bd91ec366c97",
+    "skillName": "gestire la contabilità",
+    "declaredProficiency": "PROFICIENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2024-10-11T13:58:00.000Z",
+    "score": 0.9,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "13972162-7803-4403-91f7-fbd327218689",
+    "skillId": "418f26c0-da0e-470a-ae6b-43a14143142a",
+    "skillCode": "ESCO::b4ad7308-2989-4b64-bb7b-2ffeb6f396c5",
+    "skillName": "Gestione del rischio",
+    "declaredProficiency": "PROFICIENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2024-09-30T11:43:00.000Z",
+    "score": 0.9,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "82378ea8-7c67-4519-9061-513ca8af9772",
+    "skillId": "529690d9-b4c4-4205-9e5d-50d2f0e367ed",
+    "skillCode": "ESCO::4add525a-ea16-4146-b237-8f4dba8a5f31",
+    "skillName": "capacità di negoziazione",
+    "declaredProficiency": "PROFICIENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2024-04-26T16:21:00.000Z",
+    "score": 0.9,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "d9528a53-22ff-46ad-8a2c-78bb4e03c5f9",
+    "skillId": "31a0241d-377e-4351-bfd6-fe4f684dc08c",
+    "skillCode": "ESCO::9c12dba5-36e2-4fb7-90cc-d071aa9355b9",
+    "skillName": "analisi finanziaria",
+    "declaredProficiency": "EXPERT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2024-02-09T11:31:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "ca5e5bd6-fa7a-4048-8f67-076bcb9ed217",
+    "skillId": "a6b3b9a1-7174-453b-acce-3d23b593129a",
+    "skillCode": "ESCO::b97ba676-0a19-423c-a511-304e8ee95810",
+    "skillName": "applicare le competenze tecniche di comunicazione",
+    "declaredProficiency": "PROFICIENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2024-02-02T10:14:00.000Z",
+    "score": 0.9,
+    "comment": null
+   }
+  ],
+  "total": 6
+ }
+}

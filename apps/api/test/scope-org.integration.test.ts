@@ -64,10 +64,12 @@ describe("scope/org — organizational axis (F0, ADR-0027)", () => {
   let antonio: string;
 
   beforeAll(async () => {
-    [federica, paolo] = await Promise.all([
-      uid(ATTORI.hr.email),
-      uid(ATTORI.capo.email),
-    ]);
+    paolo = await uid(ATTORI.capo.email);
+    // `federica` = chi sta sopra il capo nell'organigramma (prima era il mandato HR, che stava
+    // lì per caso: ADR-0067 lo ha reso un'utenza senza posizione). Lo sceglie l'albero di oggi.
+    const sopra = (await orgAncestorUserIds(pool, paolo)).filter((u) => u !== paolo);
+    expect(sopra.length, "il capo scelto non ha nessuno sopra di sé").toBeGreaterThan(0);
+    federica = sopra[0]!;
     // `tommaso` = un sottoposto vero, `antonio` = un estraneo vero. I nomi delle
     // variabili restano per non riscrivere ogni asserzione, ma le persone non sono
     // piu' scelte a mano: le sceglie l'organigramma di oggi.

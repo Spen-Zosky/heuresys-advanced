@@ -5,7 +5,7 @@ import { pool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 
 // cap④ CMS P3 — content↔blueprint cross-link (/v1/content-blueprint-links/*). Real
-// login + live DB. Writes = content:update (PLATFORM/TENANT_ADMIN/HRMS_MANAGER);
+// login + live DB. Writes = content:update (PLATFORM/HRMS_MANAGER; 000560 la toglie a TENANT_ADMIN);
 // doc-side read = content:read; blueprint-side reads = blueprint:read. The link is
 // owned by the document's tenant (I5). Test docs are ZZZCBLTEST-prefixed; deleting
 // them CASCADEs the links (FK ON DELETE CASCADE), so afterAll cleans the docs.
@@ -27,7 +27,7 @@ function chdr(s: S) { return { cookie: ch(s.cookies), "x-csrf-token": s.csrfToke
 
 let suite: TestApp;
 let admin: S;     // PLATFORM_ADMIN — cross-tenant
-let author: S;    // TENANT_ADMIN (RTL) — content:update
+let author: S;    // HRMS_MANAGER (RTL) — content:update (000560 lo toglie a TENANT_ADMIN)
 let manager: S;   // MANAGER — content:read yes, content:update NO
 let plainUser: S; // USER — no content perms
 let proc0: string; // a real blueprint process step
@@ -48,7 +48,7 @@ async function link(docId: string, processId: string): Promise<{ linkId: string;
 beforeAll(async () => {
   suite = await buildTestApp();
   admin = await login(suite, "platform-test-admin@collaudo.invalid");
-  author = await login(suite, "federica.marchetti@rtl-bank.org");
+  author = await login(suite, "responsabile-hr@collaudo.invalid");
   manager = await login(suite, "paolo.caputo@rtl-bank.org");
   plainUser = await login(suite, "tommaso.fiore@rtl-bank.org");
   const pr = await pool.query<{ blueprint_process_id: string; blueprint_process_variant_id: string }>(
@@ -57,7 +57,10 @@ beforeAll(async () => {
   if (pr.rows.length < 2) throw new Error("need ≥2 blueprint processes");
   proc0 = pr.rows[0]!.blueprint_process_id;
   proc1 = pr.rows[1]!.blueprint_process_id;
-  variantId = pr.rows[0]!.blueprint_process_variant_id;
+  // La variante è quella del processo che il test collega nella ricerca inversa (proc1). Fino al
+  // 2026-11-26 si prendeva quella di proc0, e il test passava solo finché i primi due processi
+  // stavano nella stessa variante: sulla copia rinfrescata dalla produzione non è più così.
+  variantId = pr.rows[1]!.blueprint_process_variant_id;
 });
 
 afterAll(async () => {

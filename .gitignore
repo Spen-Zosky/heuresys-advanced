@@ -302,3 +302,6 @@ _zp_verify_tmp/
 /_da_eliminare/
 /Claude outputs/
 /.programmi/esiti-onda0/lavoro/pacchetto_banca.json
+
+# cache di compilazione di Node (NODE_COMPILE_CACHE), si rigenera
+node-compile-cache/

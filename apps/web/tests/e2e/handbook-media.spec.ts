@@ -7,7 +7,7 @@
  * Setup/teardown via API (two personas), UI assertions as the employee.
  */
 import { test, expect, request as pwRequest } from "@playwright/test";
-import { storageStateFor, completeApiLogin, API_BASE } from "./fixtures";
+import { storageStateFor, completeApiLogin, API_BASE, PERSONAS } from "./fixtures";
 
 
 
@@ -19,18 +19,22 @@ const PNG = Buffer.concat([
 test.use({ storageState: storageStateFor("employee") });
 
 test("employee sees the embedded image inline + the attachment list on the handbook detail", async ({ page }) => {
-  // --- API setup as the author (TENANT_ADMIN) -------------------------
+  // --- API setup as the author (HRMS_MANAGER: 000560 toglie content:* a TENANT_ADMIN) ---
   const ctx = await pwRequest.newContext({ baseURL: API_BASE });
   // Dual-mode (S983 WS-E): completes the TOTP step-2 under the live policy.
-  const { csrfToken } = await completeApiLogin(ctx, "federica.marchetti@rtl-bank.org");
+  const { csrfToken } = await completeApiLogin(ctx, PERSONAS.hrManager.email);
   const csrf = { "x-csrf-token": csrfToken };
 
   let documentId = "";
   let mediaId = "";
   try {
+    // senza categoria non si pubblica (custodia C9b): si usa una categoria del tenant
+    const cats = await ctx.get("/v1/content/categories");
+    const categoryId = ((await cats.json()) as { items: { categoryId: string }[] }).items[0]?.categoryId;
+    expect(categoryId).toBeTruthy();
     const doc = await ctx.post("/v1/content", {
       headers: csrf,
-      data: { title: "[hb-media-e2e] Manuale con immagine", body: "placeholder" },
+      data: { title: "[hb-media-e2e] Manuale con immagine", body: "placeholder", categoryId },
     });
     expect(doc.ok()).toBeTruthy();
     documentId = ((await doc.json()) as { documentId: string }).documentId;

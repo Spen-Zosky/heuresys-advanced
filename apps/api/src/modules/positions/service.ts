@@ -7,11 +7,11 @@
  *  - position:delete for MANAGER: not granted (— per AUTH §6)
  */
 
-import { pool } from "../../db/client.js";
+import { pool, withTransaction } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
 
 export type { ActorContext };
-import { NotFoundError, ConflictError, ForbiddenError } from "../../errors/index.js";
+import { NotFoundError, ConflictError, ForbiddenError, ValidationError } from "../../errors/index.js";
 import type {
   Position,
   PositionListQuery,
@@ -109,6 +109,29 @@ async function canUpdate(actor: ActorContext, target: Position): Promise<boolean
   return false;
 }
 
+const MOTIVAZIONE_DELL_AGENTE = "Registrata dall'agente per conto di chi ha confermato la scrittura.";
+
+/**
+ * La motivazione da scrivere nel registro delle posizioni critiche (000533), o `null` se non c'è
+ * niente da scrivere. Quando una posizione **diventa** critica la persona deve dire perché; se la
+ * scrittura arriva dall'agente e non la porta, la registra l'agente.
+ */
+function motivazioneCritica(
+  actor: ActorContext,
+  body: { criticality?: string | null; criticalityRationale?: string },
+  prima: string | null,
+): string | null {
+  const dopo = body.criticality === undefined ? prima : body.criticality;
+  if (dopo !== "CRITICAL") return null;
+  if (body.criticalityRationale) return body.criticalityRationale;
+  if (prima === "CRITICAL") return null;
+  if (actor.agente) return MOTIVAZIONE_DELL_AGENTE;
+  throw new ValidationError(
+    { criticalityRationale: "required" },
+    "A rationale is required to mark a position as critical",
+  );
+}
+
 export const positionsService = {
   async list(actor: ActorContext, query: PositionListQuery): Promise<PositionListResponse> {
     // R5: la piattaforma vede tutti i tenant e può filtrarne uno; per chi ha un tenant il
@@ -160,7 +183,14 @@ export const positionsService = {
         "POSITION_CODE_CONFLICT",
       );
     }
-    const created = await repo.insertPosition(pool, tenantId, body, actor.userId);
+    const motivazione = motivazioneCritica(actor, body, null);
+    const created = await withTransaction(async (tx) => {
+      const nuova = await repo.insertPosition(tx, tenantId, body, actor.userId);
+      if (motivazione) {
+        await repo.motivaPosizioneCritica(tx, nuova.positionId, motivazione, { userId: actor.userId, agente: !!actor.agente });
+      }
+      return nuova;
+    });
     return mascheraPosizione(actor, await nascondeIlPesoEconomico(actor), created);
   },
 
@@ -177,7 +207,15 @@ export const positionsService = {
       }
       throw new NotFoundError("Position");
     }
-    const updated = await repo.updatePositionPartial(pool, id, patch, actor.userId);
+    const updated = await withTransaction(async (tx) => {
+      // letta nella transazione: due scritture insieme non decidono su un valore vecchio
+      const motivazione = motivazioneCritica(actor, patch, await repo.criticitaBloccata(tx, id));
+      const riga = await repo.updatePositionPartial(tx, id, patch, actor.userId);
+      if (riga && motivazione) {
+        await repo.motivaPosizioneCritica(tx, id, motivazione, { userId: actor.userId, agente: !!actor.agente });
+      }
+      return riga;
+    });
     if (!updated) throw new NotFoundError("Position");
     return mascheraPosizione(actor, await nascondeIlPesoEconomico(actor), updated);
   },

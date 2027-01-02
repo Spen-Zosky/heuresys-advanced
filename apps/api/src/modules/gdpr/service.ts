@@ -2,9 +2,11 @@
  * apps/api/src/modules/gdpr/service.ts
  * D-14 F3/F4 — GDPR tooling business logic.
  *
- * Scope model: PLATFORM_ADMIN operates cross-tenant; TENANT_ADMIN and
- * HRMS_MANAGER (the gdpr:* grantees, mig 000186) only within their own tenant
- * — the SUBJECT user must belong to the actor's tenant (I5 via service guard).
+ * Scope model: PLATFORM_ADMIN operates cross-tenant; the tenant grantees of
+ * gdpr:* (DPO from 000423, HRMS_MANAGER without gdpr:erase) only within their
+ * own tenant — the SUBJECT user must belong to the actor's tenant (I5 via
+ * service guard). TENANT_ADMIN keeps gdpr:read only: 000560 retires
+ * gdpr:export and gdpr:erase (ADR-0067, technical mandate).
  * Self-service (ME surface) calls exportForSubject with the actor as subject.
  *
  * Erasure guards: an ACTIVE subject cannot be erased (contract basis prevails
@@ -14,7 +16,9 @@
  */
 import { pool, withTransaction } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
-import { haMandatoGdpr } from "../../lib/scope/mandati.js";
+import { haMandatoGdpr, puoAmministrareUtenzaDi } from "../../lib/scope/mandati.js";
+import type { RoleCode } from "../../config/constants.js";
+import { listRoleGrantsForUser } from "../users/repository.js";
 import { ForbiddenError, NotFoundError, ConflictError } from "../../errors/index.js";
 import * as repo from "./repository.js";
 import { classificazioneDi } from "../faldone/classi.js";
@@ -135,6 +139,15 @@ export const gdprService = {
     }
     if (subject.user_id === actor.userId) {
       throw new ConflictError("Refusing to erase the requesting actor", "SELF_ERASURE");
+    }
+    // Stessa regola di users/service.ts (PR #641): l'utenza di chi porta un ruolo pari o superiore non si
+    // cancella da qui; un mandato si toglie prima con l'atto deciso da un secondo titolare (ADR-0050 D4).
+    const ruoliSoggetto = (await listRoleGrantsForUser(pool, subject.user_id)).map((g) => g.roleCode as RoleCode);
+    if (!puoAmministrareUtenzaDi(actor, ruoliSoggetto)) {
+      throw new ForbiddenError(
+        "The account of a holder of an equal or higher role cannot be erased here; withdraw the mandate with a mandate act first",
+        "TARGET_RANK_FORBIDDEN",
+      );
     }
 
     const entries = await repo.listDataMap(pool);

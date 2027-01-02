@@ -1,0 +1,93 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/me/skills",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:04:55.927Z",
+ "corpo": {
+  "items": [
+   {
+    "userSkillEvidenceId": "3c0aa21f-8a47-4b14-8b7c-4d0ab48a2c5c",
+    "skillId": "0b7c15b5-b628-4279-b53a-e8ccfe171038",
+    "skillCode": "ESCO::d5ec3844-f23c-4f10-a923-0af4cd60428f",
+    "skillName": "gestione dei fornitori",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2025-12-24T16:20:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "c40d069e-7403-4b90-866e-46de80cbdccf",
+    "skillId": "529690d9-b4c4-4205-9e5d-50d2f0e367ed",
+    "skillCode": "ESCO::4add525a-ea16-4146-b237-8f4dba8a5f31",
+    "skillName": "capacit\u00e0 di negoziazione",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2025-10-07T14:17:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "a03f7e31-f11f-4eff-8c75-811351582160",
+    "skillId": "e7b19c3a-a0fd-4416-b950-49da6164b0b5",
+    "skillCode": "ESCO::23db7b95-0123-48da-97ed-83246abfc65f",
+    "skillName": "principi di leadership",
+    "declaredProficiency": "EXPERT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2025-07-15T14:57:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "a9bcd713-a700-4cb1-b9f9-cd0fe2d6f564",
+    "skillId": "5c9a6827-c5f1-4456-bd79-d61e05eb770c",
+    "skillCode": "ESCO::86f35916-3e21-4cba-82a7-993c59aa6925",
+    "skillName": "gestione progetti",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2025-01-03T10:56:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "675451a1-2dd1-4c83-afea-9a3faeced9ef",
+    "skillId": "fa1322bb-3924-40ed-b517-13d37c6bed1b",
+    "skillCode": "ESCO::872e7e8f-3214-42a2-b81e-bfba53e6ab8b",
+    "skillName": "gestione del personale",
+    "declaredProficiency": "EXPERT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2024-12-30T09:51:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "32fbea53-1593-41bb-8763-d4dfd985c19b",
+    "skillId": "c45b708d-ae53-420f-b770-aa430ac90ef6",
+    "skillCode": "ESCO::54113357-7c20-46ab-9503-9c8ab3e2291d",
+    "skillName": "gestire il cambiamento",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2024-06-06T13:02:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "25a9b9ca-cc02-4f50-b203-bc57ecb94b1e",
+    "skillId": "0c12a7f8-1212-440f-8d6a-c60ca5af82bd",
+    "skillCode": "ESCO::29650d5e-f3c6-47b8-98f6-bd91ec366c97",
+    "skillName": "gestire la contabilit\u00e0",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2024-05-13T09:39:00.000Z",
+    "score": 1,
+    "comment": null
+   }
+  ],
+  "total": 7
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con MANAGER pi\u00f9 USER"
+}

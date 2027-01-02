@@ -80,8 +80,8 @@ interface S {
 function ch(c: Map<string, string>): string {
   return [...c.entries()].map(([n, v]) => `${n}=${v}`).join("; ");
 }
-async function login(t: TestApp, email: string): Promise<S> {
-  const r = await loginRaw(t.app, email, PWD);
+async function login(t: TestApp, email: string, profilo?: string): Promise<S> {
+  const r = await loginRaw(t.app, email, PWD, profilo ? { profilo } : {});
   const cookies = new Map<string, string>();
   for (const c of r.cookies) cookies.set(c.name, c.value);
   const body = r.json() as { csrfToken: string; user: { userId: string } };
@@ -150,7 +150,8 @@ describe("/v1/compensation/reward-gates — F3 org-axis isolation (ADR-0027, D-5
     await revokeCeoFromPaolo(PAOLO_EMAIL);
     await grantCeoToPaolo(PAOLO_EMAIL);
 
-    paolo = await login(suite, PAOLO_EMAIL);
+    // ADR-0066: paolo entra con il profilo CEO che la prova gli concede, non con un altro dei suoi.
+    paolo = await login(suite, PAOLO_EMAIL, "CEO");
     // [S1043] Il sottoposto e l'estraneo si derivano dall'albero delle UNITA', non
     // dai due indirizzi che stavano qui: la ricostruzione dell'organigramma ha
     // invertito quei ruoli (tommaso.fiore dirige oggi un'altra filiale, antonio.parisi

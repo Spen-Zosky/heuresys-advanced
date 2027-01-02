@@ -1,0 +1,65 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Cattaneo, Benedetta",
+ "metodo": "GET",
+ "path": "/v1/matching/users/3d8156ce-c028-4412-b342-5b1dc9e63d29/similar",
+ "stato": 200,
+ "ms": 15,
+ "raccolto_il": "2026-12-08T06:28:35.984Z",
+ "corpo": {
+  "items": [
+   {
+    "userId": "03c3e9cb-f6a4-41dd-9c25-fd0ea1d6473a",
+    "displayName": "Giulia Caruso",
+    "score": 1
+   },
+   {
+    "userId": "20b9f687-8b9a-41b9-a677-ec6d55fe2de2",
+    "displayName": "Alberto Messina",
+    "score": 1
+   },
+   {
+    "userId": "2fa7d505-baa7-422b-b1f2-3018c3b21c6b",
+    "displayName": "Pietro Sanna",
+    "score": 1
+   },
+   {
+    "userId": "370f670e-776d-4b5f-ab78-73e6fb343e85",
+    "displayName": "Beatrice Russo",
+    "score": 1
+   },
+   {
+    "userId": "37445bb0-d4d0-4194-ba9a-dab893eea32a",
+    "displayName": "Emanuele Gentile",
+    "score": 1
+   },
+   {
+    "userId": "39b1ef5b-8b05-4caf-aa57-cf893cf98733",
+    "displayName": "Matteo Pagano",
+    "score": 1
+   },
+   {
+    "userId": "6139cd0c-8c67-4f5e-aa2f-1f49f73141f0",
+    "displayName": "Benedetta Cattaneo",
+    "score": 1
+   },
+   {
+    "userId": "72c5d9ca-d2dd-4a89-bfcc-5df7b0c11413",
+    "displayName": "Gabriele Colombo",
+    "score": 1
+   },
+   {
+    "userId": "9a9bbae2-98ef-4df5-aa9c-259dd45fcb14",
+    "displayName": "Alberto Colombo",
+    "score": 1
+   },
+   {
+    "userId": "d9afa171-4c89-4c73-9f37-24acd5a7d828",
+    "displayName": "Valentina Moretti",
+    "score": 1
+   }
+  ],
+  "total": 10
+ }
+}

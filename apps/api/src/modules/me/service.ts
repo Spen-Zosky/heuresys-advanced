@@ -6,7 +6,7 @@
 import { pool, withTransaction } from "../../db/client.js";
 import { dominiCheApronoUnaSuperficie } from "../../lib/scope/domains.js";
 import { almenoUnaCellaAperta } from "../../lib/scope/matrix.js";
-import { MANDATI_FUNZIONALI_CON_SUPERFICIE } from "../../lib/scope/mandati.js";
+import { MANDATI_FUNZIONALI_CON_SUPERFICIE, ruoliHannoMandatoPiattaforma } from "../../lib/scope/mandati.js";
 import type { RoleCode } from "../../config/constants.js";
 import { NotFoundError, ForbiddenError, ConflictError, UnprocessableEntityError } from "../../errors/index.js";
 import type {
@@ -19,8 +19,10 @@ import type {
   NotificationPreferencesResponse, UpdateNotificationPreferenceBody,
   MeSurveysResponse, MeSurveyDetail, SubmitMeSurveyResponseBody, SubmitMeSurveyResult,
 } from "@heuresys/shared";
+import { PAGINE_SPENTE } from "@heuresys/shared";
 import { NotificationTypeSchema } from "@heuresys/shared";
 import * as repo from "./repository.js";
+import { contestoPersona } from "../contesti/persona.js";
 import * as goalsRepo from "../goals/repository.js";
 import { buildGoalTimeline } from "../goals/service.js";
 import * as gapsRepo from "../learning-gaps/repository.js";
@@ -65,6 +67,15 @@ export interface SelfActor { userId: string; tenantId: string | null; roles: str
 function requireTenant(a: SelfActor): string {
   if (!a.tenantId) throw new ForbiddenError("Tenant context required");
   return a.tenantId;
+}
+
+/** L'azienda della persona collegata: quella della sessione, o (mandato di piattaforma, senza
+ *  tenant di sessione) quella della sua utenza. Uno zero-uuid non trova niente: elenchi vuoti. */
+async function casaDi(a: SelfActor): Promise<string> {
+  if (a.tenantId) return a.tenantId;
+  const r = await pool.query<{ t: string | null }>(
+    "SELECT user_tenant_id AS t FROM sys.sys_users WHERE user_id = $1", [a.userId]);
+  return r.rows[0]?.t ?? "00000000-0000-0000-0000-000000000000";
 }
 
 /** One submitted answer (zod-validated shape). */
@@ -199,7 +210,8 @@ export const meService = {
       return almenoUnaCellaAperta(dominiCheAprono, daFiltrare);
     };
     const verdicts = rows.map((i) => ({ row: i, allowed: canOpen(i) }));
-    const visible = verdicts.filter((v) => v.row.isActive && v.allowed).map((v) => v.row);
+    // Giro 1 del ragionamento (8/12/2026): le pagine dei giudizi spenti non si offrono (PAGINE_SPENTE).
+    const visible = verdicts.filter((v) => v.row.isActive && v.allowed && !PAGINE_SPENTE.has(v.row.route ?? "")).map((v) => v.row);
     return {
       perspectives: UI_PERSPECTIVES.map((p) => ({
         code: p.code,
@@ -450,7 +462,7 @@ export const meService = {
 
   /** #27 (S1018): own evidence (I17). Private continuous feedback excluded (safe default). */
   async getEvidence(actor: SelfActor, types: string | undefined, limit: number, offset: number) {
-    return evidenceRepo.listEvidenceForSubject(pool, actor.userId, types ? types.split(",").map((s) => s.trim()).filter(Boolean) as Parameters<typeof evidenceRepo.listEvidenceForSubject>[2] : [], false, limit, offset);
+    return evidenceRepo.listEvidenceForSubject(pool, actor.userId, types ? types.split(",").map((s) => s.trim()).filter(Boolean) as Parameters<typeof evidenceRepo.listEvidenceForSubject>[2] : [], false, limit, offset, true);
   },
 
   async listAssessments(actor: SelfActor) {
@@ -459,6 +471,26 @@ export const meService = {
 
   async listCareerTargets(actor: SelfActor) {
     return repo.listMyCareerTargets(pool, actor.userId);
+  },
+
+  /** Il mio spazio (Enzo, 7/12/2026, scelta 2B): da dove scelgo l'obiettivo. La mia azienda,
+   *  anche per un mandato di piattaforma (che qui guarda sé stesso). */
+  async listCareerCandidates(actor: SelfActor) {
+    return repo.listMyCareerCandidates(pool, actor.userId, await casaDi(actor), 10);
+  },
+
+  /** Giro 3, G3-12: il mio contesto (dove sto, valutazioni comunicate, obiettivi, competenze,
+   *  dichiarato, obblighi, successione), ogni sezione con quanto dato ha e di che età. */
+  async getContesto(actor: SelfActor) {
+    return contestoPersona(pool, actor.userId, await casaDi(actor));
+  },
+
+  async listLearningCandidates(actor: SelfActor) {
+    return repo.listMyLearningCandidates(pool, actor.userId, await casaDi(actor));
+  },
+
+  async listSkillCandidates(actor: SelfActor) {
+    return repo.listMySkillCandidates(pool, actor.userId, await casaDi(actor));
   },
 
   async addCareerTarget(actor: SelfActor, body: CreateMeCareerTargetBody) {
@@ -595,6 +627,11 @@ export const meService = {
    *  the resolving actor (FK isolation, never from request input); null tenant is allowed (the
    *  column is nullable for platform-scoped users). */
   async updatePreferences(actor: SelfActor, patch: UpdateUserPreferenceBody): Promise<UserPreference> {
+    // L'ordine dei gruppi della barra laterale lo gestisce solo il ruolo PLATFORM_ADMIN (decisione di
+    // Enzo, 2026-11-29): il divieto sta anche qui, non solo nell'interfaccia. Tema, lingua e il ritorno all'ordine standard (null) restano di tutti.
+    if (patch.sidebarOrder != null && !ruoliHannoMandatoPiattaforma(actor.roles as RoleCode[])) {
+      throw new ForbiddenError("Sidebar order is managed by PLATFORM_ADMIN only", "SIDEBAR_ORDER_ADMIN_ONLY");
+    }
     return repo.upsertPreferences(pool, actor.userId, actor.tenantId, patch);
   },
 

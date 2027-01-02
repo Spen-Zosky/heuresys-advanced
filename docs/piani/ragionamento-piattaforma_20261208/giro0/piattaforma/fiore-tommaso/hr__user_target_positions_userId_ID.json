@@ -1,0 +1,45 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions?userId=a5e1d8ab-192a-414d-9294-ccb69aeca7d3",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T04:01:23.942Z",
+ "corpo": {
+  "items": [
+   {
+    "userTargetPositionId": "93ba039d-552a-5437-b0e9-2272783d8f03",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "a5e1d8ab-192a-414d-9294-ccb69aeca7d3",
+    "positionId": "bed6bf77-eb00-400b-a614-50e378a3a7ae",
+    "horizon": "MEDIUM_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "a6494c95-206d-45d8-b19f-12eb20a0a230",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-08-07T10:54:55.320Z",
+    "updatedAt": "2026-11-11T17:42:04.996Z"
+   },
+   {
+    "userTargetPositionId": "51c98afd-016a-5a7c-a6f3-712c870ade80",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "a5e1d8ab-192a-414d-9294-ccb69aeca7d3",
+    "positionId": "bed6bf77-eb00-400b-a614-50e378a3a7ae",
+    "horizon": "MEDIUM_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "7469f887-163d-4dce-ac22-e4105325e9b1",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-07-28T16:27:02.629Z",
+    "updatedAt": "2026-11-11T17:42:04.996Z"
+   }
+  ],
+  "total": 2
+ }
+}

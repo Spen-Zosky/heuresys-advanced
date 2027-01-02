@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fabbri, Daniela",
+ "metodo": "GET",
+ "path": "/v1/talent-review/fit?userId=ff58929e-7740-4529-b82d-8f3a36ad95cb",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:24:31.386Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: talent:read",
+   "requestId": "3b83db66-2b91-46fd-af7e-cc1a421976ad"
+  }
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "vista": "capo",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=4713beaf-b74d-46d7-8b79-13805cb43f3e",
+ "stato": 200,
+ "ms": 28,
+ "raccolto_il": "2026-12-08T03:58:07.962Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "3b0bea3d-8117-4044-a87a-bf2e84ed60bb",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "4713beaf-b74d-46d7-8b79-13805cb43f3e",
+    "userName": "Bianchi, Luca",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": 1,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Stakeholder Communication",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "moderate"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 66.31,
+    "severity": "HIGH",
+    "detectedAt": "2026-05-04T09:58:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "63bfde85-41de-475f-9c1e-d2c67572275f",
+      "skill_gaps": [
+       {
+        "skill_name": "Leadership",
+        "gap_severity": "significant",
+        "target_level": 4,
+        "current_level": 1
+       },
+       {
+        "skill_name": "Stakeholder Communication",
+        "gap_severity": "moderate",
+        "target_level": 3,
+        "current_level": 3
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "succession_readiness",
+      "coverage_score": 57.06,
+      "proficiency_score": 61.42
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   },
+   {
+    "learningGapId": "7da4dc27-c08a-401e-ae0b-93b3e576d1cd",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "4713beaf-b74d-46d7-8b79-13805cb43f3e",
+    "userName": "Bianchi, Luca",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Data Analysis",
+      "currentLevel": 2,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Risk Management",
+      "currentLevel": 1,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "moderate"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 77.43,
+    "severity": "MEDIUM",
+    "detectedAt": "2025-09-11T12:09:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "ef701a6d-996a-4f90-8734-61c873ee49d8",
+      "skill_gaps": [
+       {
+        "skill_name": "Data Analysis",
+        "gap_severity": "minor",
+        "target_level": 3,
+        "current_level": 2
+       },
+       {
+        "skill_name": "Risk Management",
+        "gap_severity": "moderate",
+        "target_level": 4,
+        "current_level": 1
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "succession_readiness",
+      "coverage_score": 74.89,
+      "proficiency_score": 73.9
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   },
+   {
+    "learningGapId": "1d2b711c-16e5-428a-bfc2-a86bf28266b0",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "4713beaf-b74d-46d7-8b79-13805cb43f3e",
+    "userName": "Bianchi, Luca",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 2,
+      "gapSeverity": null
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 1,
+      "gapSeverity": null
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 64.8,
+    "severity": "HIGH",
+    "detectedAt": "2025-05-08T13:06:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "4b114dfe-f2c2-4370-a53f-37711454db05",
+      "skill_gaps": [
+       {
+        "gap": 2,
+        "skill": "Leadership"
+       },
+       {
+        "gap": 1,
+        "skill": "Project Management"
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "individual",
+      "coverage_score": 47.9,
+      "proficiency_score": 73
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   }
+  ],
+  "total": 3
+ }
+}

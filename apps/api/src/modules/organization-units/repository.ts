@@ -41,7 +41,7 @@ const COLS = `organization_unit_id, organization_unit_tenant_id,
   organization_unit_is_active, organization_unit_metadata,
   created_at, updated_at`;
 
-import { toDateOnly } from "../../lib/date-only.js";
+import { OGGI_A_ROMA_SQL, toDateOnly } from "../../lib/date-only.js";
 import { cognomeNomeSql } from "../../lib/nome-persona-sql.js";
 
 function dateOnly(d: Date | null): string | null {
@@ -146,7 +146,7 @@ export async function insertOu(
         organization_unit_effective_to, organization_unit_is_active,
         organization_unit_metadata, created_by
       ) VALUES ($1, $2, $3, $4, $5, $6, $7,
-                COALESCE($8::date, CURRENT_DATE), $9, $10, $11::jsonb, $12)
+                COALESCE($8::date, ${OGGI_A_ROMA_SQL}), $9, $10, $11::jsonb, $12)
       RETURNING ${COLS}`,
     [
       tenantId,

@@ -1,0 +1,78 @@
+{
+ "vista": "capo",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/user-career-plans?userId=4713beaf-b74d-46d7-8b79-13805cb43f3e",
+ "stato": 200,
+ "ms": 13,
+ "raccolto_il": "2026-12-08T06:16:27.439Z",
+ "corpo": {
+  "items": [
+   {
+    "userCareerPlanId": "02934f66-457f-4bc3-8091-5cf1783b9e44",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "4713beaf-b74d-46d7-8b79-13805cb43f3e",
+    "pathId": "0d0bdb44-1f0d-4302-99fe-2abeba8c3b38",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "6bdd5077-e0ec-4957-994d-f6caa8a6b499",
+      "started_at": "2022-05-29T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2025-05-29"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "93f5e220-5b96-445c-bf62-d40af057c5e4",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "4713beaf-b74d-46d7-8b79-13805cb43f3e",
+    "pathId": "0d8d4333-9a0f-43e3-bc41-4c0849eb0a2d",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "6d6aa34d-4835-4bad-a264-365f3e65cc61",
+      "started_at": "2022-05-29T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2025-05-29"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "bd3f246a-f7bd-403f-89d3-746c0cea7291",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "4713beaf-b74d-46d7-8b79-13805cb43f3e",
+    "pathId": "740e4352-dc44-4c28-ba7b-af93acf9a4b2",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "d1d334b4-8b4e-4591-b70f-ebb982ed196a",
+      "started_at": "2022-05-29T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2025-05-29"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   }
+  ],
+  "total": 3
+ }
+}

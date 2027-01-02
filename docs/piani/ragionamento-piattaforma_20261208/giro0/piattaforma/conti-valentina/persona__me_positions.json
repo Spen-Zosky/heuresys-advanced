@@ -1,0 +1,25 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/me/positions",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T04:13:52.964Z",
+ "corpo": {
+  "items": [
+   {
+    "userPositionAssignmentId": "2365fa69-2b0b-4950-8341-a514ac434bd6",
+    "positionId": "d2555156-09ff-43a9-99ca-d686f97df5c4",
+    "positionCode": "POS-00000403",
+    "positionTitle": "Responsabile della Divisione Risorse Umane e Organizzazione",
+    "isPrimary": true,
+    "status": "ACTIVE",
+    "startDate": "2011-05-05",
+    "endDate": null
+   }
+  ],
+  "total": 1
+ }
+}

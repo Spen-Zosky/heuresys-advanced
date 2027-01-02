@@ -5,7 +5,7 @@
     "title": "No data"
   },
   "workforce": {
-    "title": "Workforce Analytics",
+    "title": "Workforce analysis",
     "description": "How many people are in each organizational unit and under each position title, in your scope.",
     "stats": {
       "totalLabel": "Total workforce",
@@ -22,7 +22,7 @@
     "emptyDesc": "There is no workforce data within your scope at the moment."
   },
   "kpi": {
-    "title": "Indicator analysis",
+    "title": "KPIs",
     "description": "How close the results achieved are to the targets, for the indicators (KPIs) that have a measured result, in your scope.",
     "stats": {
       "targetsLabel": "Targets set",
@@ -34,10 +34,13 @@
     "nullNote": "{{count}} indicators have no measured result yet: they are not in the chart and not in the average.",
     "nullNote_one": "{{count}} indicator has no measured result yet: it is not in the chart and not in the average.",
     "emptyDesc": "There are no KPI targets within your scope at the moment.",
-    "measuredNote": "The average covers {{measured}} indicators out of {{total}}: the only ones with a measured result."
+    "measuredNote": "The average covers {{measured}} indicators out of {{total}}: the only ones with a measured result.",
+    "datoAl": "Results measured up to {{data}}.",
+    "datoAssente": "No measured result: there is no data date.",
+    "nonSiSa": "Average achievement: unknown, because no indicator has a measured result."
   },
   "attendance": {
-    "title": "Attendance Analytics",
+    "title": "Attendance & overtime",
     "description": "Worked hours (regular and overtime) by month and organizational unit within your scope.",
     "stats": {
       "totalLabel": "Total hours",
@@ -58,7 +61,7 @@
     "emptyDesc": "There is no attendance recorded within your scope at the moment."
   },
   "compensation": {
-    "title": "Compensation Analytics",
+    "title": "Compensation analysis",
     "description": "Distribution of pay bands (€) by organizational unit and position equity within your scope.",
     "stats": {
       "profilesLabel": "Compensation profiles",
@@ -117,12 +120,12 @@
   },
   "skillsGroupShare": {
     "title": "Skill shares per group (ESCO classification)",
-    "description": "How the skills held by the company's people are spread across the groups of the European skills classification (ESCO). Platform managers see the whole catalogue.",
+    "description": "How the skills held by the company's people are spread across the groups of the European skills classification (ESCO). Platform managers see the whole catalog.",
     "stats": {
       "groupedLabel": "Grouped skills",
       "groupedDesc": "Skills with a group assigned",
       "groupsLabel": "Distinct groups",
-      "groupsDesc": "Groups present in the catalogue",
+      "groupsDesc": "Groups present in the catalog",
       "ungroupedLabel": "Ungrouped",
       "ungroupedDesc": "Skills not yet mapped to a group"
     },
@@ -136,16 +139,16 @@
     "colGroup": "Group",
     "colCount": "Skills",
     "colShare": "Share",
-    "emptyDesc": "The skill catalogue has no ESCO groups populated yet.",
+    "emptyDesc": "The skill catalog has no ESCO groups populated yet.",
     "colCode": "Group code"
   },
   "orgNetwork": {
     "title": "Org Network",
     "description": "How the active positions are linked: who reports to whom, how many levels there are below the top, and how many positions depend on each manager.",
-    "guida": "A position is a seat in the organisation; a person holds it. The numbers count active positions only (filled or vacant), so they can differ from the number of people.",
+    "guida": "A position is a seat in the organization; a person holds it. The numbers count active positions only (filled or vacant), so they can differ from the number of people.",
     "stats": {
       "positionsLabel": "Active positions",
-      "positionsDesc": "Seats in the organisation today, filled or vacant",
+      "positionsDesc": "Seats in the organization today, filled or vacant",
       "vacantLabel": "Vacant positions",
       "vacantDesc": "Active positions with no holder",
       "rootsLabel": "Positions at the top",
@@ -187,7 +190,7 @@
       "compLabel": "Total compensation",
       "compDesc": "Estimated pay of the requests, excluding rejected or cancelled ones",
       "compUnavailable": "Not available",
-      "compUnavailableDesc": "No request in your scope carries an amount."
+      "compUnavailableDesc": "Not every request in your scope carries an amount, so the total is unknown."
     },
     "statusTitle": "Requests by status",
     "statusAria": "Overtime requests distribution by status",
@@ -223,7 +226,7 @@
   },
   "skillsGraph": {
     "title": "Skill graph",
-    "description": "The neighbourhood of a skill: declared links between skills plus membership in the ESCO taxonomy. You always start from one skill — the whole catalogue holds over 18,000 edges, and drawing all of it would not be a view.",
+    "description": "The neighbourhood of a skill: declared links between skills plus membership in the ESCO taxonomy. You always start from one skill — the whole catalog holds over 18,000 edges, and drawing all of it would not be a view.",
     "searchLabel": "Search a skill",
     "searchPlaceholder": "at least two characters…",
     "depth": "{{count}} hops",
@@ -246,5 +249,38 @@
     "tableTitle": "Show the data as a table",
     "colStatus": "Status",
     "colType": "Type"
+  },
+  "predictions": {
+    "title": "Forecasts",
+    "description": "The client's model forecasts on the people in your scope (attrition risk, expected performance) and the models that produce them. Agents read them to flag; the person decides.",
+    "tabs": {
+      "predictions": "Forecasts",
+      "models": "Models"
+    },
+    "all": "All",
+    "count_one": "{{n}} forecast of {{totale}}",
+    "count_other": "{{n}} forecasts of {{totale}}",
+    "emptyTitle": "No forecasts",
+    "emptyDesc": "The models have not yet computed forecasts for the people in your scope.",
+    "modelsEmptyTitle": "No models",
+    "modelsEmptyDesc": "The client has no forecasting models registered.",
+    "masked": "not visible with your mandate",
+    "valid": "Valid",
+    "expired": "Expired",
+    "fields": {
+      "person": "Person",
+      "type": "Forecast type",
+      "model": "Model",
+      "value": "Value",
+      "label": "Outcome",
+      "confidence": "Confidence",
+      "computedAt": "Computed on",
+      "validUntil": "Valid until",
+      "status": "Status",
+      "modelType": "Model type",
+      "version": "Version",
+      "algorithm": "Algorithm",
+      "target": "What it forecasts"
+    }
   }
 }

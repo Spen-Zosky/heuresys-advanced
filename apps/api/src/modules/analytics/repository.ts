@@ -18,7 +18,7 @@
  */
 
 import type { Pool, PoolClient } from "pg";
-import { soloPersone } from "../../lib/scope/persone.js";
+import { personaInForza } from "../../lib/scope/persone.js";
 
 export type DbConnector = Pool | PoolClient;
 
@@ -27,6 +27,13 @@ export interface ScopeFilter {
   tenantId: string | null;
   /** When set (MANAGER), headcount restricts to users whose primary active assignment is one of these positions. */
   teamPositionIds: string[];
+  /**
+   * [collaudo B, P1.5] TEAM scope: il filtro per posizioni vale SEMPRE, anche quando l'elenco è
+   * vuoto. Prima una lista vuota (chi non dirige nessuna unità) toglieva il filtro e il perimetro
+   * di squadra diventava l'intero tenant, retribuzioni e compensi degli straordinari compresi.
+   * Perimetro vuoto vuol dire niente, non tutto.
+   */
+  teamOnly: boolean;
   /** PLATFORM scope = no tenant filter. */
   isPlatformScope: boolean;
 }
@@ -46,12 +53,16 @@ export interface KpiAchievementRow {
   kpiCode: string;
   kpiName: string;
   targetsCount: number;
+  /** quanti target hanno un risultato misurato: la media vale solo su questi */
+  measuredCount: number;
   avgAchievementPct: number | null;
 }
 
 export interface KpiAchievement {
   totalTargets: number;
   distinctKpis: number;
+  /** fine del periodo più recente fra i target misurati (G1-14: l'età del dato); null se nessuno */
+  datoAl: string | null;
   byKpi: KpiAchievementRow[];
 }
 
@@ -64,7 +75,7 @@ export interface KpiAchievement {
 // L'organico conta persone, non utenze tecniche: le utenze di servizio (agenti, collaudo)
 // restano fuori. Senza questo filtro /analytics/workforce mostrava 167 invece di 158 su RTL
 // (analisi interfacce del 2026-10-31, V6).
-const ONLY_PEOPLE = soloPersone("u");
+const ONLY_PEOPLE = personaInForza("u");
 
 function userScopeClause(scope: ScopeFilter): { sql: string; params: unknown[] } {
   if (scope.isPlatformScope) {
@@ -72,7 +83,7 @@ function userScopeClause(scope: ScopeFilter): { sql: string; params: unknown[] }
   }
   const params: unknown[] = [scope.tenantId];
   const clauses = [`u.user_tenant_id = $1`, ONLY_PEOPLE];
-  if (scope.teamPositionIds.length > 0) {
+  if (scope.teamOnly || scope.teamPositionIds.length > 0) {
     params.push(scope.teamPositionIds);
     clauses.push(`a.user_position_assignment_position_id = ANY($${params.length}::uuid[])`);
   }
@@ -150,18 +161,38 @@ export async function getKpiAchievement(
     params.push(scope.tenantId);
     where = `t.kpi_target_tenant_id = $1`;
   }
+  // Giro 1 del ragionamento (G1-10, 8/12/2026): un capo vede i target della SUA squadra, cioè
+  // delle posizioni che guida e delle persone che le occupano. Prima la risposta diceva TEAM e
+  // conteneva i KPI di tutta la banca. Se la squadra non ha target, la risposta è vuota.
+  if (scope.teamPositionIds.length > 0) {
+    params.push(scope.teamPositionIds);
+    const n = params.length;
+    where += ` AND (t.kpi_target_position_id = ANY($${n}::uuid[])
+                OR t.kpi_target_user_id IN (SELECT a.user_position_assignment_user_id
+                                              FROM sys.sys_user_position_assignments a
+                                             WHERE a.user_position_assignment_kind = 'PRIMARY'
+                                               AND a.user_position_assignment_status = 'ACTIVE'
+                                               AND a.user_position_assignment_position_id = ANY($${n}::uuid[])))`;
+  }
 
   const rows = await q.query<{
     kpicode: string;
     kpiname: string;
     cnt: string;
+    misurati: string;
     avgpct: string | null;
   }>(
     `SELECT k.kpi_definition_code AS kpicode,
             k.kpi_definition_name AS kpiname,
             count(*)::text AS cnt,
-            avg((t.kpi_target_metadata #>> '{legacy,actual_value}')::numeric
-                / NULLIF(t.kpi_target_target_value, 0) * 100)::text AS avgpct
+            count(t.kpi_target_metadata #>> '{legacy,actual_value}')::text AS misurati,
+            -- il verso del KPI conta (G1-10): per «più basso è meglio» il raggiungimento è
+            -- target / effettivo, non effettivo / target.
+            avg(CASE WHEN k.kpi_definition_polarity = 'LOWER_IS_BETTER'
+                     THEN t.kpi_target_target_value
+                          / NULLIF((t.kpi_target_metadata #>> '{legacy,actual_value}')::numeric, 0) * 100
+                     ELSE (t.kpi_target_metadata #>> '{legacy,actual_value}')::numeric
+                          / NULLIF(t.kpi_target_target_value, 0) * 100 END)::text AS avgpct
        FROM sys.sys_kpi_targets t
        JOIN sys.sys_kpi_definitions k ON k.kpi_definition_id = t.kpi_target_kpi_id
       WHERE ${where}
@@ -170,9 +201,11 @@ export async function getKpiAchievement(
     params,
   );
 
-  const totals = await q.query<{ total: string; distinct: string }>(
+  const totals = await q.query<{ total: string; distinct: string; dato_al: string | null }>(
     `SELECT count(*)::text AS total,
-            count(DISTINCT t.kpi_target_kpi_id)::text AS distinct
+            count(DISTINCT t.kpi_target_kpi_id)::text AS distinct,
+            to_char(max(t.kpi_target_period_end) FILTER (
+              WHERE t.kpi_target_metadata #>> '{legacy,actual_value}' IS NOT NULL), 'YYYY-MM-DD') AS dato_al
        FROM sys.sys_kpi_targets t
       WHERE ${where}`,
     params,
@@ -181,10 +214,12 @@ export async function getKpiAchievement(
   return {
     totalTargets: Number(totals.rows[0]?.total ?? 0),
     distinctKpis: Number(totals.rows[0]?.distinct ?? 0),
+    datoAl: totals.rows[0]?.dato_al ?? null,
     byKpi: rows.rows.map((r) => ({
       kpiCode: r.kpicode,
       kpiName: r.kpiname,
       targetsCount: Number(r.cnt),
+      measuredCount: Number(r.misurati),
       avgAchievementPct: r.avgpct === null ? null : Number(r.avgpct),
     })),
   };
@@ -224,7 +259,7 @@ function attendanceScopeClause(scope: ScopeFilter): { sql: string; params: unkno
   if (scope.isPlatformScope) return { sql: "TRUE", params: [] };
   const params: unknown[] = [scope.tenantId];
   const clauses = [`at.attendance_tenant_id = $1`];
-  if (scope.teamPositionIds.length > 0) {
+  if (scope.teamOnly || scope.teamPositionIds.length > 0) {
     params.push(scope.teamPositionIds);
     clauses.push(`EXISTS (
       SELECT 1 FROM sys.sys_user_position_assignments tap
@@ -367,7 +402,7 @@ function compensationScopeClause(
   if (!scope.isPlatformScope) {
     params.push(scope.tenantId);
     clauses.push(`pcp.position_compensation_profile_tenant_id = $${params.length}`);
-    if (scope.teamPositionIds.length > 0) {
+    if (scope.teamOnly || scope.teamPositionIds.length > 0) {
       params.push(scope.teamPositionIds);
       clauses.push(`p.position_id = ANY($${params.length}::uuid[])`);
     }
@@ -799,7 +834,7 @@ function orgNetworkScopeClause(scope: ScopeFilter): { sql: string; params: unkno
   if (scope.isPlatformScope) return { sql: "p.position_is_active", params: [] };
   const params: unknown[] = [scope.tenantId];
   const clauses = [`p.position_tenant_id = $1`, `p.position_is_active`];
-  if (scope.teamPositionIds.length > 0) {
+  if (scope.teamOnly || scope.teamPositionIds.length > 0) {
     params.push(scope.teamPositionIds);
     clauses.push(`p.position_id = ANY($${params.length}::uuid[])`);
   }
@@ -1011,7 +1046,7 @@ function overtimeScopeClause(scope: ScopeFilter): { sql: string; params: unknown
   if (scope.isPlatformScope) return { sql: "TRUE", params: [] };
   const params: unknown[] = [scope.tenantId];
   const clauses = [`ot.overtime_tenant_id = $1`];
-  if (scope.teamPositionIds.length > 0) {
+  if (scope.teamOnly || scope.teamPositionIds.length > 0) {
     params.push(scope.teamPositionIds);
     clauses.push(`EXISTS (
       SELECT 1 FROM sys.sys_user_position_assignments tap
@@ -1032,7 +1067,13 @@ export async function getOvertimeRollups(
   const totals = await q.query<{ requests: string; hours: string; comp: string | null }>(
     `SELECT count(*)::text AS requests,
             COALESCE(round(sum(ot.overtime_hours), 2), 0)::text AS hours,
-            round(sum(ot.overtime_total_compensation) FILTER (WHERE ot.overtime_status NOT IN ('REJECTED', 'CANCELLED')), 2)::text AS comp
+            -- Il totale vale solo se ogni richiesta che conta ha il suo importo: una somma su righe in parte
+            -- vuote si leggerebbe come il costo intero (giro 3 del ragionamento, onda 3d: 178 importi su
+            -- 12.820 richieste in RTL il 14/12/2026). Altrimenti NULL, «non si sa».
+            CASE WHEN count(*) FILTER (WHERE ot.overtime_status NOT IN ('REJECTED', 'CANCELLED')
+                                         AND ot.overtime_total_compensation IS NULL) = 0
+                 THEN round(sum(ot.overtime_total_compensation) FILTER (WHERE ot.overtime_status NOT IN ('REJECTED', 'CANCELLED')), 2)::text
+            END AS comp
        FROM sys.sys_overtime ot
       WHERE ${sc.sql}`,
     sc.params,
@@ -1047,7 +1088,8 @@ export async function getOvertimeRollups(
     `SELECT ot.overtime_status AS status,
             count(*)::text AS cnt,
             round(sum(ot.overtime_hours), 2)::text AS hours,
-            round(sum(ot.overtime_total_compensation), 2)::text AS comp
+            CASE WHEN count(*) FILTER (WHERE ot.overtime_total_compensation IS NULL) = 0
+                 THEN round(sum(ot.overtime_total_compensation), 2)::text END AS comp
        FROM sys.sys_overtime ot
       WHERE ${sc.sql}
       GROUP BY 1

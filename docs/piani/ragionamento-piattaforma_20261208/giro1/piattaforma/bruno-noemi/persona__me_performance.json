@@ -1,0 +1,63 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Bruno, Noemi",
+ "metodo": "GET",
+ "path": "/v1/me/performance",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:16:56.622Z",
+ "corpo": {
+  "items": [
+   {
+    "type": "MID_YEAR",
+    "status": "COMPLETED",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-06-30",
+    "overallRating": 4.22,
+    "goalRating": 4.32,
+    "competencyRating": 4.42,
+    "potentialRating": "HIGH",
+    "performanceBox": 3,
+    "potentialBox": 3
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2025-01-01",
+    "periodEnd": "2025-12-31",
+    "overallRating": 4.12,
+    "goalRating": 4.02,
+    "competencyRating": 4.22,
+    "potentialRating": "MEDIUM",
+    "performanceBox": 3,
+    "potentialBox": 2
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2024-01-01",
+    "periodEnd": "2024-12-31",
+    "overallRating": 4.17,
+    "goalRating": 3.76,
+    "competencyRating": 3.97,
+    "potentialRating": "HIGH",
+    "performanceBox": 3,
+    "potentialBox": 1
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2023-01-01",
+    "periodEnd": "2023-12-31",
+    "overallRating": 3.89,
+    "goalRating": 3.99,
+    "competencyRating": 4.09,
+    "potentialRating": "HIGH",
+    "performanceBox": 2,
+    "potentialBox": 3
+   }
+  ],
+  "total": 4
+ }
+}

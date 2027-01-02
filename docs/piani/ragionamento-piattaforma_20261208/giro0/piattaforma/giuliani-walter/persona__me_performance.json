@@ -1,0 +1,51 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Giuliani, Walter",
+ "metodo": "GET",
+ "path": "/v1/me/performance",
+ "stato": 200,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T04:07:15.896Z",
+ "corpo": {
+  "items": [
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2025-01-01",
+    "periodEnd": "2025-12-31",
+    "overallRating": 4.58,
+    "goalRating": 4.38,
+    "competencyRating": 4.68,
+    "potentialRating": "MEDIUM",
+    "performanceBox": 3,
+    "potentialBox": 2
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2024-01-01",
+    "periodEnd": "2024-12-31",
+    "overallRating": 4.82,
+    "goalRating": 4.83,
+    "competencyRating": 5,
+    "potentialRating": "HIGH",
+    "performanceBox": 3,
+    "potentialBox": 1
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2023-01-01",
+    "periodEnd": "2023-12-31",
+    "overallRating": 4.88,
+    "goalRating": 4.68,
+    "competencyRating": 4.78,
+    "potentialRating": "MEDIUM",
+    "performanceBox": 3,
+    "potentialBox": 2
+   }
+  ],
+  "total": 3
+ }
+}

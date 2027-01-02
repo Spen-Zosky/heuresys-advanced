@@ -304,7 +304,12 @@ BEGIN
     user_learning_assignment_deadline, user_learning_assignment_status,
     user_learning_assignment_assigned_by, user_learning_assignment_metadata)
   SELECT uuid_generate_v5(c_ns, 'STORIA36::C4::ULA::' || x.user_id || '::' || ti.code),
-         c_rtl, x.user_id, t2.training_initiative_id, ti.mid, true,
+         -- Giro 3 del ragionamento (voce G3-7): un'edizione d'aula e' formazione di sviluppo.
+         -- L'obbligo nasce dal ruolo (onda 2d del giro 2: requisiti obbligatori della
+         -- posizione e assegnazione del percorso dell'obbligo), non dall'iscrizione: con
+         -- `true` ogni avanzamento settimanale iscriveva come obbligatorie le edizioni nuove,
+         -- e la guardia Z2 di rtl-giro2/verifica_2d.sql risaliva da zero.
+         c_rtl, x.user_id, t2.training_initiative_id, ti.mid, false,
          COALESCE(t2.training_initiative_end_date, (ti.mese + interval '1 month - 1 day')::date),
          CASE WHEN t2.training_initiative_status = 'IN_PROGRESS'
               THEN 'IN_PROGRESS' ELSE 'COMPLETED' END,

@@ -1,0 +1,52 @@
+{
+ "vista": "persona",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/me/predictions",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:03:12.082Z",
+ "corpo": {
+  "items": [
+   {
+    "predictionId": "e6bac463-5cad-4e93-8d85-3d147629eeb2",
+    "type": "GENERIC",
+    "value": 0.896,
+    "label": "low_risk",
+    "confidence": 0.85,
+    "computedAt": "2025-12-12T04:34:03.615Z",
+    "validUntil": "2026-01-11T04:34:03.615Z",
+    "modelName": null,
+    "modelVersion": null,
+    "modelAlgorithm": null
+   },
+   {
+    "predictionId": "8d5f808e-17ce-49a7-9c8d-f9e74907ec81",
+    "type": "PERFORMANCE",
+    "value": 2.26,
+    "label": null,
+    "confidence": null,
+    "computedAt": "2025-12-12T04:30:21.133Z",
+    "validUntil": null,
+    "modelName": "Previsione delle prestazioni",
+    "modelVersion": "1",
+    "modelAlgorithm": "gradient_boosting"
+   },
+   {
+    "predictionId": "be552843-7c3b-4f1d-8f73-2615d8b8b226",
+    "type": "TURNOVER",
+    "value": 0.1869,
+    "label": "medium",
+    "confidence": 0.1869,
+    "computedAt": "2025-12-12T04:30:10.235Z",
+    "validUntil": "2026-01-11T04:30:10.235Z",
+    "modelName": "Modello di rischio di uscita",
+    "modelVersion": "1",
+    "modelAlgorithm": "random_forest"
+   }
+  ],
+  "total": 3
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con TEAM_LEADER pi\u00f9 USER"
+}

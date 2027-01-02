@@ -1,0 +1,30 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions?userId=9b1e08c1-225a-4d4a-945e-90568c15b753",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T14:49:36.732Z",
+ "corpo": {
+  "items": [
+   {
+    "userTargetPositionId": "a5973e27-66ae-5703-b762-501d4cb1b70b",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "9b1e08c1-225a-4d4a-945e-90568c15b753",
+    "positionId": "000006b3-996d-4b88-9fe4-a83733b0684f",
+    "horizon": "MEDIUM_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewerUserId": "87254baa-6802-4fe1-96be-4c9b17363b39",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "metadata": {
+     "storia36": "C5"
+    },
+    "createdAt": "2026-07-28T16:27:02.629Z",
+    "updatedAt": "2026-08-07T02:24:22.395Z"
+   }
+  ],
+  "total": 1
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Barbieri, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/mandatory-training",
+ "stato": 200,
+ "ms": 28,
+ "raccolto_il": "2026-12-08T03:56:19.895Z",
+ "corpo": {
+  "totals": {
+   "all": 18,
+   "people": 1,
+   "byState": {
+    "COMPLETATA": 15,
+    "ESONERATA": 0,
+    "SCADUTA": 0,
+    "IN_SCADENZA": 0,
+    "IN_CORSO": 2,
+    "DA_INIZIARE": 1
+   }
+  },
+  "items": [
+   {
+    "assignmentId": "ce7c7069-3a52-4d4c-a0bb-6b80be42a54c",
+    "userId": "ccaf1a08-0766-4735-80fe-9d46b050cd36",
+    "userName": "Barbieri, Riccardo",
+    "unitId": "824d200c-35c8-5638-8ed2-b0a5580978ce",
+    "unitName": "Direzione Internal Audit",
+    "title": "Basilea III - Requisiti patrimoniali",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "21db5572-ae67-47aa-90c7-6d7e9ffaaa2b",
+    "userId": "ccaf1a08-0766-4735-80fe-9d46b050cd36",
+    "userName": "Barbieri, Riccardo",
+    "unitId": "824d200c-35c8-5638-8ed2-b0a5580978ce",
+    "unitName": "Direzione Internal Audit",
+    "title": "Fondamenti di KYC - Conosci il tuo cliente",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   },
+   {
+    "assignmentId": "4021c702-2381-473c-8d70-4b9af1ef6306",
+    "userId": "ccaf1a08-0766-4735-80fe-9d46b050cd36",
+    "userName": "Barbieri, Riccardo",
+    "unitId": "824d200c-35c8-5638-8ed2-b0a5580978ce",
+    "unitName": "Direzione Internal Audit",
+    "title": "PSD2 e Open Banking",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   }
+  ]
+ }
+}

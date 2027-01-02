@@ -1,0 +1,1459 @@
+{
+  "rotta": "/dashboard/process",
+  "gruppo": "ORGANIZZAZIONE",
+  "sottogruppo": "Workflows › Processi",
+  "voce": "Panoramica dei processi",
+  "file": "apps/web/src/app/(authenticated)/dashboard/[famiglia]/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "blocchi.ts:293-371 le tre viste riguardano processi, attività e richieste del tenant"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blocchi.ts:293-308 «Processi attivi» e blocchi.ts:362-371 «Approvazioni in coda» filtrano solo sul tenant, mentre blocchi.ts:330-345 «Attività dei processi» usa P(p) (blocchi.ts:70), cioè le unità della catena di chi guarda (dashboard/service.ts:202-205): per un PROCESS_OWNER senza livello TENANT le tre viste hanno perimetri diversi e non lo dicono",
+      "gravita": "grave",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Un perimetro per pagina, dichiarato sotto il titolo e applicato a tutte le viste"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la «Panoramica dei processi» è un cruscotto generico per famiglia; la sorella del ramo Progetti con il nome «Panoramica dei Progetti» (/projects) è un elenco di schede, e l'equivalente del cruscotto è «Andamento dei progetti» (/dashboard/projects), un componente diverso (progetti-del-tenant.tsx:136-233)",
+      "gravita": "media",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Nomi e ossature allineati fra i due rami: Andamento dei Processi e Andamento dei Progetti con la stessa ossatura"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:116-121 viste nell'ordine del catalogo in griglia a due colonne; nessuna fascia di eccezioni",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Ossatura fissa: sintesi, andamento, eccezioni, dettaglio"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun totale scomposto"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "000316_modello_dei_cruscotti.sql:159-162 la famiglia è concessa a PROCESS_OWNER, TENANT_ADMIN e HRMS_MANAGER; TENANT_ADMIN è un mandato tecnico (ADR-0067)",
+      "misura": "su RTL: quali persone hanno PROCESS_OWNER e TENANT_ADMIN, e che cosa vedono nelle tre viste con un login reale",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:96-104 la descrizione dice solo «N viste»",
+      "gravita": "media",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Perimetro, data e ora del calcolo sotto il titolo"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blocchi.ts:293-320 «Processi attivi» ripete l'elenco di /tenant-processes; blocchi.ts:330-358 «Attività dei processi» ripete le attività della scheda di ciascun processo",
+      "gravita": "media",
+      "classe": "pagina-doppione",
+      "proposta": "La panoramica mostra l'esecuzione (casi in corso, tempi, attese), non di nuovo l'inventario"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "blocchi.ts:299-300 conta le unità con una query propria, uguale a processes/repository.ts:57-58",
+      "misura": "su RTL: confronto per processo fra le due risposte",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:64-158 nessuna vista dice quando è stata calcolata",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "In calce a ogni vista data e fonte"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blocchi.ts:370 `n(r.rows[0]?.value)` e blocchi.ts:61: zero richieste e dato mancante si confondono; il commento di blocchi.ts:359-361 ammette che la coda è sempre a zero su RTL («nessuna in attesa»)",
+      "gravita": "media",
+      "classe": "zero-per-mancante",
+      "proposta": "Se non ci sono richieste in attesa lo si dice con il motivo e l'ultima richiesta decisa"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "valori della vista «Processi attivi» (numero di attività per processo)",
+      "misura": "su RTL: GET /v1/dashboard/catalog/process/data",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:76 il contatore «In attesa di una decisione» non dice di che cosa (richieste, passi) né da quando",
+      "gravita": "lieve",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Unità e base dichiarate dal fornitore"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blocchi.ts:362-371 la coda non ha un periodo né un'età: una richiesta ferma da un anno conta come una di ieri",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "nomi di processi e attività",
+      "misura": "su RTL: processi del credito",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "blocchi.ts:313-318 ogni riga ha processo, dettaglio e attività"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "nomi delle attività",
+      "misura": "su RTL: nessuna attività di prova",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "blocchi.ts:328 l'elenco delle attività è intero (niente LIMIT), conteggi dal server"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna data"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "blocchi.ts:330-345 una riga per attività",
+      "misura": "su RTL: attività con lo stesso nome in processi diversi, per capire se l'elenco sembra doppio",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina risponde a «quali processi e attività esistono», non a «dove si blocca il lavoro»",
+      "gravita": "grave",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "due inventari e un contatore: nessun dato per gestire o prevedere",
+      "gravita": "grave",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:76 contatore senza confronto",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Confronto con il mese prima e con l'obiettivo di tempo di decisione"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna serie: la famiglia ha tre viste senza andamento (000316_modello_dei_cruscotti.sql:245-248)",
+      "gravita": "media",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Andamento mensile delle richieste aperte, decise e scadute nei 36 mesi"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna anomalia segnalata",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "approvals/sla.ts:1-16 il server conosce i passi scaduti e le escalation, ma il cruscotto mostra solo il numero delle richieste in attesa",
+      "gravita": "grave",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione per processo, unità o approvatore",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Coda scomposta per processo e per chi deve decidere"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non elenca problemi"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna proiezione dei carichi",
+      "gravita": "lieve",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:117 una carta di mezza pagina per un solo contatore accanto a elenchi lunghi",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Contatori in una fascia, elenchi sotto a tutta larghezza"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Attività dei processi» elenca tutte le attività del tenant senza una decisione da prendere",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Togliere la vista o trasformarla in attività senza unità o senza esecutore"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:66-81 il contatore della coda non si apre su /approvals filtrato; dashboard/_components/vista-cruscotto.tsx:126-153 le righe non aprono il processo",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Contatore e righe aprono la pagina dove si agisce"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la coda è un numero dove serviva l'elenco di chi deve decidere",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
+    },
+    {
+      "criteri": [
+        "RA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico: per i processi Enzo chiede flussi e colli di bottiglia",
+      "gravita": "media",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "RA-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nomi, non codici"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:151 numeri con formati(lingua)"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:46 soli colori con significato"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:151 conteggi senza decimali"
+    },
+    {
+      "criteri": [
+        "RA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafo nella pagina"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json dashboard.catalogo.viste.process: «Processi attivi», «Attività dei processi», «Approvazioni in coda»"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun aiuto sul contatore e sulle colonne",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "Voci di glossario collegate"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun codice a video"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blocchi.ts:316 il dettaglio «N sottoprocessi · N unità» e blocchi.ts:351 «processo · esecutore» sono composti in italiano dal server; blocchi.ts:370 l'etichetta del contatore è italiana nel server; più shell.json:195 «Workflows»",
+      "gravita": "media",
+      "classe": "testo-composto-nel-server",
+      "proposta": "Il server manda numeri e codici; la frase la compone il browser nella lingua scelta"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la stessa misura si chiama «Processi attivi» qui e «Processi» in /tenant-processes; «Approvazioni in coda» qui, «In attesa» in /approvals",
+      "gravita": "lieve",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Un nome per misura"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona elencata"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blocchi.ts:316 `plurale` scritto a mano nel server, solo italiano",
+      "gravita": "lieve",
+      "classe": "testo-composto-nel-server",
+      "proposta": "Plurali di i18next nel browser"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Attività dei processi» è il nome di una tabella di catalogo, non di una domanda",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Titoli che dicono la domanda"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json dashboard.famiglie.vuotoRighe e nonDisponibileTesto: testi umani"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il codice della vista resta `attivita-recenti` (blocchi.ts:326-327) e la colonna «Attività» della prima vista è il numero di attività per processo (blocchi.ts:816): «Processi attivi» con valore «Attività» si legge come attività in corso",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Colonna «Attività nel modello»; la vista dichiara che conta la configurazione, non il lavoro in corso"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blocchi.ts:816-817 colonne di inventario (processo, sottoprocessi e unità, attività)",
+      "gravita": "media",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json dashboard.catalogo.colonne.process: intestazioni brevi"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:131-153 al più tre colonne in mezza larghezza"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:131 pagine da 25 righe"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "blocchi.ts:308 e :345 ordine per nome di processo e per passo"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'elenco delle attività di tutto il tenant supera una pagina senza ricerca né filtro per processo",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Filtro per processo e ricerca"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:141-152 colonne vuote ovunque non si disegnano"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:126-153 nessun onRowClick: la riga apre la scheda-riga che ripete le stesse colonne (data-table-panel.tsx:266-271)",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta (data-table-panel.tsx:205 sceglie le colonne su mobile)",
+      "misura": "processo A: schermata a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenchi di catalogo"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:117 `lg:grid-cols-2` affianca un elenco di tutte le attività (lungo) a un contatore singolo",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Contatori in fascia, elenchi a tutta larghezza con altezza fissa"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo mostra l'inventario dei processi",
+      "gravita": "media",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tre viste"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:93-105 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:93 contenitore `space-y-6` senza `mx-auto max-w-7xl px-6` delle sorelle (tenant-processes/page.tsx:91)",
+      "gravita": "lieve",
+      "classe": "rami-sorelli-disarmonici",
+      "proposta": "Stesso contenitore"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:64-158 tutte le viste hanno lo stesso peso",
+      "gravita": "lieve",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "La coda in evidenza"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: schermate a 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:266-271 il clic sulla riga apre la finestra con le stesse colonne",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx e dashboard/_components/vista-cruscotto.tsx: nessun pulsante finto"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "solo lettura"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:297-301 finestra media che ripete la riga",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:261 ogni riga ha `cursor-pointer` ma apre solo la copia di sé",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Una riga senza pagina propria apre una finestra solo se porta di più della riga (la catena: persone, fasi, richieste, storia); altrimenti la riga non è cliccabile. Correzione in data-table-panel.tsx, non pagina per pagina"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun filtro"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «ORGANIZZAZIONE»"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "voce di menu",
+      "evidenza": "menu-testi.ts:11-25 `inizialeMaiuscola` lascia maiuscola solo la prima parola: «Panoramica dei processi» resta con le parole piene minuscole",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "menu-testi.ts:11-25 mette maiuscola l'iniziale di ogni parola piena e lascia minuscoli articoli e preposizioni, come vuole la regola confermata da Enzo il 2026-12-07"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Panoramica dei processi» (shell.json:27), titolo «Dashboard Processi» (admin.json dashboard.catalogo.famiglie.process)",
+      "gravita": "lieve",
+      "classe": "titolo-diverso-dalla-voce",
+      "proposta": "Titolo uguale alla voce"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:79-86 senza permesso la pagina lo dice"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce della barra"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "sintesi dei processi nel sottogruppo dei processi"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:107 StatoCaricamento: una riga «Caricamento»",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro con la forma della tabella o dei riquadri al posto della riga «Caricamento» (stato-pagina.tsx:32-44)"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json dashboard.famiglie.vuotoRighe «Nessun valore nel tuo perimetro»: non dice perché",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Il fornitore dichiara il motivo del vuoto"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:108-114 StatoErrore con Riprova"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:79-86 «non esiste o non rientra nei tuoi permessi»"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/service.ts:214 `Promise.all` sui fornitori: un errore fa cadere tutte le viste",
+      "gravita": "media",
+      "classe": "errore-di-una-vista-fa-cadere-tutto",
+      "proposta": "Promise.allSettled e la vista caduta dichiarata"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:48-63 due chiamate in cascata (catalogo, poi dati)",
+      "misura": "processo A: tempo alla prima vista su RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e di console si vedono solo dal vivo",
+      "misura": "processo A: aprire la pagina e usarne ogni comando registrando console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna chiamata a segnali di agenti nella pagina: tre viste di catalogo",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale di agente (l'assenza è giudicata in AG-01)"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta di agente nella pagina"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna modifica mostrata"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa quale contesto riceve",
+      "misura": "processo A: chiedere all'assistente sulla pagina «quali elementi vedi qui?» e confrontare con il perimetro della persona",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente, prompt o marcatore tecnico a video nella pagina"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna frase di sintesi",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una fascia «Che cosa hanno trovato gli agenti» sul perimetro della pagina (ritardi, colli di bottiglia, richieste ferme, processi senza responsabile), con fonte, regola e data, e la proposta da confermare"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "dati da /v1/dashboard/catalog/process/data",
+      "misura": "strumenti del gateway: l'agente legge il cruscotto con lo stesso perimetro?",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano dal vivo",
+      "misura": "processo A: axe-core e giro da tastiera sulla pagina a 1440 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:36 icone oltre al colore"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun elemento grafico senza nome (nessuna Sparkline in questa famiglia)"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/_components/vista-cruscotto.tsx:98 testo minimo 12 px"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/[famiglia]/page.tsx:93 un h1"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dati di classe ACTIVITY (000558_le_voci_da_creare_della_sidebar_v7.sql:75-81 per i progetti; 000316 per il cruscotto): nessuna retribuzione né valutazione nella pagina"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato su retribuzioni o valutazioni: i conteggi sono di processi, attività, progetti o richieste"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun nome di persona: l'esecutore è unità, posizione o ruolo (blocchi.ts:335)"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "SAP Signavio Process Insights applica il process mining ai log dei sistemi per mostrare colli di bottiglia, tempi di ciclo e throughput confrontati con riferimenti (https://learning.sap.com/courses/discovering-enterprise-automation-with-sap/identifying-inefficiencies-with-sap-signavio-process-insights, dal risultato di ricerca del 2026-12-07). Workday: la vista dei processi di business in corso elenca ogni passo con scadenza, data di completamento e autore, e i rapporti «awaiting action» dicono su chi pende la richiesta (doc.workday.com admin-guide de-de, Konzepte für Geschäftsprozess-Framework, dal risultato di ricerca del 2026-12-07; guida Workflow Aging Report, https://www.vumc.org/myworkday/sites/default/files/public_files/Training/FIN/Workflow_Aging_Report.pdf, dal risultato di ricerca del 2026-12-07). Noi mostriamo l'inventario e un contatore",
+      "gravita": "grave",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "due elenchi di catalogo e un numero: scatola vuota",
+      "gravita": "grave",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "blocchi.ts:359-361 il commento dice che su RTL non c'era nessuna richiesta in attesa",
+      "misura": "SELECT count(*) FROM sys.sys_approval_requests WHERE tenant = RTL AND approval_request_status = 'PENDING'",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna serie nei 36 mesi",
+      "gravita": "media",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "disegno generico per forma, più povero delle pagine curate (vista-cruscotto.tsx)",
+      "gravita": "media",
+      "classe": "cruscotto-di-famiglia-generico",
+      "proposta": "Pagina dedicata come /dashboard/projects, con grafici veri"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "blocchi.ts:362-371 la coda non ha un periodo né un'età: una richiesta ferma da un anno conta come una di ieri",
+      "gravita": "grave",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "La coda delle approvazioni mostra per ogni richiesta in attesa chi deve decidere ora, da quanti giorni aspetta e la scadenza del passo (i dati ci sono: approval_step due_at e reminder di approvals/sla.ts), ordinata per attesa"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina risponde a «quali processi e attività esistono», non a «dove si blocca il lavoro»",
+      "gravita": "grave",
+      "classe": "processi-solo-modello-senza-esecuzione",
+      "proposta": "Un livello di esecuzione dei processi (istanze in corso, durata per attività, attese fra unità, ritardi) letto dall'API e mostrato con avanzamento, ritardi e colli di bottiglia per processo e per unità"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:305-307 i processi sono quelli del tenant (sys_tenant_processes), con sottoprocessi, unità e attività contati"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/dashboard.ts:262-269 la risposta dichiara il perimetro su cui i blocchi sono calcolati e l'ora del calcolo; dashboard/[famiglia]/page.tsx:116-121 usa solo i blocchi",
+      "gravita": "media",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Sotto il titolo: «Calcolato sul tenant» o «sulla tua catena», con l'ora del calcolo"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano con date: attività del modello e conteggi"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafo, flusso o Gantt"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "it/admin.json:1158-1167 le intestazioni composte prendono l'aiuto per prefisso (glossario.ts:54): «Sottoprocessi e unità» riceve la sola voce dei sottoprocessi e «Processo ed esecutore» quella del processo, mentre la colonna dice anche chi esegue l'attività",
+      "gravita": "lieve",
+      "classe": "glossario-per-parola-non-per-concetto",
+      "proposta": "Voci proprie per le intestazioni composte, oppure nessun aiuto agganciato per prefisso"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:322-328 la vista delle attività è stata rinominata proprio per non chiamare «attività» due oggetti diversi; processo e attività hanno lo stesso senso nelle tre viste"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non scrive; le decisioni prese dal quadro si rileggono in /approvals"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna nota, appunto o strumento di lavorazione nella pagina né nelle viste del cruscotto"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna percentuale di raggiungimento di un obiettivo o di un indicatore"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo che nasca da una norma"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scheda orizzontale"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "vista-cruscotto.tsx:30-49 una vista trattenuta dice se è mascherata o negata e porta le sue classi di dato"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000316_modello_dei_cruscotti.sql:300-302 le tre viste dichiarano ACTIVITY: processi, attività ed esecutori, nessun dato di persona"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna retribuzione, offerta, valutazione o scenario sulle persone nelle tre viste; il quadro dà il perimetro del tenant solo ai mandati HR e al perimetro mascherato (scope/resolver.ts:135-151)"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna regola, permesso o impostazione mostrata come in vigore"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun punteggio calcolato sulla persona che guarda"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "il contatore «In attesa di una decisione» conta le richieste del tenant (dashboard/blocchi.ts:362-370), non la coda di chi guarda"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:335 l'esecutore di un'attività è un testo; un'attività può essere eseguita da un AGENTE (000462_le_attivita_appartengono_a_un_processo.sql:104) e il nome non apre nessuna scheda",
+      "misura": "su RTL: quante attività hanno tenant_process_step_executor_kind = 'AGENTE'; se più di zero, l'esecutore deve aprire la scheda dell'agente",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro-aree.ts:22 /dashboard riceve le aree TUTTE (quadro-aree.ts:15): sulla panoramica dei processi compaiono ferie, posizioni scoperte, selezioni, contratti, valutazioni",
+      "gravita": "media",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "Le aree della panoramica dei processi sono «processi» e «approvazioni»"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dashboard/blocchi.ts:306, dashboard/blocchi.ts:341 e dashboard/blocchi.ts:366 filtrano il tenant"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive qualcosa di sé"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro-aree.ts:15 le aree TUTTE comprendono «approvazioni»: dal segnale delle approvazioni il percorso offre Approva e Rifiuta (risoluzione.ts:93-100) mostrando della richiesta il solo titolo (risoluzione.ts:51) e togliendo il contesto (risoluzione.ts:91): si decide senza vedere che cosa cambierà",
+      "gravita": "media",
+      "classe": "decisione-senza-vedere-la-proposta",
+      "proposta": "Dal quadro si apre la richiesta; Approva e Rifiuta solo dove si vedono la risorsa e l'effetto"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "con le aree TUTTE il quadro mostra la regola dei processi senza responsabile, che rimanda a /processes (lenti.ts:505), catalogo del modello senza responsabili (processes/page.tsx:17-29), quella dei progetti oltre la scadenza, che rimanda a /projects (lenti.ts:561), dove non ci sono date di fine (app/(authenticated)/projects/page.tsx:68-103), e le approvazioni da dare, ciascuna verso l'elenco /approvals e non verso la richiesta (risoluzione.ts:59)",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Rimandi verso le pagine che hanno il dato: /tenant-processes per i responsabili, /tenant-projects per le scadenze, /approvals/{id} per ogni richiesta"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/service.ts:96 conta fra le verifiche ogni lente scelta, anche quelle che girano solo sull'intero tenant (`$2::uuid[] IS NULL`, lenti.ts:492 e lenti.ts:550): per chi guida una catena tornano zero e quadro-insight.tsx:94-99 scrive comunque «Nessuna anomalia» con quel conto",
+      "gravita": "media",
+      "classe": "verifica-esclusa-contata-come-fatta",
+      "proposta": "Le lenti che non girano sul perimetro di chi guarda non si contano fra le verifiche, e il quadro dice quali sono escluse"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lenti.ts:305-312 la regola delle ferie avvisa sopra 20 giorni da godere in ogni mese dell'anno, e su /dashboard/process gira perché la rotta riceve le aree TUTTE (quadro-aree.ts:22)",
+      "gravita": "media",
+      "classe": "calcolo-che-ignora-il-calendario",
+      "proposta": "Confrontare il residuo con la quota attesa a oggi (maturato meno goduto atteso), non con 20 giorni fissi"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "con le aree TUTTE il quadro conta valutazioni aperte e obiettivi a rischio sul perimetro di chi guarda e il rischio d'uscita solo per i mandati HR (lenti.ts:250-252): riepiloghi di dati riservati con una regola propria",
+      "misura": "login con un capo di catena senza mandato HR: confrontare i conteggi del quadro (valutazioni aperte, obiettivi a rischio) con ciò che le pagine delle valutazioni e degli obiettivi gli mostrano delle stesse persone, e verificare se il rischio d'uscita, riservato nel quadro ai mandati HR, gli è visibile altrove",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "risoluzione.ts:111 il percorso «Risolvi» del quadro dice «L'agente di area elenca che cosa è fuori posto e propone la correzione», ma i segnali sono lenti, query SQL fisse con la soglia scritta nel codice (lenti.ts:1-13): nessun modello ragiona, e il segnale non dice la sua soglia",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamarle regole e dire la soglia nel segnale; «agente» solo dove ragiona un modello (ADR-0063 D9)"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/quadro.ts:39-51 il segnale non ha un campo di giudizio e quadro-insight.tsx:34-77 offre solo «Risolvi» o il collegamento: nessun «utile» o «inutile, perché…» che torni a chi governa la regola",
+      "gravita": "media",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Un giudizio utile/inutile con il motivo su ogni segnale, registrato e letto da chi governa le regole (ADR-0063 D7)"
+    }
+  ]
+}

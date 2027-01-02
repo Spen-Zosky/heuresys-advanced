@@ -1,0 +1,22 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/matching/users/4713beaf-b74d-46d7-8b79-13805cb43f3e/occupations",
+ "stato": 410,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T14:49:13.893Z",
+ "corpo": {
+  "error": {
+   "code": "JUDGMENT_SWITCHED_OFF",
+   "message": "Giudizio spento: Le occupazioni del catalogo europeo non sono più una proposta di carriera dall'8/12/2026 (scelta di Enzo): un mestiere di catalogo non è un posto in azienda. Restano le posizioni e i ruoli della propria crescita, e il catalogo europeo come descrizione di mercato di ogni posizione.",
+   "details": {
+    "alternativa": null,
+    "motivo": "Le occupazioni del catalogo europeo non sono più una proposta di carriera dall'8/12/2026 (scelta di Enzo): un mestiere di catalogo non è un posto in azienda. Restano le posizioni e i ruoli della propria crescita, e il catalogo europeo come descrizione di mercato di ogni posizione.",
+    "spento": "OCCUPAZIONI_COMPATIBILI"
+   },
+   "requestId": "e07d5041-4aaf-4f4f-ba29-ec70d714c2e5"
+  }
+ }
+}

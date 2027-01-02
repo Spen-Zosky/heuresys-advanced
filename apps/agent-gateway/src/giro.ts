@@ -19,6 +19,9 @@
  */
 import type { ApprovalRegistry } from "./approval-bridge.js";
 import { redact } from "./redact.js";
+import { kpiDurevoleAcceso, richiestaKpiDaChiamata } from "./kpi-durevole.js";
+import { bareToolName } from "./mcp-tool-names.js";
+import { rifiutoNelTesto } from "./omissis.js";
 import type { ContatorePersone } from "./persone-distinte.js";
 import type { ApprovalRequest, ApproveFn } from "./write-gate.js";
 import {
@@ -79,8 +82,20 @@ export interface GiroDeps {
    * il modello, e prende il posto della sua risposta. `null`, la risposta resta quella del modello.
    */
   rifiuto?: () => string | null;
+  /**
+   * ADR-0050 D5: vero se nel giro una lettura chiedeva la conferma del secondo fattore. La finestra
+   * riceve l'evento `conferma_richiesta` e offre alla persona il codice dentro la finestra stessa,
+   * senza esenzioni: la conferma resta della persona e vale quindici minuti.
+   */
+  serveConferma?: () => boolean;
   /** Il posto della conversazione (limiti.ts): si sospende mentre il giro aspetta la persona. */
   attesa?: { sospendi: () => void; riprendi: () => void };
+  /**
+   * HEURESYS-AI-20261212, O1 (revisione, rilievo 3): la versione di un indicatore letta quando la richiesta di
+   * modificarlo si apre, così la persona consente su quella e una modifica d'altri prima del clic dà 409 invece di
+   * essere sovrascritta. Solo con il percorso durevole acceso; `undefined` se non si legge.
+   */
+  versioneKpi?: (kpiDefinitionId: string) => Promise<string | undefined>;
   /**
    * A fine giro, la riga di costo e durata per il registro delle chiamate dell'agente
    * (`POST /v1/agent-requests/calls`). Best effort: se non si scrive, il giro non cambia esito.
@@ -126,7 +141,24 @@ export async function eseguiGiro(d: GiroDeps): Promise<EsitoGiro> {
   }, tempo);
 
   const approve: ApproveFn = async (req: ApprovalRequest) => {
-    const { approvalId, decided } = d.approvals.create(d.owner);
+    // Il contesto non redatto resta solo in memoria, legato alla richiesta in attesa: serve al percorso durevole
+    // (kpi-durevole.ts) per sapere quale modifica la persona ha consentito.
+    const richiestaKpi = kpiDurevoleAcceso() ? richiestaKpiDaChiamata(bareToolName(req.tool), req.input) : null;
+    const versioneVista = richiestaKpi && d.versioneKpi
+      ? await d.versioneKpi(richiestaKpi.kpiDefinitionId).catch(() => undefined)
+      : undefined;
+    // Seconda revisione, nota A: con il percorso durevole acceso una modifica senza la versione letta non si propone
+    // nemmeno alla persona (fail-closed): senza versione una modifica altrui fatta prima del clic verrebbe sovrascritta.
+    if (richiestaKpi && versioneVista === undefined) {
+      registro.aggiungi([{ kind: "ERRORE", payload: { messaggio: "versione dell'indicatore non letta: modifica negata" } }]);
+      return {
+        applicataAltrove: "Non sono riuscito a leggere la versione attuale dell'indicatore, quindi la modifica non è stata proposta né scritta. Rileggilo e riprova.",
+        scritta: false,
+      };
+    }
+    const { approvalId, decided } = d.approvals.create(d.owner, {
+      tool: req.tool, input: req.input, ...(versioneVista !== undefined ? { versioneVista } : {}),
+    });
     const scade = Math.min(now() + d.approvalTimeoutMs, d.scadenzaGettone);
     // Redatti una volta, per la finestra e per il registro: la proposta salvata non porta ciò che
     // la finestra non deve vedere (redact.ts, M-2).
@@ -176,6 +208,7 @@ export async function eseguiGiro(d: GiroDeps): Promise<EsitoGiro> {
   let sessione = registro.conversazione.sdkSessionRef ?? undefined;
   let fine: ReturnType<typeof fineDi>;
   let errore = false;
+  let testoModello = "";
   try {
     for await (const ev of d.esegui({
       approve,
@@ -193,6 +226,7 @@ export async function eseguiGiro(d: GiroDeps): Promise<EsitoGiro> {
       fine = fineDi(ev) ?? fine;
       misura = misuraDi(ev) ?? misura;
       const visti = riduci(ev);
+      for (const v of visti) if (v.kind === "TESTO" && typeof v.payload.testo === "string") testoModello += `${v.payload.testo}\n`;
       if (visti.length > 0) {
         registro.aggiungi(visti);
         void registro.svuota();
@@ -219,11 +253,13 @@ export async function eseguiGiro(d: GiroDeps): Promise<EsitoGiro> {
     d.scrivi(evento("nota", { testo: nota }));
   }
 
-  const rifiuto = motivo === undefined && !errore ? (d.rifiuto?.() ?? null) : null;
+  const rifiuto = motivo === undefined && !errore ? (d.rifiuto?.() ?? rifiutoNelTesto(testoModello)) : null;
   if (rifiuto) {
     registro.aggiungi([{ kind: "TESTO", payload: { testo: rifiuto, origine: "piattaforma", rifiuto: true } }]);
     d.scrivi(evento("rifiuto", { testo: rifiuto }));
   }
+
+  if (motivo === undefined && !errore && d.serveConferma?.()) d.scrivi(evento("conferma_richiesta", {}));
 
   let esito: EsitoGiro;
   if (motivo !== undefined) {

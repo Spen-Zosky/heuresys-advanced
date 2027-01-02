@@ -1,0 +1,76 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Cattaneo, Benedetta",
+ "metodo": "GET",
+ "path": "/v1/matching/users/3d8156ce-c028-4412-b342-5b1dc9e63d29/occupations",
+ "stato": 200,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T04:10:13.242Z",
+ "corpo": {
+  "items": [
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/60082a99-d8ef-4e84-9290-78902681b6ed",
+    "label": "analista di business",
+    "iscoCode": "2421",
+    "score": 0.6563249716536412
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/8d586ee9-0ab1-4155-a3b0-2ca786c8e48c",
+    "label": "analista finanziario/analista finanziaria",
+    "iscoCode": "2413",
+    "score": 0.6487176252020846
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/7a6ca615-a2bc-499d-8288-d186ce2594ea",
+    "label": "gestore del rischio finanziario",
+    "iscoCode": "2413.1.1",
+    "score": 0.6466970636981743
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/18d2b37a-9c31-4393-833e-bc2f7b1ce52a",
+    "label": "analista di fusioni e acquisizioni",
+    "iscoCode": "2413",
+    "score": 0.6449762715513516
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/50760da6-abc3-424c-b159-8ddf0818e016",
+    "label": "valutatore di imprese",
+    "iscoCode": "2412",
+    "score": 0.6447965558626441
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/6a29d804-f775-446c-bec7-35fc4e28ac97",
+    "label": "consulente di gestione aziendale",
+    "iscoCode": "2421",
+    "score": 0.6398714738294509
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/4f49df98-98b8-4a9e-98ad-9c5557817eba",
+    "label": "responsabile della pianificazione strategica",
+    "iscoCode": "1213",
+    "score": 0.6389708868516317
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/b3ce981c-5b32-4de2-8e53-502a6357b2bc",
+    "label": "analista del rischio di credito",
+    "iscoCode": "3312",
+    "score": 0.6363876887745208
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/30f3ea93-882a-4525-841c-1d5b4b64076f",
+    "label": "manager finanziario/manager finanziaria",
+    "iscoCode": "1211",
+    "score": 0.6339529039736099
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/b7f47c25-bdf3-42fa-a68e-ad32754b2dba",
+    "label": "analista di investimenti",
+    "iscoCode": "2413",
+    "score": 0.6334404798856219
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 5
+ }
+}

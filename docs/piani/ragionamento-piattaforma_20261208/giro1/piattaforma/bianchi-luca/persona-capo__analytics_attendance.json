@@ -1,0 +1,282 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Bianchi, Luca",
+ "metodo": "GET",
+ "path": "/v1/analytics/attendance",
+ "stato": 200,
+ "ms": 168,
+ "raccolto_il": "2026-12-08T06:15:51.804Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "totalRegularHours": 85425,
+  "totalOvertimeHours": 1380.7,
+  "totalHours": 86805.7,
+  "monthly": [
+   {
+    "month": "2023-08",
+    "regularHours": 1590,
+    "overtimeHours": 28,
+    "totalHours": 1618
+   },
+   {
+    "month": "2023-09",
+    "regularHours": 2017.5,
+    "overtimeHours": 28,
+    "totalHours": 2045.5
+   },
+   {
+    "month": "2023-10",
+    "regularHours": 2160,
+    "overtimeHours": 35.5,
+    "totalHours": 2195.5
+   },
+   {
+    "month": "2023-11",
+    "regularHours": 2122.5,
+    "overtimeHours": 27,
+    "totalHours": 2149.5
+   },
+   {
+    "month": "2023-12",
+    "regularHours": 1507.5,
+    "overtimeHours": 22,
+    "totalHours": 1529.5
+   },
+   {
+    "month": "2024-01",
+    "regularHours": 2340,
+    "overtimeHours": 30.5,
+    "totalHours": 2370.5
+   },
+   {
+    "month": "2024-02",
+    "regularHours": 2220,
+    "overtimeHours": 20,
+    "totalHours": 2240
+   },
+   {
+    "month": "2024-03",
+    "regularHours": 2257.5,
+    "overtimeHours": 28,
+    "totalHours": 2285.5
+   },
+   {
+    "month": "2024-04",
+    "regularHours": 2160,
+    "overtimeHours": 31.5,
+    "totalHours": 2191.5
+   },
+   {
+    "month": "2024-05",
+    "regularHours": 2430,
+    "overtimeHours": 31,
+    "totalHours": 2461
+   },
+   {
+    "month": "2024-06",
+    "regularHours": 2175,
+    "overtimeHours": 31,
+    "totalHours": 2206
+   },
+   {
+    "month": "2024-07",
+    "regularHours": 2572.5,
+    "overtimeHours": 22.5,
+    "totalHours": 2595
+   },
+   {
+    "month": "2024-08",
+    "regularHours": 1597.5,
+    "overtimeHours": 16,
+    "totalHours": 1613.5
+   },
+   {
+    "month": "2024-09",
+    "regularHours": 2107.5,
+    "overtimeHours": 22.5,
+    "totalHours": 2130
+   },
+   {
+    "month": "2024-10",
+    "regularHours": 2362.5,
+    "overtimeHours": 27.5,
+    "totalHours": 2390
+   },
+   {
+    "month": "2024-11",
+    "regularHours": 2167.5,
+    "overtimeHours": 35,
+    "totalHours": 2202.5
+   },
+   {
+    "month": "2024-12",
+    "regularHours": 1882.5,
+    "overtimeHours": 13.5,
+    "totalHours": 1896
+   },
+   {
+    "month": "2025-01",
+    "regularHours": 2220,
+    "overtimeHours": 31,
+    "totalHours": 2251
+   },
+   {
+    "month": "2025-02",
+    "regularHours": 2107.5,
+    "overtimeHours": 39.5,
+    "totalHours": 2147
+   },
+   {
+    "month": "2025-03",
+    "regularHours": 2265,
+    "overtimeHours": 29,
+    "totalHours": 2294
+   },
+   {
+    "month": "2025-04",
+    "regularHours": 2137.5,
+    "overtimeHours": 36,
+    "totalHours": 2173.5
+   },
+   {
+    "month": "2025-05",
+    "regularHours": 2332.5,
+    "overtimeHours": 26.5,
+    "totalHours": 2359
+   },
+   {
+    "month": "2025-06",
+    "regularHours": 2190,
+    "overtimeHours": 24.5,
+    "totalHours": 2214.5
+   },
+   {
+    "month": "2025-07",
+    "regularHours": 2527.5,
+    "overtimeHours": 33.5,
+    "totalHours": 2561
+   },
+   {
+    "month": "2025-08",
+    "regularHours": 1462.5,
+    "overtimeHours": 25,
+    "totalHours": 1487.5
+   },
+   {
+    "month": "2025-09",
+    "regularHours": 2340,
+    "overtimeHours": 35.6,
+    "totalHours": 2375.6
+   },
+   {
+    "month": "2025-10",
+    "regularHours": 2332.5,
+    "overtimeHours": 43.2,
+    "totalHours": 2375.7
+   },
+   {
+    "month": "2025-11",
+    "regularHours": 2122.5,
+    "overtimeHours": 194.4,
+    "totalHours": 2316.9
+   },
+   {
+    "month": "2025-12",
+    "regularHours": 1560,
+    "overtimeHours": 82.5,
+    "totalHours": 1642.5
+   },
+   {
+    "month": "2026-01",
+    "regularHours": 2010,
+    "overtimeHours": 24.5,
+    "totalHours": 2034.5
+   },
+   {
+    "month": "2026-02",
+    "regularHours": 2122.5,
+    "overtimeHours": 27,
+    "totalHours": 2149.5
+   },
+   {
+    "month": "2026-03",
+    "regularHours": 2452.5,
+    "overtimeHours": 34,
+    "totalHours": 2486.5
+   },
+   {
+    "month": "2026-04",
+    "regularHours": 2257.5,
+    "overtimeHours": 30.5,
+    "totalHours": 2288
+   },
+   {
+    "month": "2026-05",
+    "regularHours": 2242.5,
+    "overtimeHours": 42.5,
+    "totalHours": 2285
+   },
+   {
+    "month": "2026-06",
+    "regularHours": 2325,
+    "overtimeHours": 32,
+    "totalHours": 2357
+   },
+   {
+    "month": "2026-07",
+    "regularHours": 2482.5,
+    "overtimeHours": 25.5,
+    "totalHours": 2508
+   },
+   {
+    "month": "2026-08",
+    "regularHours": 1440,
+    "overtimeHours": 21.5,
+    "totalHours": 1461.5
+   },
+   {
+    "month": "2026-09",
+    "regularHours": 2310,
+    "overtimeHours": 25.5,
+    "totalHours": 2335.5
+   },
+   {
+    "month": "2026-10",
+    "regularHours": 2227.5,
+    "overtimeHours": 33,
+    "totalHours": 2260.5
+   },
+   {
+    "month": "2026-11",
+    "regularHours": 2287.5,
+    "overtimeHours": 34.5,
+    "totalHours": 2322
+   }
+  ],
+  "byOrgUnit": [
+   {
+    "dimension": "Direzione Back Office",
+    "regularHours": 50835,
+    "overtimeHours": 837.1,
+    "totalHours": 51672.1
+   },
+   {
+    "dimension": "Direzione Pagamenti",
+    "regularHours": 28905,
+    "overtimeHours": 543.6,
+    "totalHours": 29448.6
+   },
+   {
+    "dimension": "Divisione Operations",
+    "regularHours": 5685,
+    "overtimeHours": 0,
+    "totalHours": 5685
+   }
+  ],
+  "generatedAt": "2026-12-08T06:15:51.799Z"
+ }
+}

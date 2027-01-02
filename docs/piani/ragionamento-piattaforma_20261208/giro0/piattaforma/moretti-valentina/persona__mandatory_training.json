@@ -1,0 +1,62 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Moretti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/mandatory-training",
+ "stato": 200,
+ "ms": 13,
+ "raccolto_il": "2026-12-08T04:10:48.753Z",
+ "corpo": {
+  "totals": {
+   "all": 19,
+   "people": 1,
+   "byState": {
+    "COMPLETATA": 16,
+    "ESONERATA": 0,
+    "SCADUTA": 0,
+    "IN_SCADENZA": 0,
+    "IN_CORSO": 3,
+    "DA_INIZIARE": 0
+   }
+  },
+  "items": [
+   {
+    "assignmentId": "4fe1450e-daac-4bc8-b6f8-c45e0f5fe3b4",
+    "userId": "d9afa171-4c89-4c73-9f37-24acd5a7d828",
+    "userName": "Moretti, Valentina",
+    "unitId": "1c6716fc-1520-492c-b4ee-c76c99878707",
+    "unitName": "Direzione Rete Commerciale",
+    "title": "Fondamenti di gestione del portafoglio",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "6cbb66c5-133d-4c1b-89c0-59da8eba5524",
+    "userId": "d9afa171-4c89-4c73-9f37-24acd5a7d828",
+    "userName": "Moretti, Valentina",
+    "unitId": "1c6716fc-1520-492c-b4ee-c76c99878707",
+    "unitName": "Direzione Rete Commerciale",
+    "title": "Formazione obbligatoria annuale",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "94e24b85-6bca-4f18-9d7c-af9648d15b80",
+    "userId": "d9afa171-4c89-4c73-9f37-24acd5a7d828",
+    "userName": "Moretti, Valentina",
+    "unitId": "1c6716fc-1520-492c-b4ee-c76c99878707",
+    "unitName": "Direzione Rete Commerciale",
+    "title": "Gestione del rischio di mercato",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   }
+  ]
+ }
+}

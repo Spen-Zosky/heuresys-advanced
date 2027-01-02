@@ -1,0 +1,270 @@
+{
+ "vista": "capo",
+ "profilo": "MANAGER",
+ "chi": "Caputo, Sergio",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=9b1e08c1-225a-4d4a-945e-90568c15b753",
+ "stato": 200,
+ "ms": 13,
+ "raccolto_il": "2026-12-08T04:09:02.807Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "d05b801c-8672-4c11-8157-4fcacd48638f",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "9b1e08c1-225a-4d4a-945e-90568c15b753",
+    "userName": "Martini, Riccardo",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Customer Insight",
+      "currentLevel": 2,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": 3,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": 1,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": 1,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": 3,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "significant"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 93.39,
+    "severity": "LOW",
+    "detectedAt": "2026-03-27T10:49:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "e3bd6aad-5a6a-4b47-8058-0d866084ef2e",
+      "skill_gaps": [
+       {
+        "skill_name": "Customer Insight",
+        "gap_severity": "significant",
+        "target_level": 3,
+        "current_level": 2
+       },
+       {
+        "skill_name": "Project Management",
+        "gap_severity": "significant",
+        "target_level": 4,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Project Management",
+        "gap_severity": "significant",
+        "target_level": 5,
+        "current_level": 1
+       },
+       {
+        "skill_name": "Project Management",
+        "gap_severity": "significant",
+        "target_level": 5,
+        "current_level": 1
+       },
+       {
+        "skill_name": "Project Management",
+        "gap_severity": "significant",
+        "target_level": 5,
+        "current_level": 3
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "team_benchmark",
+      "coverage_score": 93.34,
+      "proficiency_score": 89.16
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   },
+   {
+    "learningGapId": "279805d9-4d63-41f6-b258-53bef6718412",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "9b1e08c1-225a-4d4a-945e-90568c15b753",
+    "userName": "Martini, Riccardo",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 2,
+      "gapSeverity": null
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 1,
+      "gapSeverity": null
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 59.5,
+    "severity": "HIGH",
+    "detectedAt": "2025-08-11T11:00:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "2d08ef35-b6af-437e-9036-02bc9eea14c1",
+      "skill_gaps": [
+       {
+        "gap": 2,
+        "skill": "Leadership"
+       },
+       {
+        "gap": 1,
+        "skill": "Project Management"
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "individual",
+      "coverage_score": 59.8,
+      "proficiency_score": 88
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   },
+   {
+    "learningGapId": "1c10581a-e686-46ab-9b27-7b73f60bcc5e",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "9b1e08c1-225a-4d4a-945e-90568c15b753",
+    "userName": "Martini, Riccardo",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Risk Management",
+      "currentLevel": 1,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Leadership",
+      "currentLevel": 1,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Technical Architecture",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Negotiation",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Technical Architecture",
+      "currentLevel": 1,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Leadership",
+      "currentLevel": 2,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "significant"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 81.53,
+    "severity": "MEDIUM",
+    "detectedAt": "2025-02-03T14:09:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "fca1d0fc-700f-4fd9-9fd9-13d6fe884510",
+      "skill_gaps": [
+       {
+        "skill_name": "Risk Management",
+        "gap_severity": "minor",
+        "target_level": 3,
+        "current_level": 1
+       },
+       {
+        "skill_name": "Leadership",
+        "gap_severity": "significant",
+        "target_level": 3,
+        "current_level": 1
+       },
+       {
+        "skill_name": "Technical Architecture",
+        "gap_severity": "minor",
+        "target_level": 3,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Negotiation",
+        "gap_severity": "minor",
+        "target_level": 3,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Technical Architecture",
+        "gap_severity": "significant",
+        "target_level": 5,
+        "current_level": 1
+       },
+       {
+        "skill_name": "Leadership",
+        "gap_severity": "significant",
+        "target_level": 5,
+        "current_level": 2
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "team_benchmark",
+      "coverage_score": 82.8,
+      "proficiency_score": 75.66
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   }
+  ],
+  "total": 3
+ }
+}

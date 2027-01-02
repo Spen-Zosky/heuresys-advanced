@@ -26,18 +26,30 @@ async function login(t: TestApp, email: string): Promise<S> {
 }
 
 let suite: TestApp;
-let director: S;   // TENANT_ADMIN RTL — ha org_director:read
+let director: S;   // HRMS_MANAGER RTL — ha org_director:read (000560 lo toglie a TENANT_ADMIN)
 let employee: S;   // USER — non ce l'ha
 
 async function get(s: S, url: string) {
   return suite.app.inject({ method: "GET", url, headers: { cookie: ch(s.cookies) } });
 }
+async function post(s: S, url: string) {
+  return suite.app.inject({ method: "POST", url, headers: { cookie: ch(s.cookies), "x-csrf-token": s.csrfToken } });
+}
 
-/** Rilegge il valore citato dall'endpoint che la citazione stessa dichiara. */
-async function reread(c: AdvisorCitation): Promise<number | string | null> {
-  const r = await get(director, c.endpoint);
-  if (r.statusCode !== 200) return null;
-  const body = r.json() as Record<string, unknown>;
+/**
+ * Rilegge il valore citato dall'endpoint che la citazione stessa dichiara.
+ * Molte citazioni dichiarano lo stesso endpoint: `letti` tiene la risposta di ciascun
+ * endpoint distinto per la durata di UN confronto, così ogni fonte si rilegge una volta
+ * sola invece di una per citazione (prima ~N GET seriali sui runner lenti = timeout a 20 s).
+ * Il confronto resta lo stesso: valore dichiarato contro valore letto dall'endpoint citato.
+ */
+async function reread(c: AdvisorCitation, letti: Map<string, Record<string, unknown> | null>): Promise<number | string | null> {
+  if (!letti.has(c.endpoint)) {
+    const r = await get(director, c.endpoint);
+    letti.set(c.endpoint, r.statusCode === 200 ? (r.json() as Record<string, unknown>) : null);
+  }
+  const body = letti.get(c.endpoint) ?? null;
+  if (body === null) return null;
   if (c.source === "VRIO") {
     const items = body["items"] as Array<Record<string, unknown>>;
     const item = items.find((i) => i["skillGroupId"] === c.subjectId);
@@ -67,7 +79,7 @@ let first: AdvisorSuggestionsResponse;
 
 beforeAll(async () => {
   suite = await buildTestApp();
-  director = await login(suite, "federica.marchetti@rtl-bank.org");
+  director = await login(suite, "responsabile-hr@collaudo.invalid");
   employee = await login(suite, "tommaso.fiore@rtl-bank.org");
   const r = await get(director, "/v1/advisor/suggestions");
   expect(r.statusCode).toBe(200);
@@ -101,9 +113,10 @@ describe("/v1/advisor — raccomandazioni prescrittive con citazioni (#58 F4)", 
   // LA guardia: ogni valore citato deve corrispondere a quello che l'endpoint citato risponde.
   it("ogni citazione è verificabile: valore dichiarato = valore riletto dalla fonte", async () => {
     let checked = 0;
+    const letti = new Map<string, Record<string, unknown> | null>();
     for (const s of first.items) {
       for (const c of s.citations) {
-        const actual = await reread(c);
+        const actual = await reread(c, letti);
         expect(actual, `citazione irrisolvibile: ${c.source} ${c.subjectId} ${c.field}`).not.toBeNull();
         if (typeof c.value === "number" && typeof actual === "number") {
           expect(Math.abs(actual - c.value), `${c.source}.${c.field} su ${c.subjectLabel}`).toBeLessThanOrEqual(0.011);
@@ -122,7 +135,8 @@ describe("/v1/advisor — raccomandazioni prescrittive con citazioni (#58 F4)", 
       .toEqual(first.items.map((s) => `${s.ruleId}:${s.subjectId}:${s.priority}`));
   });
 
-  it("la traccia è registrata PRIMA di essere mostrata: /audit rilegge le stesse righe", async () => {
+  it("la traccia si registra con il gesto esplicito: /audit rilegge le stesse righe", async () => {
+    expect((await post(director, "/v1/advisor/suggestions/record")).statusCode).toBe(200);
     const audit = (await get(director, "/v1/advisor/audit")).json() as AdvisorSuggestionsResponse;
     expect(audit.total).toBe(first.total);
     expect(audit.items.map((s) => `${s.ruleId}:${s.subjectId}`).sort())
@@ -135,14 +149,28 @@ describe("/v1/advisor — raccomandazioni prescrittive con citazioni (#58 F4)", 
       const r = await pool.query<{ n: string }>(
         `SELECT count(*)::text AS n FROM sys.sys_advisor_suggestions
           WHERE advisor_suggestion_tenant_id = (SELECT user_tenant_id FROM sys.sys_users WHERE user_email = $1)`,
-        ["federica.marchetti@rtl-bank.org"],
+        ["responsabile-hr@collaudo.invalid"],
       );
       return Number(r.rows[0]!.n);
     };
+    await post(director, "/v1/advisor/suggestions/record");
     const before = await count();
-    await get(director, "/v1/advisor/suggestions");
-    await get(director, "/v1/advisor/suggestions");
+    await post(director, "/v1/advisor/suggestions/record");
+    await post(director, "/v1/advisor/suggestions/record");
     expect(await count()).toBe(before);
+  });
+
+  // Giro 1 del ragionamento (G1-7): prima ogni lettura cancellava e riscriveva la traccia.
+  it("una lettura non scrive: la traccia resta identica, righe e date", async () => {
+    const impronta = async () => (await pool.query<{ k: string }>(
+      `SELECT coalesce(string_agg(advisor_suggestion_id::text || '@' || created_at::text, ',' ORDER BY advisor_suggestion_id), '') AS k
+         FROM sys.sys_advisor_suggestions
+        WHERE advisor_suggestion_tenant_id = (SELECT user_tenant_id FROM sys.sys_users WHERE user_email = $1)`,
+      ["federica.marchetti@rtl-bank.org"],
+    )).rows[0]!.k;
+    const prima = await impronta();
+    expect((await get(director, "/v1/advisor/suggestions")).statusCode).toBe(200);
+    expect(await impronta()).toBe(prima);
   });
 
   // Caso di controllo derivato dal DB, non nominato: se esiste una capability richiesta da

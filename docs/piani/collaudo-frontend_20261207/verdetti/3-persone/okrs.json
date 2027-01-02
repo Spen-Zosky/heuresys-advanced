@@ -1,0 +1,1435 @@
+{
+ "rotta": "/okrs",
+ "gruppo": "GESTIONE DELLE PERSONE",
+ "sottogruppo": "Prestazioni e talento › Risultati",
+ "voce": "Obiettivi e risultati chiave",
+ "file": "apps/web/src/app/(authenticated)/okrs/page.tsx",
+ "data": "2026-12-07",
+ "processo": "B",
+ "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+ "verdetti": [
+  {
+   "criteri": [
+    "PC-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:53 OKR del tenant (/v1/okrs)"
+  },
+  {
+   "criteri": [
+    "PC-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:58-59 titolo e conteggio senza perimetro; locales/it/hr.json okrs.description «sull'intera azienda», ma modules/okrs/service.ts:62-75 applica la catena",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Riga di perimetro dal servizio"
+  },
+  {
+   "criteri": [
+    "PC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "sorelle di Risultati con ossature diverse: tabelle a pannello, elenchi a mano, carte, riquadri e griglie (tavola delle sorelle nella scheda)",
+   "gravita": "media",
+   "classe": "sottogruppo-risultati-disomogeneo",
+   "proposta": "Ossatura comune per Risultati: riga di perimetro, sintesi con eccezioni, andamento, dettaglio"
+  },
+  {
+   "criteri": [
+    "PC-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:56-63 solo il dettaglio",
+   "gravita": "grave",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Sintesi per stato e fiducia, OKR a periodo concluso in testa"
+  },
+  {
+   "criteri": [
+    "PC-05"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:59 conteggio dal server",
+   "misura": "su RTL: total di GET /v1/okrs uguale alla somma per stato",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "PC-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/okrs/repository.ts:48-51 per il perimetro di catena il filtro è `okr_owner_user_id = ANY(...)`: gli OKR aziendali senza proprietario escono per il capo, mentre il commento di modules/okrs/service.ts:23-25 dice che restano e Obiettivi li tiene (modules/goals/repository.ts:58)",
+   "gravita": "media",
+   "classe": "obiettivi-aziendali-esclusi-dal-perimetro",
+   "proposta": "Includere gli OKR senza proprietario nel perimetro di catena, come per gli obiettivi"
+  },
+  {
+   "criteri": [
+    "PC-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:58-59 il titolo non dice il perimetro né la data",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Riga di perimetro"
+  },
+  {
+   "criteri": [
+    "PC-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "la pagina ha un solo contesto"
+  },
+  {
+   "criteri": [
+    "PC-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è un catalogo di riferimento"
+  },
+  {
+   "criteri": [
+    "VD-01"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:34 overallProgress dall'API",
+   "misura": "su RTL: avanzamento dell'OKR uguale alla media pesata dei suoi risultati chiave",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "VD-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna data di aggiornamento",
+   "gravita": "lieve",
+   "classe": "perimetro-non-dichiarato",
+   "proposta": "Data dell'ultimo aggiornamento"
+  },
+  {
+   "criteri": [
+    "VD-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:34 `fmt.percento(o.overallProgress)` (lib/format.ts:142-147 vuoto su assente): modules/okrs/service.ts:27 maschera overallProgress e la cella appare vuota come un dato mancante",
+   "gravita": "media",
+   "classe": "mascherato-come-mancante",
+   "proposta": "MaskedCell sul campo mascherato"
+  },
+  {
+   "criteri": [
+    "VD-04"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "avanzamento dal dato",
+   "misura": "su RTL: distribuzione credibile di stato e avanzamento",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "VD-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:34 percentuale 0-100 dichiarata"
+  },
+  {
+   "criteri": [
+    "VD-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:25-31 periodo di ogni OKR a video"
+  },
+  {
+   "criteri": [
+    "VD-07"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "nomi e titoli dal dato",
+   "misura": "su RTL: nomi coerenti con una banca",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "VD-08"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "colonne dal dato",
+   "misura": "su RTL: tipo e periodo pieni",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "VD-09"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "righe dal dato",
+   "misura": "su RTL: nessuna riga di prova o di collaudo",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "VD-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:53 e 61 paginazione del server"
+  },
+  {
+   "criteri": [
+    "VD-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:28-30 periodo e «periodo concluso» per gli attivi scaduti"
+  },
+  {
+   "criteri": [
+    "VD-12"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "una riga per OKR",
+   "misura": "su RTL: OKR con lo stesso obiettivo e periodo",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "VA-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "l'elenco non risponde a «quali OKR sono fuori strada e perché»: i risultati chiave non si vedono",
+   "gravita": "grave",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "OKR con i loro risultati chiave e lo scarto"
+  },
+  {
+   "criteri": [
+    "VA-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "senza risultati chiave e proprietario l'elenco non serve a gestire",
+   "gravita": "grave",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "Vedi VA-13"
+  },
+  {
+   "criteri": [
+    "VA-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun confronto fra avanzamento e tempo trascorso",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Avanzamento contro quota di periodo trascorsa"
+  },
+  {
+   "criteri": [
+    "VA-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun andamento",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Andamento degli OKR per trimestre"
+  },
+  {
+   "criteri": [
+    "VA-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:30 il «periodo concluso» è un'aggiunta nella cella, senza perché né proposta",
+   "gravita": "grave",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Eccezioni in testa"
+  },
+  {
+   "criteri": [
+    "VA-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "i risultati chiave restano sommersi nell'API",
+   "gravita": "grave",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "Vedi VA-13"
+  },
+  {
+   "criteri": [
+    "VA-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/okrs/repository.ts:52-55 filtri per stato, tipo, proprietario e testo non esposti",
+   "gravita": "media",
+   "classe": "filtri-dell-api-non-esposti",
+   "proposta": "Filtri dell'API a video"
+  },
+  {
+   "criteri": [
+    "VA-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/okrs/repository.ts:60 ordine per inizio del periodo",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Prima gli OKR fuori strada"
+  },
+  {
+   "criteri": [
+    "VA-09"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna proiezione",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Proiezione a fine periodo"
+  },
+  {
+   "criteri": [
+    "VA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "elenco senza riquadri"
+  },
+  {
+   "criteri": [
+    "VA-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "colonne usate"
+  },
+  {
+   "criteri": [
+    "VA-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "dalla riga si aprono solo gli aggiornamenti (okrs/page.tsx:39-41)",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Dalla riga ai risultati chiave e all'azione"
+  },
+  {
+   "criteri": [
+    "VA-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "modules/okrs/routes.ts:35-39 GET /v1/okrs/:id/key-results esiste e nessuna pagina del web lo chiama: l'OKR si vede senza i suoi risultati chiave",
+   "gravita": "grave",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "Risultati chiave sotto ogni OKR, con valore, target e fiducia"
+  },
+  {
+   "criteri": [
+    "VA-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è un piano con fasi e scadenze"
+  },
+  {
+   "criteri": [
+    "VA-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "non è una coda di decisioni"
+  },
+  {
+   "criteri": [
+    "RA-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "tabella per un elenco di OKR"
+  },
+  {
+   "criteri": [
+    "RA-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:23 tipo in parole"
+  },
+  {
+   "criteri": [
+    "RA-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:28 e 34 date e percentuali con useFormat"
+  },
+  {
+   "criteri": [
+    "RA-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:14-19 colori di stato con significato"
+  },
+  {
+   "criteri": [
+    "RA-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "percentuali intere"
+  },
+  {
+   "criteri": [
+    "RA-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun grafico"
+  },
+  {
+   "criteri": [
+    "RA-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun organigramma o grafo"
+  },
+  {
+   "criteri": [
+    "RA-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun legame disegnato"
+  },
+  {
+   "criteri": [
+    "ET-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json okrs.description «sull'intera azienda» è falso per un capo (modules/okrs/service.ts:62-75)",
+   "gravita": "lieve",
+   "classe": "etichetta-che-inganna",
+   "proposta": "Descrizione con il perimetro vero"
+  },
+  {
+   "criteri": [
+    "ET-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun indicatore calcolato a video"
+  },
+  {
+   "criteri": [
+    "ET-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "locales/it/hr.json okrs.title «OKR»: sigla nel titolo",
+   "gravita": "lieve",
+   "classe": "codice-tecnico-a-video",
+   "proposta": "Titolo «Obiettivi e risultati chiave»"
+  },
+  {
+   "criteri": [
+    "ET-04"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "testi in locales/it e locales/en",
+   "misura": "processo A: pagina in inglese",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "ET-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "un nome per concetto nella pagina"
+  },
+  {
+   "criteri": [
+    "ET-06"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna persona a video: il proprietario manca (vedi TB-01)"
+  },
+  {
+   "criteri": [
+    "ET-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "conteggi con le forme singolare e plurale di i18next"
+  },
+  {
+   "criteri": [
+    "ET-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "titolo «OKR»: sigla",
+   "gravita": "lieve",
+   "classe": "titolo-diverso-dalla-voce",
+   "proposta": "Vedi NV-03"
+  },
+  {
+   "criteri": [
+    "ET-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:62 vuoto con titolo e motivo"
+  },
+  {
+   "criteri": [
+    "ET-10"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "«Avanzamento» è l'avanzamento complessivo dell'OKR"
+  },
+  {
+   "criteri": [
+    "ET-11"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lib/glossario.ts:45-56 `spiegazioneDi` lega l'aiuto all'intestazione per parola (components/spiegazione.tsx:58-69): «Obiettivo» riceve la voce dell'obiettivo concordato per il periodo, che regge"
+  },
+  {
+   "criteri": [
+    "ET-12"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun nome con due significati nella pagina"
+  },
+  {
+   "criteri": [
+    "TB-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:20-45 manca il proprietario e mancano i risultati chiave",
+   "gravita": "media",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "Colonne: obiettivo, proprietario, periodo, risultati chiave (n. e scarto), avanzamento, fiducia, stato"
+  },
+  {
+   "criteri": [
+    "TB-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "intestazioni brevi"
+  },
+  {
+   "criteri": [
+    "TB-03"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 1440 px delle tabelle",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "TB-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:205-216 sotto md le righe si ripiegano; nessuna tabella più larga della pagina nel codice"
+  },
+  {
+   "criteri": [
+    "TB-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "paginazione del server"
+  },
+  {
+   "criteri": [
+    "TB-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna colonna ordinabile",
+   "gravita": "lieve",
+   "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+   "proposta": "Ordinamento per periodo, avanzamento, stato"
+  },
+  {
+   "criteri": [
+    "TB-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna ricerca né filtro (modules/okrs/repository.ts:52-55 li offre)",
+   "gravita": "media",
+   "classe": "filtri-dell-api-non-esposti",
+   "proposta": "Vedi VA-07"
+  },
+  {
+   "criteri": [
+    "TB-08"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:35-43 dopo lo stato viene il pulsante «Aggiornamenti»",
+   "gravita": "lieve",
+   "classe": "stato-non-in-coda",
+   "proposta": "Stato in coda"
+  },
+  {
+   "criteri": [
+    "TB-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:200-201 una colonna vuota in tutte le righe esce dalla tabella"
+  },
+  {
+   "criteri": [
+    "TB-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e components/data-table-panel.tsx:296-311 la riempie con le stesse colonne già visibili (MODALE.media, lib/modale.ts:25): niente in più",
+   "gravita": "media",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "La riga apre la sua catena (persona, ciclo, posizione) o la scheda ampia con ciò che la riga non mostra"
+  },
+  {
+   "criteri": [
+    "TB-11"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+   "misura": "processo A: schermata a 390 px",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "TB-12"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna colonna da sommare"
+  },
+  {
+   "criteri": [
+    "SP-01"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "una sola tabella"
+  },
+  {
+   "criteri": [
+    "SP-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "il primo schermo è un tabulato",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Sintesi sopra l'elenco"
+  },
+  {
+   "criteri": [
+    "SP-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "una tabella paginata"
+  },
+  {
+   "criteri": [
+    "SP-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:381-382 PageHeader comune"
+  },
+  {
+   "criteri": [
+    "SP-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:381 `max-w-7xl`"
+  },
+  {
+   "criteri": [
+    "SP-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun OKR in evidenza",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Eccezioni in evidenza"
+  },
+  {
+   "criteri": [
+    "SP-07"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+   "misura": "processo A: 1440, 1280 e 390 px",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "SP-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun modulo di scrittura"
+  },
+  {
+   "criteri": [
+    "IN-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e components/data-table-panel.tsx:296-311 la riempie con le stesse colonne già visibili (MODALE.media, lib/modale.ts:25): niente in più",
+   "gravita": "media",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "Clic sulla riga verso la catena della riga"
+  },
+  {
+   "criteri": [
+    "IN-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:39-41 il pulsante apre gli aggiornamenti"
+  },
+  {
+   "criteri": [
+    "IN-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuna scrittura"
+  },
+  {
+   "criteri": [
+    "IN-04"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scrittura"
+  },
+  {
+   "criteri": [
+    "IN-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scrittura"
+  },
+  {
+   "criteri": [
+    "IN-06"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/okr-checkins-dialog.tsx:36 MODALE.media; data-table-panel.tsx:296 la scheda della riga ripete le colonne",
+   "gravita": "lieve",
+   "classe": "scheda-riga-che-ripete-la-riga",
+   "proposta": "Finestra ampia con risultati chiave e aggiornamenti"
+  },
+  {
+   "criteri": [
+    "IN-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:259 la riga è cliccabile e lo sembra"
+  },
+  {
+   "criteri": [
+    "IN-08"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scrittura"
+  },
+  {
+   "criteri": [
+    "IN-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "IN-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "pagina della tabella non nell'indirizzo",
+   "gravita": "lieve",
+   "classe": "stato-non-nell-indirizzo",
+   "proposta": "Pagina nell'indirizzo"
+  },
+  {
+   "criteri": [
+    "IN-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna scrittura"
+  },
+  {
+   "criteri": [
+    "NV-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+  },
+  {
+   "criteri": [
+    "NV-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` mette maiuscola la sola prima lettera: «Obiettivi e risultati chiave» ha più parole piene",
+   "gravita": "lieve",
+   "classe": "voci-senza-iniziali-maiuscole",
+   "proposta": "Iniziale maiuscola per ogni parola piena della voce"
+  },
+  {
+   "criteri": [
+    "NV-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "voce «Obiettivi e risultati chiave», titolo «OKR» (locales/it/hr.json okrs.title)",
+   "gravita": "lieve",
+   "classe": "titolo-diverso-dalla-voce",
+   "proposta": "Titolo uguale alla voce"
+  },
+  {
+   "criteri": [
+    "NV-04"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "modules/okrs/routes.ts:17-19 `okr:read`",
+   "misura": "voce visibile solo a chi ha okr:read (migrazione 000144)",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "NV-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+  },
+  {
+   "criteri": [
+    "NV-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "lib/menu-albero.ts:303 voce della barra nel ramo talento_risultati"
+  },
+  {
+   "criteri": [
+    "NV-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "pagina di primo livello: la voce della barra dice dove si è"
+  },
+  {
+   "criteri": [
+    "NV-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "obiettivi d'impresa e di squadra in Risultati"
+  },
+  {
+   "criteri": [
+    "ST-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:144-146 (okrs/page.tsx:60); components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro della pagina",
+   "gravita": "lieve",
+   "classe": "caricamento-senza-scheletro",
+   "proposta": "Scheletro con la forma della pagina (Skeleton di @heuresys/ui)"
+  },
+  {
+   "criteri": [
+    "ST-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:62 vuoto con titolo e motivo"
+  },
+  {
+   "criteri": [
+    "ST-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:60 errore con il messaggio"
+  },
+  {
+   "criteri": [
+    "ST-04"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "StatoErrore del pannello",
+   "misura": "processo A: ruolo senza okr:read",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "ST-05"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "una sola chiamata di dati"
+  },
+  {
+   "criteri": [
+    "ST-06"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+   "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "ST-07"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "errori di rete e console si vedono solo dal vivo",
+   "misura": "processo A: console e chiamate /v1/*",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "AG-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale degli agenti nella pagina: OKR attivi a periodo concluso (okrs/page.tsx:30 lo scrive solo nella cella), fiducia in calo, risultati chiave fermi",
+   "gravita": "grave",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Segnali sugli OKR fermi o a bassa fiducia con la proposta (aggiornamento, revisione dei risultati chiave)"
+  },
+  {
+   "criteri": [
+    "AG-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun segnale d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-03"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna proposta d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-04"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "components/okr-checkins-dialog.tsx:30 aggiornamenti fino a 200",
+   "misura": "processo A: ogni aggiornamento dice chi l'ha scritto",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "AG-05"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+   "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "AG-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun testo d'agente a video"
+  },
+  {
+   "criteri": [
+    "AG-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "la pagina non apre con una sintesi in frase",
+   "gravita": "media",
+   "classe": "nessun-segnale-degli-agenti",
+   "proposta": "Una o due frasi generate sui dati del perimetro: che cosa non torna, dove, che cosa fare"
+  },
+  {
+   "criteri": [
+    "AG-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:121-123 la tabella si dichiara all'assistente (cerca, filtra, ordina) e i dati vengono da rotte /v1/*"
+  },
+  {
+   "criteri": [
+    "AG-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessuna approvazione di una proposta d'agente"
+  },
+  {
+   "criteri": [
+    "AC-01"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "contrasto e tastiera si misurano dal vivo",
+   "misura": "processo A: axe-core sulla pagina",
+   "via": "pagina aperta, processo A",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "AC-02"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "stato in parole"
+  },
+  {
+   "criteri": [
+    "AC-03"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:37 colonna del pulsante senza intestazione",
+   "gravita": "lieve",
+   "classe": "colonna-senza-intestazione",
+   "proposta": "Intestazione «Azioni»"
+  },
+  {
+   "criteri": [
+    "AC-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "components/data-table-panel.tsx:247 intestazioni a 11 px in maiuscolo; corpo dei dati `text-sm`/`text-xs`"
+  },
+  {
+   "criteri": [
+    "AC-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "PageHeader con il titolo h1 (components/intestazione-pagina)"
+  },
+  {
+   "criteri": [
+    "RS-01"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "modules/okrs/service.ts:27 avanzamento e fiducia mascherati sotto il mandato di piattaforma; la resa a video è in VD-03"
+  },
+  {
+   "criteri": [
+    "RS-02"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "nessun aggregato"
+  },
+  {
+   "criteri": [
+    "RS-03"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun dato personale a video oltre al titolo dell'OKR"
+  },
+  {
+   "criteri": [
+    "RS-04"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessun comando di scrittura"
+  },
+  {
+   "criteri": [
+    "MK-01"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nel mercato l'obiettivo d'organizzazione si allinea e calcola l'avanzamento dai contributi: Workday Goals: obiettivi d'organizzazione allineati in gerarchia, percentuale di completamento calcolata dagli obiettivi individuali, campi Track By con target, actual, minimo e massimo, peso e tappe (https://doc.workday.com/admin-guide/en-us/human-capital-management/talent/goals/qoe1589316026333.html e https://doc.workday.com/admin-guide/en-us/human-capital-management/talent/goals/dan1370796589483.html, letti il 2026-12-07); qui l'OKR è senza risultati chiave e senza proprietario",
+   "gravita": "grave",
+   "classe": "dato-disponibile-non-usato",
+   "proposta": "OKR con risultati chiave, proprietario e allineamento"
+  },
+  {
+   "criteri": [
+    "MK-02"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "senza risultati chiave la pagina sembra un doppione di Obiettivi",
+   "gravita": "media",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Vedi VA-13"
+  },
+  {
+   "criteri": [
+    "MK-03"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "con RTL popolata le righe sono piene",
+   "misura": "su RTL: nessuna colonna vuota per costruzione né testo segnaposto",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "MK-04"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "nessuna storia degli OKR sui 36 mesi",
+   "gravita": "lieve",
+   "classe": "elenco-anagrafico-senza-sintesi",
+   "proposta": "Andamento per trimestre"
+  },
+  {
+   "criteri": [
+    "MK-05"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "DataTablePanel comune"
+  },
+  {
+   "criteri": [
+    "MK-06"
+   ],
+   "verdetto": "NON-VERIFICATO",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:53 /v1/okrs",
+   "misura": "su RTL: aggiornamenti degli OKR negli ultimi 90 giorni",
+   "via": "dato RTL in sola lettura",
+   "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+  },
+  {
+   "criteri": [
+    "MK-07"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "nessuno strumento di lavorazione interna a video"
+  },
+  {
+   "criteri": [
+    "RS-05"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "okrs/page.tsx:34 `fmt.percento(o.overallProgress)` (lib/format.ts:142-147 vuoto su assente): modules/okrs/service.ts:27 maschera overallProgress e la cella appare vuota come un dato mancante",
+   "gravita": "media",
+   "classe": "mascherato-come-mancante",
+   "proposta": "MaskedCell sul campo mascherato"
+  },
+  {
+   "criteri": [
+    "VA-16"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun obbligo nato da una norma (formazione obbligatoria, adempimento, termine di legge): la pagina tratta OKR e risultati chiave (okrs/page.tsx:57-58, modules/okrs/repository.ts:112-113)."
+  },
+  {
+   "criteri": [
+    "VA-17"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Non è una pagina di scenari what-if: mostra OKR e risultati chiave (okrs/page.tsx:57-58, modules/okrs/repository.ts:112-113), senza leve né ipotesi da porre."
+  },
+  {
+   "criteri": [
+    "IN-13"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La pagina non è una coda di decisioni a nome di chi guarda (approvazioni, firme, prese visione): mostra OKR e risultati chiave (okrs/page.tsx:57-58, modules/okrs/repository.ts:112-113)."
+  },
+  {
+   "criteri": [
+    "AG-11"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Non è una pagina di controllo degli agenti: mostra OKR e risultati chiave (okrs/page.tsx:57-58, modules/okrs/repository.ts:112-113); l'unico elemento degli agenti è il quadro comune montato dall'intestazione (components/intestazione-pagina.tsx:43)."
+  },
+  {
+   "criteri": [
+    "VD-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "L'avanzamento dell'OKR che la pagina mostra (okrs/page.tsx:34) è il campo okr_overall_progress, scritto da una modifica (modules/okrs/repository.ts:95) e non ricavato dai risultati chiave, che pure portano valore di partenza, obiettivo e corrente (modules/okrs/repository.ts:112-113): l'OKR può dire 80% con i KR fermi, e il verso del KR (meno è meglio) non entra in niente.",
+   "gravita": "media",
+   "classe": "fonte-importata-al-posto-delle-misure",
+   "proposta": "Ricavare l'avanzamento dell'OKR dai KR come (corrente - partenza) / (obiettivo - partenza), che rovescia da sé il verso quando l'obiettivo sta sotto la partenza, e mostrare il valore dichiarato solo quando diverge."
+  },
+  {
+   "criteri": [
+    "VD-14"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessuna previsione né scenario: la pagina mostra OKR e risultati chiave (okrs/page.tsx:57-58, modules/okrs/repository.ts:112-113)."
+  },
+  {
+   "criteri": [
+    "VD-15"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La pagina non mostra un'impostazione, una regola o un permesso come in vigore: mostra OKR e risultati chiave (okrs/page.tsx:57-58, modules/okrs/repository.ts:112-113)."
+  },
+  {
+   "criteri": [
+    "VD-16"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessuna soglia fissa su una grandezza che matura durante l'anno: la pagina mostra OKR e risultati chiave (okrs/page.tsx:57-58, modules/okrs/repository.ts:112-113)."
+  },
+  {
+   "criteri": [
+    "VA-18"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun punteggio calcolato dalla piattaforma su chi guarda e mostrato a lui: la pagina mostra OKR e risultati chiave (okrs/page.tsx:57-58, modules/okrs/repository.ts:112-113), valori dichiarati o registrati da una persona."
+  },
+  {
+   "criteri": [
+    "SP-09"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "La pagina non ha schede: è una sola tabella (okrs/page.tsx:57-58)."
+  },
+  {
+   "criteri": [
+    "IN-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il segnale «obiettivi a rischio», che conta gli obiettivi di sys_goals a rischio, bloccati o scaduti (modules/quadro/lenti.ts:343-361), che la pagina riceve per l'area obiettivi (lib/quadro-aree.ts:37), porta a /goals (modules/quadro/lenti.ts:360), che apre l'elenco intero senza filtro sugli obiettivi a rischio o scaduti (goals/page.tsx:52); e il percorso «Risolvi», che per questa lente non ha una definizione propria, ripiega sulla generica e non elenca gli elementi (modules/quadro/risoluzione.ts:79, modules/quadro/risoluzione.ts:104).",
+   "gravita": "lieve",
+   "classe": "segnale-che-non-apre-il-suo-elenco",
+   "proposta": "Far portare all'azione del segnale il filtro della lente (stato AT_RISK o BLOCKED, scadenza passata) e aprire /goals già filtrato; dare alla lente una definizione di risoluzione con i suoi elementi."
+  },
+  {
+   "criteri": [
+    "AG-10"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il quadro scrive «Nessuna anomalia: N verifiche fatte su questa pagina» (locales/it/common.json:2677-2678; components/quadro-insight.tsx:94-100), ma N è il numero delle lenti dell'area della rotta (modules/quadro/service.ts:55-60, 96) (lib/quadro-aree.ts:37): qui l'unica verifica è «obiettivi a rischio», che conta gli obiettivi di sys_goals a rischio, bloccati o scaduti (modules/quadro/lenti.ts:343-361), sugli obiettivi e non sugli OKR. Il conto dichiara fatte «su questa pagina» verifiche che non la riguardano.",
+   "gravita": "lieve",
+   "classe": "segnali-non-pertinenti-alla-pagina",
+   "proposta": "Dire di che cosa sono le verifiche («N verifiche dell'area …») oppure contare solo le lenti sull'argomento della pagina."
+  },
+  {
+   "criteri": [
+    "AG-14"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Le aree della rotta (lib/quadro-aree.ts:37) portano nel quadro la lente «obiettivi a rischio», che conta gli obiettivi di sys_goals a rischio, bloccati o scaduti (modules/quadro/lenti.ts:343-361): un avviso sugli obiettivi individuali ripetuto sulla pagina degli OKR, che nessuna lente guarda.",
+   "gravita": "media",
+   "classe": "segnali-non-pertinenti-alla-pagina",
+   "proposta": "Dare alla pagina le lenti del suo argomento (o nessuna) invece di quelle dell'area della famiglia di rotte."
+  },
+  {
+   "criteri": [
+    "AG-12"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il percorso «Risolvi» del quadro dice «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111), ma i segnali della pagina sono lenti, cioè query SQL fisse che contano righe contro una condizione (modules/quadro/lenti.ts:4-6): nessun modello ragiona, e la regola non dice la sua soglia nel segnale.",
+   "gravita": "media",
+   "classe": "regola-chiamata-agente",
+   "proposta": "Chiamare «regola» ciò che fa una lente e scriverne la condizione nel segnale; riservare «agente» a ciò in cui un modello ragiona (ADR-0063 D9)."
+  },
+  {
+   "criteri": [
+    "AG-13"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il quadro nomina «l'agente di area» (modules/quadro/risoluzione.ts:111) e, come chi decide, «Il responsabile dell'area» (modules/quadro/risoluzione.ts:79), ma né il pannello (components/quadro-insight.tsx:34-77) né il percorso di risoluzione (components/percorso-risoluzione.tsx:47-117) aprono una scheda dell'agente con mandato, perimetro, versione, istruzioni e ultime azioni.",
+   "gravita": "lieve",
+   "classe": "organizzazione-ghost-senza-agenti",
+   "proposta": "Collegare il nome dell'agente alla sua scheda in anagrafe (ADR-0063 D2), oppure non nominare un agente finché la scheda non esiste."
+  },
+  {
+   "criteri": [
+    "AG-15"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Né il pannello dei segnali (components/quadro-insight.tsx:34-77) né il percorso «Risolvi» (components/percorso-risoluzione.tsx:47-117) hanno un comando per dire se il segnale è stato utile o inutile, e perché: il giudizio non torna a chi lo ha prodotto.",
+   "gravita": "media",
+   "classe": "segnale-senza-giudizio-di-utilita",
+   "proposta": "Aggiungere a ogni segnale «utile / inutile» con un motivo facoltativo, registrato per lente e per persona, e usarlo per tarare la condizione della lente (ADR-0063 D7)."
+  },
+  {
+   "criteri": [
+    "RS-06"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "La voce /okrs dichiara EVALUATION (000315_classi_di_dato_delle_voci_di_menu.sql:112), come la classe degli OKR (lib/scope/data-classes.ts:377)."
+  },
+  {
+   "criteri": [
+    "RS-07"
+   ],
+   "verdetto": "DIFETTO",
+   "sezione": "tutte",
+   "evidenza": "Il TENANT_ADMIN ha okr:create e okr:update (000210_tenant_admin_permission_allowlist.sql:163-166) e la creazione controlla solo il tenant (modules/okrs/service.ts:111): un mandato tecnico scrive OKR per il tenant, che sono contenuto HR.",
+   "gravita": "lieve",
+   "classe": "mandato-tecnico-vede-contenuti-hr",
+   "proposta": "Togliere okr:* al TENANT_ADMIN (seguito di ADR-0067) e legare la scrittura all'asse di chi scrive."
+  },
+  {
+   "criteri": [
+    "RS-08"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Ciò che la pagina legge porta il tenant e la query lo filtra: modules/okrs/service.ts:35."
+  },
+  {
+   "criteri": [
+    "RS-09"
+   ],
+   "verdetto": "OK",
+   "sezione": "tutte",
+   "evidenza": "Gli OKR non hanno eccezioni per l'interessato (modules/faldone/classi.ts:152) e la pagina usa il perimetro organizzativo (modules/okrs/service.ts:63-64)."
+  },
+  {
+   "criteri": [
+    "RS-10"
+   ],
+   "verdetto": "NON-APPLICABILE",
+   "sezione": "tutte",
+   "evidenza": "Nessun modulo in cui la persona scrive di sé (sondaggio, autovalutazione, segnalazione, commento): la pagina mostra OKR e risultati chiave (okrs/page.tsx:57-58, modules/okrs/repository.ts:112-113)."
+  }
+ ]
+}

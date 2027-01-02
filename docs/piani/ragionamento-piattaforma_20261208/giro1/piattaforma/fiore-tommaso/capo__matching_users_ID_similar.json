@@ -1,0 +1,65 @@
+{
+ "vista": "capo",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/matching/users/a5e1d8ab-192a-414d-9294-ccb69aeca7d3/similar",
+ "stato": 200,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T06:23:22.164Z",
+ "corpo": {
+  "items": [
+   {
+    "userId": "046685d4-c58d-4a22-a03b-eb5e74d6f9c3",
+    "displayName": "Noemi Bruno",
+    "score": 0.9281418276432689
+   },
+   {
+    "userId": "124a8636-30bf-4d3b-b75a-516b8e0febc0",
+    "displayName": "Sara Gallo",
+    "score": 0.9281418276432689
+   },
+   {
+    "userId": "31100f18-b50f-48b5-98c6-c8d1c5cc1bb9",
+    "displayName": "Noemi Marchetti",
+    "score": 0.9281418276432689
+   },
+   {
+    "userId": "31b59767-52db-4390-a66a-23e2c6c834c9",
+    "displayName": "Zelda Martini",
+    "score": 0.9281418276432689
+   },
+   {
+    "userId": "3a615dc2-ca7c-47d9-af22-6d581e5ad28b",
+    "displayName": "Tommaso De Santis",
+    "score": 0.9281418276432689
+   },
+   {
+    "userId": "4195b1fd-52f0-4386-b547-1bd75a5e185c",
+    "displayName": "Antonio Bernardi",
+    "score": 0.9281418276432689
+   },
+   {
+    "userId": "4e7d140a-d92e-4a6a-9cf7-f5aaaebbe4d0",
+    "displayName": "Daniele Mariani",
+    "score": 0.9281418276432689
+   },
+   {
+    "userId": "6b331339-93df-440d-aaf8-9e63ae211a64",
+    "displayName": "Elisa Mariani",
+    "score": 0.9281418276432689
+   },
+   {
+    "userId": "6f0a144f-ccb3-4510-ac39-e0b807055a7c",
+    "displayName": "Paolo Castaldi",
+    "score": 0.9281418276432689
+   },
+   {
+    "userId": "a04bb1c6-9cba-49fb-bfb5-b75ea52b3f16",
+    "displayName": "Lorenzo Rinaldi",
+    "score": 0.9281418276432689
+   }
+  ],
+  "total": 10
+ }
+}

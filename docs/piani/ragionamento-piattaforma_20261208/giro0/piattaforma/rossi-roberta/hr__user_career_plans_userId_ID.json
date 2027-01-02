@@ -1,0 +1,78 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/user-career-plans?userId=3d8156ce-c028-4412-b342-5b1dc9e63d29",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T04:01:54.503Z",
+ "corpo": {
+  "items": [
+   {
+    "userCareerPlanId": "026287d0-b994-4303-a3ae-ef3b35429c2c",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "3d8156ce-c028-4412-b342-5b1dc9e63d29",
+    "pathId": "0d0bdb44-1f0d-4302-99fe-2abeba8c3b38",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "5d8de398-2790-43e7-bacf-8293d3dbe3ce",
+      "started_at": "2006-03-21T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2009-03-21"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "9a6c095f-d6ce-4265-892f-d43a0df765ac",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "3d8156ce-c028-4412-b342-5b1dc9e63d29",
+    "pathId": "b055a7f1-6651-4950-ae84-ee429e9696aa",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "144715c4-2a24-4af5-bbb5-f7b015359274",
+      "started_at": "2006-03-21T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2009-03-21"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "9dda3fb4-28a6-4434-bcfe-c01a35b2d517",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "3d8156ce-c028-4412-b342-5b1dc9e63d29",
+    "pathId": "740e4352-dc44-4c28-ba7b-af93acf9a4b2",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "cbb4caba-0b89-494b-97c0-5c0b9bb2e543",
+      "started_at": "2006-03-21T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2009-03-21"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   }
+  ],
+  "total": 3
+ }
+}

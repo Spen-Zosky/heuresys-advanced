@@ -1,0 +1,70 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Moretti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/me/skills",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T04:10:46.161Z",
+ "corpo": {
+  "items": [
+   {
+    "userSkillEvidenceId": "bbdae249-3998-4b71-86e2-18dab02fe27b",
+    "skillId": "63999215-d581-4511-878a-2aeb49f01370",
+    "skillCode": "ESCO::d924297c-1279-4bcc-b4d8-681c610a6800",
+    "skillName": "attuare strategie di vendita",
+    "declaredProficiency": "EXPERT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2025-10-28T14:43:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "8b20e91f-09f3-46d2-a8f3-224f1a8a28ff",
+    "skillId": "31a0241d-377e-4351-bfd6-fe4f684dc08c",
+    "skillCode": "ESCO::9c12dba5-36e2-4fb7-90cc-d071aa9355b9",
+    "skillName": "analisi finanziaria",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2025-10-22T16:34:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "56dd3d50-ca56-4d31-894a-85bceab61da6",
+    "skillId": "418f26c0-da0e-470a-ae6b-43a14143142a",
+    "skillCode": "ESCO::b4ad7308-2989-4b64-bb7b-2ffeb6f396c5",
+    "skillName": "Gestione del rischio",
+    "declaredProficiency": "EXPERT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2025-02-17T13:59:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "e1a08269-9a16-4752-b5d7-8a92c6a5bd37",
+    "skillId": "529690d9-b4c4-4205-9e5d-50d2f0e367ed",
+    "skillCode": "ESCO::4add525a-ea16-4146-b237-8f4dba8a5f31",
+    "skillName": "capacità di negoziazione",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2024-02-21T10:09:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "ff8f2418-0d51-4af2-ba39-deb89c44c9f8",
+    "skillId": "9d9eecca-de01-43cc-8e1f-774ee70a8dc3",
+    "skillCode": "ESCO::b1493ec0-cb42-407d-9ad6-96c34f77438b",
+    "skillName": "pensare in modo analitico",
+    "declaredProficiency": "EXPERT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2024-01-04T09:40:00.000Z",
+    "score": 1,
+    "comment": null
+   }
+  ],
+  "total": 5
+ }
+}

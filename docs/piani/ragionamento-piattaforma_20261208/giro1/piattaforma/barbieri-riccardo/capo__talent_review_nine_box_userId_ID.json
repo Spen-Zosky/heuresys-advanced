@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Lombardi, Matteo",
+ "metodo": "GET",
+ "path": "/v1/talent-review/nine-box?userId=ccaf1a08-0766-4735-80fe-9d46b050cd36",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:15:12.328Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: talent:read",
+   "requestId": "eaefe910-312d-47d1-b3f0-a1ad16710d07"
+  }
+ }
+}

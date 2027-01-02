@@ -13,7 +13,7 @@ interface S { cookies: Map<string, string>; csrfToken: string }
 const ch = (c: Map<string, string>) => [...c.entries()].map(([n, v]) => `${n}=${v}`).join("; ");
 
 let suite: TestApp;
-let author: S;     // TENANT_ADMIN (RTL) — content:create + content:read
+let author: S;     // HRMS_MANAGER (RTL) — content:create + content:read (000560)
 let plainUser: S;  // USER — no content:read → 403
 let docId = "";
 
@@ -29,7 +29,7 @@ const search = (q: string, s: S) =>
 
 beforeAll(async () => {
   suite = await buildTestApp();
-  author = await login("federica.marchetti@rtl-bank.org");
+  author = await login("responsabile-hr@collaudo.invalid");
   plainUser = await login("tommaso.fiore@rtl-bank.org");
   const r = await suite.app.inject({
     method: "POST", url: "/v1/content", headers: jhdr(author),

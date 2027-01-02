@@ -29,6 +29,7 @@ export const KpiAchievementRowSchema = z.object({
   kpiCode: z.string(),
   kpiName: z.string(),
   targetsCount: z.number().int(),
+  measuredCount: z.number().int(), // targets with an actual value: the mean holds only on these
   avgAchievementPct: z.number().nullable(), // mean(actual/target*100) where actual present
 });
 export type KpiAchievementRow = z.infer<typeof KpiAchievementRowSchema>;
@@ -37,6 +38,8 @@ export const KpiAnalyticsResponseSchema = z.object({
   scope: z.object({ kind: AnalyticsScopeKindSchema, tenantId: z.uuid().nullable() }),
   totalTargets: z.number().int(),
   distinctKpis: z.number().int(),
+  /** end of the most recent measured period (YYYY-MM-DD): how old the data is (giro 1, G1-14) */
+  datoAl: z.string().nullable(),
   byKpi: z.array(KpiAchievementRowSchema),
   generatedAt: z.string(),
 });
@@ -71,6 +74,8 @@ export const AttendanceAnalyticsResponseSchema = z.object({
   totalHours: z.number(),
   monthly: z.array(AttendanceMonthlyRowSchema), // chronological
   byOrgUnit: z.array(AttendanceByOrgUnitRowSchema), // total-hours desc
+  /** [collaudo B, P1.5] campi tolti a chi non ha un mandato sulle persone (svuotati e dichiarati qui). */
+  masked: z.array(z.string()).optional(),
   generatedAt: z.string(),
 });
 export type AttendanceAnalyticsResponse = z.infer<typeof AttendanceAnalyticsResponseSchema>;
@@ -326,6 +331,8 @@ export const OvertimeAnalyticsResponseSchema = z.object({
   byType: z.array(OvertimeByTypeRowSchema), // count desc
   monthly: z.array(OvertimeMonthlyRowSchema), // chronological
   byOrgUnit: z.array(OvertimeByOrgUnitRowSchema), // hours desc
+  /** [collaudo B, P1.5] campi tolti a chi non legge le retribuzioni in chiaro (null e dichiarati qui). */
+  masked: z.array(z.string()).optional(),
   generatedAt: z.string(),
 });
 export type OvertimeAnalyticsResponse = z.infer<typeof OvertimeAnalyticsResponseSchema>;

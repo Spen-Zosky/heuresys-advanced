@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Costa, Cristina",
+ "metodo": "GET",
+ "path": "/v1/user-timeline/summary?userId=e3db4cba-44f8-4d55-b61b-467246573190",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:18:42.959Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: timeline:read",
+   "requestId": "7d208f56-77b0-4d65-a8a3-6fd87f63f361"
+  }
+ }
+}

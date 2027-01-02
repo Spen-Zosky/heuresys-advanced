@@ -11,12 +11,14 @@
 import { test, expect } from "@playwright/test";
 import { storageStateFor, completeApiLogin, gotoAuthenticated, PERSONAS } from "./fixtures";
 
-test.use({ storageState: storageStateFor("tenantAdmin") });
+// 000563: i cataloghi HR sono del mandato HR, non dell'amministratore del tenant (ADR-0067).
+
+test.use({ storageState: storageStateFor("hrManager") });
 test.describe.configure({ retries: 1 });
 
 test.describe("approvals lifecycle (live)", () => {
   test("create naming self → approve → APPROVED → apply → APPLIED", async ({ page, request }) => {
-    await completeApiLogin(request, PERSONAS.tenantAdmin.email);
+    await completeApiLogin(request, PERSONAS.hrManager.email);
     const title = `E2E Approval ${Date.now()}`;
 
     await gotoAuthenticated(page, "/approvals");
@@ -26,7 +28,7 @@ test.describe("approvals lifecycle (live)", () => {
     await page.getByTestId("approval-create-toggle").click();
     await page.getByTestId("approval-create-title").fill(title);
     // V-2: la persona si cerca sul server per nome o email, poi si sceglie dai risultati.
-    await page.getByTestId("approval-create-approvers-input").fill(PERSONAS.tenantAdmin.email);
+    await page.getByTestId("approval-create-approvers-input").fill(PERSONAS.hrManager.email);
     await page.getByTestId("approval-create-approvers-option").first().click();
     await expect(page.getByTestId("approval-create-approvers-selected")).toBeVisible();
     const [createRes] = await Promise.all([

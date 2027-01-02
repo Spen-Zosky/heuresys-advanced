@@ -92,7 +92,10 @@ DELETE FROM sys.sys_auth_role_permissions rp
    AND rp.auth_permission_id = p.auth_permission_id
    AND rp.auth_role_id = r.auth_role_id
    AND r.auth_role_code NOT IN ('PLATFORM_ADMIN', 'TENANT_ADMIN', 'HRMS_MANAGER',
-                                'MANAGER', 'TEAM_LEADER');
+                                'MANAGER', 'TEAM_LEADER',
+                                -- CEO e BRANCH_MANAGER lo ereditano da TEAM_LEADER (000495, modello dei
+                                -- ruoli): senza di loro lo si toglieva qui e lo si rimetteva subito dopo
+                                'CEO', 'BRANCH_MANAGER');
 
 -- ── post-condizione: i permessi esistono e qualcuno li ha ────────────────────
 DO $$

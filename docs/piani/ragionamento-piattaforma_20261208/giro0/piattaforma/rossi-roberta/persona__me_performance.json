@@ -1,0 +1,63 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Rossi, Roberta",
+ "metodo": "GET",
+ "path": "/v1/me/performance",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:11:21.017Z",
+ "corpo": {
+  "items": [
+   {
+    "type": "MID_YEAR",
+    "status": "COMPLETED",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-06-30",
+    "overallRating": 4.9,
+    "goalRating": 4.8,
+    "competencyRating": 5,
+    "potentialRating": "LOW",
+    "performanceBox": 3,
+    "potentialBox": 1
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2025-01-01",
+    "periodEnd": "2025-12-31",
+    "overallRating": 4.85,
+    "goalRating": 4.75,
+    "competencyRating": 4.95,
+    "potentialRating": "MEDIUM",
+    "performanceBox": 3,
+    "potentialBox": 2
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2024-01-01",
+    "periodEnd": "2024-12-31",
+    "overallRating": 5,
+    "goalRating": 4.99,
+    "competencyRating": 5,
+    "potentialRating": "HIGH",
+    "performanceBox": 3,
+    "potentialBox": 2
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2023-01-01",
+    "periodEnd": "2023-12-31",
+    "overallRating": 4.71,
+    "goalRating": 4.51,
+    "competencyRating": 4.81,
+    "potentialRating": "HIGH",
+    "performanceBox": 3,
+    "potentialBox": 3
+   }
+  ],
+  "total": 4
+ }
+}

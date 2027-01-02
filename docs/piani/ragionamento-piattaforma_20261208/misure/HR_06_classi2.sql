@@ -1,0 +1,22 @@
+\set t '$$86ba7a65-217f-48ba-8ce5-5c09b40a66b0$$'
+with pa as (select distinct on (a.user_position_assignment_user_id) a.user_position_assignment_user_id uid, a.user_position_assignment_position_id pid from sys.sys_user_position_assignments a where a.user_position_assignment_tenant_id=:t and a.user_position_assignment_kind='PRIMARY' and a.user_position_assignment_status='ACTIVE' order by 1, a.user_position_assignment_start_date desc),
+c as (select distinct on (user_contract_user_id) user_contract_user_id uid, user_contract_gross_annual_salary sal, user_contract_start_date cs from sys.sys_user_contracts where user_contract_tenant_id=:t order by 1, user_contract_start_date desc)
+select 'e_sal_fascia', count(*) n, count(*) filter (where c.sal<b.compensation_band_min_eur) sotto, count(*) filter (where c.sal>b.compensation_band_max_eur) sopra, count(*) filter (where c.sal is null) nosal from pa join c on c.uid=pa.uid join sys.sys_position_compensation_profiles pcp on pcp.position_id=pa.pid join sys.sys_compensation_bands b on b.compensation_band_id=pcp.compensation_band_id;
+-- f recensioni prima dell'assunzione e valutatori
+with h as (select user_contract_user_id u, min(user_contract_start_date) cs from sys.sys_user_contracts where user_contract_tenant_id=:t group by 1)
+select 'f_rev', count(*) tot, count(*) filter (where r.review_period_end < h.cs) prima_assunz, count(*) filter (where r.review_period_start < h.cs and r.review_period_end>=h.cs) a_cavallo, count(*) filter (where r.review_reviewer_user_id is null) senza_val, count(*) filter (where r.review_reviewer_user_id=r.review_subject_user_id) autoval from sys.sys_performance_reviews r join h on h.u=r.review_subject_user_id where r.review_tenant_id=:t;
+select 'f_rev_dg', to_char(r.review_period_end,'YYYY'), coalesce(v.user_last_name,'(nessuno)'), r.review_status from sys.sys_performance_reviews r join sys.sys_users s on s.user_id=r.review_subject_user_id left join sys.sys_users v on v.user_id=r.review_reviewer_user_id where s.user_last_name='Marchetti' and s.user_first_name='Federica';
+-- g successione
+select 'g_crit', p.position_criticality, count(*) pos, count(*) filter (where exists (select 1 from sys.sys_succession_pools sp where sp.succession_pool_position_id=p.position_id)) con_pool from sys.sys_positions p where p.position_tenant_id=:t and p.position_is_active group by 2 order by 2;
+with lr as (select distinct on (review_subject_user_id) review_subject_user_id u, review_overall_rating o, review_potential_rating pr from sys.sys_performance_reviews where review_tenant_id=:t order by review_subject_user_id, review_period_end desc),
+h as (select user_contract_user_id u, min(user_contract_start_date) cs from sys.sys_user_contracts where user_contract_tenant_id=:t group by 1)
+select 'g_cand', left(p.position_title,30), u.user_last_name, sc.successor_candidate_readiness_level, lr.o, lr.pr, h.cs from sys.sys_successor_candidates sc join sys.sys_succession_pools sp on sp.succession_pool_id=sc.successor_candidate_pool_id join sys.sys_positions p on p.position_id=sp.succession_pool_position_id join sys.sys_users u on u.user_id=sc.successor_candidate_user_id left join lr on lr.u=u.user_id left join h on h.u=u.user_id where sc.successor_candidate_tenant_id=:t order by 2,4;
+-- h OKR
+select 'h_okr', coalesce(u.user_last_name,'(nessuno)'), o.okr_okr_type, count(*) from sys.sys_okrs o left join sys.sys_users u on u.user_id=o.okr_owner_user_id where o.okr_tenant_id=:t group by 2,3;
+-- i usciti
+select 'i_usciti', (select count(*) from sys.sys_users where user_tenant_id=:t and user_status='DEACTIVATED') n,
+ (select count(*) from sys.sys_user_contracts c join sys.sys_users u on u.user_id=c.user_contract_user_id where u.user_tenant_id=:t and u.user_status='DEACTIVATED') contratti,
+ (select count(*) from sys.sys_user_position_assignments c join sys.sys_users u on u.user_id=c.user_position_assignment_user_id where u.user_tenant_id=:t and u.user_status='DEACTIVATED') incarichi,
+ (select count(*) from sys.sys_employment_exit_assessments e where e.exit_assessment_tenant_id=:t) exit_ass,
+ (select count(*) filter (where exit_assessment_regretted) from sys.sys_employment_exit_assessments e where e.exit_assessment_tenant_id=:t) rimpiante,
+ (select count(distinct e.exit_assessment_user_id) from sys.sys_employment_exit_assessments e join sys.sys_users u on u.user_id=e.exit_assessment_user_id where e.exit_assessment_tenant_id=:t) exit_utenti_noti;

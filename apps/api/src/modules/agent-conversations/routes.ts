@@ -13,6 +13,7 @@ import {
   AgentActivityIdParamSchema,
   AgentActivitySchema,
   AgentConversationIdParamSchema,
+  AgentConversationListQuerySchema,
   AgentConversationListResponseSchema,
   AgentConversationSchema,
   AgentProposalIdParamSchema,
@@ -23,6 +24,8 @@ import {
   CreateAgentConversationBodySchema,
   CreateAgentProposalBodySchema,
   DecideAgentProposalBodySchema,
+  ManageAgentConversationsBodySchema,
+  ManageAgentConversationsResponseSchema,
   UpdateAgentActivityBodySchema,
   UpdateAgentConversationBodySchema,
 } from "@heuresys/shared";
@@ -35,8 +38,14 @@ export const agentConversationsRoutes: FastifyPluginAsyncZod = async (app) => {
 
   app.get("/", {
     preHandler: [USA],
-    schema: { response: { 200: AgentConversationListResponseSchema } },
-  }, async (req) => ({ items: await svc.list(actor(req)) }));
+    schema: { querystring: AgentConversationListQuerySchema, response: { 200: AgentConversationListResponseSchema } },
+  }, async (req) => ({ items: await svc.list(actor(req), req.query.archiviate) }));
+
+  // Archiviare, ripristinare o eliminare, una o tante (000561): solo la persona, mai l'assistente.
+  app.post("/manage", {
+    preHandler: [app.verifyCsrf, USA],
+    schema: { body: ManageAgentConversationsBodySchema, response: { 200: ManageAgentConversationsResponseSchema } },
+  }, async (req) => svc.manage(actor(req), req.body));
 
   app.post("/", {
     preHandler: [app.verifyCsrf, USA],

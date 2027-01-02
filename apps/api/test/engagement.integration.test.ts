@@ -28,7 +28,7 @@ const get = (url: string, s: S) => suite.app.inject({ method: "GET", url, header
 beforeAll(async () => {
   suite = await buildTestApp();
   admin = await login("platform-test-admin@collaudo.invalid");
-  tenantAdmin = await login("federica.marchetti@rtl-bank.org");
+  tenantAdmin = await login("responsabile-hr@collaudo.invalid");
   user = await login("tommaso.fiore@rtl-bank.org");
 });
 afterAll(async () => { await suite.app.close(); });
@@ -47,7 +47,7 @@ describe("engagement normalized read-model (m2b)", () => {
     const atteso = await pool.query<{ n: string }>(
       `SELECT count(*)::text AS n FROM sys.sys_surveys s
         JOIN sys.sys_users u ON u.user_tenant_id = s.survey_tenant_id
-       WHERE u.user_email = 'federica.marchetti@rtl-bank.org'`,
+       WHERE u.user_email = 'responsabile-hr@collaudo.invalid'`,
     );
     expect(b.total).toBe(Number(atteso.rows[0]!.n));
     expect(b.items.length).toBe(b.total);
@@ -60,7 +60,7 @@ describe("engagement normalized read-model (m2b)", () => {
               (SELECT count(*) FROM sys.sys_survey_questions q
                 JOIN sys.sys_surveys s3 ON s3.survey_id = q.survey_question_survey_id
                WHERE s3.survey_tenant_id = u.user_tenant_id)::text AS domande
-         FROM sys.sys_users u WHERE u.user_email = 'federica.marchetti@rtl-bank.org'`,
+         FROM sys.sys_users u WHERE u.user_email = 'responsabile-hr@collaudo.invalid'`,
     );
     expect(b.items.reduce((s, x) => s + x.responseCount, 0)).toBe(Number(somme.rows[0]!.risposte));
     expect(b.items.reduce((s, x) => s + x.questionCount, 0)).toBe(Number(somme.rows[0]!.domande));
@@ -103,7 +103,7 @@ describe("engagement normalized read-model (m2b)", () => {
       `SELECT count(*)::int AS n FROM sys.sys_pulse_checks
         WHERE pulse_check_tenant_id =
               (SELECT user_tenant_id FROM sys.sys_users
-                WHERE user_email = 'federica.marchetti@rtl-bank.org')`,
+                WHERE user_email = 'responsabile-hr@collaudo.invalid')`,
     );
     const n = expected.rows[0]!.n;
     expect(n).toBeGreaterThan(0);
@@ -133,13 +133,15 @@ describe("engagement normalized read-model (m2b)", () => {
       `SELECT count(*)::text AS n, min(t.survey_template_tenant_id::text) AS tenant
          FROM sys.sys_survey_templates t
          JOIN sys.sys_users u ON u.user_tenant_id = t.survey_template_tenant_id
-        WHERE u.user_email = 'federica.marchetti@rtl-bank.org'`,
+        WHERE u.user_email = 'responsabile-hr@collaudo.invalid'`,
     );
     expect(rb.total).toBe(Number(atteso.rows[0]!.n));
     expect(new Set(rb.items.map((x) => x.tenantId))).toEqual(new Set([atteso.rows[0]!.tenant]));
-    const custom = rb.items.find((x) => x.name === "Custom Engagement Survey");
-    expect(custom?.questionCount).toBe(5);
-    expect(custom?.type).toBe("custom");
+    // Il modello si riconosce dal tipo, non dal nome: i nomi dei dati di RTL sono in italiano
+    // (ADR-0062), e «Custom Engagement Survey» oggi è «Indagine sul coinvolgimento personalizzata».
+    const custom = rb.items.filter((x) => x.type === "custom");
+    expect(custom.length, "RTL non ha più un modello di tipo custom").toBeGreaterThan(0);
+    expect(custom.map((x) => x.questionCount)).toContain(5);
 
     const all = (await get("/v1/engagement/templates", admin)).json() as { items: { tenantId: string }[]; total: number };
     // PLATFORM_ADMIN unfiltered: RTL + HEURESYS mapped templates.

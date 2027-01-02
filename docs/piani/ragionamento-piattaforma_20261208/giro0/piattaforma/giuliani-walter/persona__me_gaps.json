@@ -1,0 +1,70 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Giuliani, Walter",
+ "metodo": "GET",
+ "path": "/v1/me/gaps",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T04:07:16.219Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "8769afd7-eebf-4477-8528-a1754cf26647",
+    "skillId": null,
+    "positionId": null,
+    "skillGaps": [
+     {
+      "skillName": "Technical Architecture",
+      "currentLevel": 3,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Technical Architecture",
+      "currentLevel": 3,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Negotiation",
+      "currentLevel": 3,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "significant"
+     }
+    ],
+    "severity": "MEDIUM",
+    "score": 78.54,
+    "detectedAt": "2025-12-15T13:39:00.000Z"
+   },
+   {
+    "learningGapId": "e7dc4333-d749-4f54-8324-953945c73b81",
+    "skillId": null,
+    "positionId": null,
+    "skillGaps": [
+     {
+      "skillName": "Customer Insight",
+      "currentLevel": 3,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Technical Architecture",
+      "currentLevel": 2,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "minor"
+     }
+    ],
+    "severity": "LOW",
+    "score": 85.91,
+    "detectedAt": "2025-03-27T14:43:00.000Z"
+   }
+  ],
+  "total": 2
+ }
+}

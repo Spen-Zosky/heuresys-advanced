@@ -43,6 +43,8 @@ export interface ScopeAccessEvent {
   targetUserId?: string;
   granted: boolean;
   axis: ScopeAxis;
+  /** ADR-0066 D7: il profilo con cui la sessione lavorava, così ogni lettura si spiega con lui. */
+  activeRole?: string;
 }
 
 const logger = pino({ name: "scope-audit", level: process.env.LOG_LEVEL ?? "info" });

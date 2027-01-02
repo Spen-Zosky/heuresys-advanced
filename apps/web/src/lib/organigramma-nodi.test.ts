@@ -14,25 +14,28 @@ const rtl = [
 ];
 
 describe("disponiAlbero (vista a nodi)", () => {
-  it("ha la stessa struttura dei blocchi: Direttore Generale al vertice, prima le divisioni, poi lo staff", () => {
+  it("Direttore Generale al vertice, lo staff in un gruppo a parte prima dei rami delle divisioni", () => {
     const a = disponiAlbero(rtl);
     expect(a.etichetta).toBe("Unità SOC");
     const per = new Map(a.nodi.map((n) => [n.u.id, n]));
     expect(per.has("SOC")).toBe(false);
     expect(per.get("DG")!.livello).toBe(0);
-    for (const id of ["DIV1", "DIV2", "STAFF1"]) expect(per.get(id)!.livello).toBe(1);
-    // ordine dall'alto: divisioni prima dello staff
+    for (const id of ["DIV1", "DIV2", "__staff"]) expect(per.get(id)!.livello).toBe(1);
+    // lo staff non è al livello delle divisioni: sta sotto il gruppo di staff
+    expect(per.get("STAFF1")!.livello).toBe(2);
+    // ordine dall'alto: il gruppo di staff e le sue unità prima dei rami delle divisioni
+    expect(per.get("STAFF1")!.y).toBeLessThan(per.get("DIV1")!.y);
     expect(per.get("DIV1")!.y).toBeLessThan(per.get("DIV2")!.y);
-    expect(per.get("DIV2")!.y).toBeLessThan(per.get("STAFF1")!.y);
+    expect(a.lineeStaff.length).toBeGreaterThan(0);
   });
 
   it("tutti i rami aperti: un collegamento per ogni unità sotto il vertice, nessuna riga condivisa", () => {
     const a = disponiAlbero(rtl);
-    expect(a.nodi).toHaveLength(rtl.length - 1);
+    expect(a.nodi).toHaveLength(rtl.length); // senza la società, più il gruppo di staff
     const figlie = a.nodi.filter((n) => n.livello > 0).length;
     // per ogni padre: un tratto orizzontale in uscita e uno verticale; per ogni figlia un tratto in entrata
     const padri = a.nodi.filter((n) => n.figlie > 0).length;
-    expect(a.linee).toHaveLength(padri * 2 + figlie);
+    expect(a.linee.length + a.lineeStaff.length).toBe(padri * 2 + figlie);
     const foglie = a.nodi.filter((n) => n.figlie === 0);
     expect(new Set(foglie.map((n) => n.y)).size).toBe(foglie.length);
     for (const n of a.nodi) expect(n.x).toBe(a.nodi.find((m) => m.livello === 0)!.x + n.livello * COLONNA);

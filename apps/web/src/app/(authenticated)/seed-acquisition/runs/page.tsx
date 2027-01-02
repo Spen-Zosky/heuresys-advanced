@@ -28,8 +28,6 @@ function buildColumns(t: TFunction, aperta: string | null, apri: (id: string | n
       header: t("seedRuns.columns.finishedAt"),
       cell: (r) => <span className="text-xs text-muted-foreground">{r.finishedAt?.slice(0, 19) ?? none}</span>,
     },
-    // Repertorio interfacce, R3: lo stato chiude la riga.
-    { header: t("seedRuns.columns.status"), cell: (r) => <EnumStatusBadge domain="seedRunStatus" value={r.status} /> },
     {
       header: t("proposteCorsa.colonna"),
       cell: (r) => (
@@ -39,6 +37,8 @@ function buildColumns(t: TFunction, aperta: string | null, apri: (id: string | n
         </button>
       ),
     },
+    // Repertorio interfacce, R3: lo stato chiude la riga, anche dopo il comando delle proposte.
+    { header: t("seedRuns.columns.status"), cell: (r) => <EnumStatusBadge domain="seedRunStatus" value={r.status} /> },
   ];
 }
 

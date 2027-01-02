@@ -10,20 +10,23 @@ import type { HierarchyLevelsCheckQuery, HierarchyLevelsCheckResponse } from "@h
 import type { DbConnector } from "../tenant-materialization/build-source.js";
 import { avvisiNuovi, conAssegnazione, verifica, type Avviso, type Scala, type Unita } from "./logic.js";
 import * as repo from "./repository.js";
+import { resolveOrgReadScope } from "../../lib/scope/resolver.js";
 
 export type { ActorContext };
 
 function esito(
   oggetto: "MODELLO" | "TENANT",
-  fonte: "MODELLO" | "ATTIVAZIONI" | "ASSENTE",
+  fonte: "MODELLO" | "ATTIVAZIONI" | "CORSA" | "ASSENTE",
   scala: Scala,
   unita: Unita[],
+  nomi: Map<string, { nome: string | null; minimoAnnuo: number | null }> = new Map(),
 ): HierarchyLevelsCheckResponse {
   if (scala.ordine.length === 0) {
-    return { oggetto, scala: { fonte: "ASSENTE", livelli: [] }, unitaControllate: unita.length, avvisi: [], nonValutabili: [] };
+    return { oggetto, scala: { fonte: "ASSENTE", livelli: [], dettagli: [] }, unitaControllate: unita.length, avvisi: [], nonValutabili: [] };
   }
   const r = verifica(unita, scala);
-  return { oggetto, scala: { fonte, livelli: [...scala.ordine] }, unitaControllate: unita.length, avvisi: r.avvisi, nonValutabili: r.nonValutabili };
+  const dettagli = scala.ordine.map((codice) => ({ codice, nome: nomi.get(codice)?.nome ?? null, minimoAnnuo: nomi.get(codice)?.minimoAnnuo ?? null }));
+  return { oggetto, scala: { fonte, livelli: [...scala.ordine], dettagli }, unitaControllate: unita.length, avvisi: r.avvisi, nonValutabili: r.nonValutabili };
 }
 
 /** Gli avvisi di un modello che si sta per attivare: l'ordine viene dal contratto caricato nel modello stesso. */
@@ -31,6 +34,26 @@ export async function avvisiDelModello(q: DbConnector, versionId: string): Promi
   const scala = await repo.scalaDaVersioni(q, [versionId]);
   if (scala.ordine.length === 0) return [];
   return verifica(await repo.unitaDelModello(q, versionId), scala).avvisi;
+}
+
+/**
+ * [collaudo B, P1.7] Il livello del contratto di una persona è un dato di persona: altrove si legge
+ * solo da lei stessa (me) o come conteggio per livello (tenants/contracts). Qui gli avvisi e i non
+ * valutabili nominano persone (l'id che la pagina trasforma in nome) con il loro livello, e la rotta
+ * si apre con `organization_unit:read`, che hanno tutti: senza questo filtro chiunque leggeva il
+ * livello di ogni persona del tenant. Con il filtro ognuno legge le righe della propria catena
+ * (I18-I19: sé stesso e il sottoalbero che dirige); il mandato HR (I20) e il DPO, che ha il
+ * perimetro del tenant, leggono tutto, il mandato di piattaforma pure (la scala non è una classe
+ * mascherata). Il resto non sparisce in silenzio: si conta in `fuoriPerimetro` (R5).
+ */
+async function nellaCatena(actor: ActorContext, r: HierarchyLevelsCheckResponse): Promise<HierarchyLevelsCheckResponse> {
+  const scope = await resolveOrgReadScope(pool, actor);
+  if (scope.kind === "all" || scope.kind === "tenant") return { ...r, fuoriPerimetro: 0 };
+  const ammessi = new Set(scope.userIdAllowList);
+  const avvisi = r.avvisi.filter((a) => ammessi.has(a.sottopostoId) && ammessi.has(a.responsabileId));
+  const nonValutabili = r.nonValutabili.filter((n) => ammessi.has(n.id));
+  const fuoriPerimetro = (r.avvisi.length - avvisi.length) + (r.nonValutabili.length - nonValutabili.length);
+  return { ...r, avvisi, nonValutabili, fuoriPerimetro };
 }
 
 export const hierarchyLevelsService = {
@@ -42,17 +65,21 @@ export const hierarchyLevelsService = {
       );
       if (esiste.rowCount === 0) throw new NotFoundError("Versione di modello non trovata");
       const scala = await repo.scalaDaVersioni(pool, [query.modelVersionId]);
-      return esito("MODELLO", "MODELLO", scala, await repo.unitaDelModello(pool, query.modelVersionId));
+      return esito("MODELLO", "MODELLO", scala, await repo.unitaDelModello(pool, query.modelVersionId),
+        scala.ordine.length > 0 ? await repo.dettagliDeiLivelli(pool, [query.modelVersionId]) : new Map());
     }
     if (!actor.tenantId) throw new ForbiddenError("Tenant context required", "TENANT_ID_REQUIRED");
-    const versioni = await repo.versioniAttiveDelTenant(pool, actor.tenantId);
-    const scala = await repo.scalaDaVersioni(pool, versioni);
-    return esito("TENANT", "ATTIVAZIONI", scala, await repo.unitaDelTenant(pool, actor.tenantId));
+    const { fonte, versioni, scala } = await repo.scalaDelTenant(pool, actor.tenantId);
+    const tutto = esito("TENANT", fonte, scala, await repo.unitaDelTenant(pool, actor.tenantId),
+      scala.ordine.length > 0 ? await repo.dettagliDeiLivelli(pool, versioni) : new Map());
+    return nellaCatena(actor, tutto);
   },
 };
 
 /** Gli avvisi dell'organigramma del tenant adesso. Vuoto se il tenant non ha un contratto collettivo da cui ricavare l'ordine. */
 async function avvisiDelTenant(tenantId: string): Promise<{ avvisi: Avviso[]; scala: Scala; unita: Unita[] }> {
+  // Solo i modelli attivi: il ripiego sull'ultima corsa (scalaDelTenant) vale per la pagina Livelli gerarchici, che dichiara la
+  // fonte; gli avvisi sulle modifiche all'organigramma e sulle assegnazioni restano legati al contratto del modello attivo.
   const scala = await repo.scalaDaVersioni(pool, await repo.versioniAttiveDelTenant(pool, tenantId));
   if (scala.ordine.length === 0) return { avvisi: [], scala, unita: [] };
   const unita = await repo.unitaDelTenant(pool, tenantId);

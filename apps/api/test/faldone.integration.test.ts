@@ -28,7 +28,7 @@ import { TABELLE_CUSTODITE } from "../src/modules/whistleblowing/custodia.js";
 import { unCapoConSottoposti, unEstraneoOrganizzativo, unSottopostoOrganizzativo } from "./helpers/org-actors.js";
 
 const PLATFORM_EMAIL = "platform-test-admin@collaudo.invalid";
-const HR_MANDATE_EMAIL = "federica.marchetti@rtl-bank.org";
+const HR_MANDATE_EMAIL = "responsabile-hr@collaudo.invalid"; // HRMS_MANAGER, il mandato HR (ADR-0067)
 
 interface Session { cookies: Map<string, string> }
 function cookieHeader(c: Map<string, string>): string {

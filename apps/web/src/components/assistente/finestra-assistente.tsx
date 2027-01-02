@@ -18,19 +18,33 @@
  * contesto) e compone primitive di @heuresys/ui. Dietro il flag `NEXT_PUBLIC_ENABLE_AGENT_DEV`.
  */
 import { formati } from "@/lib/format";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
-import { History, Lock, Maximize2, Minimize2, PanelLeftClose, SendHorizontal, Square, SquarePen, X } from "lucide-react";
-import { AgentLauncher, AgentSymbol, Button, type AgentActivityStatus } from "@heuresys/ui";
+import { ChevronsRight, History, Lock, Maximize2, Minimize2, PanelLeftClose, SendHorizontal, Square, SquarePen, X } from "lucide-react";
+import { AgentSymbol, Button, type AgentActivityStatus } from "@heuresys/ui";
 import { AGENT_DEV_ENABLED, useAgentStream, type PendingApproval } from "@/lib/use-agent-stream";
 import { paginaIdonea } from "@/lib/agente/idoneita";
-import { titoloLeggibile } from "@/lib/agente/risposta";
-import { fase, messaggiDaRighe, riepilogoProposta, type Messaggio } from "@/lib/agente/messaggi";
+import {
+  eCodice,
+  fase,
+  messaggiDaRighe,
+  nomeLeggibile,
+  percorsoScheda,
+  riepilogoProposta,
+  type Messaggio,
+  type RiepilogoProposta,
+} from "@/lib/agente/messaggi";
+import { apiFetch } from "@/lib/api/fetch";
+import { codiceInParole } from "@/lib/enum-labels";
 import { useContestoDichiarato, useVistaAttuale } from "@/lib/agente/contesto";
 import { LavoroInCorso } from "@/components/lavoro-in-corso";
 import { IspettoreAssistente, type ContenutoIspezionabile } from "./ispettore-assistente";
 import { RispostaAssistente } from "./risposta-assistente";
+import { AllegaDocumento, type BozzaPronta } from "./allega-documento";
+import { ElencoConversazioni } from "./elenco-conversazioni";
+import { PulsanteAssistente } from "./pulsante-assistente";
+import { eScorciatoiaAssistente, statoPulsante } from "@/lib/agente/apertura";
 
 const LARGHEZZA_DEFAULT = 880;
 const LARGHEZZA_MINIMA = 420;
@@ -105,20 +119,37 @@ function FinestraAssistente({ pathname, idonea }: { pathname: string; idonea: bo
   const mostraSimbolo = idonea || aperto || occupato;
   const messaggi = messaggiDaRighe(agent.lines);
   const faseOra = fase(agent.lines);
-  const testoAvviso = agent.notice === null ? null : t(`agente.${agent.notice.code}`, agent.notice.params ?? {});
+  // La decisione arriva come valore tecnico («allow», «deny»): si mostra l'etichetta nella lingua della pagina.
+  const testoAvviso =
+    agent.notice === null
+      ? null
+      : t(`agente.${agent.notice.code}`, {
+          ...(agent.notice.params ?? {}),
+          ...(agent.notice.code === "approvalResolved" && (agent.notice.params?.decision === "allow" || agent.notice.params?.decision === "deny")
+            ? { decision: t(`agente.${agent.notice.params.decision}`) }
+            : {}),
+        });
 
-  const invia = (testo: string) => {
+  const invia = (testo: string, pagina?: { percorso: string; titolo: string }) => {
     const domanda = testo.trim();
     if (!domanda || agent.running) return;
-    const v = vistaAttuale();
+    const v = pagina ? null : vistaAttuale();
     percorsoInvio.current = pathname;
     setPrompt("");
     void agent.run(domanda, {
-      percorso: pathname,
-      titolo: contesto,
+      percorso: pagina?.percorso ?? pathname,
+      titolo: pagina?.titolo ?? contesto,
       ...(v ? { vista: v.vista, comandi: v.comandi } : { comandi: [] }),
     });
   };
+
+  // Il documento portato dalla persona è già una bozza con il file allegato: l'assistente lo legge
+  // e propone; ogni sua scrittura passa dalla conferma (registro delle classi, ADR-0065 D6).
+  const bozzaPronta = (b: BozzaPronta) =>
+    invia(t("agente.allegaRichiesta", { file: b.filename }), {
+      percorso: `/content/${b.documentId}`,
+      titolo: t("agente.allegaContesto", { file: b.filename }),
+    });
 
   // Il fondo della conversazione resta in vista mentre arrivano le risposte e mentre tabelle e
   // diagrammi finiscono di disegnarsi, a meno che la persona non sia risalita a leggere.
@@ -175,17 +206,36 @@ function FinestraAssistente({ pathname, idonea }: { pathname: string; idonea: bo
     setAperto((a) => !a);
   };
 
+  // La scorciatoia (Ctrl+J, ⌘J) apre la finestra con il campo della domanda pronto e, a finestra
+  // aperta, la chiude.
+  const apriChiudiOra = useRef(apriChiudi);
+  useLayoutEffect(() => {
+    apriChiudiOra.current = apriChiudi;
+  });
+  const apertoOra = useRef(aperto);
+  const idoneaOra = useRef(idonea);
+  useEffect(() => {
+    apertoOra.current = aperto;
+    idoneaOra.current = idonea;
+  }, [aperto, idonea]);
+  useEffect(() => {
+    const pronto = () => window.requestAnimationFrame(() => document.getElementById("agente-prompt")?.focus());
+    const tasto = (e: KeyboardEvent) => {
+      // Fuori dalle pagine dove l'assistente lavora la scorciatoia non apre niente, chiude soltanto.
+      if (!eScorciatoiaAssistente(e) || (!idoneaOra.current && !apertoOra.current)) return;
+      e.preventDefault();
+      const eraAperto = apertoOra.current;
+      apriChiudiOra.current();
+      if (!eraAperto) pronto();
+    };
+    window.addEventListener("keydown", tasto);
+    return () => window.removeEventListener("keydown", tasto);
+  }, []);
+
   return (
     <>
       {mostraSimbolo && (
-        <AgentLauncher
-          testIdPrefix="agente"
-          label={t("agente.title")}
-          busyLabel={t("agente.inCorso")}
-          open={aperto}
-          busy={occupato}
-          onToggle={apriChiudi}
-        />
+        <PulsanteAssistente aperto={aperto} stato={statoPulsante(agent.running, agent.approval !== null)} onToggle={apriChiudi} />
       )}
       {aperto && (
         <section
@@ -256,41 +306,37 @@ function FinestraAssistente({ pathname, idonea }: { pathname: string; idonea: bo
           </header>
 
           <div className="relative flex min-h-0 flex-1">
-            {cronologia && (
+            {cronologia ? (
               <nav
                 aria-label={t("agente.cronologia")}
                 data-testid="agente-attivita-list"
                 className="absolute inset-y-0 left-0 z-10 flex w-72 max-w-[85%] shrink-0 flex-col border-r border-border bg-background lg:static lg:max-w-none lg:bg-muted/30"
               >
-                <p className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("agente.cronologia")}</p>
-                <ul className="min-h-0 flex-1 space-y-0.5 overflow-y-auto px-2 pb-3">
-                  {agent.conversations.length === 0 && <li className="px-2 py-2 text-xs text-muted-foreground">{t("agente.attivitaVuota")}</li>}
-                  {agent.conversations.map((c) => {
-                    const scelta = c.id === agent.conversationId;
-                    return (
-                      <li key={c.id}>
-                        <button
-                          type="button"
-                          data-testid="agente-attivita-voce"
-                          aria-current={scelta ? "true" : undefined}
-                          disabled={agent.running}
-                          onClick={() => {
-                            void agent.resume(c.id);
-                            if (!schermoLargo()) setCronologia(false);
-                          }}
-                          className={`w-full rounded-md px-2 py-2 text-left text-sm transition-colors hover:bg-muted disabled:opacity-60 ${scelta ? "bg-muted font-medium" : ""}`}
-                        >
-                          <span className="break-words">{titoloLeggibile(c.title)}</span>
-                          <span className="mt-0.5 block text-xs text-muted-foreground">
-                            {c.lastActivityStatus ? `${stati[c.lastActivityStatus]} · ` : ""}
-                            {quando(c.updatedAt)}
-                          </span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
+                <ElencoConversazioni
+                  attive={agent.conversations}
+                  onAggiorna={refreshConversations}
+                  attuale={agent.conversationId}
+                  occupato={agent.running}
+                  onRiprendi={(id) => {
+                    void agent.resume(id);
+                    if (!schermoLargo()) setCronologia(false);
+                  }}
+                  onAttualeTolta={agent.startNew}
+                  onComprimi={() => setCronologia(false)}
+                  stati={stati}
+                  quando={quando}
+                />
               </nav>
+            ) : (
+              // Elenco compresso: sugli schermi larghi resta una colonna sottile che lo riapre.
+              <div data-testid="agente-elenco-compresso" className="hidden w-11 shrink-0 flex-col items-center gap-1 border-r border-border bg-muted/30 py-2 lg:flex">
+                <IconButton etichetta={t("agente.espandiElenco")} testId="agente-espandi-elenco" onClick={() => setCronologia(true)}>
+                  <ChevronsRight className="h-4 w-4" aria-hidden />
+                </IconButton>
+                <span className="mt-1 text-[10px] font-medium text-muted-foreground [writing-mode:vertical-rl]">
+                  {t("agente.cronologia")} · {agent.conversations.length}
+                </span>
+              </div>
             )}
 
             <div data-testid="agente-page" className="flex min-w-0 flex-1 flex-col">
@@ -327,6 +373,7 @@ function FinestraAssistente({ pathname, idonea }: { pathname: string; idonea: bo
                       onDecidi={(d, motivo) => void agent.resolveApproval(d, motivo)}
                     />
                   )}
+                  {agent.confermaRichiesta && !agent.running && <ConfermaSecondoFattore onConferma={agent.confermaSecondoFattore} />}
                   {agent.notice && testoAvviso && (
                     <p
                       role={agent.notice.kind === "err" ? "alert" : "status"}
@@ -338,7 +385,14 @@ function FinestraAssistente({ pathname, idonea }: { pathname: string; idonea: bo
                   )}
                 </div>
               </div>
-              <Composer prompt={prompt} onPrompt={setPrompt} running={agent.running} onInvia={() => invia(prompt)} onFerma={agent.stop} />
+              <Composer
+                prompt={prompt}
+                onPrompt={setPrompt}
+                running={agent.running}
+                onInvia={() => invia(prompt)}
+                onFerma={agent.stop}
+                allega={<AllegaDocumento disabled={agent.running} onPronta={bozzaPronta} />}
+              />
             </div>
           </div>
         </section>
@@ -434,6 +488,33 @@ function Bolla({ m, onApri }: { m: Messaggio; onApri: (c: ContenutoIspezionabile
   );
 }
 
+/** ADR-0050 D5: la conferma del secondo fattore dentro la finestra. La dà la persona, con il suo codice. */
+function ConfermaSecondoFattore({ onConferma }: { onConferma: () => Promise<boolean> }) {
+  const { t } = useTranslation("common");
+  const [occupata, setOccupata] = useState(false);
+  return (
+    <div data-testid="agente-conferma-secondo-fattore" className="flex gap-3 rounded-lg border border-primary/40 bg-primary/5 px-4 py-3 text-sm">
+      <Lock className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+      <div className="min-w-0 flex-1">
+        <p className="font-semibold">{t("agente.confermaTitolo")}</p>
+        <p className="mt-1 text-muted-foreground">{t("agente.confermaTesto")}</p>
+        <Button
+          size="sm"
+          className="mt-2"
+          disabled={occupata}
+          onClick={() => {
+            setOccupata(true);
+            void onConferma().finally(() => setOccupata(false));
+          }}
+          data-testid="agente-conferma-pulsante"
+        >
+          {t("agente.confermaPulsante")}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 function Approvazione({
   approval,
   scade,
@@ -453,28 +534,15 @@ function Approvazione({
         : t("agente.approvazioneLettura", { persone: approval.personeDistinte })
       : t("agente.approvazioneScrittura");
   // Una scrittura si conferma sapendo quale: l'azione, l'oggetto e i campi che cambia.
-  const riepilogo = approval.classe === "read" ? null : riepilogoProposta(approval.tool, approval.input);
+  const riepilogo = useMemo(
+    () => (approval.classe === "read" ? null : riepilogoProposta(approval.tool, approval.input)),
+    [approval.classe, approval.tool, approval.input],
+  );
   return (
     <div data-testid="agente-approval" className="rounded-lg border border-primary/40 bg-primary/5 px-4 py-3 text-sm">
       <p className="font-semibold">{t("agente.approvazioneTitolo")}</p>
       <p className="mt-1">{descrizione}</p>
-      {riepilogo && (
-        <div data-testid="agente-approval-riepilogo" className="mt-2 rounded-md border border-border bg-background px-3 py-2">
-          <p className="font-medium">
-            {t(`agente.azione_${riepilogo.azione}`)}: {riepilogo.oggetto}
-          </p>
-          {riepilogo.campi.length > 0 && (
-            <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs">
-              {riepilogo.campi.map((c, i) => (
-                <div key={i} className="contents">
-                  <dt className="text-muted-foreground">{c.nome}</dt>
-                  <dd className="break-words">{c.valore}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-        </div>
-      )}
+      {riepilogo && <RiepilogoScrittura riepilogo={riepilogo} />}
       {scade && (
         <p className="mt-1 text-xs text-muted-foreground">
           {t("agente.approvalExpires")} {scade}
@@ -516,18 +584,87 @@ function Approvazione({
   );
 }
 
+/**
+ * Il riepilogo di una scrittura nella lingua della persona (prova dal vivo di F1, 2026-11-26): il
+ * nome dell'oggetto e degli oggetti collegati al posto degli identificativi, le etichette dei campi
+ * al posto dei nomi del contratto. Un nome che non si legge (oggetto fuori perimetro, scheda che
+ * non risponde) diventa «un elemento collegato», mai l'identificativo.
+ */
+function RiepilogoScrittura({ riepilogo }: { riepilogo: RiepilogoProposta }) {
+  const { t } = useTranslation("common");
+  const [nomi, setNomi] = useState<Record<string, string | null>>({});
+  useEffect(() => {
+    const daLeggere: Array<[string, string]> = [];
+    if (riepilogo.concetto && riepilogo.id) daLeggere.push([riepilogo.concetto, riepilogo.id]);
+    for (const c of riepilogo.campi) if (c.riferimento && c.identificativo && !c.valore.startsWith("[")) daLeggere.push([c.riferimento, c.valore]);
+    const ctrl = new AbortController();
+    for (const [concetto, id] of daLeggere) {
+      const percorso = percorsoScheda(concetto, id);
+      if (!percorso) continue;
+      const chiave = `${concetto}/${id}`;
+      apiFetch<unknown>(percorso, { signal: ctrl.signal })
+        .then((r) => setNomi((n) => ({ ...n, [chiave]: nomeLeggibile(r) })))
+        .catch(() => setNomi((n) => ({ ...n, [chiave]: null })));
+    }
+    return () => ctrl.abort();
+  }, [riepilogo]);
+  const collegato = t("agente.elementoCollegato");
+  const nomeDi = (concetto: string | undefined, id: string) => (concetto ? nomi[`${concetto}/${id}`] : null) ?? collegato;
+  const oggetto = riepilogo.concetto
+    ? t(`agente.concetti.${riepilogo.concetto}`, { defaultValue: t("agente.oggettoGenerico") })
+    : t("agente.oggettoGenerico");
+  const valore = (c: RiepilogoProposta["campi"][number]) => {
+    if (c.identificativo) {
+      if (c.valore.startsWith("[")) {
+        try {
+          return (JSON.parse(c.valore) as string[]).map(() => collegato).join(", ");
+        } catch {
+          return collegato;
+        }
+      }
+      return nomeDi(c.riferimento, c.valore);
+    }
+    if (c.valore === "true") return t("agente.valoreSi");
+    if (c.valore === "false") return t("agente.valoreNo");
+    if (c.valore === "" || c.valore === "null") return t("agente.valoreVuoto");
+    if (eCodice(c.valore)) return t(`agente.valori.${c.valore}`, { defaultValue: codiceInParole(c.valore) });
+    return c.valore;
+  };
+  return (
+    <div data-testid="agente-approval-riepilogo" className="mt-2 rounded-md border border-border bg-background px-3 py-2">
+      <p className="font-medium">
+        {t(`agente.azione_${riepilogo.azione}`)}: {oggetto}
+        {riepilogo.id && <span data-testid="agente-approval-oggetto"> — {nomeDi(riepilogo.concetto ?? undefined, riepilogo.id)}</span>}
+      </p>
+      {riepilogo.campi.length > 0 && (
+        <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs">
+          {riepilogo.campi.map((c, i) => (
+            <div key={i} className="contents">
+              <dt className="text-muted-foreground">{t(`agente.campi.${c.campo}`, { defaultValue: t("agente.campoAltro") })}</dt>
+              <dd className="break-words">{valore(c)}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+  );
+}
+
 function Composer({
   prompt,
   onPrompt,
   running,
   onInvia,
   onFerma,
+  allega,
 }: {
   prompt: string;
   onPrompt: (s: string) => void;
   running: boolean;
   onInvia: () => void;
   onFerma: () => void;
+  /** il pulsante che porta un documento all'assistente, quando la persona può farlo */
+  allega?: React.ReactNode;
 }) {
   const { t } = useTranslation("common");
   const area = useRef<HTMLTextAreaElement>(null);
@@ -548,8 +685,9 @@ function Composer({
     [onInvia],
   );
   return (
-    <div className="border-t border-border bg-background px-4 pb-3 pt-3">
+    <div className="relative border-t border-border bg-background px-4 pb-3 pt-3">
       <div className="mx-auto flex max-w-3xl items-end gap-2 rounded-2xl border border-border bg-background px-3 py-2 shadow-sm focus-within:ring-2 focus-within:ring-ring">
+        {allega}
         <label htmlFor="agente-prompt" className="sr-only">
           {t("agente.domanda")}
         </label>

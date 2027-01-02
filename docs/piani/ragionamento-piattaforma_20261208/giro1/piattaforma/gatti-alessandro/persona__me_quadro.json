@@ -1,0 +1,180 @@
+{
+ "vista": "persona",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Alessandro",
+ "metodo": "GET",
+ "path": "/v1/me/quadro",
+ "stato": 200,
+ "ms": 65,
+ "raccolto_il": "2026-12-08T06:25:05.289Z",
+ "corpo": {
+  "insight": [
+   {
+    "chiave": "obiettivi-a-rischio",
+    "area": "obiettivi",
+    "tono": "rischio",
+    "titolo": "7 obiettivi sono a rischio o bloccati",
+    "valore": 7,
+    "dettaglio": "25 obiettivi aperti hanno già superato la scadenza.",
+    "andamento": null,
+    "azione": {
+     "etichetta": "Vedi gli obiettivi",
+     "href": "/goals"
+    }
+   },
+   {
+    "chiave": "alta-criticita-senza-successore",
+    "area": "posizioni",
+    "tono": "attenzione",
+    "titolo": "2 posizioni di criticità alta non hanno un successore",
+    "valore": 2,
+    "dettaglio": "Se il titolare lascia, non c'è nessuno preparato a prenderne il posto.",
+    "andamento": null,
+    "azione": {
+     "etichetta": "Pianifica la successione",
+     "href": "/career-succession"
+    }
+   },
+   {
+    "chiave": "certificazioni-in-scadenza",
+    "area": "formazione",
+    "tono": "attenzione",
+    "titolo": "3 certificazioni scadono entro 60 giorni",
+    "valore": 3,
+    "dettaglio": "Una certificazione scaduta può impedire di svolgere un'attività regolamentata.",
+    "andamento": null,
+    "azione": {
+     "etichetta": "Formazione",
+     "href": "/learning"
+    }
+   },
+   {
+    "chiave": "richieste-assenza-in-attesa",
+    "area": "assenze",
+    "tono": "attenzione",
+    "titolo": "1 richiesta di assenza aspetta una risposta",
+    "valore": 1,
+    "dettaglio": "1 comincia entro una settimana: chi le ha chieste deve saperlo in tempo.",
+    "andamento": null,
+    "azione": {
+     "etichetta": "Rispondi",
+     "href": "/approvals"
+    }
+   },
+   {
+    "chiave": "miei-obiettivi",
+    "area": "personale",
+    "tono": "attenzione",
+    "titolo": "5 dei tuoi 7 obiettivi aperti chiedono attenzione",
+    "valore": 5,
+    "dettaglio": "Sono a rischio, bloccati o oltre la scadenza.",
+    "andamento": null,
+    "azione": {
+     "etichetta": "I miei obiettivi",
+     "href": "/me/performance"
+    }
+   },
+   {
+    "chiave": "giorni-di-assenza-30",
+    "area": "assenze",
+    "tono": "informazione",
+    "titolo": "3 giorni di assenza negli ultimi 30 giorni",
+    "valore": 3,
+    "dettaglio": "Erano 7 nei 30 giorni prima.",
+    "andamento": -57,
+    "azione": {
+     "etichetta": "Presenze",
+     "href": "/analytics/attendance"
+    }
+   },
+   {
+    "chiave": "mie-ferie",
+    "area": "mie-assenze",
+    "tono": "informazione",
+    "titolo": "Hai 14 giorni di ferie e permessi da godere quest'anno",
+    "valore": 14,
+    "dettaglio": "È la spettanza dell'anno, con riporto e rettifiche, meno i giorni già goduti.",
+    "andamento": null,
+    "azione": {
+     "etichetta": "Le mie assenze",
+     "href": "/me/time-off"
+    }
+   },
+   {
+    "chiave": "mia-formazione",
+    "area": "personale",
+    "tono": "informazione",
+    "titolo": "Hai 3 percorsi di formazione da completare",
+    "valore": 0,
+    "dettaglio": "Nessuno scade entro 30 giorni.",
+    "andamento": null,
+    "azione": {
+     "etichetta": "La mia formazione",
+     "href": "/me/learning"
+    }
+   },
+   {
+    "chiave": "posizioni-critiche-scoperte",
+    "area": "posizioni",
+    "tono": "positivo",
+    "titolo": "Tutte le posizioni critiche hanno un titolare",
+    "valore": 0,
+    "dettaglio": "Nessun processo importante è senza una persona che lo presidia.",
+    "andamento": null,
+    "azione": null
+   },
+   {
+    "chiave": "formazione-in-ritardo",
+    "area": "formazione",
+    "tono": "positivo",
+    "titolo": "Nessuna formazione in ritardo",
+    "valore": 0,
+    "dettaglio": "Ogni percorso assegnato è nei tempi.",
+    "andamento": null,
+    "azione": null
+   },
+   {
+    "chiave": "utenze-senza-ruolo",
+    "area": "accessi",
+    "tono": "positivo",
+    "titolo": "Ogni utenza attiva ha un ruolo",
+    "valore": 0,
+    "dettaglio": "Nessuno entra senza sapere che cosa può fare.",
+    "andamento": null,
+    "azione": null
+   },
+   {
+    "chiave": "utenze-senza-secondo-fattore",
+    "area": "accessi",
+    "tono": "positivo",
+    "titolo": "Tutte le utenze hanno il secondo fattore",
+    "valore": 0,
+    "dettaglio": "Ogni accesso chiede più della sola password.",
+    "andamento": null,
+    "azione": null
+   },
+   {
+    "chiave": "documenti-da-rivedere",
+    "area": "contenuti",
+    "tono": "positivo",
+    "titolo": "Nessun documento fermo in revisione né scaduto",
+    "valore": 0,
+    "dettaglio": "Il regolamento pubblicato è quello in vigore.",
+    "andamento": null,
+    "azione": null
+   },
+   {
+    "chiave": "contatti-da-richiamare",
+    "area": "contatti",
+    "tono": "positivo",
+    "titolo": "Nessun contatto nuovo in attesa",
+    "valore": 0,
+    "dettaglio": "Ogni richiesta arrivata dal sito è stata presa in carico.",
+    "andamento": null,
+    "azione": null
+   }
+  ],
+  "nonCalcolate": [],
+  "verifiche": 28
+ }
+}

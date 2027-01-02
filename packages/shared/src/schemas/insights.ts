@@ -12,6 +12,7 @@
  * Zod v4 API (z.uuid()/z.iso.datetime()).
  */
 import { z } from "zod";
+import { EquitaDichiarazioneSchema } from "./equita.js";
 
 export const FlightRiskBandEnum = z.enum(["LOW", "MEDIUM", "HIGH", "CRITICAL"]);
 export type FlightRiskBand = z.infer<typeof FlightRiskBandEnum>;
@@ -73,6 +74,8 @@ export const FlightRiskListResponseSchema = z.object({
   items: z.array(FlightRiskScoreSchema),
   total: z.number().int().min(0),
   generatedAt: z.iso.datetime(),
+  /** E12 (F6b): il controllo di equità dichiarato; esito favorevole = chi non è segnalato a rischio alto o critico. */
+  equita: EquitaDichiarazioneSchema,
 });
 export type FlightRiskListResponse = z.infer<typeof FlightRiskListResponseSchema>;
 
@@ -98,6 +101,11 @@ export const SuccessionReadinessScoreSchema = z.object({
   positionId: z.uuid(),
   positionCode: z.string().nullable(),
   positionTitle: z.string().nullable(),
+  /** Unità organizzativa della posizione: distingue posizioni con lo stesso titolo. */
+  positionOrgUnitName: z.string().nullable(),
+  /** Ordinale (da 1) fra le posizioni con lo stesso titolo nella stessa unità, e quante sono. */
+  positionSeatNumber: z.number().int().min(1).nullable(),
+  positionSeatCount: z.number().int().min(1).nullable(),
   // giudizio (mascherabile, ADR-0032 / #124 D4): il valore, l'orizzonte che ne
   // deriva e la spiegazione coi valori grezzi. Restano la persona e la POSIZIONE
   // per cui e' stata valutata: che una candidatura sia stata considerata non e'
@@ -117,6 +125,8 @@ export const SuccessionReadinessListResponseSchema = z.object({
   items: z.array(SuccessionReadinessScoreSchema),
   total: z.number().int().min(0),
   generatedAt: z.iso.datetime(),
+  /** E12 (F6b): il controllo di equità dichiarato su chi è proposto come pronto. */
+  equita: EquitaDichiarazioneSchema,
 });
 export type SuccessionReadinessListResponse = z.infer<typeof SuccessionReadinessListResponseSchema>;
 
@@ -149,5 +159,7 @@ export const SkillGapListResponseSchema = z.object({
   items: z.array(SkillGapScoreSchema),
   total: z.number().int().min(0),
   generatedAt: z.iso.datetime(),
+  /** E12 (F6b): il controllo di equità dichiarato; esito favorevole = chi è allineato al ruolo o ha un divario lieve. */
+  equita: EquitaDichiarazioneSchema,
 });
 export type SkillGapListResponse = z.infer<typeof SkillGapListResponseSchema>;

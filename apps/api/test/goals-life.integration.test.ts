@@ -45,7 +45,7 @@ let okrId: string;
 describe("#26 goal/OKR life sub-resources", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
-    federica = await login(suite, "federica.marchetti@rtl-bank.org");
+    federica = await login(suite, "responsabile-hr@collaudo.invalid");
     paolo = await login(suite, "paolo.caputo@rtl-bank.org");
     // [S1043] Sottoposto ed estraneo derivati dall'albero delle UNITA': la
     // ricostruzione dell'organigramma ha invertito i ruoli dei due indirizzi che
@@ -57,12 +57,12 @@ describe("#26 goal/OKR life sub-resources", () => {
     tommasoId = sottoposto.userId;
     antonioId = estraneo.userId;
     paoloId = await userId("paolo.caputo@rtl-bank.org");
-    federicaId = await userId("federica.marchetti@rtl-bank.org");
+    federicaId = await userId("responsabile-hr@collaudo.invalid");
     const t = await pool.query<{ user_tenant_id: string }>(
       `SELECT user_tenant_id FROM sys.sys_users WHERE user_id = $1`, [tommasoId]);
     rtlTenantId = t.rows[0]!.user_tenant_id;
 
-    // Fixture goals via the REAL API (federica TENANT_ADMIN).
+    // Fixture goals via the REAL API (federica = il mandato HR, responsabile-hr@ HRMS_MANAGER, ADR-0067).
     const mk = async (subject: string, title: string): Promise<string> => {
       const r = await suite.app.inject({
         method: "POST", url: "/v1/goals",

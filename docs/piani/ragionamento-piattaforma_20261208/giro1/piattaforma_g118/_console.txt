@@ -1,0 +1,30 @@
+(password comune letta da /home/ubuntu/.config/mod-collaudo/rtl-password-comune)
+2026-12-08T14:45:40.400Z inizio: 7 identità, base http://100.120.211.79:3023
+2026-12-08T14:45:40.672Z accesso Lombardi, Matteo: 200 success; profili null
+2026-12-08T14:45:43.711Z   capo di Barbieri, Riccardo: ok (TEAM_LEADER)
+2026-12-08T14:46:15.607Z accesso Marchetti, Federica: 200 success; profili null
+2026-12-08T14:46:18.630Z   capo di Bianchi, Luca: ok (CEO)
+2026-12-08T14:46:21.754Z   capo di Conti, Valentina: ok (CEO)
+2026-12-08T14:46:24.672Z   capo di Esposito, Alice: ok (CEO)
+2026-12-08T14:46:50.598Z accesso Martini, Riccardo: 200 success; profili null
+2026-12-08T14:46:53.600Z   capo di Fiore, Tommaso: ok (MANAGER)
+2026-12-08T14:46:56.546Z   capo di Gatti, Alessandro: ok (MANAGER)
+2026-12-08T14:47:25.640Z accesso Esposito, Alice: 200 success; profili null
+2026-12-08T14:47:28.517Z   capo di Giuliani, Walter: ok (TEAM_LEADER)
+2026-12-08T14:48:00.685Z accesso Caputo, Sergio: 200 success; profili null
+2026-12-08T14:48:03.808Z   capo di Martini, Riccardo: ok (MANAGER)
+2026-12-08T14:48:35.619Z accesso Caputo, Paolo: 200 success; profili null
+2026-12-08T14:48:38.577Z   capo di Serra, Claudia: ok (MANAGER)
+2026-12-08T14:49:10.640Z accesso Conti, Valentina: 200 role_selection_required; profili ["HRMS_MANAGER","MANAGER"]
+2026-12-08T14:49:13.574Z   hr su Barbieri, Riccardo: ok (HRMS_MANAGER)
+2026-12-08T14:49:16.476Z   hr su Bianchi, Luca: ok (HRMS_MANAGER)
+2026-12-08T14:49:19.535Z   hr su Conti, Valentina: ok (HRMS_MANAGER)
+2026-12-08T14:49:22.429Z   hr su Esposito, Alice: ok (HRMS_MANAGER)
+2026-12-08T14:49:25.322Z   hr su Fiore, Tommaso: ok (HRMS_MANAGER)
+2026-12-08T14:49:28.223Z   hr su Gatti, Alessandro: ok (HRMS_MANAGER)
+2026-12-08T14:49:31.268Z   hr su Giuliani, Walter: ok (HRMS_MANAGER)
+2026-12-08T14:49:34.158Z   hr su Marchetti, Federica: ok (HRMS_MANAGER)
+2026-12-08T14:49:37.207Z   hr su Martini, Riccardo: ok (HRMS_MANAGER)
+2026-12-08T14:49:40.106Z   hr su Serra, Claudia: ok (HRMS_MANAGER)
+2026-12-08T14:49:40.107Z fine: 7 accessi
+FINE

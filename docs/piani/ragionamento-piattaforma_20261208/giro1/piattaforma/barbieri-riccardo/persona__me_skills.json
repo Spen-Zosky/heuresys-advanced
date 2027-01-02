@@ -1,0 +1,81 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Barbieri, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/me/skills",
+ "stato": 200,
+ "ms": 26,
+ "raccolto_il": "2026-12-08T06:14:37.051Z",
+ "corpo": {
+  "items": [
+   {
+    "userSkillEvidenceId": "e7e137dd-6695-4d68-bb74-9ff209de274f",
+    "skillId": "567b521b-b92e-4842-ab63-12a47d0dbd77",
+    "skillCode": "ESCO::4da812ea-e09d-4b62-ae4c-96af71b52667",
+    "skillName": "regolamentazione della sosta",
+    "declaredProficiency": "PROFICIENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2026-05-04T16:12:00.000Z",
+    "score": 0.9,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "caeda5ee-1efd-4878-a96d-f505f1f966d6",
+    "skillId": "aa4c1951-af13-485a-923a-4e520caa79d7",
+    "skillCode": "ESCO::da2a7c58-c573-4293-9ec4-d012e43b7965",
+    "skillName": "gestione della compliance",
+    "declaredProficiency": "EXPERT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2026-04-13T17:13:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "bb5b560f-9228-414d-bb71-88d557872d99",
+    "skillId": "45c3fb48-5d76-4d23-8885-2174636c9821",
+    "skillCode": "ESCO::5a94c940-cb7e-4ee6-a184-db6b6072732c",
+    "skillName": "conformità al GDPR",
+    "declaredProficiency": "PROFICIENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2025-08-11T17:00:00.000Z",
+    "score": 0.9,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "48a4ac5a-e7a9-44d0-82c7-1c395c72b000",
+    "skillId": "3ae84ed7-4d21-4e78-a9db-98bc9552e9f6",
+    "skillCode": "ESCO::b30a2abf-dacf-494f-93af-e4cb5f586e8c",
+    "skillName": "problem solving",
+    "declaredProficiency": "PROFICIENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2025-07-10T13:11:00.000Z",
+    "score": 0.9,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "1009b8be-eaa0-402c-bae2-190ac14f1bc4",
+    "skillId": "f07a9f93-f266-41c9-a220-20ad6ccc82f6",
+    "skillCode": "ESCO::f6e1f0d4-9312-4243-b8c5-8a2ef7ee21f2",
+    "skillName": "garantire il rispetto della normativa aziendale",
+    "declaredProficiency": "EXPERT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2025-03-24T10:48:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "16223c22-8bf6-4fc0-9a9d-036430f097eb",
+    "skillId": "90fb084c-656c-426d-8736-e180bd7152ba",
+    "skillCode": "ESCO::ec6e00db-9bd7-4174-9f80-ae30f3b87339",
+    "skillName": "audit interno",
+    "declaredProficiency": "PROFICIENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2024-09-18T13:26:00.000Z",
+    "score": 0.9,
+    "comment": null
+   }
+  ],
+  "total": 6
+ }
+}

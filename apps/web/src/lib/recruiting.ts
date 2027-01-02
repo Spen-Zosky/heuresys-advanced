@@ -31,9 +31,12 @@ import type {
   JobRequisitionListResponse,
   JobRequisitionReason,
   JobRequisitionStatus,
+  InterviewListResponse,
+  JobOfferListResponse,
   PositionListResponse,
 } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
+import { useCan } from "@/lib/api/auth";
 
 export const APPLICATION_STAGES = [
   "APPLIED", "SCREENING", "INTERVIEWING", "OFFER", "HIRED", "REJECTED", "WITHDRAWN",
@@ -87,6 +90,8 @@ export const KEY = {
   feedback: (interviewId: string) => ["recruiting", "feedback", interviewId] as const,
   offers: (applicationId: string) => ["recruiting", "offers", applicationId] as const,
   positions: ["recruiting", "positions"] as const,
+  allInterviews: ["recruiting", "interviews", "tutti"] as const,
+  allOffers: ["recruiting", "offers", "tutte"] as const,
 } as const;
 
 const OPTS = { staleTime: 30_000, retry: 0 } as const;
@@ -148,3 +153,72 @@ export function candidateName(c: Pick<Candidate, "firstName" | "lastName">): str
 
 /** Pattern del codice imposto da `JobRequisitionCreateBodySchema` / `JobPostingCreateBodySchema`. */
 export const CODE_PATTERN = /^[A-Z0-9][A-Z0-9_-]*$/;
+
+/** Tutti i colloqui del perimetro (pagina /recruiting/interviews): `interview:feedback`. */
+export function useAllInterviews(enabled: boolean) {
+  return useQuery({
+    queryKey: KEY.allInterviews,
+    queryFn: ({ signal }) => apiFetch<InterviewListResponse>("/v1/interviews?limit=200", { signal }),
+    enabled,
+    ...OPTS,
+  });
+}
+
+/** Tutte le offerte del perimetro (pagina /recruiting/offers): `offer:manage`. */
+export function useAllOffers(enabled: boolean) {
+  return useQuery({
+    queryKey: KEY.allOffers,
+    queryFn: ({ signal }) => apiFetch<JobOfferListResponse>("/v1/job-offers?limit=200", { signal }),
+    enabled,
+    ...OPTS,
+  });
+}
+
+export interface CandidaturaLeggibile {
+  candidato: string;
+  /** Per l'ordine R1: il cognome, poi il nome. */
+  chiave: string;
+  annuncio: string | null;
+}
+
+/**
+ * Colloqui e offerte portano solo l'identificativo della candidatura: chi è il candidato e per
+ * quale annuncio si leggono dalle candidature, dai candidati e dagli annunci. Ogni lettura parte
+ * solo con il permesso che la sua rotta chiede, così nessuna chiamata finisce in 403; senza
+ * `requisition:read` l'annuncio resta «—».
+ */
+export function useCandidatureLeggibili() {
+  const puoCandidati = useCan("candidate:read");
+  const puoAnnunci = useCan("requisition:read");
+  const applications = useQuery({
+    queryKey: KEY.applications,
+    queryFn: ({ signal }) =>
+      apiFetch<CandidateApplicationListResponse>("/v1/candidate-applications?limit=200", { signal }),
+    enabled: puoCandidati,
+    ...OPTS,
+  });
+  const candidates = useQuery({
+    queryKey: KEY.candidates,
+    queryFn: ({ signal }) => apiFetch<CandidateListResponse>("/v1/candidates?limit=200", { signal }),
+    enabled: puoCandidati,
+    ...OPTS,
+  });
+  const postings = useQuery({
+    queryKey: KEY.postings,
+    queryFn: ({ signal }) => apiFetch<JobPostingListResponse>("/v1/job-postings?limit=200", { signal }),
+    enabled: puoAnnunci,
+    ...OPTS,
+  });
+  const persone = new Map((candidates.data?.items ?? []).map((c) => [c.candidateId, c] as const));
+  const annunci = new Map((postings.data?.items ?? []).map((p) => [p.postingId, p.title] as const));
+  const mappa = new Map<string, CandidaturaLeggibile>();
+  for (const a of applications.data?.items ?? []) {
+    const c = persone.get(a.candidateId);
+    mappa.set(a.applicationId, {
+      candidato: c ? candidateName(c) : "—",
+      chiave: c ? `${c.lastName} ${c.firstName}`.toLocaleLowerCase("it") : "~",
+      annuncio: annunci.get(a.postingId) ?? null,
+    });
+  }
+  return { mappa, isLoading: applications.isLoading || candidates.isLoading || postings.isLoading };
+}

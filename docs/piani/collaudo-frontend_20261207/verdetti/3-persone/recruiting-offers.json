@@ -1,0 +1,1379 @@
+{
+  "rotta": "/recruiting/offers",
+  "gruppo": "GESTIONE DELLE PERSONE",
+  "sottogruppo": "Selezione › Selezione esterna",
+  "voce": "Offerte",
+  "file": "apps/web/src/app/(authenticated)/recruiting/offers/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:35 i filtri non guardano la provenienza: le candidature interne, che esistono (recruiting/internal-candidates/page.tsx:150-171), portano i loro offerte sotto «Selezione esterna»",
+      "gravita": "media",
+      "classe": "perimetro-del-sottogruppo-non-applicato",
+      "proposta": "Sotto «Selezione esterna» i soli offerte di candidati esterni"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:47 titolo senza perimetro",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Perimetro e data sotto il titolo"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le pagine di Selezione hanno ossature, spaziature e tabelle diverse fra loro e da /users (tavola B5 nella scheda)",
+      "gravita": "media",
+      "classe": "sottogruppo-selezione-disomogeneo",
+      "proposta": "Un'ossatura unica per la Selezione: sintesi in testa, poi DataTablePanel con pagine, ricerca e filtri nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:67-69 un filtro, un conteggio e l'elenco: nessuna sintesi, nessuna eccezione",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Testa con la sintesi e le eccezioni"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione da ricomporre"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "job-offers/service.ts:83-92 l'elenco non ha perimetro di catena: chi ha `offer:manage` (job-offers/routes.ts:32) vede le offerte di tutto il tenant; il permesso è dato anche al TENANT_ADMIN (db/migrations/000427_r10_permessi_recruiting_granulari.sql:94-99, db/migrations/000210_tenant_admin_permission_allowlist.sql:297), mandato tecnico senza ruolo sui contenuti HR (ADR-0067); per la piattaforma nessun filtro di tenant",
+      "gravita": "grave",
+      "classe": "mandato-tecnico-vede-contenuti-hr",
+      "proposta": "Togliere `offer:manage` al TENANT_ADMIN; elenco con il perimetro di selezione come le sorelle"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:47 titolo senza tenant né data",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Perimetro e data in testa"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una pagina per i offerte"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è un catalogo comune"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun numero ripreso da altre pagine"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:67-69 nessuna data né origine del dato",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Data del dato accanto al conteggio"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:101-108 importo mascherato detto a parole, valori mancanti «—»"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "dati dal tenant",
+      "misura": "processo A: elenco dei offerte con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:103 importo in euro con `fmt.importo`"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:67-69 il conteggio è su tutti i offerte di sempre, senza periodo",
+      "gravita": "lieve",
+      "classe": "misura-senza-periodo",
+      "proposta": "Periodo dichiarato, con la scelta della finestra"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "annunci e nomi dal dato",
+      "misura": "processo A: elenco con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:106-108 date di invio e risposta possono mancare",
+      "misura": "processo A: offerte di RTL senza date",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "residui di prova si vedono solo nel dato",
+      "misura": "processo A: cercare offerte di prova in RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:67-69 il numero filtrato è contato nel browser su al più 200 righe (lib/recruiting.ts:158-175) e messo accanto al totale del server",
+      "gravita": "media",
+      "classe": "totale-calcolato-sulle-righe-lette",
+      "proposta": "Filtri e conteggi dal server"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:106-108 `fmt.data`"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una riga per offerta"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:19-27 il commento dice che cosa c'è; «quali offerte aspettano risposta e da quanto, quante sono accettate» non ha risposta",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Dichiarare la domanda e rispondere in testa"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:79-86 importo, contratto e date senza tasso di accettazione né giorni di attesa",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Accettazione e attesa in testa"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto dell'importo con la fascia della posizione",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Importo con la fascia retributiva della posizione"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun andamento dei offerte nei 36 mesi",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Andamento per mese"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna offerta segnalata: inviate senza risposta oltre soglia, importi fuori fascia",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnali con il perché e la proposta"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "db/migrations/000528_le_fondamenta_del_cockpit_dei_ruoli_ghost.sql:575-599 l'accettazione delle offerte è un indicatore del cockpit e qui non compare",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Accettazione delle offerte in testa"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:59-70 filtro per stato soltanto",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Filtri per annuncio e contratto"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:37-43 ordine per cognome: le offerte in attesa non vengono prima",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Prima le inviate in attesa, per giorni"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenco operativo: la proiezione sta nella panoramica"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenco senza riquadri"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "colonne pertinenti"
+    },
+    {
+      "criteri": [
+        "VA-12",
+        "TB-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:95-97 il nome apre la candidatura"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i campi dell'offerta arrivano a video"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:107-108 le offerte inviate aspettano la risposta del candidato: i giorni di attesa e la scadenza non si vedono",
+      "gravita": "media",
+      "classe": "coda-senza-chi-deve-decidere",
+      "proposta": "Giorni dall'invio e scadenza"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella per un elenco"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-09",
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:105 e recruiting/offers/page.tsx:109 contratto e stato in parole"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:103 `fmt.importo` in euro senza decimali; date con `fmt.data`"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:109 lo stato è un Badge senza variante: tutti gli stati hanno lo stesso colore",
+      "gravita": "lieve",
+      "classe": "stato-senza-colore-di-significato",
+      "proposta": "Colori dello stato"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:103 importi senza decimali"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun legame disegnato"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:79-86 intestazioni parlanti"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun codice a video"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:54 l'errore di caricamento è «Non è stato possibile caricare il recruiting» (locales/it/hr.json recruiting.error)",
+      "gravita": "lieve",
+      "classe": "termine-inglese-nel-testo-italiano",
+      "proposta": "«…la selezione»"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo uguali"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lib/recruiting.ts:150-152 `candidateName` dà «Cognome, Nome»"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json recruiting.offers.count con _one e _other"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la descrizione dice che cosa si trova e dove si lavora (nella candidatura)"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/hr.json recruiting.offers.emptyDesc dice da dove nascono"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:67-69 «n offerte su N»: n è contato sulle righe lette, N dal server",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Due numeri dalla stessa fonte"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aiuto"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun nome usato per due concetti nella pagina"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:79-86 mancano la posizione e i giorni di attesa",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Colonne Posizione e Giorni di attesa"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni brevi e parlanti"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "sette-otto colonne in un riquadro con scorrimento",
+      "misura": "processo A: tabella a 1280 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/recruiting.ts:158-175 al più 200 righe, senza pagine né avviso",
+      "gravita": "media",
+      "classe": "tabella-a-mano-senza-paginazione",
+      "proposta": "DataTablePanel con paginazione del server"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna colonna ordinabile",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ordinamento per data e stato"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:59-70 filtro per stato soltanto, nessuna ricerca",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ricerca e filtri"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:109 lo stato chiude la riga"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«—» per i valori mancanti"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun totale degli importi offerti né delle accettate",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Totale e media per stato"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola tabella"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è un tabulato",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi nel primo schermo"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una pagina corta"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:47 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:46 `space-y-6`, come DataTablePanel"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun dato evidenziato",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Eccezioni in evidenza"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "filtri e collegamenti agiscono"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione di scrittura"
+    },
+    {
+      "criteri": [
+        "IN-04",
+        "IN-05",
+        "IN-08",
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna finestra"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "collegamenti sottolineati al passaggio"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:35 filtri nello stato della pagina, non nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "Filtri nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Offerte» è una sola parola con l'iniziale maiuscola"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce e titolo «Offerte»"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "db/migrations/000543_le_voci_di_colloqui_offerte_previsioni_e_livelli_gerarchici.sql:62 la voce chiede `offer:manage` e non ha classe di dato (db/migrations/000543_le_voci_di_colloqui_offerte_previsioni_e_livelli_gerarchici.sql:84-90 le classi vanno a previsioni e livelli): il filtro M1 non la toglie a nessuno",
+      "misura": "processo A: voce e pagina con il TENANT_ADMIN di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lib/menu-albero.ts:282-290 ramo «Selezione esterna»"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "ritorno alla panoramica affidato al guscio",
+      "misura": "processo A: percorso visibile e ritorno a /recruiting",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "elementi della selezione interna sotto «Selezione esterna» (vedi PC-01)",
+      "gravita": "media",
+      "classe": "perimetro-del-sottogruppo-non-applicato",
+      "proposta": "Vedi PC-01"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:52 StatoCaricamento è una rotella (components/stato-pagina.tsx:32-46)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della tabella"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "vuoto con il motivo"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:54 errore con titolo e «Riprova»"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:49-50 StatoNegato per chi non ha il permesso"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:95-99 se la candidatura non è fra le 200 lette (lib/recruiting.ts:190-224) il nome diventa «Apri la candidatura» e l'annuncio «—», senza avviso; l'errore di quella lettura non si guarda",
+      "gravita": "lieve",
+      "classe": "zero-per-mancante",
+      "proposta": "Nomi risolti dal server; avviso se una vista manca"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale sui offerte",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnali sulle righe con il perché e la proposta"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il quadro dell'area «selezione» mostra la sola lente delle selezioni lunghe (quadro/lenti.ts:404-422)",
+      "misura": "processo A: quadro sulla pagina dei offerte",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta da confermare"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "chi ha inviato o ritirato un'offerta non si vede",
+      "gravita": "media",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Chi e quando"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente grezzo"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna sintesi in frase",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Una frase in testa"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "apps/agent-gateway/src/concetti-esclusi.ts:92 la radice «candidat» porta l'agente ai concetti candidates e candidate-applications; che le azioni della pagina esistano come strumenti con lo stesso permesso non si vede dal codice della pagina",
+      "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente sulla stessa vista, con la Responsabile Direzione HR di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna approvazione"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:109 stato a parole"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "filtri con etichetta, collegamenti con testo"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "intestazioni `text-xs` in maiuscolo; corpo `text-sm`",
+      "misura": "processo A: misura del testo",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "PageHeader con h1; i livelli degli stati si misurano",
+      "misura": "processo A: axe heading-order",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "recruiting/offers/page.tsx:100-104 l'importo si maschera solo sotto il mandato di piattaforma (job-offers/service.ts:76-79, lib/scope/mask.ts:82-91): il TENANT_ADMIN, che ha `offer:manage`, legge gli importi lordi annui offerti in tutto il tenant",
+      "gravita": "grave",
+      "classe": "mandato-tecnico-vede-contenuti-hr",
+      "proposta": "Importo visibile solo ai mandati HR e a chi segue la selezione; mascherato per il TENANT_ADMIN"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "job-offers/service.ts:83-92 nomi dei candidati e importi a chiunque abbia `offer:manage` nel tenant, senza perimetro di catena (vedi PC-06)",
+      "gravita": "media",
+      "classe": "mandato-tecnico-vede-contenuti-hr",
+      "proposta": "Perimetro di selezione anche qui"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando di scrittura nella pagina"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "SAP SuccessFactors misura i giorni nello stato (KBA 3494642, letto il 2026-12-07); qui le offerte inviate non dicono da quanto aspettano, e manca il tasso di accettazione che il cockpit già calcola",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Offerte con attesa, scadenza e tasso di accettazione"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un elenco filtrabile: impressione di registro",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Vedi MK-01"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "con RTL popolata l'elenco è pieno",
+      "misura": "processo A: pagina dei offerte con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna storia dei offerte",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Andamento per mese"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "tabella a mano, diversa dalle pagine curate",
+      "gravita": "lieve",
+      "classe": "sottogruppo-selezione-disomogeneo",
+      "proposta": "DataTablePanel"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i offerte nascono nelle candidature del flusso di selezione"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "job-offers/service.ts:83-92 l'elenco non ha perimetro di catena: chi ha `offer:manage` (job-offers/routes.ts:32) vede le offerte di tutto il tenant; il permesso è dato anche al TENANT_ADMIN (db/migrations/000427_r10_permessi_recruiting_granulari.sql:94-99, db/migrations/000210_tenant_admin_permission_allowlist.sql:297), mandato tecnico senza ruolo sui contenuti HR (ADR-0067); per la piattaforma nessun filtro di tenant",
+      "gravita": "grave",
+      "classe": "mandato-tecnico-vede-contenuti-hr",
+      "proposta": "Togliere `offer:manage` al TENANT_ADMIN; elenco con il perimetro di selezione come le sorelle"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra percentuali di raggiungimento di obiettivi o indicatori"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra regole, permessi o impostazioni come in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non confronta grandezze che maturano durante l'anno con una soglia"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non presenta obblighi con un termine o una norma"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra a chi guarda un punteggio calcolato su di lui"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è divisa in schede"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non raccoglie decisioni da dare a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:101-103 legge i campi mascherati e scrive «importo non visibile con il tuo mandato» (locales/it/hr.json:1526) invece di un vuoto"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:81 mostra la retribuzione lorda annua, ma la voce «recruiting-offers» (db/migrations/000543_le_voci_di_colloqui_offerte_previsioni_e_livelli_gerarchici.sql:62) non ha classi (:84-100); scope/data-classes.ts:235 la esclude perché i candidati sarebbero esterni, mentre fra loro ci sono dipendenti (lib/recruiting.ts:62)",
+      "gravita": "media",
+      "classe": "classe-di-dato-non-dichiarata",
+      "proposta": "Dichiarare COMPENSATION sulla voce delle offerte"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "job-offers/service.ts:87-90 impone il tenant a chi non è di piattaforma e job-offers/repository.ts:93 lo filtra"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'importo di un'offerta segue la sola maschera di piattaforma (job-offers/service.ts:77-79), mentre la retribuzione di un dipendente segue anche quella dei vertici (compensation/service.ts:111-122): un'offerta a un candidato interno di livello alto potrebbe mostrare ciò che le retribuzioni nascondono",
+      "misura": "Contare le offerte i cui candidati hanno provenienza INTERNAL e un utente collegato con livello di catena entro il vertice; se ce n'è almeno una, aprire /recruiting/offers con un HRMS_MANAGER di livello più basso e vedere se l'importo compare",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "in questa pagina la persona non scrive niente di sé"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra previsioni né proiezioni"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari: non c'è un'ipotesi da porre"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/lenti.ts:409 la lente sulle selezioni aperte gira solo con `$2::uuid[] IS NULL`, cioè sull'intero cliente: per chi guida una catena (scope/resolver.ts:154-160) conta zero, e quadro/service.ts:96 la conta comunque fra le verifiche fatte, così components/quadro-insight.tsx:94-101 scrive «Nessuna anomalia» contando una verifica che sul suo perimetro non ha guardato niente",
+      "gravita": "media",
+      "classe": "verifica-esclusa-contata-come-fatta",
+      "proposta": "Eseguire la lente sul perimetro di chi guarda (le richieste delle unità della sua catena), oppure toglierla da `scelte` quando il perimetro non è il cliente, così che non entri nel conto delle verifiche"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/quadro-aree.ts:48 il prefisso /recruiting dà a questa pagina l'area «selezione», cioè la sola lente sulle richieste aperte (quadro/lenti.ts:405-422), che non parla di offerte; e in più RECRUITER, che conduce l'intero ciclo della selezione (scope/recruiting.ts:25-28), e TENANT_ADMIN non sono mandati HR né ruoli di catena: resolveOrgReadScope li mette in `self` (scope/resolver.ts:161-162), il filtro tiene per loro le sole lenti personali (quadro/service.ts:55-60) e il ripiego mostra i loro obiettivi e la loro formazione (quadro/service.ts:61-65; quadro/lenti.ts:624-661) invece delle selezioni",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Scegliere le lenti per pagina e non per prefisso, e dare a chi lavora sulla selezione (RECRUITER, responsabile di assunzione) le lenti della selezione sul suo perimetro invece del ripiego personale"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/lenti.ts:420 l'azione del segnale sulle selezioni aperte porta a /recruiting, che delle richieste mostra solo un contatore di OPEN più APPROVED (recruiting/page.tsx:128) e non l'elenco né l'età di quelle aperte da oltre 60 giorni (quadro/lenti.ts:407-409); il percorso di «Risolvi» dichiara poi «Il cambio di stato della selezione non esiste ancora» (quadro/risoluzione.ts:75), mentre recruiting/requisitions/page.tsx:187-198 lo offre; l'offerta invece apre la sua candidatura (page.tsx:95)",
+      "gravita": "media",
+      "classe": "segnale-che-non-apre-il-suo-elenco",
+      "proposta": "Portare l'azione a /recruiting/requisitions filtrato sulle richieste aperte da oltre 60 giorni, e correggere il percorso di risoluzione: il cambio di stato esiste già"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di governo degli agenti: non c'è un agente da sospendere, riprendere o limitare"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/risoluzione.ts:111 il primo passo del percorso aperto da «Risolvi» (components/quadro-insight.tsx:53-63) dice «L'agente di area elenca che cosa è fuori posto e propone la correzione», ma chi elenca è una query SQL con soglie fisse (quadro/lenti.ts:4-7): una regola presentata come agente",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamare il passo «Regola del quadro» e dire quale query conta, finché un agente con nome e scheda non fa davvero quel lavoro"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/risoluzione.ts:111 nomina «l'agente di area» senza un nome e senza un rimando alla sua scheda: chi guarda non sa quale Capo di divisione (ADR-0063) firma il segnale né dove leggerne il mandato",
+      "gravita": "lieve",
+      "classe": "organizzazione-ghost-senza-agenti",
+      "proposta": "Dare a ogni segnale l'agente che lo produce, con il nome e il collegamento alla sua scheda; finché l'agente non esiste, non nominarlo"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "shared/src/schemas/quadro.ts:39-51 l'insight non ha un campo di giudizio, e la voce del quadro (components/quadro-insight.tsx:34-77) offre solo «Risolvi» o il rimando: chi riceve il segnale non può dire se è stato utile né perché",
+      "gravita": "media",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Aggiungere a ogni voce del quadro «utile / inutile / sbagliato perché…», con una rotta che registri il giudizio e lo restituisca alla lente o all'agente (ADR-0063 D7)"
+    }
+  ]
+}

@@ -11,7 +11,9 @@
  * Perché non `DashboardSidebar` di `@heuresys/ui`: quella rende il titolo come un solo pulsante e
  * non lascia posto a una maniglia né a un ordine deciso fuori. Qui l'involucro (scheda a destra,
  * comando di compressione, memoria dei gruppi chiusi, classi `sidebar-group*`) è lo stesso, così
- * stile, stato e prove restano quelli di prima. Quando il riordino sarà richiesto da un secondo
+ * stile, stato e prove restano quelli di prima. Il gruppo chiuso si nasconde con `data-chiuso`
+ * (regola in `globals.css`): la regola del guscio vale solo se pulsante ed elenco sono fratelli
+ * adiacenti, e qui il pulsante sta in una testata con la maniglia (difetto del 28/11). Quando il riordino sarà richiesto da un secondo
  * repo si porta in `ux-design-shared`.
  *
  * L'ordine scelto si salva sul server, accanto alle altre preferenze della persona
@@ -19,12 +21,14 @@
  * Chi non l'ha mai cambiato (`null`) vede l'ordine standard del registro; «Ripristina ordine
  * standard» riporta il valore a `null`.
  */
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import type { NavGroup } from "@heuresys/ui";
+import { ChevronsDownUp, ChevronsUpDown, Pencil } from "lucide-react";
 import { applicaOrdine, spostaPrima } from "@/lib/menu-testi";
+import { CHIAVE_GRUPPI, eAperto, impostaTutti, iscrivi, istantanea, leggiMemoria, scrivi } from "@/lib/menu-aperture";
 
 const STORAGE_SIDEBAR = "heuresys-sidebar";
-const STORAGE_GROUPS = "heuresys-sidebar-groups";
+const memoriaGruppi = () => istantanea(CHIAVE_GRUPPI);
 function applySidebarState(collapsed: boolean) {
   const grid = document.querySelector<HTMLElement>('[data-shell="grid"]');
   if (collapsed) {
@@ -38,10 +42,17 @@ function applySidebarState(collapsed: boolean) {
 
 export interface BarraLateraleProps {
   groups: ReadonlyArray<NavGroup>;
+  /** L'icona outlined di ogni gruppo di primo livello (colore secondario), per id del gruppo. */
+  iconeGruppi?: Record<string, ReactNode>;
   /** L'ordine scelto dalla persona (dal server); `null` = ordine standard. */
   ordineSalvato: string[] | null;
+  /** Solo il ruolo proprietario della piattaforma riordina i gruppi: per gli altri niente maniglia, niente ripristino, e l'ordine salvato in passato non conta (Enzo, 2026-11-29). */
+  riordinabile?: boolean;
   /** Salva il nuovo ordine; `null` = ripristina quello standard. */
   onCambiaOrdine: (ordine: string[] | null) => void;
+  /** Testi del comando che chiude o riapre tutti i gruppi principali. */
+  etichettaChiudiTutti: string;
+  etichettaApriTutti: string;
   /** Testo del comando «Ripristina ordine standard». */
   etichettaRipristina: string;
   title: ReactNode;
@@ -52,6 +63,8 @@ export interface BarraLateraleProps {
   /** Suggerimento di quello che fa la maniglia (tooltip). */
   suggerimentoManiglia: string;
   footerSlot?: ReactNode;
+  /** Il pennino «Modifica» (solo mandato di piattaforma): il contenuto dell'editor e i testi dei comandi. */
+  modifica?: { contenuto: ReactNode; aprire: string; chiudere: string };
 }
 
 interface Trascinamento {
@@ -65,11 +78,21 @@ export function BarraLaterale(p: BarraLateraleProps) {
   // Il valore del server, con sopra la scelta appena fatta: l'ordine cambia subito, senza aspettare
   // la risposta. Quando il server risponde (nuovo valore) la scelta locale decade.
   const [locale, setLocale] = useState<{ base: string[] | null; valore: string[] | null } | null>(null);
-  const salvato = locale && locale.base === p.ordineSalvato ? locale.valore : p.ordineSalvato;
+  const riordinabile = p.riordinabile ?? true;
+  const salvatoGrezzo = locale && locale.base === p.ordineSalvato ? locale.valore : p.ordineSalvato;
+  const salvato = riordinabile ? salvatoGrezzo : null;
   const setSalvato = (valore: string[] | null) => setLocale({ base: p.ordineSalvato, valore });
   const ordine = useMemo(() => applicaOrdine(predefinito, salvato), [predefinito, salvato]);
   const perId = useMemo(() => new Map(p.groups.map((g) => [g.id, g])), [p.groups]);
 
+  // Aperto o chiuso, per ogni gruppo principale: una memoria sola (`lib/menu-aperture.ts`), così il
+  // comando «Chiudi tutti i gruppi» e il clic sul titolo leggono e scrivono la stessa cosa.
+  const memoria = leggiMemoria(useSyncExternalStore(iscrivi, memoriaGruppi, () => "{}"));
+  const tuttiChiusi = ordine.length > 0 && ordine.every((id) => !eAperto(memoria, id));
+  const chiudiOApriTutti = () => scrivi(CHIAVE_GRUPPI, (m) => impostaTutti(m, ordine, tuttiChiusi));
+  const etichettaTutti = tuttiChiusi ? p.etichettaApriTutti : p.etichettaChiudiTutti;
+
+  const [inModifica, setInModifica] = useState(false);
   const [drag, setDrag] = useState<Trascinamento | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
 
@@ -146,6 +169,31 @@ export function BarraLaterale(p: BarraLateraleProps) {
       <div className="flex h-full min-h-0 flex-col">
         <div className="flex h-11 shrink-0 items-center justify-between border-b border-border px-3">
           <span className="sidebar-section-label text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{p.title}</span>
+          <div className="flex items-center gap-0.5">
+          {p.modifica ? (
+            <button
+              type="button"
+              data-testid="menu-modifica"
+              aria-pressed={inModifica}
+              aria-label={inModifica ? p.modifica.chiudere : p.modifica.aprire}
+              title={inModifica ? p.modifica.chiudere : p.modifica.aprire}
+              onClick={() => setInModifica((x) => !x)}
+              className={`sidebar-tutti inline-flex h-8 w-8 items-center justify-center rounded-control transition hover:bg-accent hover:text-foreground ${inModifica ? "bg-accent text-foreground" : "text-muted-foreground"}`}
+            >
+              <Pencil className="h-4 w-4" aria-hidden />
+            </button>
+          ) : null}
+          <button
+            type="button"
+            data-testid="menu-chiudi-apri-tutti"
+            data-tutti-chiusi={tuttiChiusi ? "" : undefined}
+            aria-label={etichettaTutti}
+            title={etichettaTutti}
+            onClick={chiudiOApriTutti}
+            className="sidebar-tutti inline-flex h-8 w-8 items-center justify-center rounded-control text-muted-foreground transition hover:bg-accent hover:text-foreground"
+          >
+            {tuttiChiusi ? <ChevronsUpDown className="h-4 w-4" aria-hidden /> : <ChevronsDownUp className="h-4 w-4" aria-hidden />}
+          </button>
           <button
             id="js-sidebar-toggle"
             type="button"
@@ -164,9 +212,11 @@ export function BarraLaterale(p: BarraLateraleProps) {
               <polyline points="11 9 14 12 11 15" />
             </svg>
           </button>
+          </div>
         </div>
         <nav ref={navRef} className="min-h-0 flex-1 overflow-y-auto px-2 py-3" data-trascinamento={drag ? "" : undefined}>
-          {ordine.map((id) => {
+          {inModifica && p.modifica ? p.modifica.contenuto : null}
+          {!(inModifica && p.modifica) && ordine.map((id) => {
             const g = perId.get(id);
             if (!g) return null;
             const titolo = typeof g.label === "string" ? g.label : id;
@@ -175,8 +225,11 @@ export function BarraLaterale(p: BarraLateraleProps) {
               <GruppoBarra
                 key={id}
                 group={g}
+                icona={p.iconeGruppi?.[id]}
                 titolo={titolo}
-                maniglia={{
+                aperto={eAperto(memoria, id)}
+                onCambia={() => scrivi(CHIAVE_GRUPPI, (m) => ({ ...m, [id]: !eAperto(m, id) }))}
+                maniglia={!riordinabile ? null : {
                   etichetta: p.etichettaManiglia(titolo),
                   suggerimento: p.suggerimentoManiglia,
                   onPointerDown: (e) => inizia(id, e),
@@ -224,47 +277,25 @@ interface Maniglia {
   onKeyDown: (e: KeyboardEvent<HTMLButtonElement>) => void;
 }
 
-function GruppoBarra({ group, titolo, maniglia, trascinato, linea }: { group: NavGroup; titolo: string; maniglia: Maniglia; trascinato: boolean; linea: "prima" | undefined }) {
-  const [aperto, setAperto] = useState(group.defaultExpanded ?? true);
-  useEffect(() => {
-    try {
-      const stato = JSON.parse(window.localStorage.getItem(STORAGE_GROUPS) || "{}") as Record<string, boolean>;
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- memoria del browser, letta dopo l'idratazione
-      if (stato[group.id] === false) setAperto(false);
-    } catch {
-      /* memoria illeggibile: aperto */
-    }
-  }, [group.id]);
-  function cambia() {
-    setAperto((prev) => {
-      const next = !prev;
-      try {
-        const stato = JSON.parse(window.localStorage.getItem(STORAGE_GROUPS) || "{}") as Record<string, boolean>;
-        stato[group.id] = next;
-        window.localStorage.setItem(STORAGE_GROUPS, JSON.stringify(stato));
-      } catch {
-        /* idem */
-      }
-      return next;
-    });
-  }
+function GruppoBarra({ group, icona, titolo, aperto, onCambia, maniglia, trascinato, linea }: { group: NavGroup; icona?: ReactNode; titolo: string; aperto: boolean; onCambia: () => void; maniglia: Maniglia | null; trascinato: boolean; linea: "prima" | undefined }) {
   return (
-    <div className="sidebar-group" data-group={group.id} data-trascinato={trascinato ? "" : undefined}>
+    <div className={`sidebar-group border-t border-border ${aperto ? "" : "border-b [&:has(+[data-chiuso])]:border-b-0"}`} data-group={group.id} data-chiuso={aperto ? undefined : ""} data-trascinato={trascinato ? "" : undefined}>
       <div className="sidebar-drop-line" data-visibile={linea ? "" : undefined} aria-hidden />
       <div className="sidebar-group-testata flex items-center">
         <button
           type="button"
           data-group-toggle={group.id}
           aria-expanded={aperto}
-          onClick={cambia}
+          onClick={onCambia}
           className="sidebar-group-toggle flex min-h-6 min-w-0 flex-1 items-center gap-1.5 rounded-control px-2 py-1 text-left text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground transition hover:text-foreground"
         >
           <svg data-group-chevron className="h-3 w-3 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9" />
           </svg>
+          {icona ? <span className="shrink-0 text-palette-1 [&_svg]:stroke-[1.6]" aria-hidden>{icona}</span> : null}
           <span>{titolo}</span>
         </button>
-        <button
+        {maniglia ? <button
           type="button"
           data-group-handle={group.id}
           aria-label={maniglia.etichetta}
@@ -279,7 +310,7 @@ function GruppoBarra({ group, titolo, maniglia, trascinato, linea }: { group: Na
           <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             {[7, 12, 17].flatMap((y) => [9, 15].map((x) => <circle key={`${x}-${y}`} cx={x} cy={y} r="1.6" />))}
           </svg>
-        </button>
+        </button> : null}
       </div>
       <ul className="sidebar-group-content mt-0.5 space-y-0.5">{group.customContent}</ul>
     </div>

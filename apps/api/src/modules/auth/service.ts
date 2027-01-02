@@ -17,17 +17,20 @@ import {
 } from "../../config/constants.js";
 import { UnauthorizedError, NotFoundError, ForbiddenError, ApiError } from "../../errors/index.js";
 import { pool, withTransaction } from "../../db/client.js";
-import { ruoliHannoMandatoPiattaforma, ruoliPortanoMandato } from "../../lib/scope/mandati.js";
+import { aziendaChiusa } from "../../lib/accesso.js";
+import { puoAmministrareRuoliDi, ruoliHannoMandatoPiattaforma, ruoliPortanoMandato } from "../../lib/scope/mandati.js";
 
 import { hashPassword, verifyPassword } from "./password.js";
 import { generateOpaqueToken, sha256Hex } from "./tokens.js";
 import type { IMailer } from "./mailer.js";
 import * as repo from "./repository.js";
+import { profiliDi, profiloEffettivo, ruoliDelProfilo, tenantDelProfilo } from "./profili.js";
 import {
   type EmailRateLimiter,
   sharedEmailRateLimiter,
 } from "./email-rate-limit.js";
 import { type MfaService, sharedMfaService } from "./mfa-service.js";
+import { tenantRichiedeSecondoFattore } from "../../lib/secondo-fattore-tenant.js";
 
 /* === Public types ======================================================== */
 
@@ -50,6 +53,22 @@ export interface LoginSuccess {
   user: { userId: string; email: string };
   roles: RoleCode[];
   jwtTenantId: string | null;
+  /** ADR-0066: il profilo della sessione (null = la persona ha solo USER). */
+  activeRole: RoleCode | null;
+}
+
+/**
+ * ADR-0066 D2: la persona ha più profili e deve sceglierne uno. Si emette una sessione di sola
+ * scelta (claim `psel`, roles []), senza token di rinnovo, valida solo per leggere i propri
+ * profili e sceglierne uno (`POST /v1/auth/active-role`).
+ */
+export interface LoginRoleSelectionRequired {
+  status: "role_selection_required";
+  accessJwt: string;
+  csrfToken: string;
+  user: { userId: string; email: string };
+  profiles: RoleCode[];
+  lastRoleCode: RoleCode | null;
 }
 
 /**
@@ -76,7 +95,7 @@ export interface LoginEnrollmentRequired {
   allowedKinds: string[];
 }
 
-export type LoginResult = LoginSuccess | LoginMfaRequired | LoginEnrollmentRequired;
+export type LoginResult = LoginSuccess | LoginMfaRequired | LoginEnrollmentRequired | LoginRoleSelectionRequired;
 
 export interface RefreshInput {
   refreshToken: string;
@@ -145,6 +164,10 @@ export interface AuthServiceDeps {
     enr?: boolean;
     /** ADR-0050 D5: ultima verifica del secondo fattore della sessione, secondi epoch. */
     sua?: number;
+    /** ADR-0066 D3: il profilo della sessione. */
+    ar?: RoleCode;
+    /** ADR-0066 D2: sessione di sola scelta del profilo. */
+    psel?: boolean;
   }) => Promise<string> | string;
   mailer: IMailer;
   log: FastifyBaseLogger;
@@ -190,14 +213,38 @@ export interface AuthService {
     userId: string;
     ip: string | null;
     userAgent: string | null;
-  }): Promise<LoginSuccess>;
+  }): Promise<LoginSuccess | LoginRoleSelectionRequired>;
   refresh(input: RefreshInput): Promise<RefreshSuccess>;
+  /**
+   * ADR-0066 D2/D4: sceglie (da una sessione di sola scelta) o cambia (da una sessione piena) il
+   * profilo. Un cambio revoca la famiglia della sessione di prima con `ROLE_SWITCH`.
+   */
+  selectActiveRole(input: {
+    userId: string;
+    roleCode: RoleCode;
+    /** Sessione piena da cui si cambia profilo: la sua famiglia deve essere ancora viva. */
+    currentFamilyId: string | null;
+    /** Sessione di sola scelta: si usa una volta, e non sopravvive a una revoca d'autorità. */
+    selection: { familyId: string | null; issuedAt: number | null } | null;
+    fromRole: RoleCode | null;
+    stepUpAt: number | null;
+    ip: string | null;
+    userAgent: string | null;
+  }): Promise<LoginSuccess>;
   logout(input: LogoutInput): Promise<void>;
-  getMe(userId: string): Promise<{
+  getMe(
+    userId: string,
+    session: { roles: RoleCode[]; tenantId: string | null; activeRole: RoleCode | null; pending: boolean },
+  ): Promise<{
     userId: string;
     email: string;
     roles: RoleCode[];
+    activeRole: RoleCode | null;
+    profiles: RoleCode[];
+    roleSelectionPending: boolean;
+    lastRoleCode: RoleCode | null;
     tenantId: string | null;
+    homeTenantId: string | null;
     firstName: string | null;
     lastName: string | null;
     displayName: string | null;
@@ -222,7 +269,7 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
   const resetBaseUrl = deps.resetBaseUrl ?? env.ADMIN_ORIGIN;
   const emailRateLimiter = deps.emailRateLimiter ?? sharedEmailRateLimiter;
   const mfaService = deps.mfaService ?? sharedMfaService;
-  const mfaEnforcement = deps.mfaEnforcement ?? env.MFA_ENFORCEMENT_ENABLED;
+  const mfaEnforcementGlobale = deps.mfaEnforcement ?? env.MFA_ENFORCEMENT_ENABLED;
 
   /** ADR-0050 D1/D2: la persona porta un mandato forte (letto dalle sue concessioni attive). */
   async function portaMandato(userId: string): Promise<boolean> {
@@ -230,11 +277,26 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
     return ruoliPortanoMandato(grants.map((g) => g.roleCode));
   }
 
+  /**
+   * Le concessioni che valgono oggi: in un'azienda sospesa o archiviata restano solo quelle di
+   * piattaforma, con cui la si può riattivare. Nessuna: la persona non entra.
+   */
+  async function concessioniDiOggi(userId: string, tenantId: string): Promise<repo.UserRoleGrant[]> {
+    const grants = await repo.getUserRoleGrants(pool, userId);
+    if (!(await aziendaChiusa(pool, tenantId))) return grants;
+    return grants.filter((g) => g.isPlatform && g.tenantId === null);
+  }
+
+  const aziendaSospesa = () =>
+    new ForbiddenError("The company is suspended: its people cannot sign in until it is reactivated", "TENANT_SUSPENDED");
+
   async function issueLoginBundle(args: {
     userId: string;
     userEmail: string;
     userTenantId: string;
     grants: repo.UserRoleGrant[];
+    /** ADR-0066: il profilo della sessione, già verificato (null = la persona ha solo USER). */
+    activeRole: RoleCode | null;
     familyId: string | null; // null → start a new family
     previousRefreshId: string | null;
     ip: string | null;
@@ -246,9 +308,9 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
      */
     secondoFattoreAt?: Date | null;
   }): Promise<LoginSuccess> {
-    const platformGrant = args.grants.find((g) => g.isPlatform && g.tenantId === null);
-    const jwtTenantId = platformGrant ? null : args.userTenantId;
-    const roleCodes = [...new Set(args.grants.map((g) => g.roleCode))];
+    // ADR-0066 D1: la sessione porta il profilo e USER, mai l'unione delle concessioni.
+    const jwtTenantId = tenantDelProfilo(args.grants, args.activeRole, args.userTenantId);
+    const roleCodes = ruoliDelProfilo(args.grants, args.activeRole);
 
     const jti = randomUUID();
     const familyId = args.familyId ?? randomUUID();
@@ -259,6 +321,7 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
       jti,
       fam: familyId,
       ...(args.secondoFattoreAt ? { sua: Math.floor(args.secondoFattoreAt.getTime() / 1000) } : {}),
+      ...(args.activeRole ? { ar: args.activeRole } : {}),
     });
 
     const refreshToken = generateOpaqueToken();
@@ -275,6 +338,7 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
       ip: args.ip,
       userAgent: args.userAgent,
       secondoFattoreAt: args.secondoFattoreAt ?? null,
+      activeRoleCode: args.activeRole,
     } satisfies repo.InsertRefreshTokenParams);
 
     const csrfToken = generateOpaqueToken();
@@ -287,7 +351,52 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
       user: { userId: args.userId, email: args.userEmail },
       roles: roleCodes,
       jwtTenantId,
+      activeRole: args.activeRole,
     };
+  }
+
+  /**
+   * ADR-0066 D2: dopo password e secondo fattore. Chi ha un solo profilo riceve la sessione piena;
+   * chi ne ha più d'uno riceve la sessione di sola scelta, senza token di rinnovo.
+   */
+  async function sessioneOScelta(args: {
+    userId: string;
+    userEmail: string;
+    userTenantId: string;
+    grants: repo.UserRoleGrant[];
+    ip: string | null;
+    userAgent: string | null;
+    secondoFattoreAt: Date | null;
+  }): Promise<LoginSuccess | LoginRoleSelectionRequired> {
+    const { profilo, daScegliere } = profiloEffettivo(args.grants, null);
+    if (!daScegliere) {
+      return issueLoginBundle({ ...args, activeRole: profilo, familyId: null, previousRefreshId: null });
+    }
+    const accessJwt = await deps.jwtSign({
+      sub: args.userId,
+      tenant_id: args.userTenantId,
+      roles: [],
+      jti: randomUUID(),
+      fam: randomUUID(), // solo uno spazio di nomi: nessuna riga di rinnovo
+      psel: true,
+      ...(args.secondoFattoreAt ? { sua: Math.floor(args.secondoFattoreAt.getTime() / 1000) } : {}),
+    });
+    const profili = profiliDi(args.grants);
+    const ultimo = await ultimoProfiloValido(args.userId, profili);
+    return {
+      status: "role_selection_required",
+      accessJwt,
+      csrfToken: generateOpaqueToken(),
+      user: { userId: args.userId, email: args.userEmail },
+      profiles: profili,
+      lastRoleCode: ultimo,
+    };
+  }
+
+  /** ADR-0066 D2: il profilo usato l'ultima volta, se la persona lo ha ancora. */
+  async function ultimoProfiloValido(userId: string, profili: readonly RoleCode[]): Promise<RoleCode | null> {
+    const ultimo = await repo.lastChosenRole(pool, userId);
+    return ultimo && profili.includes(ultimo) ? ultimo : null;
   }
 
   return {
@@ -361,6 +470,20 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
         });
       }
 
+      // Dopo la parola d'ordine, così chi non la sa non scopre lo stato dell'azienda.
+      const grants = await concessioniDiOggi(candidate.userId, candidate.userTenantId);
+      if (grants.length === 0) {
+        await repo.insertLoginEvent(pool, {
+          userId: candidate.userId,
+          tenantId: candidate.userTenantId,
+          type: "LOGIN_FAILED",
+          ip: input.ip,
+          userAgent: input.userAgent,
+          details: { reason: "TENANT_SUSPENDED" },
+        });
+        throw aziendaSospesa();
+      }
+
       // 3b. MFA gate (MVP-3 Tappa E). Composed AFTER password verification so
       //     the second factor only applies to otherwise-valid credentials.
       //     - First step (no challengeToken): if the account has a verified
@@ -374,6 +497,9 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
       //     keeps it true (default); enrolled factors + the per-tenant policy
       //     are untouched, only login-time enforcement is suspended.
       // ADR-0050 D1/D2: letto una volta, serve sia all'esenzione sia all'iscrizione obbligatoria.
+      // ADR-0050 D9: un tenant che dichiara di non richiedere il secondo fattore (tenant demo)
+      // salta l'intero cancello, mandato forte compreso; per tutti gli altri nulla cambia.
+      const mfaEnforcement = mfaEnforcementGlobale && (await tenantRichiedeSecondoFattore(candidate.userTenantId));
       const mandato = mfaEnforcement && !input.challengeToken ? await portaMandato(candidate.userId) : false;
       if (mfaEnforcement && input.challengeToken) {
         if (!input.mfaCode) {
@@ -445,7 +571,6 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
         // obbligatoria anche senza una politica del tenant che la chieda.
         const policy = await repo.findMfaPolicyForTenant(pool, candidate.userTenantId);
         if (mandato || policy?.enabled) {
-          const grants = await repo.getUserRoleGrants(pool, candidate.userId);
           const roleCodes = [...new Set(grants.map((g) => g.roleCode))];
           const inScope =
             mandato ||
@@ -481,14 +606,11 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
       }
 
       // 4. Resolve roles + issue tokens.
-      const grants = await repo.getUserRoleGrants(pool, candidate.userId);
-      const bundle = await issueLoginBundle({
+      const bundle = await sessioneOScelta({
         userId: candidate.userId,
         userEmail: candidate.userEmail,
         userTenantId: candidate.userTenantId,
         grants,
-        familyId: null,
-        previousRefreshId: null,
         ip: input.ip,
         userAgent: input.userAgent,
         // ADR-0050 D5: qui si arriva con un challengeToken solo dopo averlo verificato.
@@ -512,14 +634,13 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
       if (!me) {
         throw new UnauthorizedError("User no longer active", "USER_INACTIVE");
       }
-      const grants = await repo.getUserRoleGrants(pool, input.userId);
-      const bundle = await issueLoginBundle({
+      const grants = await concessioniDiOggi(me.userId, me.userTenantId);
+      if (grants.length === 0) throw aziendaSospesa();
+      const bundle = await sessioneOScelta({
         userId: me.userId,
         userEmail: me.email,
         userTenantId: me.userTenantId,
         grants,
-        familyId: null,
-        previousRefreshId: null,
         ip: input.ip,
         userAgent: input.userAgent,
         secondoFattoreAt: now(), // ADR-0050 D5: la cerimonia WebAuthn è il secondo fattore
@@ -608,13 +729,34 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
         );
         throw new UnauthorizedError("User no longer active", "USER_INACTIVE");
       }
-      const grants = await repo.getUserRoleGrants(pool, row.userId);
+      const grants = await concessioniDiOggi(me.userId, me.userTenantId);
+      if (grants.length === 0) {
+        await repo.revokeRefreshFamily(pool, row.familyId, "TENANT_SUSPENDED");
+        throw new UnauthorizedError("The company is suspended", "TENANT_SUSPENDED");
+      }
+
+      // ADR-0066 D3: il rinnovo porta avanti il profilo della sessione dopo aver ricontrollato
+      // che la concessione ci sia ancora. Se manca (revocata, o sessione nata prima di 000549 per
+      // chi ha più profili), la sessione si chiude e si riparte dal login e dalla scelta: mai un
+      // profilo scelto da sé, mai l'unione dei ruoli.
+      const { profilo, daScegliere } = profiloEffettivo(grants, row.activeRoleCode);
+      // Anche quando resta un solo altro profilo: la sessione era di quel profilo, e non passa
+      // da sé a un altro (D3).
+      const perso = row.activeRoleCode !== null && profilo !== row.activeRoleCode;
+      if (daScegliere || perso) {
+        await repo.revokeRefreshFamily(pool, row.familyId, "ROLE_UNAVAILABLE");
+        throw new UnauthorizedError(
+          "The session profile is no longer available: choose a profile again",
+          "ROLE_SELECTION_REQUIRED",
+        );
+      }
 
       const bundle = await issueLoginBundle({
         userId: me.userId,
         userEmail: me.email,
         userTenantId: me.userTenantId,
         grants,
+        activeRole: profilo,
         familyId: row.familyId,
         previousRefreshId: row.refreshTokenId,
         ip: input.ip,
@@ -631,6 +773,65 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
         details: { familyId: row.familyId },
       });
 
+      return bundle;
+    },
+
+    /* --- ADR-0066: scelta e cambio del profilo ------------------------ */
+    async selectActiveRole(input) {
+      const me = await repo.findUserForMe(pool, input.userId);
+      if (!me) throw new UnauthorizedError("User no longer active", "USER_INACTIVE");
+      const grants = await concessioniDiOggi(me.userId, me.userTenantId);
+      if (grants.length === 0) throw aziendaSospesa();
+      if (!profiliDi(grants).includes(input.roleCode)) {
+        throw new ForbiddenError("This profile is not among your roles", "ROLE_NOT_GRANTED");
+      }
+      // Un gettone di accesso non deve mai diventare una sessione di 30 giorni se la sessione da
+      // cui viene non c'è più (revoca dell'amministratore, uscita, reset della password).
+      let familyId: string | null = null;
+      if (input.currentFamilyId) {
+        // D4: il cambio chiude la sessione di prima, e con lei i gettoni d'agente nati da lei.
+        // La revoca è legata alla persona e deve trovare la famiglia viva: 0 righe = già chiusa.
+        const chiuse = await repo.revokeRefreshFamilyForUser(
+          pool, input.currentFamilyId, input.userId, "ROLE_SWITCH",
+        );
+        if (chiuse === 0) throw new UnauthorizedError("Session no longer active", "SESSION_REVOKED");
+      } else {
+        // D2: la sessione di sola scelta si usa una volta (la famiglia nuova prende il suo `fam`,
+        // e un secondo uso la trova già esistente) e cade se dopo la sua emissione le sessioni
+        // della persona sono state chiuse d'autorità.
+        const sel = input.selection;
+        if (!sel?.familyId || sel.issuedAt === null) {
+          throw new UnauthorizedError("Profile selection session required", "ROLE_SELECTION_REQUIRED");
+        }
+        if (await repo.familyExists(pool, sel.familyId)) {
+          throw new UnauthorizedError("Profile selection already used", "SESSION_REVOKED");
+        }
+        if (await repo.sessionsInvalidatedSince(pool, input.userId, new Date(sel.issuedAt * 1000))) {
+          throw new UnauthorizedError("Session no longer active", "SESSION_REVOKED");
+        }
+        familyId = sel.familyId;
+      }
+      const bundle = await issueLoginBundle({
+        userId: me.userId,
+        userEmail: me.email,
+        userTenantId: me.userTenantId,
+        grants,
+        activeRole: input.roleCode,
+        familyId,
+        previousRefreshId: null,
+        ip: input.ip,
+        userAgent: input.userAgent,
+        // ADR-0050 D5: un cambio di profilo non è una conferma e non la azzera.
+        secondoFattoreAt: input.stepUpAt !== null ? new Date(input.stepUpAt * 1000) : null,
+      });
+      await repo.insertLoginEvent(pool, {
+        userId: me.userId,
+        tenantId: me.userTenantId,
+        type: input.currentFamilyId ? "ROLE_SWITCHED" : "ROLE_SELECTED",
+        ip: input.ip,
+        userAgent: input.userAgent,
+        details: { from: input.fromRole, to: input.roleCode },
+      });
       return bundle;
     },
 
@@ -654,19 +855,23 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
     },
 
     /* --- /auth/me ----------------------------------------------------- */
-    async getMe(userId) {
+    async getMe(userId, session) {
       const me = await repo.findUserForMe(pool, userId);
       if (!me) throw new NotFoundError("User");
       const grants = await repo.getUserRoleGrants(pool, userId);
-      const roles = [...new Set(grants.map((g) => g.roleCode))];
-      const platformGrant = grants.find((g) => g.isPlatform && g.tenantId === null);
-      const tenantId = platformGrant ? null : me.userTenantId;
+      // ADR-0066 D3: i ruoli e il tenant sono quelli della SESSIONE, non le concessioni della
+      // persona; i profili fra cui può scegliere sono le sue concessioni.
       // F-forense S-01: il nome della persona per l'intestazione («Cognome, Nome» lo compone il web).
       return {
         userId: me.userId,
         email: me.email,
-        roles,
-        tenantId,
+        roles: session.roles,
+        activeRole: session.activeRole,
+        profiles: profiliDi(grants),
+        roleSelectionPending: session.pending,
+        lastRoleCode: session.pending ? await ultimoProfiloValido(userId, profiliDi(grants)) : null,
+        tenantId: session.tenantId,
+        homeTenantId: me.userTenantId,
         firstName: me.firstName,
         lastName: me.lastName,
         displayName: me.displayName,
@@ -756,6 +961,17 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
         if (!target) throw new NotFoundError("User");
         if (target.userTenantId !== input.actorTenantId) {
           throw new ForbiddenError("Cannot revoke users outside your tenant");
+        }
+      }
+      // Revisione Fable della #641 (2026-11-29): le sessioni di chi ha un grado pari o superiore non si
+      // chiudono da qui (stessa regola dell'amministrazione delle utenze); le proprie sì.
+      if (input.targetUserId !== input.actorUserId) {
+        const ruoliBersaglio = (await repo.getUserRoleGrants(pool, input.targetUserId)).map((g) => g.roleCode as RoleCode);
+        if (!puoAmministrareRuoliDi(input.actorRoles, ruoliBersaglio, "sessioni")) {
+          throw new ForbiddenError(
+            "The sessions of a holder of an equal or higher role cannot be closed here",
+            "TARGET_RANK_FORBIDDEN",
+          );
         }
       }
       await withTransaction(async (tx) => {

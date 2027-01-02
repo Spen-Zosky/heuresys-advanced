@@ -40,8 +40,6 @@ const CASI: Array<[string, Record<string, unknown>, string]> = [
   ["hrx_performance_reviews_list", {}, "/performance-reviews"],
   ["hrx_performance_reviews_get", { id: "r 1" }, "/performance-reviews/r%201"],
   ["hrx_kpi_measurements_list", { id: "k-1", query: { from: "2026-01-01" } }, "/kpi-definitions/k-1/measurements?from=2026-01-01"],
-  ["hrx_predictions_list", { query: { model: "attrition" } }, "/predictions?model=attrition"],
-  ["hrx_predictions_get", { id: "p-1" }, "/predictions/p-1"],
   ["hrx_org_unit_processes_list", { id: "ou/1" }, "/organization-unit-processes/by-ou/ou%2F1"],
 ];
 
@@ -78,7 +76,7 @@ describe("A-14 — lo strumento passa all'agente l'origine del dato", () => {
     };
     const h = server.instance.server._requestHandlers.get("tools/call")!;
     const r = await h(
-      { method: "tools/call", params: { name: "hrx_predictions_list", arguments: {} } },
+      { method: "tools/call", params: { name: "hrx_performance_reviews_list", arguments: {} } },
       { signal: new AbortController().signal },
     );
     expect(r.content.map((x) => x.text)).toEqual([JSON.stringify({ ok: true }), "origine del dato: importato"]);

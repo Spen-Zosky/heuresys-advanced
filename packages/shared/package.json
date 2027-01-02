@@ -92,6 +92,26 @@
       "heuresys-source": "./src/schemas/organigramma.ts",
       "default": "./dist/schemas/organigramma.js"
     },
+    "./schemas/contesti-risorse-umane": {
+      "types": "./dist/schemas/contesti-risorse-umane.d.ts",
+      "heuresys-source": "./src/schemas/contesti-risorse-umane.ts",
+      "default": "./dist/schemas/contesti-risorse-umane.js"
+    },
+    "./schemas/contesti-persona": {
+      "types": "./dist/schemas/contesti-persona.d.ts",
+      "heuresys-source": "./src/schemas/contesti-persona.ts",
+      "default": "./dist/schemas/contesti-persona.js"
+    },
+    "./schemas/successione": {
+      "types": "./dist/schemas/successione.d.ts",
+      "heuresys-source": "./src/schemas/successione.ts",
+      "default": "./dist/schemas/successione.js"
+    },
+    "./schemas/risoluzione": {
+      "types": "./dist/schemas/risoluzione.d.ts",
+      "heuresys-source": "./src/schemas/risoluzione.ts",
+      "default": "./dist/schemas/risoluzione.js"
+    },
     "./schemas/quadro": {
       "types": "./dist/schemas/quadro.d.ts",
       "heuresys-source": "./src/schemas/quadro.ts",
@@ -312,10 +332,55 @@
       "heuresys-source": "./src/schemas/hierarchy-levels.ts",
       "default": "./dist/schemas/hierarchy-levels.js"
     },
+    "./schemas/lifecycle": {
+      "types": "./dist/schemas/lifecycle.d.ts",
+      "heuresys-source": "./src/schemas/lifecycle.ts",
+      "default": "./dist/schemas/lifecycle.js"
+    },
+    "./schemas/mandatory-training": {
+      "types": "./dist/schemas/mandatory-training.d.ts",
+      "heuresys-source": "./src/schemas/mandatory-training.ts",
+      "default": "./dist/schemas/mandatory-training.js"
+    },
+    "./schemas/me-requests": {
+      "types": "./dist/schemas/me-requests.d.ts",
+      "heuresys-source": "./src/schemas/me-requests.ts",
+      "default": "./dist/schemas/me-requests.js"
+    },
+    "./schemas/benefits": {
+      "types": "./dist/schemas/benefits.d.ts",
+      "heuresys-source": "./src/schemas/benefits.ts",
+      "default": "./dist/schemas/benefits.js"
+    },
+    "./schemas/merit-cycles": {
+      "types": "./dist/schemas/merit-cycles.d.ts",
+      "heuresys-source": "./src/schemas/merit-cycles.ts",
+      "default": "./dist/schemas/merit-cycles.js"
+    },
+    "./schemas/shifts": {
+      "types": "./dist/schemas/shifts.d.ts",
+      "heuresys-source": "./src/schemas/shifts.ts",
+      "default": "./dist/schemas/shifts.js"
+    },
     "./schemas/organization-unit-history": {
       "types": "./dist/schemas/organization-unit-history.d.ts",
       "heuresys-source": "./src/schemas/organization-unit-history.ts",
       "default": "./dist/schemas/organization-unit-history.js"
+    },
+    "./schemas/cockpit": {
+      "types": "./dist/schemas/cockpit.d.ts",
+      "heuresys-source": "./src/schemas/cockpit.ts",
+      "default": "./dist/schemas/cockpit.js"
+    },
+    "./schemas/ui-structure": {
+      "types": "./dist/schemas/ui-structure.d.ts",
+      "heuresys-source": "./src/schemas/ui-structure.ts",
+      "default": "./dist/schemas/ui-structure.js"
+    },
+    "./schemas/ghost-units": {
+      "types": "./dist/schemas/ghost-units.d.ts",
+      "heuresys-source": "./src/schemas/ghost-units.ts",
+      "default": "./dist/schemas/ghost-units.js"
     },
     "./schemas/succession-pools": {
       "types": "./dist/schemas/succession-pools.d.ts",
@@ -602,6 +667,11 @@
       "heuresys-source": "./src/schemas/insights.ts",
       "default": "./dist/schemas/insights.js"
     },
+    "./schemas/equita": {
+      "types": "./dist/schemas/equita.d.ts",
+      "heuresys-source": "./src/schemas/equita.ts",
+      "default": "./dist/schemas/equita.js"
+    },
     "./schemas/capability-composition": {
       "types": "./dist/schemas/capability-composition.d.ts",
       "heuresys-source": "./src/schemas/capability-composition.ts",
@@ -692,10 +762,25 @@
       "heuresys-source": "./src/schemas/agent-capabilities.ts",
       "default": "./dist/schemas/agent-capabilities.js"
     },
+    "./schemas/assistant-knowledge": {
+      "types": "./dist/schemas/assistant-knowledge.d.ts",
+      "heuresys-source": "./src/schemas/assistant-knowledge.ts",
+      "default": "./dist/schemas/assistant-knowledge.js"
+    },
+    "./schemas/agent-signals": {
+      "types": "./dist/schemas/agent-signals.d.ts",
+      "heuresys-source": "./src/schemas/agent-signals.ts",
+      "default": "./dist/schemas/agent-signals.js"
+    },
     "./schemas/agent-weekly-summary": {
       "types": "./dist/schemas/agent-weekly-summary.d.ts",
       "heuresys-source": "./src/schemas/agent-weekly-summary.ts",
       "default": "./dist/schemas/agent-weekly-summary.js"
+    },
+    "./schemas/agent-access": {
+      "types": "./dist/schemas/agent-access.d.ts",
+      "heuresys-source": "./src/schemas/agent-access.ts",
+      "default": "./dist/schemas/agent-access.js"
     },
     "./schemas/agent-conversations": {
       "types": "./dist/schemas/agent-conversations.d.ts",
@@ -711,6 +796,11 @@
       "types": "./dist/schemas/scenari.d.ts",
       "heuresys-source": "./src/schemas/scenari.ts",
       "default": "./dist/schemas/scenari.js"
+    },
+    "./schemas/giudizi-spenti": {
+      "types": "./dist/schemas/giudizi-spenti.d.ts",
+      "heuresys-source": "./src/schemas/giudizi-spenti.ts",
+      "default": "./dist/schemas/giudizi-spenti.js"
     }
   },
   "scripts": {

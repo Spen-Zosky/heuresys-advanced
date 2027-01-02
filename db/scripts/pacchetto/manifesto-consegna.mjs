@@ -35,10 +35,49 @@ export function copieAllineate() {
     shaFile(path.join(CONSEGNA, nome)) === sha256 ? [] : [`${nome}: la copia non ha l'impronta dichiarata in ORIGINE.json, va ricopiata dal datastore`]);
 }
 
-let validatoreDelManifesto;
+// Le versioni del manifesto che advanced sa leggere (mandato HEURESYS-AI-20261212, DA-D1 condizione a). Lo schema si sceglie
+// dal campo `schema` del manifesto, mai indovinandolo: una versione che qui non c'è si rifiuta. La /2 è ancora una BOZZA del
+// datastore, che oggi emette solo la /1; leggerla prima che il produttore la emetta è l'ordine voluto (consumatore prima).
+export const SCHEMI_DEL_MANIFESTO = {
+  "heuresys.fascicolo.consegna/1": "manifesto.schema.json",
+  "heuresys.fascicolo.consegna/2": "manifesto.v2.schema.json",
+};
+const validatori = new Map();
 function validaManifesto(m) {
-  validatoreDelManifesto ??= new (trovaAjv())({ allErrors: true, strict: false }).compile(JSON.parse(fs.readFileSync(path.join(CONSEGNA, "manifesto.schema.json"), "utf8")));
-  return validatoreDelManifesto(m) ? [] : (validatoreDelManifesto.errors ?? []).map((e) => `manifesto${e.instancePath}: ${e.message}`);
+  const file = SCHEMI_DEL_MANIFESTO[m?.schema];
+  if (!file) return [`schema del manifesto sconosciuto: ${JSON.stringify(m?.schema ?? null)}; advanced legge ${Object.keys(SCHEMI_DEL_MANIFESTO).join(", ")}`];
+  if (!validatori.has(file)) {
+    validatori.set(file, new (trovaAjv())({ allErrors: true, strict: false }).compile(JSON.parse(fs.readFileSync(path.join(CONSEGNA, file), "utf8"))));
+  }
+  const valida = validatori.get(file);
+  return valida(m) ? [] : (valida.errors ?? []).map((e) => `manifesto${e.instancePath}: ${e.message}`);
+}
+
+// Ricevere non è adottare (ADR-0043/0059). Per una /2 dice se l'origine del contenuto è nota e quali cataloghi sono cambiati fra
+// la generazione e la consegna; per una /1 l'origine non è dichiarata e la decisione resta quella di sempre. Non blocca la
+// ricezione: lo legge chi decide l'adozione.
+// Revisione A di D-I3: un catalogo della consegna che manca fra le edizioni d'origine (R-3) e un catalogo d'origine dichiarato
+// due volte (R-5) sono origini ignote per quel catalogo: si nominano e l'adozione chiede una decisione, senza indovinare.
+export function esitoDiAdozione(m) {
+  if (m.schema !== "heuresys.fascicolo.consegna/2") {
+    return { adottabile: null, motivo: "manifesto /1: l'origine del contenuto non è dichiarata", cataloghiCambiati: [], cataloghiSenzaOrigine: [] };
+  }
+  const ignoti = [m.edizioniOrigine === null && "edizioniOrigine", m.generatoDa === null && "generatoDa"].filter(Boolean);
+  const visti = new Set();
+  const doppi = [...new Set((m.edizioniOrigine ?? []).map((e) => e.schema).filter((s) => visti.has(s) || !visti.add(s)))];
+  const origine = new Map((m.edizioniOrigine ?? []).filter((e) => !doppi.includes(e.schema)).map((e) => [e.schema, e.edizione]));
+  const cataloghiCambiati = (m.edizioni ?? [])
+    .filter((e) => origine.has(e.schema) && origine.get(e.schema) !== e.edizione)
+    .map((e) => ({ schema: e.schema, origine: origine.get(e.schema), consegna: e.edizione }));
+  const cataloghiSenzaOrigine = m.edizioniOrigine === null ? [] : (m.edizioni ?? []).map((e) => e.schema).filter((s) => !origine.has(s) && !doppi.includes(s));
+  const motivi = [
+    ignoti.length > 0 && `${ignoti.join(" e ")} sconosciut${ignoti.length > 1 ? "i" : "o"}: ${m.motivoLacune}`,
+    cataloghiSenzaOrigine.length > 0 && `cataloghi della consegna senza edizione d'origine: ${cataloghiSenzaOrigine.join(", ")}`,
+    doppi.length > 0 && `cataloghi con più di un'edizione d'origine: ${doppi.join(", ")}`,
+  ].filter(Boolean);
+  return motivi.length > 0
+    ? { adottabile: false, motivo: motivi.join("; "), cataloghiCambiati, cataloghiSenzaOrigine }
+    : { adottabile: true, motivo: null, cataloghiCambiati, cataloghiSenzaOrigine };
 }
 
 // esito: { ok, errori, manifesto, pacchetto }. Mai un'eccezione per una consegna sbagliata: l'errore è il dato.
@@ -64,7 +103,8 @@ export function verificaConsegna(cartella) {
   if (pacchetto._errore) return { ok: false, errori: [pacchetto._errore], manifesto };
   const errori = verificaManifesto(manifesto, pacchetto);
   if (errori.length === 0) errori.push(...convalida(pacchetto).errori);
-  return { ok: errori.length === 0, errori, manifesto, pacchetto };
+  const ok = errori.length === 0;
+  return { ok, errori, manifesto, pacchetto, ...(ok ? { schemaValidato: manifesto.schema, adozione: esitoDiAdozione(manifesto) } : {}) };
 }
 
 // Da terminale: node db/scripts/pacchetto/manifesto-consegna.mjs <cartella della consegna>
@@ -72,6 +112,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const cartella = process.argv[2];
   if (!cartella) { console.error("uso: node db/scripts/pacchetto/manifesto-consegna.mjs <cartella con manifesto.json e pacchetto.json>"); process.exit(2); }
   const r = verificaConsegna(cartella);
-  console.log(JSON.stringify({ ok: r.ok, prototipo: r.manifesto?.prototipo, versione: r.manifesto?.versione, errori: r.errori }, null, 2));
+  console.log(JSON.stringify({ ok: r.ok, prototipo: r.manifesto?.prototipo, versione: r.manifesto?.versione, schemaValidato: r.schemaValidato, adozione: r.adozione, errori: r.errori }, null, 2));
   process.exit(r.ok ? 0 : 1);
 }

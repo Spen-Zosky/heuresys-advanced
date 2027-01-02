@@ -13,7 +13,8 @@
  *      unknown vs someone-else's-code).
  */
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -37,6 +38,7 @@ const SELECT_CLASS =
   "w-full rounded-control border border-border bg-card px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 const WB_DEFAULTS: WhistleblowingSubmit = {
+  tenantCode: "",
   category: WHISTLEBLOWING_CATEGORIES[0],
   subject: "",
   body: "",
@@ -46,6 +48,7 @@ const WB_DEFAULTS: WhistleblowingSubmit = {
 
 function SubmitBlock() {
   const { t } = useTranslation("landing");
+  const azienda = useSearchParams()?.get("azienda") ?? "";
   const enumLabel = useEnumLabel();
   const [copied, setCopied] = useState(false);
 
@@ -55,7 +58,9 @@ function SubmitBlock() {
     formState: { errors },
   } = useForm<WhistleblowingSubmit>({
     resolver: zodResolver(WhistleblowingSubmitSchema),
-    defaultValues: WB_DEFAULTS,
+    // Giro 1 del ragionamento (G1-12): la segnalazione appartiene all'azienda di chi segnala.
+    // Il collegamento della propria azienda porta il codice (`?azienda=`); altrimenti lo si scrive.
+    defaultValues: { ...WB_DEFAULTS, tenantCode: azienda },
   });
 
   const submit = useMutation({
@@ -110,6 +115,21 @@ function SubmitBlock() {
         <h2 className="mb-1 text-xl font-semibold text-foreground">{t("whistleblowing.form.title")}</h2>
         <p className="mb-6 text-sm text-muted-foreground">{t("whistleblowing.form.subtitle")}</p>
         <form data-testid="wb-form" onSubmit={(e) => { void onSubmit(e); }} className="space-y-4" noValidate>
+          <div>
+            <label htmlFor="wb-company-input" className="mb-1 block text-sm font-medium text-foreground">
+              {t("whistleblowing.form.companyLabel")}
+            </label>
+            <Input
+              id="wb-company-input"
+              data-testid="wb-company"
+              aria-invalid={!!errors.tenantCode}
+              aria-describedby="wb-company-hint"
+              {...register("tenantCode")}
+            />
+            <p id="wb-company-hint" className="mt-1 text-xs text-muted-foreground">{t("whistleblowing.form.companyHint")}</p>
+            {errors.tenantCode && <p className="mt-1 text-xs text-danger">{t("whistleblowing.form.validation.companyRequired")}</p>}
+          </div>
+
           <div>
             <label htmlFor="wb-category-input" className="mb-1 block text-sm font-medium text-foreground">
               {t("whistleblowing.form.categoryLabel")}
@@ -276,7 +296,7 @@ export default function WhistleblowingPage() {
       </section>
 
       <div className="mx-auto max-w-2xl space-y-10 px-6 pb-16">
-        <SubmitBlock />
+        <Suspense fallback={null}><SubmitBlock /></Suspense>
         <StatusBlock />
       </div>
 

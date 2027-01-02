@@ -220,7 +220,7 @@ export const tenantImportRunsService = {
       decisionPolicy: "ANY_OF",
       priority: "HIGH",
       metadata: { tenantId: run.tenantId, sourceExportId: run.sourceExportId, referto: run.referto },
-    });
+    }, { tipoRiservato: true });
     return { approvalRequestId: richiesta.approvalRequestId, runId: run.runId, referto: run.referto };
   },
 };

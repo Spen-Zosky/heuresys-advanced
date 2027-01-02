@@ -1,0 +1,22 @@
+{
+ "vista": "capo",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/matching/users/d9afa171-4c89-4c73-9f37-24acd5a7d828/occupations",
+ "stato": 410,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:23:29.935Z",
+ "corpo": {
+  "error": {
+   "code": "JUDGMENT_SWITCHED_OFF",
+   "message": "Giudizio spento: Le occupazioni del catalogo europeo non sono più una proposta di carriera dall'8/12/2026 (scelta di Enzo): un mestiere di catalogo non è un posto in azienda. Restano le posizioni e i ruoli della propria crescita, e il catalogo europeo come descrizione di mercato di ogni posizione.",
+   "details": {
+    "alternativa": null,
+    "motivo": "Le occupazioni del catalogo europeo non sono più una proposta di carriera dall'8/12/2026 (scelta di Enzo): un mestiere di catalogo non è un posto in azienda. Restano le posizioni e i ruoli della propria crescita, e il catalogo europeo come descrizione di mercato di ogni posizione.",
+    "spento": "OCCUPAZIONI_COMPATIBILI"
+   },
+   "requestId": "2dc62637-1ca2-4df8-8389-8e9c28e824e4"
+  }
+ }
+}

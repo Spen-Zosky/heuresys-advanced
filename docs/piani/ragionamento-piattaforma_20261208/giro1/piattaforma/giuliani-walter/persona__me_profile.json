@@ -1,0 +1,39 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Giuliani, Walter",
+ "metodo": "GET",
+ "path": "/v1/me/profile",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:25:37.476Z",
+ "corpo": {
+  "userId": "4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+  "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+  "email": "walter.giuliani@rtl-bank.org",
+  "displayName": "Walter Giuliani",
+  "locale": "it-IT",
+  "timezone": "Europe/Rome",
+  "roles": [
+   "USER"
+  ],
+  "bio": null,
+  "pictureUri": null,
+  "phone": "+39 335 498 7727",
+  "linkedinUri": null,
+  "contactPrefs": {},
+  "metadata": {
+   "source": "ws1-rederive",
+   "phone_work": "+39 02 5746",
+   "address_city": "Milano",
+   "phone_mobile": "+39 335 498 7727",
+   "address_country": "IT",
+   "legacy_employee_id": "0c055a67-9d88-47af-98a6-d07bc779fc26",
+   "emergency_contact_name": "Marco Giuliani",
+   "emergency_contact_phone": "+39 335 538 0537",
+   "emergency_contact_relationship": "sibling"
+  },
+  "createdAt": "2026-06-01T19:50:37.084Z",
+  "updatedAt": "2026-06-01T19:50:37.084Z"
+ }
+}

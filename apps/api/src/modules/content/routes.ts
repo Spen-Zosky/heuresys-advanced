@@ -25,6 +25,8 @@ import {
   ContentVersionRestoreParamSchema,
   ContentSearchQuerySchema,
   ContentSearchResponseSchema,
+  ContentAudienceSetSchema,
+  ContentAudienceResponseSchema,
 } from "@heuresys/shared";
 import { contentService } from "./service.js";
 import { requirePermission } from "../../middleware/rbac.js";
@@ -119,5 +121,17 @@ export const contentRoutes: FastifyPluginAsyncZod = async (app) => {
     "/:id/unpublish",
     { preHandler: [app.verifyCsrf, requirePermission("content:publish")], schema: { params: ContentIdParamSchema, response: { 200: ContentDocumentSchema } } },
     async (req) => contentService.unpublishDocument(actor(req), req.params.id),
+  );
+
+  /* --- R4b (ADR-0065 D6): il pubblico del documento, letto e dichiarato da chi gestisce --- */
+  app.get(
+    "/:id/audience",
+    { preHandler: [requirePermission("content:update")], schema: { params: ContentIdParamSchema, response: { 200: ContentAudienceResponseSchema } } },
+    async (req) => contentService.getAudience(actor(req), req.params.id),
+  );
+  app.put(
+    "/:id/audience",
+    { preHandler: [app.verifyCsrf, requirePermission("content:update")], schema: { params: ContentIdParamSchema, body: ContentAudienceSetSchema, response: { 200: ContentAudienceResponseSchema } } },
+    async (req) => contentService.setAudience(actor(req), req.params.id, req.body.items),
   );
 };

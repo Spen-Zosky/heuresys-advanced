@@ -2,9 +2,9 @@
 dominio: sicurezza-accessi
 natura: riferimento
 stato: vivo
-aggiornato_il: 2026-11-25
+aggiornato_il: 2027-01-02
 sintesi: Autenticazione separata, perimetro gerarchico e modalità funzionale, maschere e mandati
-fonti: [.claude/rules/security-auth.md, apps/api/src/lib/scope/mask.ts, docs/architecture/adr/0036_hierarchical_and_functional_domains.md]
+fonti: [.claude/rules/security-auth.md, apps/api/src/lib/scope/mask.ts, apps/api/src/lib/scope/mandati.ts, apps/api/src/modules/mandate-acts/service.ts, docs/architecture/adr/0036_hierarchical_and_functional_domains.md, docs/architecture/adr/0067_amministratore_tenant_fuori_dai_mandati_hr.md, apps/api/src/lib/accesso.ts]
 concetti: [perimetro, mandato, maschera, autenticazione]
 ---
 
@@ -14,8 +14,9 @@ concetti: [perimetro, mandato, maschera, autenticazione]
 
 - L'autenticazione è separata da `sys.sys_users`, nelle tabelle `sys.sys_auth_*` (I7); password Argon2id (ADR-0005), JWT breve con refresh ruotato in cookie HttpOnly e CSRF (ADR-0006). Regole in [security-auth](../../../.claude/rules/security-auth.md).
 - L'accesso è l'intersezione di perimetro gerarchico e modalità funzionale `edit/read/mask/none` (ADR-0036, I16-I22); l'isolamento dei tenant è nel middleware, mai RLS (I5).
-- I mandati HR (`TENANT_ADMIN`, `HRMS_MANAGER`) vedono tutto il tenant salvo le eccezioni di ADR-0036 §5; `PLATFORM_ADMIN` è tecnico e vede `COMPENSATION` ed `EVALUATION` mascherate (ADR-0032, `apps/api/src/lib/scope/mask.ts`); `DPO` ha il perimetro tenant-wide mascherato.
+- I mandati HR (`HRMS_MANAGER`, `PEOPLE_MANAGER`) vedono tutto il tenant salvo le eccezioni di ADR-0036 §5; `TENANT_ADMIN` è un mandato tecnico della Divisione IT, senza ruolo sui contenuti HR (ADR-0067); `PLATFORM_ADMIN` è tecnico e vede `COMPENSATION` ed `EVALUATION` mascherate (ADR-0032, `apps/api/src/lib/scope/mask.ts`); `DPO` ha il perimetro tenant-wide mascherato.
 - Il modello dei ruoli: il comando si calcola, il funzionale si decide (ADR-0057); la piattaforma concede ruoli dentro un cliente solo con un motivo scritto (ADR-0055); la forza dell'identificazione segue il mandato (ADR-0050).
+- Chi può entrare si controlla a ogni richiesta, non solo all'accesso (`apps/api/src/lib/accesso.ts`): un'utenza non attiva, una sessione chiusa da chi amministra e le persone di un'azienda sospesa o archiviata si fermano subito. La piattaforma resta dentro e può riattivare l'azienda. Un incarico approvato con una data futura dà posizione e accessi da quel giorno, non dalla firma.
 
 ## Decisioni in vigore
 
@@ -39,6 +40,17 @@ concetti: [perimetro, mandato, maschera, autenticazione]
 | cosa | comando |
 |---|---|
 | perimetri dell'agente | `python docs/kb/tools/check_concetti_agente.py` |
+
+### Quando chi porta un incarico delicato lascia l'azienda
+
+Vale per `TENANT_ADMIN`, `HRMS_MANAGER`, `DPO` e per gli altri mandati forti (`MANDATE_ROLES` in `apps/api/src/lib/scope/mandati.ts`), e per `PLATFORM_ADMIN`. L'ordine è fisso: prima l'incarico, poi l'utenza. Il servizio rifiuta l'ordine inverso (403 `TARGET_RANK_FORBIDDEN`), perché disattivare l'utenza di un titolare di grado pari o superiore aggirerebbe l'atto a due persone di ADR-0050 D4.
+
+1. Chi può concedere ruoli propone l'atto di revoca dell'incarico (`POST /v1/mandate-acts`, tipo `REVOKE`, con il motivo): per i mandati del tenant lo propone un titolare di `TENANT_ADMIN`, `SECURITY_ADMIN` o `HRMS_MANAGER` del tenant; per `PLATFORM_ADMIN` lo propone un altro `PLATFORM_ADMIN`. Chi lascia può proporre la revoca del proprio incarico ma non la decide.
+2. Un secondo titolare che può concedere ruoli approva (`POST /v1/mandate-acts/:id/approve`): non chi ha proposto, non la persona che lascia. Solo l'approvazione toglie il ruolo, e l'effetto porta il riferimento all'atto.
+3. Con l'incarico tolto l'utenza è di grado ordinario: chi ha il mandato sulle utenze (`TENANT_ADMIN`, `HRMS_MANAGER`, `PLATFORM_ADMIN`) la disattiva (`DELETE /v1/users/:id`). Se la persona va anche cancellata dai dati, vale la regola di ADR-0037.
+4. In emergenza, per una persona di grado ordinario, «Togli subito gli accessi» nella sua scheda sospende l'utenza e chiude le sessioni, con un motivo che resta nella storia; si ridanno dallo stesso riquadro. Per un'utenza compromessa di grado pari o superiore le sessioni si chiudono con `POST /v1/auth/admin/revoke-user/:userId`: lo può fare chi è di grado superiore, e `PLATFORM_ADMIN` anche su un altro `PLATFORM_ADMIN`; chiudere le sessioni non toglie nessun incarico, che si toglie comunque con l'atto.
+
+Se la persona che lascia è l'unica a portare l'incarico, prima si concede lo stesso incarico a chi la sostituisce (stesso atto a due persone, tipo `GRANT`), perché l'atto di revoca ha sempre bisogno di un secondo titolare che lo decida. Lo stesso vale con due soli `PLATFORM_ADMIN`: se uno dei due è irraggiungibile o compromesso, l'altro non può né toglierne l'incarico né disattivarlo; resta la chiusura delle sessioni, e serve un terzo titolare, da concedere prima che serva.
 
 ## Storia
 

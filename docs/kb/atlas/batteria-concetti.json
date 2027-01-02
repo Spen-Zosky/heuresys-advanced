@@ -1,0 +1,464 @@
+{
+  "_scopo": "Batteria di qualità della voce R3 del piano RAG (ADR-0065 D4, D11): 50 domande di chi lavora nelle risorse umane, scritte guardando il mestiere e non i testi dei concetti, con i concetti che rispondono. Una domanda è presa quando almeno uno dei concetti attesi è fra i primi tre. Soglia: 45 su 50. Gli attesi sono dichiarati qui prima della prima misura (2026-12-01); una correzione fatta dopo aver visto i risultati si scrive in _correzioni con la data e la ragione.",
+  "_soglia": 45,
+  "_correzioni": [],
+  "domande": [
+    {
+      "q": "quante ferie restano da godere a una persona del mio ufficio",
+      "atteso": [
+        "time-off",
+        "me"
+      ]
+    },
+    {
+      "q": "chi è in malattia questa settimana",
+      "atteso": [
+        "time-off",
+        "analytics"
+      ]
+    },
+    {
+      "q": "approva la richiesta di permesso di un collaboratore",
+      "atteso": [
+        "time-off",
+        "approvals"
+      ]
+    },
+    {
+      "q": "quanto prende di stipendio base un quadro direttivo",
+      "atteso": [
+        "compensation",
+        "analytics"
+      ]
+    },
+    {
+      "q": "chi è pagato sotto la fascia retributiva del suo ruolo",
+      "atteso": [
+        "compensation",
+        "analytics"
+      ]
+    },
+    {
+      "q": "qual è l'organigramma della direzione commerciale",
+      "atteso": [
+        "organization-units",
+        "organization-unit-history"
+      ]
+    },
+    {
+      "q": "chi è il responsabile dell'unità crediti",
+      "atteso": [
+        "organization-units",
+        "positions",
+        "user-position-assignments"
+      ]
+    },
+    {
+      "q": "come è cambiata la struttura organizzativa nell'ultimo anno",
+      "atteso": [
+        "organization-unit-history",
+        "organization-units"
+      ]
+    },
+    {
+      "q": "quali posizioni sono scoperte in filiale",
+      "atteso": [
+        "positions",
+        "user-position-assignments",
+        "job-requisitions"
+      ]
+    },
+    {
+      "q": "chi occupa la posizione di direttore di filiale",
+      "atteso": [
+        "user-position-assignments",
+        "positions"
+      ]
+    },
+    {
+      "q": "elenco dei dipendenti assunti quest'anno",
+      "atteso": [
+        "users",
+        "user-timeline",
+        "analytics"
+      ]
+    },
+    {
+      "q": "trova la scheda anagrafica di un collega",
+      "atteso": [
+        "users"
+      ]
+    },
+    {
+      "q": "quale percorso ha fatto in azienda una persona, promozioni e trasferimenti",
+      "atteso": [
+        "user-timeline",
+        "user-position-assignments"
+      ]
+    },
+    {
+      "q": "chi può prendere il posto del direttore generale",
+      "atteso": [
+        "successor-candidates",
+        "succession-pools",
+        "position-succession-relevance",
+        "successor-readiness"
+      ]
+    },
+    {
+      "q": "quanto sono pronti i successori delle posizioni chiave",
+      "atteso": [
+        "successor-readiness",
+        "successor-candidates",
+        "succession-pools"
+      ]
+    },
+    {
+      "q": "quali posizioni sono critiche per la continuità",
+      "atteso": [
+        "position-succession-relevance",
+        "succession-pools"
+      ]
+    },
+    {
+      "q": "come è andato il ciclo di valutazione delle prestazioni",
+      "atteso": [
+        "review-cycles",
+        "performance-reviews"
+      ]
+    },
+    {
+      "q": "le valutazioni annuali ancora da chiudere",
+      "atteso": [
+        "performance-reviews",
+        "review-cycles"
+      ]
+    },
+    {
+      "q": "la sessione di calibrazione dei voti dei responsabili",
+      "atteso": [
+        "calibration-sessions",
+        "talent-review"
+      ]
+    },
+    {
+      "q": "chi sono i talenti ad alto potenziale",
+      "atteso": [
+        "talent-review",
+        "predictions",
+        "calibration-sessions"
+      ]
+    },
+    {
+      "q": "quali obiettivi del trimestre sono in ritardo",
+      "atteso": [
+        "goals",
+        "okrs"
+      ]
+    },
+    {
+      "q": "i risultati chiave della direzione per quest'anno",
+      "atteso": [
+        "okrs",
+        "goals"
+      ]
+    },
+    {
+      "q": "quali indicatori di prestazione misurano il processo del credito",
+      "atteso": [
+        "kpi-definitions",
+        "process-kpi-templates",
+        "organization-unit-kpi-templates"
+      ]
+    },
+    {
+      "q": "quali competenze servono per fare il gestore corporate",
+      "atteso": [
+        "skills",
+        "job-roles",
+        "capability-composition"
+      ]
+    },
+    {
+      "q": "dove abbiamo lacune di competenze da colmare con la formazione",
+      "atteso": [
+        "learning-gaps",
+        "skills",
+        "capability-maturity"
+      ]
+    },
+    {
+      "q": "il catalogo dei corsi di formazione obbligatoria",
+      "atteso": [
+        "learning-modules",
+        "learning-paths",
+        "training-initiatives"
+      ]
+    },
+    {
+      "q": "chi non ha completato il percorso formativo antiriciclaggio",
+      "atteso": [
+        "learning-paths",
+        "learning-path-steps",
+        "learning-modules"
+      ]
+    },
+    {
+      "q": "le iniziative di formazione in programma",
+      "atteso": [
+        "training-initiatives",
+        "learning-paths"
+      ]
+    },
+    {
+      "q": "quali percorsi di carriera esistono per un analista",
+      "atteso": [
+        "career-paths",
+        "career-path-steps",
+        "position-career-paths"
+      ]
+    },
+    {
+      "q": "il piano di sviluppo professionale di una persona",
+      "atteso": [
+        "user-career-plans",
+        "user-target-positions",
+        "career-paths"
+      ]
+    },
+    {
+      "q": "le offerte di lavoro pubblicate sul sito",
+      "atteso": [
+        "job-postings",
+        "public-job-postings"
+      ]
+    },
+    {
+      "q": "a che punto è la selezione per la nuova apertura di posizione",
+      "atteso": [
+        "job-requisitions",
+        "candidate-applications",
+        "candidates"
+      ]
+    },
+    {
+      "q": "quali candidati hanno fatto il colloquio",
+      "atteso": [
+        "interviews",
+        "candidates",
+        "interview-feedback",
+        "candidate-applications"
+      ]
+    },
+    {
+      "q": "le proposte di assunzione inviate e non ancora accettate",
+      "atteso": [
+        "job-offers",
+        "candidate-applications"
+      ]
+    },
+    {
+      "q": "cosa hanno risposto i dipendenti al sondaggio sul clima",
+      "atteso": [
+        "surveys",
+        "engagement",
+        "engagement-feedback"
+      ]
+    },
+    {
+      "q": "quanto sono soddisfatte le persone del loro lavoro",
+      "atteso": [
+        "engagement",
+        "surveys",
+        "engagement-feedback",
+        "org-health"
+      ]
+    },
+    {
+      "q": "quali richieste aspettano la mia approvazione",
+      "atteso": [
+        "approvals",
+        "agent-requests",
+        "delegations"
+      ]
+    },
+    {
+      "q": "chi mi sostituisce nelle approvazioni quando sono in ferie",
+      "atteso": [
+        "delegations",
+        "approvals"
+      ]
+    },
+    {
+      "q": "quali processi gestisce l'ufficio personale",
+      "atteso": [
+        "processes",
+        "organization-unit-processes",
+        "tenant-processes"
+      ]
+    },
+    {
+      "q": "le attività e i sottoprocessi della gestione delle paghe",
+      "atteso": [
+        "processes",
+        "tenant-processes",
+        "blueprint-processes"
+      ]
+    },
+    {
+      "q": "a che punto è il progetto di digitalizzazione, fasi e scadenze",
+      "atteso": [
+        "projects"
+      ]
+    },
+    {
+      "q": "quali squadre di lavoro trasversali ci sono",
+      "atteso": [
+        "teams",
+        "projects"
+      ]
+    },
+    {
+      "q": "quanti sono i dipendenti per area e la loro età media",
+      "atteso": [
+        "analytics",
+        "dashboard",
+        "users"
+      ]
+    },
+    {
+      "q": "il tasso di uscita volontaria del personale",
+      "atteso": [
+        "analytics",
+        "predictions",
+        "org-health"
+      ]
+    },
+    {
+      "q": "chi rischia di dimettersi nei prossimi mesi",
+      "atteso": [
+        "predictions",
+        "talent-review",
+        "analytics"
+      ]
+    },
+    {
+      "q": "le filiali della banca e dove si trovano",
+      "atteso": [
+        "branches",
+        "organization-units"
+      ]
+    },
+    {
+      "q": "quali documenti e regolamenti aziendali sono pubblicati",
+      "atteso": [
+        "content"
+      ]
+    },
+    {
+      "q": "le mie notifiche non lette",
+      "atteso": [
+        "notifications",
+        "me"
+      ]
+    },
+    {
+      "q": "quali ruoli professionali e famiglie di mestiere abbiamo",
+      "atteso": [
+        "job-roles",
+        "job-families"
+      ]
+    },
+    {
+      "q": "le richieste di accesso ai dati personali da evadere per la privacy",
+      "atteso": [
+        "gdpr",
+        "data-classification"
+      ]
+    }
+  ],
+  "_controllo": "Le dieci domande della misura del 2026-08-07 (docs/kb/tools/measure_concept_retrieval.mjs, ADR-0033), scritte prima di R3 e prima delle descrizioni italiane dei concetti: un insieme che le descrizioni non hanno potuto guardare. Si misura a parte.",
+  "controllo": [
+    {
+      "q": "chi può sostituire il responsabile della filiale di Brescia",
+      "atteso": [
+        "successor-candidates",
+        "successor-readiness",
+        "succession-pools",
+        "user-target-positions"
+      ]
+    },
+    {
+      "q": "quali competenze mancano di più in azienda",
+      "atteso": [
+        "skills",
+        "learning-gaps",
+        "capability-maturity",
+        "analytics"
+      ]
+    },
+    {
+      "q": "quali obiettivi sono in ritardo",
+      "atteso": [
+        "goals",
+        "okrs",
+        "kpi-definitions",
+        "analytics"
+      ]
+    },
+    {
+      "q": "quante ferie ha ancora da prendere Marco Rinaldi",
+      "atteso": [
+        "time-off",
+        "me"
+      ]
+    },
+    {
+      "q": "chi guadagna più della fascia prevista per il suo ruolo",
+      "atteso": [
+        "compensation",
+        "job-roles",
+        "analytics"
+      ]
+    },
+    {
+      "q": "quali corsi di formazione deve fare chi lavora in filiale",
+      "atteso": [
+        "training-initiatives",
+        "content",
+        "learning-paths"
+      ]
+    },
+    {
+      "q": "come è andata l'ultima valutazione dei quadri direttivi",
+      "atteso": [
+        "assessment-results",
+        "assessments",
+        "talent-review"
+      ]
+    },
+    {
+      "q": "quante persone lavorano nella direzione crediti",
+      "atteso": [
+        "organization-units",
+        "positions",
+        "users",
+        "org-health"
+      ]
+    },
+    {
+      "q": "ci sono segnalazioni anonime aperte da gestire",
+      "atteso": [
+        "whistleblowing",
+        "approvals"
+      ]
+    },
+    {
+      "q": "chi è assente oggi nella rete commerciale",
+      "atteso": [
+        "time-off",
+        "organization-units"
+      ]
+    }
+  ]
+}

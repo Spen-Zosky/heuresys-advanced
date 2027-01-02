@@ -1,0 +1,62 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Mariani, Elisa",
+ "metodo": "GET",
+ "path": "/v1/mandatory-training",
+ "stato": 200,
+ "ms": 14,
+ "raccolto_il": "2026-12-08T04:08:28.673Z",
+ "corpo": {
+  "totals": {
+   "all": 21,
+   "people": 1,
+   "byState": {
+    "COMPLETATA": 18,
+    "ESONERATA": 0,
+    "SCADUTA": 0,
+    "IN_SCADENZA": 0,
+    "IN_CORSO": 3,
+    "DA_INIZIARE": 0
+   }
+  },
+  "items": [
+   {
+    "assignmentId": "5cd5584b-51e4-44f1-b7ae-60bca0bb7df7",
+    "userId": "6b331339-93df-440d-aaf8-9e63ae211a64",
+    "userName": "Mariani, Elisa",
+    "unitId": "ec74c524-c994-4501-8071-c02346c6a9a1",
+    "unitName": "Filiale Monza",
+    "title": "Conformità MiFID II per i servizi di investimento",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "2b1813a7-644f-49d5-8381-7cb8cbf16896",
+    "userId": "6b331339-93df-440d-aaf8-9e63ae211a64",
+    "userName": "Mariani, Elisa",
+    "unitId": "ec74c524-c994-4501-8071-c02346c6a9a1",
+    "unitName": "Filiale Monza",
+    "title": "Fondamenti di gestione del portafoglio",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "77ede352-017c-4493-9c22-1157ea6d6f1e",
+    "userId": "6b331339-93df-440d-aaf8-9e63ae211a64",
+    "userName": "Mariani, Elisa",
+    "unitId": "ec74c524-c994-4501-8071-c02346c6a9a1",
+    "unitName": "Filiale Monza",
+    "title": "Formazione obbligatoria annuale",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   }
+  ]
+ }
+}

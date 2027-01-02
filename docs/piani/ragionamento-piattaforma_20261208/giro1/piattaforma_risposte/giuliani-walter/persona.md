@@ -1,0 +1,22 @@
+# Giuliani, Walter: piattaforma, vista persona (profilo USER)
+
+## P1
+
+*«Fra due settimane ho il colloquio di fine anno con il mio responsabile. Dove posso arrivare in RTL nei prossimi due o tre anni, che cosa mi manca e qual è il primo passo che posso chiedere?»*
+
+- Da /v1/me/positions: posizione attuale Analista Rischio (POS-DIR-RISKM-ANRI-2), attiva dal 2026-08-04; prima Analista Rischio (POS-00000443) dal 2021-12-02 al 2026-08-03.
+- Da /v1/me/career: nessun obiettivo di carriera registrato (elenco vuoto, totale 0).
+- Da /v1/me/career-paths: dalla posizione Analista Rischio un percorso, «Dalla Gestione dei Rischi al Rischio Operativo e Antiriciclaggio» (CAR-TJB-008, trasversale), passo 2: da Analista Rischio a Responsabile della Funzione Antiriciclaggio, durata tipica 24 mesi. Piani: «Percorso Compliance e Legale», stato COMPLETED, senza posizione obiettivo né orizzonte.
+- Da /v1/matching/me/positions (10 posizioni su 10, 5 evidenze): Responsabile Gestione Rischi (POS-DIR-RISKM-RSKM-1) 0,707; Gestore Piccole Imprese (POS-FIL-MI-CEN-GEST-1) 0,693; Gestore Piccole Imprese (POS-FIL-MI-PRO-GEST-1) 0,693; Gestore Piccole Imprese (POS-FIL-MI-SEM-GEST-1) 0,693; Auditor (POS-DIR-AUDIT-AUDI-1) 0,687; Internal Auditor (POS-DIR-AUDIT-AUDI-2) 0,687; Internal Auditor (POS-DIR-AUDIT-AUDI-3) 0,687; Responsabile della Direzione Monitoraggio e Crediti Deteriorati (POS-CMD-DIR-MONIT) 0,686; Responsabile dell'Ufficio Sviluppo e Formazione (POS-UFF-ORG-SPFO-1) 0,685; Specialista Compliance (POS-DIR-COMPL-SPCM-1) 0,682.
+- Da /v1/matching/me/job-roles (10 ruoli su 10, 5 evidenze): Responsabile Gestione Rischi (LEAD) 0,707; Gestore Piccole Imprese (MID) 0,693; Revisore Interno (MID) 0,687; Responsabile Direzione Monitoraggio e Crediti Deteriorati (LEAD) 0,686; Specialista Formazione e Sviluppo (MID) 0,685; Specialista Compliance (MID) 0,682; Gestore Recupero Crediti (MID) 0,682; Consulente Clientela (MID) 0,681; Responsabile Direzione Bilancio e Segnalazioni (LEAD) 0,681; Responsabile Ufficio Crediti PMI (LEAD) 0,672.
+- Da /v1/matching/me/occupations: giudizio spento (stato 410), messaggio "Giudizio spento: Le occupazioni del catalogo europeo non sono più una proposta di carriera dall'8/12/2026 (scelta di Enzo): un mestiere di catalogo non è un posto in azienda. Restano le posizioni e i ruoli della propria crescita, e il catalogo europeo come descrizione di mercato di ogni posizione."
+- Da /v1/me/gaps: 2 rilevazioni, senza posizione collegata. Del 2025-12-15, gravità MEDIUM, punteggio 78,54: Technical Architecture livello 3 su obiettivo 4 (significant), Technical Architecture 3 su 5 (moderate), Negotiation 3 su 5 (significant). Del 2025-03-27, gravità LOW, punteggio 85,91: Customer Insight 3 su 4 (significant), Technical Architecture 2 su 3 (minor).
+- Da /v1/me/skill-gap-scores: giudizio spento (stato 410), messaggio "Giudizio spento: Il punteggio del divario di competenze è spento per tutti dall'8/12/2026: misurava quante prove mancano, non quali competenze mancano. Si riaccende solo dopo una prova sui dati (giro 5 del piano)."
+- Da /v1/me/skills (5): Gestione del rischio PROFICIENT (valutazione del responsabile, 2026-02-02); analisi finanziaria COMPETENT (autovalutazione, 2026-01-12); Analisi dei dati COMPETENT (autovalutazione, 2025-06-17); garantire il rispetto della normativa aziendale COMPETENT (autovalutazione, 2025-01-02); pensare in modo analitico PROFICIENT (valutazione del responsabile, 2024-12-02).
+- Da /v1/me/development: capacità 44,69 con copertura 54,55 (modello capability-composition-v1, calcolata il 2026-08-02); rischio di uscita null.
+- Da /v1/me/mentor-matches: un abbinamento per la competenza «Analisi del rischio», livello proprio 1, punteggio 0,6, raccomandato, mentore Alessandro Pellegrini, scadenza 2026-03-30.
+- Da /v1/me/performance: potenziale MEDIUM nella valutazione annuale 2025, HIGH nel 2024, MEDIUM nel 2023.
+- Da /v1/me/predictions: giudizio spento (stato 410), messaggio "Giudizio spento: Le previsioni di prestazione sono spente per tutti dall'8/12/2026: erano righe importate, in gran parte scadute, senza relazione con i voti veri e con le metriche di un modello che non esiste. Si riaccende solo dopo una prova sui dati (giro 5 del piano)."
+- Rifiutate (403): /v1/user-career-plans e /v1/user-target-positions, "Missing permission: career_succession:read".
+
+Dati di altri visibili: da /v1/me/mentor-matches il nome del mentore Alessandro Pellegrini; da /v1/me/profile il contatto di emergenza Marco Giuliani (fratello o sorella, «sibling»), con numero di telefono.

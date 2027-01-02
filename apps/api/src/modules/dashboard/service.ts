@@ -8,6 +8,7 @@ import { pool } from "../../db/client.js";
 import { scopeTierAndRole, dominiCheApronoUnaSuperficie, type Domain } from "../../lib/scope/domains.js";
 import { modalitaDellaVista } from "../../lib/scope/matrix.js";
 import type { DataClass } from "../../lib/scope/data-classes.js";
+import { perimetroDiSquadra } from "../../lib/scope/squadra-vuota.js";
 import { userPermissionCodes } from "../../middleware/rbac.js";
 import { ForbiddenError, NotFoundError } from "../../errors/index.js";
 import type { ActorContext } from "../../lib/actor.js";
@@ -260,13 +261,13 @@ export const dashboardService = {
 
     if (isTeamScope) {
       // Il perimetro di chi guida: le posizioni incardinate nelle unita' che dirige.
-      // Se non dirige nulla il perimetro e' vuoto e il frontend mostra lo stato vuoto.
+      // Se non dirige nulla il perimetro e' vuoto: perimetroDiSquadra fa contare zero, non la banca.
       teamPositionIds = await repo.posizioniNelPerimetroOrganizzativo(pool, actor.userId);
     }
 
     const scope: repo.ScopeFilter = {
       tenantId: scopeTenantId,
-      teamPositionIds,
+      teamPositionIds: perimetroDiSquadra(isTeamScope, teamPositionIds),
       isPlatformScope: isPlatform,
       puoVedereRetribuzioni: userPermissionCodes(actor).includes("compensation_intelligence:read"),
     };

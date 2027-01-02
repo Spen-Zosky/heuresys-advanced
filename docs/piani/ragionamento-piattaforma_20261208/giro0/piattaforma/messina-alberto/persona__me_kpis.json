@@ -1,0 +1,138 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Messina, Alberto",
+ "metodo": "GET",
+ "path": "/v1/me/kpis",
+ "stato": 200,
+ "ms": 14,
+ "raccolto_il": "2026-12-08T04:09:35.858Z",
+ "corpo": {
+  "items": [
+   {
+    "positionKpiRequirementId": "6c34b6fb-97e8-476c-a5b1-4da4922f4bee",
+    "positionId": "9a855d49-8618-419f-9f59-8d89b79d400a",
+    "kpiDefinitionId": "033a9432-3069-4830-8d2d-2486ee1c9898",
+    "kpiCode": "KPI4",
+    "kpiName": "Clienti",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {
+     "legacy": {
+      "kpi_code": "KPI4",
+      "source_table": "tenant_job_kpis"
+     },
+     "target_value": 85,
+     "min_acceptable": 70,
+     "stretch_target": 100
+    },
+    "weight": "0.250",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": null
+   },
+   {
+    "positionKpiRequirementId": "8c684812-f65f-434c-9e1b-3217fc2aec14",
+    "positionId": "9a855d49-8618-419f-9f59-8d89b79d400a",
+    "kpiDefinitionId": "2319ee0d-8ad8-448f-875f-e6467d02837c",
+    "kpiCode": "KPI1",
+    "kpiName": "Produttività",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {
+     "legacy": {
+      "kpi_code": "KPI1",
+      "source_table": "tenant_job_kpis"
+     },
+     "target_value": 85,
+     "min_acceptable": 70,
+     "stretch_target": 100
+    },
+    "weight": "0.250",
+    "latestMeasuredValue": "70.0600",
+    "latestTargetValue": "85.0000",
+    "latestRecordedAt": "2025-01-09T16:52:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "a78b4a45-8535-4601-9aea-a26d661df5fd",
+     "periodStart": "2024-01-01",
+     "periodEnd": "2024-12-31",
+     "targetValue": "85.0000",
+     "minimumValue": "70.0000",
+     "stretchValue": "100.0000",
+     "unit": null
+    }
+   },
+   {
+    "positionKpiRequirementId": "82aaca26-2ff0-48f2-ac61-fedb687f2065",
+    "positionId": "9a855d49-8618-419f-9f59-8d89b79d400a",
+    "kpiDefinitionId": "7df4588d-d836-42d8-bdc0-f90660290790",
+    "kpiCode": "KPI2",
+    "kpiName": "Qualità",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {
+     "legacy": {
+      "kpi_code": "KPI2",
+      "source_table": "tenant_job_kpis"
+     },
+     "target_value": 85,
+     "min_acceptable": 70,
+     "stretch_target": 100
+    },
+    "weight": "0.250",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": null
+   },
+   {
+    "positionKpiRequirementId": "716e4e42-70f3-4577-9670-9322be0a8424",
+    "positionId": "9a855d49-8618-419f-9f59-8d89b79d400a",
+    "kpiDefinitionId": "bea71ff9-9d41-47ce-ad6f-1cd87e091384",
+    "kpiCode": "KPI3",
+    "kpiName": "Scadenze",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {
+     "legacy": {
+      "kpi_code": "KPI3",
+      "source_table": "tenant_job_kpis"
+     },
+     "target_value": 85,
+     "min_acceptable": 70,
+     "stretch_target": 100
+    },
+    "weight": "0.250",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": null
+   },
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "8cf636b1-2818-4c5c-8e1b-9fab9ab27a4d",
+    "kpiCode": "BP-010-KPI-03",
+    "kpiName": "Scostamento del conto economico della negoziazione in cambi",
+    "unit": "EUR",
+    "polarity": "TARGET_RANGE",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": {
+     "kpiTargetId": "3606fc7b-0d1c-50bb-a310-400a46ec6cf4",
+     "periodStart": "2026-01-01",
+     "periodEnd": "2026-12-31",
+     "targetValue": "150000.0000",
+     "minimumValue": "300000.0000",
+     "stretchValue": "50000.0000",
+     "unit": "EUR"
+    }
+   }
+  ],
+  "total": 5
+ }
+}

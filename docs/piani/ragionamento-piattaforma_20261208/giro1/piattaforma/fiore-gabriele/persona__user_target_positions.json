@@ -1,0 +1,17 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Fiore, Gabriele",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:22:11.374Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "201b21a9-af94-4d92-adb4-d62b046e563d"
+  }
+ }
+}

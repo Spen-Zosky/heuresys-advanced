@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fiore, Tommaso",
+ "metodo": "GET",
+ "path": "/v1/insights/skill-gap",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:22:47.243Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: insights:view",
+   "requestId": "43e80f38-d506-479f-8d52-ae72a458157e"
+  }
+ }
+}

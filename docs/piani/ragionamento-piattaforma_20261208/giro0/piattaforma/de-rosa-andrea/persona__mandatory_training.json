@@ -1,0 +1,62 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "De Rosa, Andrea",
+ "metodo": "GET",
+ "path": "/v1/mandatory-training",
+ "stato": 200,
+ "ms": 20,
+ "raccolto_il": "2026-12-08T04:02:03.462Z",
+ "corpo": {
+  "totals": {
+   "all": 19,
+   "people": 1,
+   "byState": {
+    "COMPLETATA": 16,
+    "ESONERATA": 0,
+    "SCADUTA": 0,
+    "IN_SCADENZA": 0,
+    "IN_CORSO": 1,
+    "DA_INIZIARE": 2
+   }
+  },
+  "items": [
+   {
+    "assignmentId": "a4e1fccc-d0e8-431c-bd44-b7513c6fa793",
+    "userId": "ee67d9da-ef77-4405-918e-5ba3bc0864c6",
+    "userName": "De Rosa, Andrea",
+    "unitId": "aba2ff30-7350-4119-accb-549a68e537aa",
+    "unitName": "Direzione Pagamenti",
+    "title": "Formazione obbligatoria annuale",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   },
+   {
+    "assignmentId": "ef89c9fa-f9ce-4301-86d1-2710139a7018",
+    "userId": "ee67d9da-ef77-4405-918e-5ba3bc0864c6",
+    "userName": "De Rosa, Andrea",
+    "unitId": "aba2ff30-7350-4119-accb-549a68e537aa",
+    "unitName": "Direzione Pagamenti",
+    "title": "PSD2 e Open Banking",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   },
+   {
+    "assignmentId": "f6983b79-0fb4-4386-9e04-a71d5021d493",
+    "userId": "ee67d9da-ef77-4405-918e-5ba3bc0864c6",
+    "userName": "De Rosa, Andrea",
+    "unitId": "aba2ff30-7350-4119-accb-549a68e537aa",
+    "unitName": "Direzione Pagamenti",
+    "title": "Prevenzione delle frodi per il personale di prima linea",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   }
+  ]
+ }
+}

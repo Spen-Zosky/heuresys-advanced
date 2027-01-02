@@ -1,0 +1,1218 @@
+{
+  "rotta": "/analytics/workforce",
+  "gruppo": "GESTIONE DELLE PERSONE",
+  "sottogruppo": "Analisi",
+  "voce": "Analisi della forza lavoro",
+  "file": "apps/web/src/app/(authenticated)/analytics/workforce/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le sette pagine di Analisi hanno sette ossature diverse (due grafici; riquadri e tabella a mano; tabella comune con la scomposizione in fondo; tabella comune, grafico ed elenchi; tabella a mano con il dettaglio in riga; due schede di tabelle a mano; tabella comune con una ciambella): vedi la tavola B5 nella scheda",
+      "gravita": "media",
+      "classe": "sottogruppo-analisi-disomogeneo",
+      "proposta": "Ossatura comune di Analisi: domanda di lavoro, sintesi con confronto, andamento su 36 mesi, eccezioni con il perché e la proposta, dettaglio"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:54-57 una sola chiamata, `/v1/analytics/workforce`: le persone in forza del perimetro (modules/analytics/repository.ts:64-66), il tema del gruppo"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:84-86 il perimetro è la pastiglia «Ambito TENANT», «Ambito TEAM» o «Ambito PLATFORM» (locales/it/analytics.json:3): non dice quale azienda né quale catena",
+      "gravita": "media",
+      "classe": "ambito-in-codice",
+      "proposta": "Riga di perimetro in parole: «RTL Bank, tutta l'azienda» oppure «la tua catena: <unità>», con la data"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:90-149 tre conteggi e due distribuzioni di oggi: mancano l'andamento e le eccezioni",
+      "gravita": "grave",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Sintesi (organico contro 12 mesi fa e contro il previsto), andamento mensile su 36 mesi, eccezioni (unità senza persone, persone senza unità), dettaglio"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:100-130 totale e gruppi usano la stessa clausola di perimetro; una persona con due assegnazioni primarie attive conterebbe in due barre",
+      "misura": "su RTL: somma delle barre per unità e per titolo = Organico totale (158)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:75 il filtro di catena si aggiunge solo se la lista delle posizioni non è vuota; la lista contiene le sole posizioni delle unità che la persona dirige (modules/dashboard/repository.ts:398-415), mentre il livello TEAM nasce anche da una squadra o da un processo (lib/scope/domains.ts:329-330): chi è TEAM senza dirigere un'unità vede i conteggi di tutto il tenant. Il mandato di piattaforma somma tutti i tenant senza filtro né colonna Tenant (modules/analytics/repository.ts:70-71)",
+      "gravita": "media",
+      "classe": "perimetro-che-si-allarga-se-vuoto",
+      "proposta": "Lista vuota = perimetro vuoto (o quello della squadra), mai il tenant; prova d'integrazione con un capo squadra senza unità; filtro Tenant per la piattaforma"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:79-88 in testa la pastiglia in codice e nessuna data: `generatedAt` arriva dall'API (modules/analytics/service.ts:71) e non si mostra",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "«RTL Bank · 158 persone · al 07/12/2026» sotto il titolo"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di contesto"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun catalogo comune: unità e titoli sono del tenant"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "«Organico totale» con la sua query (modules/analytics/repository.ts:100-105, filtro delle persone in forza a 66)",
+      "misura": "su RTL: Organico totale uguale alla somma delle «Persone in forza» di /analytics/workforce-planning e all'organico del cockpit, alla stessa data",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/service.ts:71 `generatedAt` restituito e non mostrato; la fonte non è detta",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "«Calcolato il … dalle assegnazioni alle posizioni» accanto al titolo"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:59-72 caricamento ed errore distinti dal vuoto (151-156); chi non ha unità o posizione compare come categoria «(senza unità)» o «Senza posizione» (modules/analytics/repository.ts:109, 122), non come zero"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "conteggi dal dato",
+      "misura": "su RTL: 158 persone, 91 in Sede Centrale e 67 nelle filiali, ripartite in modo plausibile",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/analytics.json:18-19 «Persone per unità organizzativa», «Persone per titolo di posizione»: che cosa si conta è detto"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "fotografia di oggi, nessuna misura di flusso"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "titoli delle posizioni dal dato",
+      "misura": "su RTL: titoli coerenti con una banca",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "le barre «(senza unità)» e «Senza posizione» (modules/analytics/repository.ts:109, 122) dicono quante persone non hanno assegnazione",
+      "misura": "su RTL: quante persone stanno in quelle due barre",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:64-66 le utenze tecniche (agenti, collaudo) sono escluse"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:100-130 totale e gruppi calcolati dal database su tutto il perimetro; il browser riordina soltanto (analytics/workforce/page.tsx:26)"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna data a video (la mancanza è in VD-02)"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:116 il raggruppamento per nome fonde due unità omonime in una sola barra",
+      "misura": "su RTL: nomi di unità attive ripetuti (count per organization_unit_name maggiore di 1)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/analytics.json:9 la domanda è «quante persone ci sono»: un inventario, non una domanda di lavoro (dove manca personale rispetto al previsto, dove l'organico cala)",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Domanda: «dove l'organico si scosta dal previsto e perché», con previsto, effettivo e scarto per unità"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:90-149 conteggi senza confronto né andamento: non servono né a gestire né a prevedere",
+      "gravita": "grave",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Vedi PC-04 e VA-01"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:92-110 l'organico non ha un termine di confronto (12 mesi fa, il previsto, le unità pari)",
+      "gravita": "media",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Scarto contro 12 mesi fa e contro l'organico previsto delle unità"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/service.ts:61-72 l'API dà solo la fotografia di oggi: i 36 mesi di storia di RTL non si vedono",
+      "gravita": "grave",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Organico mensile su 36 mesi, con ingressi e uscite"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna anomalia segnalata: unità senza persone, persone senza unità, unità molto sopra o sotto il previsto",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Eccezioni con il perché e la proposta, preparate dal Capo HR ghost"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "niente che l'anagrafica non dica già; il quadro in testa porta lenti generiche (vedi AG-01)",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Concentrazioni: unità con più uscite, unità sotto organico, persone senza posizione"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:108-130 solo due dimensioni: unità diretta (senza risalire a divisione o sede) e titolo; mancano sede o filiale, età, anzianità, genere, tipo di contratto",
+      "gravita": "grave",
+      "classe": "analisi-senza-scomposizione",
+      "proposta": "Scomposizione per divisione e sede con la risalita dell'albero, per età, anzianità, genere e contratto"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun elenco di segnali"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna proiezione e nessun collegamento a /scenarios o a /analytics/workforce-planning",
+      "gravita": "media",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Proiezione dell'organico a 12 mesi con le uscite attese e un collegamento allo scenario sullo stesso perimetro"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:99-110 due riquadri su tre dicono quante barre hanno i grafici sotto",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Togliere i due riquadri o sostituirli con scarti"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Unità organizzative» (unità con almeno una persona, locales/it/analytics.json:14) e «Titoli di posizione» (16) non servono a nessuna decisione",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Toglierli o portarli nel dettaglio"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:113-149 dalla barra di un'unità non si arriva all'unità né alle sue persone: EChartsCard non ha un gestore del clic (app/(authenticated)/_charts-client.tsx:278-338)",
+      "gravita": "media",
+      "classe": "grafico-statico",
+      "proposta": "Clic sulla barra: scheda rapida dell'unità o elenco delle sue persone"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/service.ts:71 `generatedAt` scartato; l'esportazione della vista (modules/analytics/routes.ts:122, vista `workforce` in schemas/analytics.ts:370) non è offerta",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Data del calcolo e comando Esporta"
+    },
+    {
+      "criteri": [
+        "VA-14",
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano e nessuna coda"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "conteggi come numeri, distribuzioni come barre"
+    },
+    {
+      "criteri": [
+        "RA-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:21-26 confronto fra unità con barre orizzontali ordinate"
+    },
+    {
+      "criteri": [
+        "RA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:29 il valore al passaggio c'è; il clic non apre il dettaglio",
+      "gravita": "media",
+      "classe": "grafico-statico",
+      "proposta": "Vedi VA-12"
+    },
+    {
+      "criteri": [
+        "RA-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "lib/altezza-grafico.ts:69-85 l'altezza cresce con le categorie; due grafici affiancati a mezza larghezza (analytics/workforce/page.tsx:114) con nomi di unità lunghi",
+      "misura": "processo A: schermata a 1440 px con le unità di RTL, etichette troncate o no",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nomi delle unità e titoli al posto dei codici"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/_charts-client.tsx:67-74 numeri nella forma della lingua"
+    },
+    {
+      "criteri": [
+        "RA-07",
+        "RA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola serie per grafico, senza colore di significato; interi"
+    },
+    {
+      "criteri": [
+        "RA-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:21-47 asse dei valori senza minimo forzato: le barre partono da zero"
+    },
+    {
+      "criteri": [
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun organigramma né grafo"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/analytics.json:11-19 etichette chiare; la pastiglia del perimetro è in ET-03"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i tre riquadri portano la loro descrizione (locales/it/analytics.json:12, 14, 16) e «Organico totale» la voce del glossario (components/indicatori-leggibili.tsx:31)"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:84-86 «Ambito TENANT», «Ambito TEAM», «Ambito PLATFORM»: il codice del livello a video (locales/it/analytics.json:3)",
+      "gravita": "media",
+      "classe": "ambito-in-codice",
+      "proposta": "Il perimetro in parole (vedi PC-02)"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/analytics/repository.ts:109 e 122 «(senza unità)» e «Senza posizione» sono scritti in italiano nella query: in inglese restano italiani",
+      "gravita": "lieve",
+      "classe": "testo-composto-nel-server",
+      "proposta": "Codici dal server, testo dalla traduzione"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Organico totale» qui, «Persone in forza» in /analytics/workforce-planning (locales/it/hr.json:2414): la stessa misura con due nomi",
+      "gravita": "media",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un nome solo, «Organico», con la definizione del glossario"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona nominata"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titoli in frase, senza maiuscolo"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/analytics.json:18-19 i titoli dei grafici dicono che cosa si trova"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/analytics.json:20-22 vuoti spiegati in parole"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Persone per unità organizzativa» conta per nome dell'unità (modules/analytics/repository.ts:109, 116): due unità omonime si fondono, e un'unità madre conta le sole persone dirette, non quelle delle unità sotto",
+      "gravita": "media",
+      "classe": "raggruppamento-per-nome-non-per-chiave",
+      "proposta": "Raggruppare per identificativo, mostrare il nome con l'unità madre e offrire diretti e in cascata"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/indicatori-leggibili.tsx:31 «Organico totale» riceve la voce «organico» (locales/it/common.json:2423), che è la misura calcolata"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Ambito» qui è il perimetro di chi guarda (locales/it/analytics.json:3), in /scenarios è il tema dello scenario (locales/it/hr.json:1957)",
+      "gravita": "lieve",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "«Perimetro» per chi guarda, «Tema» per lo scenario"
+    },
+    {
+      "criteri": [
+        "TB-01",
+        "TB-02",
+        "TB-03",
+        "TB-04",
+        "TB-05",
+        "TB-06",
+        "TB-07",
+        "TB-08",
+        "TB-09",
+        "TB-10",
+        "TB-11",
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna tabella di dati: due grafici, con la tabella equivalente generata dal grafico (app/(authenticated)/_charts-client.tsx:338)"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:114 due grafici affiancati la cui altezza cresce con il numero delle categorie (lib/altezza-grafico.ts:69-85): unità e titoli sono in numero diverso",
+      "misura": "processo A: altezza dei due riquadri a 1440 px con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo: tre conteggi e due distribuzioni, nessun segnale",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Sintesi con segnali in testa"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una schermata o poco più"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:79 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:78 `space-y-8`, mentre le sorelle usano `space-y-6` (analytics/workforce-planning/page.tsx:51)",
+      "gravita": "lieve",
+      "classe": "sottogruppo-analisi-disomogeneo",
+      "proposta": "Stessa spaziatura delle sorelle"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i tre riquadri hanno lo stesso peso; nessun dato è in evidenza",
+      "gravita": "lieve",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "In evidenza lo scarto più grande"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun clic aggiunge dettaglio: le barre non si aprono",
+      "gravita": "media",
+      "classe": "grafico-statico",
+      "proposta": "Vedi VA-12"
+    },
+    {
+      "criteri": [
+        "IN-02",
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto né di scrittura; «Riprova» sull'errore agisce (analytics/workforce/page.tsx:69)"
+    },
+    {
+      "criteri": [
+        "IN-04",
+        "IN-05",
+        "IN-06",
+        "IN-08",
+        "IN-10",
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura, nessuna finestra, nessun filtro"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "niente sembra cliccabile senza esserlo"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza solo la prima lettera; locales/it/shell.json:50 «Analisi della forza lavoro»",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Analisi della Forza Lavoro» (regola NV-02)"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce (locales/it/shell.json:50) e titolo (locales/it/analytics.json:8) uguali"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "voce registrata con `analytics:view` (db/migrations/000059_analytics_ui_interface.sql:24), lo stesso permesso della rotta (modules/analytics/routes.ts:40); chi non ha un dominio riceve NoScopeTierError (lib/scope/domains.ts:282)",
+      "misura": "processo A: aprire la voce con un capo filiale e con un ruolo senza dominio: pagina piena o divieto detto in parole",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "rotta della barra (lib/menu-albero.ts:327-333)"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "persone del tenant in Gestione delle persone › Analisi"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:59-65 StatoCaricamento è una riga con la rotella (components/stato-pagina.tsx:32-46)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro con la forma della pagina"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:151-156 vuoto con il motivo (locales/it/analytics.json:22)"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:66-72 errore con Riprova"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha uno stato di accesso negato proprio: un 403 dell'API cade nell'errore",
+      "misura": "processo A: aprire con un ruolo senza analytics:view e con uno senza dominio",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola chiamata"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/agent-signals/service.ts:9-14 i segnalatori degli agenti sono tre (posizione critica senza successore, ampiezza di controllo, posizione scoperta), nessuno sull'organico; il quadro in testa (components/intestazione-pagina.tsx:43, aree persone e organizzazione in lib/quadro-aree.ts:33) mostra lenti a regola fissa (modules/quadro/lenti.ts:181, 198, 216, 234, 250), non segnali d'agente con il perché",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnali del Capo HR ghost sull'organico: unità sotto organico, concentrazioni di uscite, persone senza unità"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-04",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale, proposta, modifica o approvazione a video"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la sola frase è quella automatica del grafico, «il valore più alto è … il più basso …» (lib/lettura-grafico.ts:32): descrive il disegno, non dice che cosa non torna",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una o due frasi sui dati del perimetro: che cosa è cambiato, dove, perché"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "sola lettura; GET /v1/analytics/workforce è una rotta con `analytics:view` (modules/analytics/routes.ts:40) e la tabella equivalente del grafico è leggibile da un agente (app/(authenticated)/_charts-client.tsx:149-151)"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun significato affidato al colore"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "analytics/workforce/page.tsx:123 e 137 grafici con `ariaLabel`"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "testi dei riquadri e dei grafici di dimensione comune"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "PageHeader con h1, titoli dei grafici in h2 (analytics/workforce/page.tsx:116, 129)"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "conteggi di persone per unità e titolo: nessuna classe mascherata, nessun dato sensibile del singolo"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun nome di persona"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando di scrittura"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nei materiali letti (scheda, B6) l'analisi dell'organico si lega alle uscite e agli scenari: Visier confronta gruppi e prevede le uscite, la pianificazione di SAP SuccessFactors parte dall'offerta con le uscite attese; qui una fotografia per nome di unità e per titolo",
+      "gravita": "grave",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Vedi PC-04, VA-04, VA-07"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in dieci secondi si vede un conteggio, non un'intelligenza",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Vedi PC-04"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "con RTL popolata i grafici sono pieni",
+      "misura": "su RTL: grafici pieni, barre «(senza unità)» e «Senza posizione» piccole",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la storia di 36 mesi di RTL non si vede (VA-04)",
+      "gravita": "grave",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Andamento dell'organico su 36 mesi"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "PageHeader, StatsCard ed EChartsCard comuni"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "alimentata dalle assegnazioni reali del tenant"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun raggiungimento di obiettivi o di indicatori sulla pagina"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo con una norma o un termine sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scheda orizzontale sulla pagina"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina monta il quadro sotto il titolo (components/intestazione-pagina.tsx:43) con le aree persone e organizzazione (lib/quadro-aree.ts:33): «Vedi le persone» dei contratti in scadenza porta a /users (modules/quadro/lenti.ts:246), che mostra nome, ruolo, sede, azienda e stato (app/(authenticated)/users/page.tsx:74-125) e nessun contratto; «Diagnosi dell'organizzazione» dell'ampiezza di controllo porta a /organization (modules/quadro/lenti.ts:211), l'elenco delle unità con tipo e unità madre (app/(authenticated)/organization/page.tsx:33-44), senza i riporti per responsabile",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Ogni rimando del quadro porta alla pagina che mostra il dato nominato (contratti in scadenza per persona, riporti per responsabile, obblighi in ritardo in /learning/mandatory), oppure si toglie finché quella pagina non c'è"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro della pagina (lib/quadro-aree.ts:33) fa girare la lente delle unità senza responsabile, che si esegue solo senza filtro di persone (modules/quadro/lenti.ts:186, `$2::uuid[] IS NULL`): per chi guida una catena restituisce sempre zero, ma il servizio la conta fra le verifiche fatte (modules/quadro/service.ts:96) e il quadro scrive «Nessuna anomalia» su quelle verifiche (components/quadro-insight.tsx:94-100)",
+      "gravita": "media",
+      "classe": "verifica-esclusa-contata-come-fatta",
+      "proposta": "Contare fra le verifiche solo le lenti che il perimetro di chi guarda fa girare davvero, o far girare la lente delle unità senza responsabile sul sottoalbero di chi guarda"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun campo mascherato per riservatezza sulla pagina"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce dichiara PERSONAL (db/migrations/000315_classi_di_dato_delle_voci_di_menu.sql:104) e la pagina mostra l'organico"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "aggregati di competenze o di organico: nessuna retribuzione, offerta, valutazione o scenario sulle persone"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato di regola, permesso o impostazione mostrato come in vigore"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna grandezza che matura o si consuma nell'anno: le soglie del quadro di questa pagina sono finestre di scadenza o conteggi di struttura, contratti in scadenza entro 90 giorni da oggi (modules/quadro/lenti.ts:238) e riporti oltre 12 (modules/quadro/lenti.ts:203)"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun punteggio calcolato su una persona e mostrato a lei"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna coda di decisioni a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "gli avvisi del quadro sono query fisse a soglia (per questa pagina, le aree persone e organizzazione: per esempio modules/quadro/lenti.ts:234-247), ma il loro «Risolvi» (components/quadro-insight.tsx:53-68) apre un percorso che dice «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111): una regola chiamata agente, contro ADR-0063 D9 (docs/architecture/adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md:90); l'agente nominato non ha una scheda che si apra, il solo collegamento del percorso è l'azione dell'avviso (components/percorso-risoluzione.tsx:112-114)",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamare «regola» le lenti e dirne la soglia; «agente» solo dove un Capo ghost ragiona, con la sua scheda (mandato, perimetro, versione, strumenti, prove, consumo)"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le aree persone e organizzazione (lib/quadro-aree.ts:33) portano persone senza posizione, contratti, unità senza responsabile e riporti (modules/quadro/lenti.ts:181-247): l'argomento della pagina, l'organico per unità"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le voci del quadro (lib/quadro-aree.ts:33) si leggono e si risolvono (components/quadro-insight.tsx:34-77), ma nessuna si può dire utile o inutile, né sbagliata perché…: il giudizio che ADR-0063 D7 vuole restituire agli agenti (docs/architecture/adr/0063_heuresys_ai_driven_l_organizzazione_ghost.md:86) non ha dove nascere",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "«Utile», «inutile», «sbagliata perché…» su ogni voce del quadro, registrati per la lente o l'agente che l'ha prodotta (ADR-0063 D7)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni lettura della pagina filtra il tenant di chi guarda: modules/analytics/repository.ts:95 con la clausola del tenant di modules/analytics/repository.ts:73-74"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno dei dati riservati del criterio (valutazione, rischio d'uscita, retribuzione, successione) sulla pagina"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive qualcosa di sé"
+    }
+  ]
+}

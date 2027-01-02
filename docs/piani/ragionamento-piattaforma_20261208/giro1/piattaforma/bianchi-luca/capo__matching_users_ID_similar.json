@@ -1,0 +1,65 @@
+{
+ "vista": "capo",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/matching/users/4713beaf-b74d-46d7-8b79-13805cb43f3e/similar",
+ "stato": 200,
+ "ms": 13,
+ "raccolto_il": "2026-12-08T06:16:25.462Z",
+ "corpo": {
+  "items": [
+   {
+    "userId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "displayName": "Valentina Conti",
+    "score": 1
+   },
+   {
+    "userId": "9f018d3b-438c-490f-85d3-dfb0723b6426",
+    "displayName": "Federica Marchetti",
+    "score": 1
+   },
+   {
+    "userId": "ad1887ab-8a83-4c01-93c8-62eaf358cb98",
+    "displayName": "Quintino Bellini",
+    "score": 1
+   },
+   {
+    "userId": "b3e18813-b36d-4349-a048-b2dc415b0062",
+    "displayName": "Sergio Caputo",
+    "score": 1
+   },
+   {
+    "userId": "03d54610-714c-44bf-b2a7-117de781d0dd",
+    "displayName": "Paolo Ferrara",
+    "score": 0.9787775716340779
+   },
+   {
+    "userId": "103fc1aa-525b-4282-a372-cd8a3f1cee8b",
+    "displayName": "Martina Santoro",
+    "score": 0.9787775716340779
+   },
+   {
+    "userId": "3f849138-f3ae-41f4-ac50-1079ff760c5e",
+    "displayName": "Cristina Lombardi",
+    "score": 0.9787775716340779
+   },
+   {
+    "userId": "5e9b0769-b901-41ec-b2a6-2837bfecf5cf",
+    "displayName": "Cristina Gatti",
+    "score": 0.9787775716340779
+   },
+   {
+    "userId": "64771fa6-8b71-4760-bcb5-f9f93c298bae",
+    "displayName": "Marta Pellegrini",
+    "score": 0.9787775716340779
+   },
+   {
+    "userId": "6dfdd588-013c-488f-822b-31ade7a0b8b7",
+    "displayName": "Alessandro Gatti",
+    "score": 0.9787775716340779
+   }
+  ],
+  "total": 10
+ }
+}

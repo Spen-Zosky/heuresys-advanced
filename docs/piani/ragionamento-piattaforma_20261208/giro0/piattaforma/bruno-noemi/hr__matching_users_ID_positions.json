@@ -1,0 +1,86 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/matching/users/046685d4-c58d-4a22-a03b-eb5e74d6f9c3/positions",
+ "stato": 200,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T04:01:03.434Z",
+ "corpo": {
+  "items": [
+   {
+    "positionId": "3c4f333f-174f-4ed0-8eca-158bf5dcafd7",
+    "positionCode": "POS-00000384",
+    "positionTitle": "Responsabile della Divisione Finanza e Amministrazione",
+    "jobRoleId": "b5536f71-a21f-469c-bd4e-0a4db896c88e",
+    "score": 0.7201799511292776
+   },
+   {
+    "positionId": "ac64f13a-8709-4764-a867-3ba95d6ddcd3",
+    "positionCode": "POS-DIR-BILAN-ANBI-1",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "jobRoleId": "208df728-9931-4e5a-a732-ab3c2bf1246a",
+    "score": 0.718735554112489
+   },
+   {
+    "positionId": "2208f6e5-3d60-47cc-9664-42e45c196bae",
+    "positionCode": "POS-DIR-BILAN-ANBI-2",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "jobRoleId": "208df728-9931-4e5a-a732-ab3c2bf1246a",
+    "score": 0.718735554112489
+   },
+   {
+    "positionId": "f1cffdcd-c4cd-4b4b-b370-c55016ef1661",
+    "positionCode": "POS-DIR-BILAN-ANBI-3",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "jobRoleId": "208df728-9931-4e5a-a732-ab3c2bf1246a",
+    "score": 0.718735554112489
+   },
+   {
+    "positionId": "0fd4ab05-02b6-41d8-9292-491f144f5442",
+    "positionCode": "POS-DIR-BILAN-ANBI-91",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "jobRoleId": "208df728-9931-4e5a-a732-ab3c2bf1246a",
+    "score": 0.718735554112489
+   },
+   {
+    "positionId": "3cbdf10f-c4fd-4063-b20e-88ede2d2a3af",
+    "positionCode": "POS-FIL-BG-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7184286954817548
+   },
+   {
+    "positionId": "6d97a85b-20ec-476a-a050-0e9351a464f5",
+    "positionCode": "POS-FIL-BG-DAL-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7184286954817548
+   },
+   {
+    "positionId": "e0baab63-5b98-4e22-ac7c-67c332447c20",
+    "positionCode": "POS-FIL-CO-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7184286954817548
+   },
+   {
+    "positionId": "5e8e7f78-c120-42a0-b519-d72dfa5b1fa2",
+    "positionCode": "POS-FIL-MB-MON-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7184286954817548
+   },
+   {
+    "positionId": "cd9f1ca2-786f-4523-a90a-99306eb59a62",
+    "positionCode": "POS-FIL-MI-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.7184286954817548
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 6
+ }
+}

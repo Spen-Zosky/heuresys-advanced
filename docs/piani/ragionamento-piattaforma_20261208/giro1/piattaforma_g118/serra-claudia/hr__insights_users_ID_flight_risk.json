@@ -1,0 +1,22 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/insights/users/b0f41f94-5b8f-4105-bb00-c73e2072a4bc/flight-risk",
+ "stato": 410,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T14:49:37.850Z",
+ "corpo": {
+  "error": {
+   "code": "JUDGMENT_SWITCHED_OFF",
+   "message": "Giudizio spento: Il rischio di uscita calcolato è spento per tutti dall'8/12/2026: non arrivava mai ad «alto» mentre sette persone sono uscite in dodici mesi, e penalizzava i livelli bassi. Si riaccende solo dopo una prova sui dati (giro 5 del piano).",
+   "details": {
+    "alternativa": null,
+    "motivo": "Il rischio di uscita calcolato è spento per tutti dall'8/12/2026: non arrivava mai ad «alto» mentre sette persone sono uscite in dodici mesi, e penalizzava i livelli bassi. Si riaccende solo dopo una prova sui dati (giro 5 del piano).",
+    "spento": "RISCHIO_USCITA"
+   },
+   "requestId": "dab6c207-0792-484a-a193-ca81b8c48096"
+  }
+ }
+}

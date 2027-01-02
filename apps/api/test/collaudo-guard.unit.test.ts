@@ -9,7 +9,7 @@
  * motivato la guardia (S1093) o la sua correzione (#261), non su un input arbitrario.
  */
 import { describe, it, expect } from "vitest";
-import { eDiCollaudoDa, suGemelloLocale, dbSiDichiaraDiCollaudo, MACCHINE_GEMELLO } from "../scripts/collaudo-guard.mjs";
+import { eDiCollaudoDa, suGemelloLocale, dbSiDichiaraDiCollaudo, esigiCollaudoPerRotazioneMfa, MACCHINE_GEMELLO } from "../scripts/collaudo-guard.mjs";
 
 const GEMELLO = [...MACCHINE_GEMELLO][0]!;
 
@@ -77,5 +77,33 @@ describe("eDiCollaudoDa — la guardia contro la rigenerazione dei fattori MFA v
     expect(dbSiDichiaraDiCollaudo(undefined)).toBe(false);
     expect(dbSiDichiaraDiCollaudo("")).toBe(false);
     expect(dbSiDichiaraDiCollaudo("heuresys_advanced")).toBe(false);
+  });
+});
+
+describe("esigiCollaudoPerRotazioneMfa — un fattore MFA non decifrabile si ruota SOLO in collaudo", () => {
+  const EMAIL = "platform-operator@collaudo.invalid";
+  const CAUSA = "Stored MFA secret ciphertext is malformed, or the configured MFA_ENCRYPTION_KEY is not the one it was encrypted with.";
+
+  it("in produzione NON si ruota: lancia (il verdetto della guardia e' false)", () => {
+    // Scenario reale: eseguito sulla VM di produzione, DB di produzione, NODE_ENV=test per errore.
+    const inProduzione = eDiCollaudoDa({
+      nodeEnv: "test", postgresDb: "heuresys_advanced",
+      hostname: "main-server-base-configuration", postgresHost: "localhost", postgresPort: "5432",
+    });
+    expect(inProduzione).toBe(false);
+    expect(() => esigiCollaudoPerRotazioneMfa(inProduzione, EMAIL, CAUSA)).toThrow(/NON di collaudo/);
+  });
+
+  it("in produzione dichiarata (NODE_ENV=production) -> lancia comunque", () => {
+    expect(() => esigiCollaudoPerRotazioneMfa(false, EMAIL, CAUSA)).toThrow(/non si rigenera un secondo fattore in produzione/);
+  });
+
+  it("in CI (il modello heuresys_ci) la rotazione e' ammessa: non lancia", () => {
+    const inCi = eDiCollaudoDa({
+      nodeEnv: "test", postgresDb: "heuresys_ci",
+      hostname: "oracle-vm-runner-2", postgresHost: "localhost", postgresPort: "5436",
+    });
+    expect(inCi).toBe(true);
+    expect(() => esigiCollaudoPerRotazioneMfa(inCi, EMAIL, CAUSA)).not.toThrow();
   });
 });

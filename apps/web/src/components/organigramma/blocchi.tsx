@@ -17,7 +17,7 @@ import { useMemo, useRef, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Download } from "lucide-react";
 import { disponi, taglia, NW, type UnitaBlocco } from "@/lib/organigramma-blocchi";
-import { codiceInParole } from "@/lib/enum-labels";
+import { sedeInParole } from "@/lib/enum-labels";
 import { AreaNavigabile, ATTR_OGGETTO } from "./area-navigabile";
 
 const C = {
@@ -45,9 +45,11 @@ export function svgEsportabile(svg: SVGSVGElement): string {
 }
 
 export function OrganigrammaBlocchi({
-  unita, conPersone = true, onApri, evidenzia, nomeFile = "organigramma", ariaLabel, altezzaMax = "70vh", testId,
+  unita, conPersone = true, onApri, evidenzia, nomeFile = "organigramma", ariaLabel, altezzaMax = "70vh", testId, etichetta,
 }: {
   unita: UnitaBlocco[];
+  /** Il nome della società, quando le unità passate non contengono più la sua radice. */
+  etichetta?: string | null;
   conPersone?: boolean;
   onApri?: (id: string) => void;
   evidenzia?: ReadonlySet<string>;
@@ -57,7 +59,7 @@ export function OrganigrammaBlocchi({
   testId?: string;
 }) {
   const { t } = useTranslation("common");
-  const d = useMemo(() => disponi(unita, { conPersone }), [unita, conPersone]);
+  const d = useMemo(() => disponi(unita, { conPersone, etichetta }), [unita, conPersone, etichetta]);
   const ref = useRef<SVGSVGElement>(null);
   const vertice = d.nodi.find((n) => n.radice);
 
@@ -104,6 +106,15 @@ export function OrganigrammaBlocchi({
           </text>
         ) : null}
         <path d={d.linee.join("")} fill="none" style={{ stroke: C.linea }} strokeWidth={1.25} />
+        {/* Convenzione line-staff: lo staff della Direzione Generale è un cluster a lato del vertice, con
+            il connettore orizzontale tratteggiato, mai sulla catena verticale di linea. */}
+        {d.cluster ? (
+          <g data-staff-cluster="">
+            <rect x={d.cluster.x} y={d.cluster.y} width={d.cluster.w} height={d.cluster.h} rx={6} fill="none" style={{ stroke: C.bordo }} strokeWidth={1} strokeDasharray="6 4" />
+            <text x={d.cluster.x + 8} y={d.cluster.y + 14} fontSize={10.5} fontWeight={700} style={{ fill: C.tenue }}>{t("organigramma.staffDg")}</text>
+          </g>
+        ) : null}
+        {d.lineeStaff.length ? <path d={d.lineeStaff.join("")} fill="none" style={{ stroke: C.linea }} strokeWidth={1.25} strokeDasharray="5 3" /> : null}
         {d.nodi.map((n) => {
           const sintetico = n.u.id.startsWith("__");
           const scelto = evidenzia?.has(n.u.id) || (n.u.apri ? evidenzia?.has(n.u.apri) : false) || false;
@@ -155,7 +166,7 @@ export function OrganigrammaBlocchi({
                 {n.u.addettiTotali > n.u.persone.length ? ` · ${t("organigramma.conSotto", { count: n.u.addettiTotali })}` : ""}
                 {/* Come il banco: organico previsto e sede di una filiale, solo quando il consolidamento li ha portati. */}
                 {n.u.organicoPrevisto != null ? ` · ${t("organigramma.previste", { count: n.u.organicoPrevisto })}` : ""}
-                {n.u.filiale && n.u.sede ? ` · ${codiceInParole(n.u.sede)}` : ""}
+                {n.u.filiale && n.u.sede ? ` · ${sedeInParole(n.u.sede, t)}` : ""}
               </text>
             </g>
           );

@@ -1,0 +1,784 @@
+{
+ "ver": "7-proposta",
+ "tree": [
+  {
+   "id": "g:dashboards",
+   "kids": [
+    {
+     "id": "l:/dashboard"
+    },
+    {
+     "id": "b:dash_azienda",
+     "kids": [
+      {
+       "id": "l:/dashboard/tenant"
+      },
+      {
+       "id": "l:/dashboard/company"
+      },
+      {
+       "id": "l:/dashboard/platform"
+      }
+     ]
+    },
+    {
+     "id": "b:dash_aree",
+     "kids": [
+      {
+       "id": "l:/dashboard/org"
+      },
+      {
+       "id": "l:/org-director"
+      },
+      {
+       "id": "l:/dashboard/hr"
+      },
+      {
+       "id": "l:/dashboard/staff"
+      },
+      {
+       "id": "l:/dashboard/divisions"
+      },
+      {
+       "id": "l:/dashboard/directions"
+      },
+      {
+       "id": "l:/dashboard/branch"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g:organization",
+   "kids": [
+    {
+     "id": "g:configuration",
+     "kids": [
+      {
+       "id": "b:cfg_piattaforma",
+       "kids": [
+        {
+         "id": "l:/tenants"
+        },
+        {
+         "id": "l:/content"
+        },
+        {
+         "id": "l:/leads"
+        },
+        {
+         "id": "l:/system-health"
+        }
+       ]
+      },
+      {
+       "id": "b:cfg_dati",
+       "kids": [
+        {
+         "id": "l:/consolidation"
+        },
+        {
+         "id": "l:/admin/tassonomie"
+        },
+        {
+         "id": "l:/seed-acquisition/runs"
+        },
+        {
+         "id": "l:/admin/dati-di-riferimento"
+        }
+       ]
+      },
+      {
+       "id": "b:cfg_modello",
+       "kids": [
+        {
+         "id": "l:/blueprints"
+        },
+        {
+         "id": "l:/tenant-blueprints"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b:org_struttura",
+     "kids": [
+      {
+       "id": "l:/organization/org-chart"
+      },
+      {
+       "id": "l:/organization/hierarchy-levels"
+      },
+      {
+       "id": "l:/positions"
+      },
+      {
+       "id": "l:/job-catalog"
+      },
+      {
+       "id": "l:/organization/branches"
+      },
+      {
+       "id": "l:/organization/teams"
+      }
+     ]
+    },
+    {
+     "id": "b:org_scenari",
+     "kids": [
+      {
+       "id": "b:dash_processi",
+       "kids": [
+        {
+         "id": "l:/tenant-processes"
+        },
+        {
+         "id": "l:/dashboard/process"
+        },
+        {
+         "id": "l:/processes"
+        },
+        {
+         "id": "l:/approvals"
+        }
+       ]
+      },
+      {
+       "id": "b:progetti",
+       "kids": [
+        {
+         "id": "l:/tenant-projects"
+        },
+        {
+         "id": "l:/projects"
+        },
+        {
+         "id": "l:/project-catalog"
+        },
+        {
+         "id": "l:/project-approvals"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b:org_diagnosi",
+     "kids": [
+      {
+       "id": "l:/analytics/org-network"
+      },
+      {
+       "id": "l:/organization"
+      },
+      {
+       "id": "l:/org-director/health"
+      },
+      {
+       "id": "l:/org-director/vrio"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g:people",
+   "kids": [
+    {
+     "id": "l:/users"
+    },
+    {
+     "id": "b:persone_anagrafica",
+     "kids": [
+      {
+       "id": "l:/recruiting"
+      },
+      {
+       "id": "l:/recruiting/requisitions"
+      },
+      {
+       "id": "b:sel_esterna",
+       "kids": [
+        {
+         "id": "l:/recruiting/postings"
+        },
+        {
+         "id": "l:/recruiting/candidates"
+        },
+        {
+         "id": "l:/recruiting/interviews"
+        },
+        {
+         "id": "l:/recruiting/offers"
+        }
+       ]
+      },
+      {
+       "id": "b:sel_interna",
+       "kids": [
+        {
+         "id": "l:/recruiting/internal-candidates"
+        },
+        {
+         "id": "l:/recruiting/internal-mobility"
+        },
+        {
+         "id": "l:/recruiting/matching"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b:ciclo_vita",
+     "kids": [
+      {
+       "id": "l:/lifecycle/onboarding"
+      },
+      {
+       "id": "l:/lifecycle/changes"
+      },
+      {
+       "id": "l:/lifecycle/offboarding"
+      }
+     ]
+    },
+    {
+     "id": "b:persone_tempo",
+     "kids": [
+      {
+       "id": "l:/analytics/attendance"
+      },
+      {
+       "id": "l:/time-off"
+      },
+      {
+       "id": "l:/analytics/overtime"
+      },
+      {
+       "id": "l:/shifts"
+      }
+     ]
+    },
+    {
+     "id": "b:persone_retribuzioni",
+     "kids": [
+      {
+       "id": "l:/compensation/merit-cycles"
+      },
+      {
+       "id": "l:/compensation-intelligence"
+      },
+      {
+       "id": "l:/compensation/benefits"
+      },
+      {
+       "id": "l:/analytics/compensation"
+      }
+     ]
+    },
+    {
+     "id": "b:talent",
+     "kids": [
+      {
+       "id": "b:talento_risultati",
+       "kids": [
+        {
+         "id": "l:/goals"
+        },
+        {
+         "id": "l:/okrs"
+        },
+        {
+         "id": "l:/admin/catalogo-kpi"
+        },
+        {
+         "id": "l:/analytics/kpi"
+        },
+        {
+         "id": "l:/assessments"
+        },
+        {
+         "id": "l:/performance"
+        }
+       ]
+      },
+      {
+       "id": "b:talento_sviluppo",
+       "kids": [
+        {
+         "id": "l:/career-succession"
+        },
+        {
+         "id": "l:/insights/succession-readiness"
+        },
+        {
+         "id": "l:/talent-review"
+        },
+        {
+         "id": "l:/mentorship"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b:comp_mappa",
+     "kids": [
+      {
+       "id": "l:/skills"
+      },
+      {
+       "id": "l:/skill-taxonomy"
+      },
+      {
+       "id": "b:comp_analisi",
+       "kids": [
+        {
+         "id": "l:/analytics/skills"
+        },
+        {
+         "id": "l:/analytics/skills-by-category"
+        },
+        {
+         "id": "l:/analytics/skills-graph"
+        },
+        {
+         "id": "l:/analytics/skills-group-share"
+        },
+        {
+         "id": "l:/insights/skill-gap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b:comp_formazione",
+     "kids": [
+      {
+       "id": "l:/learning"
+      },
+      {
+       "id": "l:/learning/mandatory"
+      },
+      {
+       "id": "l:/learning/paths"
+      },
+      {
+       "id": "l:/learning/training-initiatives"
+      }
+     ]
+    },
+    {
+     "id": "b:analytics",
+     "kids": [
+      {
+       "id": "l:/analytics/workforce"
+      },
+      {
+       "id": "l:/analytics/workforce-planning"
+      },
+      {
+       "id": "l:/insights"
+      },
+      {
+       "id": "l:/engagement"
+      },
+      {
+       "id": "l:/scenarios"
+      },
+      {
+       "id": "l:/analytics/predictions"
+      },
+      {
+       "id": "l:/visualizations"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g:agenti",
+   "kids": [
+    {
+     "id": "b:ag_ghost",
+     "kids": [
+      {
+       "id": "l:/organization/backstage"
+      },
+      {
+       "id": "l:/agents/cockpit"
+      }
+     ]
+    },
+    {
+     "id": "b:cfg_agenti",
+     "kids": [
+      {
+       "id": "l:/admin/agent-capabilities"
+      },
+      {
+       "id": "l:/agents/tokens"
+      },
+      {
+       "id": "l:/agents/signals"
+      },
+      {
+       "id": "l:/admin/agent-requests"
+      },
+      {
+       "id": "l:/admin/agent-weekly-summary"
+      }
+     ]
+    },
+    {
+     "id": "b:ag_assistenti",
+     "kids": [
+      {
+       "id": "l:/org-director/advisor"
+      },
+      {
+       "id": "l:/agents/conversations"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g:compliance",
+   "kids": [
+    {
+     "id": "b:conf_accessi",
+     "kids": [
+      {
+       "id": "l:/admin/roles"
+      },
+      {
+       "id": "l:/admin/mfa-policy"
+      }
+     ]
+    },
+    {
+     "id": "b:conf_registri",
+     "kids": [
+      {
+       "id": "l:/provenance"
+      },
+      {
+       "id": "l:/generated-origins"
+      }
+     ]
+    },
+    {
+     "id": "b:conf_privacy",
+     "kids": [
+      {
+       "id": "l:/admin/gdpr"
+      },
+      {
+       "id": "l:/whistleblowing-console"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g:me",
+   "kids": [
+    {
+     "id": "l:/me"
+    },
+    {
+     "id": "b:me_lavoro",
+     "kids": [
+      {
+       "id": "l:/me/org-chart"
+      },
+      {
+       "id": "l:/me/team"
+      },
+      {
+       "id": "l:/me/delegations"
+      },
+      {
+       "id": "l:/me/approvals"
+      },
+      {
+       "id": "l:/me/time-off"
+      },
+      {
+       "id": "l:/me/requests"
+      }
+     ]
+    },
+    {
+     "id": "b:me_comunicazioni",
+     "kids": [
+      {
+       "id": "l:/me/notifications"
+      },
+      {
+       "id": "l:/me/inbox"
+      },
+      {
+       "id": "l:/me/surveys"
+      }
+     ]
+    },
+    {
+     "id": "b:me_profilo",
+     "kids": [
+      {
+       "id": "l:/me/profile"
+      },
+      {
+       "id": "b:me_docs",
+       "kids": [
+        {
+         "id": "l:/me/documents"
+        },
+        {
+         "id": "l:/me/handbook"
+        },
+        {
+         "id": "l:/me/faldone"
+        }
+       ]
+      },
+      {
+       "id": "l:/me/security"
+      }
+     ]
+    },
+    {
+     "id": "b:me_crescita",
+     "kids": [
+      {
+       "id": "b:comp",
+       "kids": [
+        {
+         "id": "l:/me/skills"
+        },
+        {
+         "id": "l:/me/certifications"
+        },
+        {
+         "id": "l:/me/gaps"
+        },
+        {
+         "id": "l:/me/skills/self-assessment"
+        }
+       ]
+      },
+      {
+       "id": "b:formazione",
+       "kids": [
+        {
+         "id": "l:/me/learning"
+        },
+        {
+         "id": "l:/me/learning/catalogue"
+        }
+       ]
+      },
+      {
+       "id": "b:carriera",
+       "kids": [
+        {
+         "id": "l:/me/career"
+        },
+        {
+         "id": "l:/me/positions"
+        },
+        {
+         "id": "l:/me/matching"
+        },
+        {
+         "id": "l:/me/career/target"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b:me_risultati",
+     "kids": [
+      {
+       "id": "l:/me/performance"
+      },
+      {
+       "id": "l:/me/kpis"
+      },
+      {
+       "id": "l:/me/analytics"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "names": {
+  "l:/dashboard/company": {
+   "it": "Panoramica azienda",
+   "en": "Company overview"
+  },
+  "l:/dashboard/org": {
+   "it": "Panoramica dei contesti",
+   "en": "Contexts overview"
+  },
+  "l:/org-director": {
+   "it": "Contesto Organizzativo",
+   "en": "Organisational Context"
+  },
+  "l:/dashboard/hr": {
+   "it": "Contesto HRMS",
+   "en": "HRMS Context"
+  },
+  "l:/dashboard/staff": {
+   "it": "CEO Staff",
+   "en": "CEO Staff"
+  },
+  "b:org_scenari": {
+   "it": "Workflows",
+   "en": "Workflows"
+  },
+  "l:/dashboard/process": {
+   "it": "Panoramica dei processi",
+   "en": "Processes overview"
+  },
+  "g:people": {
+   "it": "Gestione delle persone",
+   "en": "People management"
+  },
+  "l:/users": {
+   "it": "Persone",
+   "en": "People"
+  },
+  "b:persone_anagrafica": {
+   "it": "Selezione",
+   "en": "Recruiting"
+  },
+  "l:/recruiting": {
+   "it": "Panoramica della selezione",
+   "en": "Recruiting overview"
+  },
+  "l:/recruiting/requisitions": {
+   "it": "Richieste di assunzione",
+   "en": "Hiring requests"
+  },
+  "l:/analytics/attendance": {
+   "it": "Presenze",
+   "en": "Attendance"
+  },
+  "l:/analytics/compensation": {
+   "it": "Analisi retributiva",
+   "en": "Compensation analysis"
+  },
+  "l:/okrs": {
+   "it": "Obiettivi e risultati chiave",
+   "en": "Objectives and key results"
+  },
+  "l:/admin/catalogo-kpi": {
+   "it": "Catalogo degli indicatori",
+   "en": "Indicator catalogue"
+  },
+  "l:/analytics/kpi": {
+   "it": "Indicatori di prestazione",
+   "en": "Performance indicators"
+  },
+  "b:comp_mappa": {
+   "it": "Competenze",
+   "en": "Skills"
+  },
+  "l:/skills": {
+   "it": "Mappa",
+   "en": "Map"
+  },
+  "l:/skill-taxonomy": {
+   "it": "Tassonomia",
+   "en": "Taxonomy"
+  },
+  "b:comp_analisi": {
+   "it": "Analisi delle competenze",
+   "en": "Skills analysis"
+  },
+  "l:/analytics/skills": {
+   "it": "Panoramica",
+   "en": "Overview"
+  },
+  "l:/learning": {
+   "it": "Panoramica della formazione",
+   "en": "Learning overview"
+  },
+  "l:/org-director/advisor": {
+   "it": "Consulente organizzativo",
+   "en": "Organisation advisor"
+  },
+  "l:/me": {
+   "it": "La mia panoramica",
+   "en": "My overview"
+  },
+  "l:/me/org-chart": {
+   "it": "La mia posizione",
+   "en": "My position"
+  },
+  "l:/me/delegations": {
+   "it": "Le mie deleghe",
+   "en": "My delegations"
+  },
+  "l:/me/time-off": {
+   "it": "Le mie ferie e permessi",
+   "en": "My time off"
+  },
+  "b:me_comunicazioni": {
+   "it": "Comunicazioni",
+   "en": "Communications"
+  },
+  "l:/me/notifications": {
+   "it": "Le mie notifiche",
+   "en": "My notifications"
+  },
+  "l:/me/profile": {
+   "it": "Dati personali",
+   "en": "Personal data"
+  },
+  "l:/me/kpis": {
+   "it": "I miei indicatori",
+   "en": "My indicators"
+  },
+  "b:conf_privacy": {
+   "it": "Privacy e segnalazioni",
+   "en": "Privacy and reports"
+  },
+  "b:cfg_piattaforma": {
+   "it": "Piattaforma",
+   "en": "Platform"
+  },
+  "l:/projects": {
+   "it": "Panoramica dei Progetti",
+   "en": "Projects overview"
+  },
+  "b:progetti": {
+   "it": "Progetti",
+   "en": "Projects"
+  },
+  "l:/tenant-processes": {
+   "it": "Processi del tenant",
+   "en": "Tenant processes"
+  }
+ },
+ "da_creare": [
+  "l:/performance/cycles",
+  "l:/performance/calibration",
+  "l:/succession/pools",
+  "l:/career-paths",
+  "l:/organization/operating-models",
+  "l:/dashboard/projects",
+  "l:/tenant-projects",
+  "l:/project-catalog",
+  "l:/project-approvals"
+ ]
+}

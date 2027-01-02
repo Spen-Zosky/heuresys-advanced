@@ -59,7 +59,10 @@ JOIN sys.sys_activity_classifications ac ON ac.activity_classification_scheme = 
 JOIN sys.sys_enterprise_size_bands    sb ON sb.enterprise_size_band_code      = v.size_code
 JOIN sys.sys_operating_model_catalog  om ON om.operating_model_code           = v.op_model
 ON CONFLICT (enterprise_typing_tenant_id) DO UPDATE SET
-  enterprise_typing_industry_class_id    = EXCLUDED.enterprise_typing_industry_class_id,
+  -- una classificazione gia' impostata non si riporta indietro: la 000282 porta HEURESYS
+  -- a 70.20 e questo upsert la rimetteva a 62.10 a ogni rilascio (la catena si riapplica)
+  enterprise_typing_industry_class_id    = COALESCE(sys.sys_enterprise_typing_profiles.enterprise_typing_industry_class_id,
+                                                    EXCLUDED.enterprise_typing_industry_class_id),
   enterprise_typing_size_band_id         = EXCLUDED.enterprise_typing_size_band_id,
   enterprise_typing_operating_model_id   = EXCLUDED.enterprise_typing_operating_model_id,
   enterprise_typing_regulatory_intensity = EXCLUDED.enterprise_typing_regulatory_intensity,

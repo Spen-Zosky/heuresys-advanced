@@ -37,6 +37,7 @@
     "dev:whoami": "pnpm --filter @heuresys/api exec node scripts/dev-whoami.mjs",
     "db:provision-access": "pnpm --filter @heuresys/api exec tsx ../../db/scripts/provision-derived-access.ts",
     "db:provision-collaudo": "pnpm --filter @heuresys/api exec tsx ../../db/scripts/provision-collaudo-access.ts",
+    "db:ruoli-dei-test": "pnpm --filter @heuresys/api exec tsx ../../db/scripts/ruoli-dei-test.ts",
     "db:sospendi-collaudo": "pnpm --filter @heuresys/api exec tsx ../../db/scripts/sospendi-collaudo.ts",
     "db:stop-deriving-totp": "pnpm --filter @heuresys/api exec tsx ../../db/scripts/stop-deriving-totp.ts",
     "db:verify-separazione-totp": "pnpm --filter @heuresys/api exec tsx ../../db/scripts/verify-separazione-totp.ts",
@@ -49,7 +50,7 @@
     "plancia:zp": "python scripts/zp_panel.py"
   },
   "dependencies": {
-    "@heuresys/ui": "^1.6.0"
+    "@heuresys/ui": "^1.7.2"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
@@ -69,7 +70,7 @@
       "unrs-resolver"
     ],
     "overrides": {
-      "vite": "^8.2.4",
+      "vite": "^8.3.7",
       "postcss": "^8.5.18",
       "esbuild": ">=0.28.1",
       "qs": ">=6.15.2",
@@ -78,11 +79,12 @@
       "brace-expansion@1": "^1.1.21",
       "brace-expansion@2": "^2.1.7",
       "brace-expansion@5": "^5.0.12",
-      "dompurify": ">=3.4.17",
+      "dompurify": ">=3.5.0",
       "nanoid": "^3.3.18",
       "mermaid": ">=11.16.1",
       "exceljs>uuid": ">=11.1.1",
       "exceljs>tmp": ">=0.2.6",
+      "exceljs>unzipper": ">=0.12.4",
       "react": "19.2.8",
       "react-dom": "19.2.8",
       "@types/react": "19.2.18",
@@ -92,15 +94,27 @@
       "fast-uri": ">=4.2.3",
       "three-stdlib>fflate": "0.6.11",
       "ip-address": ">=10.3.1",
-      "hono": ">=4.12.34",
+      "hono": "^4.13.26",
       "sharp": ">=0.35.4",
-      "@hono/node-server": ">=2.0.5",
+      "@hono/node-server": ">=2.1.6",
       "@ai-sdk/provider-utils": "4.0.33",
       "@fastify/busboy": ">=3.2.2",
       "@modelcontextprotocol/sdk": "^1.32.2",
       "body-parser": "^2.4.0",
       "source-map-js": "^1.2.2",
-      "postcss-selector-parser@6": "^6.1.5"
+      "postcss-selector-parser@6": "^6.1.6",
+      "fast-xml-parser": ">=5.12.1",
+      "cross-spawn": ">=7.1.2 <8",
+      "minimatch@10": ">=11.0.8",
+      "glob@13": ">=14.0.6",
+      "glob@7": ">=14.0.6",
+      "katex": ">=0.18.2",
+      "zod@3": "4.6.7",
+      "parse5@7": ">=8.1.1 <9",
+      "es-toolkit": "^1.53.1",
+      "papaparse": "^5.7.1",
+      "semver@6": "^6.3.2",
+      "semver@7": "^7.8.6"
     }
   }
 }

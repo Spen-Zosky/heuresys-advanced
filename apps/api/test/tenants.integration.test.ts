@@ -13,6 +13,7 @@ import { pool, closePool } from "../src/db/client.js";
 import { tenantsService } from "../src/modules/tenants/service.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 import { anIndustryCode } from "./helpers/industry.js";
+import { tenantAdmin } from "./helpers/actors.js";
 
 const ADMIN_EMAIL = "platform-test-admin@collaudo.invalid";
 const ADMIN_PASSWORD = TEST_PERSONA_PASSWORD;
@@ -29,8 +30,10 @@ function cookieHeader(cookies: Map<string, string>): string {
   return [...cookies.entries()].map(([n, v]) => `${n}=${v}`).join("; ");
 }
 
-async function loginAdmin(t: TestApp): Promise<LoginResult> {
-  const r = await loginRaw(t.app, ADMIN_EMAIL, ADMIN_PASSWORD);
+const loginAdmin = (t: TestApp) => entra(t, ADMIN_EMAIL, ADMIN_PASSWORD);
+
+async function entra(t: TestApp, email: string, password?: string): Promise<LoginResult> {
+  const r = await loginRaw(t.app, email, password);
   const cookies = new Map<string, string>();
   for (const c of r.cookies) cookies.set(c.name, c.value);
   const body = r.json() as { csrfToken: string };
@@ -315,6 +318,66 @@ describe("/v1/tenants/* integration", () => {
     });
     expect(r.statusCode).toBe(400);
     expect((r.json() as { error: { code: string } }).error.code).toBe("VALIDATION_ERROR");
+  });
+
+  /* -------------------------------------------------- lo stato dell'azienda */
+
+  /**
+   * Lo stato lo decide la piattaforma, come gia' la nascita, l'attivazione e l'archiviazione. Chi
+   * amministra l'azienda ne corregge i dati (`tenant:update`), ma non si riattiva da solo.
+   */
+  describe("lo stato dell'azienda lo cambia solo la piattaforma", () => {
+    let cliente: LoginResult;
+    let tenantId: string;
+    const stato = async (s?: string) => {
+      if (s) await pool.query(`UPDATE sys.sys_tenancies SET tenant_status = $2 WHERE tenant_id = $1`, [tenantId, s]);
+      const r = await pool.query<{ s: string; n: string }>(
+        `SELECT tenant_status AS s, tenant_legal_name AS n FROM sys.sys_tenancies WHERE tenant_id = $1`, [tenantId]);
+      return r.rows[0]!;
+    };
+    const correggi = (chi: LoginResult, payload: Record<string, unknown>) =>
+      suite.app.inject({
+        method: "PATCH", url: `/v1/tenants/${tenantId}`, payload,
+        headers: { cookie: cookieHeader(chi.cookies), "x-csrf-token": chi.csrfToken },
+      });
+
+    beforeAll(async () => {
+      const rtl = await pool.query<{ id: string }>(`SELECT tenant_id AS id FROM sys.sys_tenancies WHERE tenant_code = 'RTL_BANK'`);
+      tenantId = rtl.rows[0]!.id;
+      cliente = await entra(suite, (await tenantAdmin({ tenantId })).email);
+    });
+
+    it("l'amministratore di un'azienda sospesa non la riattiva", async () => {
+      await stato("SUSPENDED");
+      const r = await correggi(cliente, { tenantStatus: "ACTIVE", tenantLegalName: "Non deve cambiare" });
+      expect(r.statusCode, "in un'azienda sospesa non entra nemmeno chi la amministra").toBe(401);
+      const dopo = await stato();
+      expect(dopo.s).toBe("SUSPENDED");
+      expect(dopo.n).not.toBe("Non deve cambiare"); // il rifiuto vale per tutta la richiesta
+    });
+
+    it("nemmeno la archivia, la sospende o la riporta in attesa", async () => {
+      await stato("ACTIVE");
+      for (const s of ["ARCHIVED", "SUSPENDED", "PENDING_ACTIVATION"]) {
+        expect(`${s} ${(await correggi(cliente, { tenantStatus: s })).statusCode}`).toBe(`${s} 403`);
+      }
+      expect((await stato()).s).toBe("ACTIVE");
+    });
+
+    it("corregge gli altri dati, anche se il modulo rimanda lo stato com'e'", async () => {
+      await stato("ACTIVE");
+      const r = await correggi(cliente, { tenantStatus: "ACTIVE", tenantLegalName: "Ragione corretta" });
+      expect(r.statusCode).toBe(200);
+      expect(await stato()).toEqual({ s: "ACTIVE", n: "Ragione corretta" });
+    });
+
+    it("la piattaforma la sospende e la riattiva", async () => {
+      await stato("ACTIVE");
+      expect((await correggi(auth, { tenantStatus: "SUSPENDED" })).statusCode).toBe(200);
+      expect((await stato()).s).toBe("SUSPENDED");
+      expect((await correggi(auth, { tenantStatus: "ACTIVE" })).statusCode).toBe(200);
+      expect((await stato()).s).toBe("ACTIVE");
+    });
   });
 
   /* -------------------------------------------------- scope filter (unit) */

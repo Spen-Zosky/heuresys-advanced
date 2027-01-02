@@ -18,8 +18,10 @@ import {
   ApprovalIdParamSchema,
   ApprovalDecideParamsSchema,
   ApprovalListQuerySchema,
+  CreateKpiProposalBodySchema,
 } from "@heuresys/shared";
 import { approvalService } from "./service.js";
+import { proponiModificaKpi } from "./kpi-proposals.js";
 import { requirePermission } from "../../middleware/rbac.js";
 
 export const approvalsRoutes: FastifyPluginAsyncZod = async (app) => {
@@ -28,6 +30,14 @@ export const approvalsRoutes: FastifyPluginAsyncZod = async (app) => {
     "/",
     { preHandler: [app.verifyCsrf, requirePermission("approval:create")], schema: { body: CreateApprovalRequestBodySchema, response: { 200: ApprovalRequestSchema } } },
     async (req) => approvalService.createRequest(actor(req), req.body),
+  );
+
+  /* --- HEURESYS-AI-20261212, O1: proposta di modifica di un indicatore (kpi:update + CSRF; solo una persona,
+   *     mai un gettone d'agente: decisione D-8, ADR-0050 D6 — il servizio lo rifiuta con KPI_PROPOSAL_PERSON_ONLY) --- */
+  app.post(
+    "/kpi-proposals",
+    { preHandler: [app.verifyCsrf, requirePermission("kpi:update")], schema: { body: CreateKpiProposalBodySchema, response: { 200: ApprovalRequestSchema } } },
+    async (req) => proponiModificaKpi(actor(req), req.body),
   );
 
   /* --- track (approval:read) --- */

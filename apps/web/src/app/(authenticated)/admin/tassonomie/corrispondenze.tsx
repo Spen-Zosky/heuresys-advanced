@@ -12,7 +12,7 @@ import { useTranslation } from "react-i18next";
 import { Button, Input } from "@heuresys/ui";
 import type { ActivityClassification, ActivityClassificationMapping, ActivityMappingKind } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
-import { useCurrentUserPermissions } from "@/lib/api/auth";
+import { useScriveInPiattaforma } from "@/lib/scrive-in-piattaforma";
 import { useEnumLabel } from "@/lib/enum-labels";
 import type { VoceClasse } from "./catalogo-classi";
 
@@ -26,7 +26,7 @@ export function Corrispondenze({ voce }: { voce: VoceClasse }) {
   const { t } = useTranslation("admin");
   const enumLabel = useEnumLabel();
   const qc = useQueryClient();
-  const perms = useCurrentUserPermissions().data?.permissions ?? [];
+  const puoScrivere = useScriveInPiattaforma();
   const chiave = ["activity-classification-mappings", voce.id];
   const corr = useQuery({
     queryKey: chiave,
@@ -80,7 +80,7 @@ export function Corrispondenze({ voce }: { voce: VoceClasse }) {
           </ul>
         </>
       )}
-      {perms.includes("enterprise_typing:create") && (
+      {puoScrivere("enterprise_typing:create") && (
         <div className="grid grid-cols-1 items-end gap-3 md:grid-cols-4">
           <label className="text-sm text-foreground md:col-span-2">{t("tassonomie.corrispondenze.cerca")}
             <Input value={cerca} onChange={(e) => setCerca(e.target.value)} data-testid="corrispondenza-search" autoComplete="off" />

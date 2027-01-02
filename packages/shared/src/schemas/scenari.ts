@@ -409,3 +409,71 @@ export const ScenarioCreateSchema = z
   })
   .strict();
 export type ScenarioCreate = z.infer<typeof ScenarioCreateSchema>;
+
+// ── Le rotte (voce F3b-2) ───────────────────────────────────────────────────────────────────
+
+/** Lo scenario di uscita (S-T1 effetto diretto, S-T2 cascata): chi esce e fin dove si copre. */
+export const ScenarioExitsCreateSchema = z
+  .object({
+    userIds: z.array(z.string().uuid()).min(1).max(20),
+    family: z.enum(["EFFETTO_DIRETTO", "CASCATA"]),
+  })
+  .strict();
+export type ScenarioExitsCreate = z.infer<typeof ScenarioExitsCreateSchema>;
+
+/**
+ * Lo scenario nel tempo (S-T3, resistenza, voce F3b-3): orizzonti in mesi (multipli di 3, fino a 36),
+ * numero di estrazioni e, per una prova di resistenza, il tasso annuo di uscita imposto (0-1, per
+ * esempio 0,1 per «esce il 10% in un anno»). Senza tasso imposto vale la stima dalla storia (F3c).
+ */
+export const SCENARIO_HORIZON_MONTHS_VALUES = [3, 6, 9, 12, 18, 24, 36] as const;
+export const ScenarioOverTimeCreateSchema = z
+  .object({
+    horizonsMonths: z
+      .array(z.literal(SCENARIO_HORIZON_MONTHS_VALUES))
+      .min(1)
+      .max(SCENARIO_HORIZON_MONTHS_VALUES.length)
+      .optional(),
+    draws: z.number().int().min(100).max(5000).optional(),
+    annualExitRate: z.number().gt(0).lt(1).optional(),
+  })
+  .strict();
+export type ScenarioOverTimeCreate = z.infer<typeof ScenarioOverTimeCreateSchema>;
+
+/**
+ * Lo scenario sotto vincoli (S-T5, mobilità interna ottimale, voce F3b-4): le posizioni da coprire
+ * (senza, quelle oggi senza titolare principale) e i vincoli dell'opzione C. Una posizione indicata
+ * che ha un titolare si considera liberata: nello scenario il titolare esce.
+ */
+export const ScenarioConstrainedCreateSchema = z
+  .object({
+    positionIds: z.array(z.string().uuid()).min(1).max(50).optional(),
+    constraints: z
+      .object({
+        maxMoves: z.number().int().min(0).max(50).optional(),
+        maxReadinessMonths: z.literal([0, 6, 12, 24]).optional(),
+        protectCritical: z.boolean().optional(),
+      })
+      .strict()
+      .optional(),
+  })
+  .strict();
+export type ScenarioConstrainedCreate = z.infer<typeof ScenarioConstrainedCreateSchema>;
+
+/** Uno scenario con la sua versione più recente (null se non ne ha ancora una). */
+export const ScenarioDetailSchema = z
+  .object({
+    scenario: ScenarioSchema,
+    version: ScenarioVersionSchema.nullable(),
+  })
+  .strict();
+export type ScenarioDetail = z.infer<typeof ScenarioDetailSchema>;
+
+/** L'elenco degli scenari del tenant: tutti, con il loro numero (niente elenchi troncati, R5). */
+export const ScenarioListSchema = z
+  .object({
+    items: z.array(ScenarioSchema),
+    total: z.number().int().nonnegative(),
+  })
+  .strict();
+export type ScenarioList = z.infer<typeof ScenarioListSchema>;

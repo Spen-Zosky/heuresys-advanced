@@ -1,0 +1,41 @@
+{
+ "vista": "capo",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/user-timeline/summary?userId=6dfdd588-013c-488f-822b-31ade7a0b8b7",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T06:23:26.880Z",
+ "corpo": {
+  "items": [
+   {
+    "type": "COURSE_COMPLETED",
+    "count": 11
+   },
+   {
+    "type": "CERTIFICATION_EARNED",
+    "count": 2
+   },
+   {
+    "type": "SALARY_CHANGE",
+    "count": 2
+   },
+   {
+    "type": "HIRE",
+    "count": 1
+   },
+   {
+    "type": "LEVEL_CHANGE",
+    "count": 1
+   },
+   {
+    "type": "REVIEW_COMPLETED",
+    "count": 1
+   }
+  ],
+  "total": 18,
+  "firstEventAt": "2008-11-27T00:00:00.000Z",
+  "lastEventAt": "2026-04-15T17:54:29.444Z"
+ }
+}

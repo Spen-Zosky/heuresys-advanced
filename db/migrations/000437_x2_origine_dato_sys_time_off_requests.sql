@@ -37,7 +37,10 @@ DECLARE
   v_valori  integer;
 BEGIN
   SELECT count(*) INTO v_righe FROM sys.sys_time_off_requests;
-  SELECT count(DISTINCT origine_dato) INTO v_valori FROM sys.sys_time_off_requests;
+  -- La catena rigira a ogni deploy: le righe NATIVE (nate da un gesto di people
+  -- management dopo la colonna) non fanno parte di questa asserzione, altrimenti la
+  -- prima approvazione vera fermerebbe il deploy successivo.
+  SELECT count(DISTINCT origine_dato) INTO v_valori FROM sys.sys_time_off_requests WHERE origine_dato <> 'NATIVO';
   IF v_valori > 1 THEN
     RAISE EXCEPTION '000437: sys_time_off_requests ha % valori distinti di origine_dato, atteso 1', v_valori;
   END IF;

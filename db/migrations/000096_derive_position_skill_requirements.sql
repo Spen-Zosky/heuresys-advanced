@@ -29,8 +29,17 @@
 -- DO NOTHING against that unique index).
 
 -- 1) Clear the previously-derived rows (marker-scoped) so a re-run re-derives from current data.
+--    RTL Bank (giro 2 del ragionamento, onda 2c, decisione 3 di Enzo dell'8/12/2026): dove esiste
+--    staging.rtl_giro2_requisiti i requisiti delle posizioni di RTL sono quelli del modello della banca
+--    (da 5 a 8 essenziali per titolo, db/scripts/rtl-giro2/genera_2c.py) e la derivazione dai pari non li
+--    tocca e non li rigonfia; altrove, e prima dell'onda, tutto come sempre. Conseguenze volute, col segno:
+--    i derivati rimasti su posizioni RTL spente non si puliscono più qui (lo script 2c cancella quelli
+--    fuori modello), e una posizione RTL creata dopo l'onda non riceve requisiti dalla derivazione: li
+--    riceve rigenerando l'onda 2c (python3 genera_2c.py con una fotografia nuova).
 DELETE FROM sys.sys_position_skill_requirements
- WHERE position_skill_requirement_metadata ->> 'derived_by' = 'peer-group-prevalence-v1';
+ WHERE position_skill_requirement_metadata ->> 'derived_by' = 'peer-group-prevalence-v1'
+   AND NOT (position_skill_requirement_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+            AND to_regclass('staging.rtl_giro2_requisiti') IS NOT NULL);
 
 -- 2) Derive + insert (ON CONFLICT DO NOTHING leaves any manual requirement untouched).
 WITH incumbents AS (
@@ -81,6 +90,8 @@ qualified AS (
     AND (h.holders_n::numeric / NULLIF(pe.peer_n, 0)) >= 0.34
     -- RTL Bank (allineamento 2026-11-11, blocco H, ADR-0035): le competenze che una banca non ha
     -- (alimentare, materiali avanzati, sosta) sono ritirate; la derivazione non le riporta.
+    -- RTL Bank, giro 2 onda 2c: con il modello della banca i requisiti non si derivano (vedi il passo 1).
+    AND NOT (h.tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0' AND to_regclass('staging.rtl_giro2_requisiti') IS NOT NULL)
     AND NOT (h.tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
              AND EXISTS (SELECT 1 FROM sys.sys_skills sk
                           WHERE sk.skill_id = h.skill_id
@@ -146,5 +157,5 @@ BEGIN
   IF n_dups <> 0 THEN
     RAISE EXCEPTION '② Fase 3 PSR: % duplicate (position,skill) pairs (UQ violated)', n_dups;
   END IF;
-  RAISE NOTICE '② Fase 3 PSR-population: % derived requirement rows (peer-group-prevalence-v1).', n_derived;
+  RAISE NOTICE '② Fase 3 PSR-population: % derived requirement rows (peer-group-prevalence-v1; RTL escluso se esiste staging.rtl_giro2_requisiti).', n_derived;
 END $$;

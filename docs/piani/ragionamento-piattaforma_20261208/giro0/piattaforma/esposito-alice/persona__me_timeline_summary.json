@@ -1,0 +1,42 @@
+{
+ "vista": "persona",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/me/timeline/summary",
+ "stato": 200,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T04:03:12.874Z",
+ "corpo": {
+  "items": [
+   {
+    "type": "COURSE_COMPLETED",
+    "count": 7
+   },
+   {
+    "type": "CERTIFICATION_EARNED",
+    "count": 2
+   },
+   {
+    "type": "SALARY_CHANGE",
+    "count": 2
+   },
+   {
+    "type": "HIRE",
+    "count": 1
+   },
+   {
+    "type": "LEVEL_CHANGE",
+    "count": 1
+   },
+   {
+    "type": "REVIEW_COMPLETED",
+    "count": 1
+   }
+  ],
+  "total": 14,
+  "firstEventAt": "2006-06-17T00:00:00.000Z",
+  "lastEventAt": "2026-04-15T18:09:07.047Z"
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con TEAM_LEADER pi\u00f9 USER"
+}

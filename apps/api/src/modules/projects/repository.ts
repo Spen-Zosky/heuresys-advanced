@@ -12,9 +12,10 @@ import type {
   Project,
   ProjectCreateBody,
   ProjectMember,
-  ProjectMemberUpsertBody,
   ProjectUpdateBody,
 } from "@heuresys/shared";
+import { OGGI_A_ROMA_SQL, toDateOnly } from "../../lib/date-only.js";
+import { personaInForza } from "../../lib/scope/persone.js";
 
 type Eseguibile = Pool | PoolClient;
 
@@ -29,8 +30,8 @@ const COLONNE = `
   p.created_at, p.updated_at,
   (SELECT count(*) FROM sys.sys_project_members m
     WHERE m.project_member_project_id = p.project_id
-      AND m.project_member_starts_on <= CURRENT_DATE
-      AND (m.project_member_ends_on IS NULL OR m.project_member_ends_on >= CURRENT_DATE)
+      AND m.project_member_starts_on <= ${OGGI_A_ROMA_SQL}
+      AND (m.project_member_ends_on IS NULL OR m.project_member_ends_on >= ${OGGI_A_ROMA_SQL})
   )::int AS member_count`;
 
 interface RigaProgetto {
@@ -52,13 +53,6 @@ interface RigaProgetto {
   member_count: number;
 }
 
-/** `date` di Postgres arriva come Date o stringa a seconda del driver: si normalizza a
- *  `YYYY-MM-DD`, che e' cio' che lo schema dichiara. */
-function soloData(v: Date | string | null): string | null {
-  if (v === null) return null;
-  return v instanceof Date ? v.toISOString().slice(0, 10) : String(v).slice(0, 10);
-}
-
 function mappa(r: RigaProgetto): Project {
   return {
     projectId: r.project_id,
@@ -69,8 +63,8 @@ function mappa(r: RigaProgetto): Project {
     objective: r.project_objective,
     organizationUnitId: r.project_organization_unit_id,
     status: r.project_status as Project["status"],
-    startsOn: soloData(r.project_starts_on),
-    endsOn: soloData(r.project_ends_on),
+    startsOn: toDateOnly(r.project_starts_on),
+    endsOn: toDateOnly(r.project_ends_on),
     // `numeric` torna stringa dal driver pg: senza questa conversione lo schema Zod
     // rifiuterebbe un valore che il database ha scritto correttamente.
     progressPct: r.project_progress_pct === null ? null : Number(r.project_progress_pct),
@@ -107,17 +101,17 @@ export async function listProjects(
     dove.push(`EXISTS (SELECT 1 FROM sys.sys_project_members m
                         WHERE m.project_member_project_id = p.project_id
                           AND m.project_member_user_id = $${val.length}
-                          AND m.project_member_starts_on <= CURRENT_DATE
+                          AND m.project_member_starts_on <= ${OGGI_A_ROMA_SQL}
                           AND (m.project_member_ends_on IS NULL
-                               OR m.project_member_ends_on >= CURRENT_DATE))`);
+                               OR m.project_member_ends_on >= ${OGGI_A_ROMA_SQL}))`);
   }
   if (f.status !== undefined) {
     val.push(f.status);
     dove.push(`p.project_status = $${val.length}`);
   }
   if (f.current === true) {
-    dove.push(`(p.project_starts_on IS NULL OR p.project_starts_on <= CURRENT_DATE)
-               AND (p.project_ends_on IS NULL OR p.project_ends_on >= CURRENT_DATE)`);
+    dove.push(`(p.project_starts_on IS NULL OR p.project_starts_on <= ${OGGI_A_ROMA_SQL})
+               AND (p.project_ends_on IS NULL OR p.project_ends_on >= ${OGGI_A_ROMA_SQL})`);
   }
   const clausola = dove.length ? `WHERE ${dove.join(" AND ")}` : "";
 
@@ -160,14 +154,16 @@ export async function loadProjectMembers(db: Eseguibile, id: string): Promise<Pr
     project_member_starts_on: Date | string;
     project_member_ends_on: Date | string | null;
     is_current: boolean;
+    is_last_day: boolean;
   }>(
     `SELECT m.project_member_id, m.project_member_user_id, m.project_member_role,
             u.user_email AS email,
             COALESCE(nullif(concat_ws(', ', nullif(trim(u.user_last_name), ''), nullif(trim(u.user_first_name), '')), ''), nullif(trim(u.user_display_name), '')) AS full_name,
             m.project_member_starts_on, m.project_member_ends_on,
-            (m.project_member_starts_on <= CURRENT_DATE
+            (m.project_member_starts_on <= ${OGGI_A_ROMA_SQL}
              AND (m.project_member_ends_on IS NULL
-                  OR m.project_member_ends_on >= CURRENT_DATE)) AS is_current
+                  OR m.project_member_ends_on >= ${OGGI_A_ROMA_SQL})) AS is_current,
+            m.project_member_ends_on IS NOT DISTINCT FROM ${OGGI_A_ROMA_SQL} AS is_last_day
        FROM sys.sys_project_members m
        LEFT JOIN sys.sys_users u ON u.user_id = m.project_member_user_id
       WHERE m.project_member_project_id = $1
@@ -179,9 +175,10 @@ export async function loadProjectMembers(db: Eseguibile, id: string): Promise<Pr
     role: x.project_member_role as ProjectMember["role"],
     email: x.email,
     fullName: x.full_name,
-    startsOn: soloData(x.project_member_starts_on) ?? "",
-    endsOn: soloData(x.project_member_ends_on),
+    startsOn: toDateOnly(x.project_member_starts_on) ?? "",
+    endsOn: toDateOnly(x.project_member_ends_on),
     isCurrent: x.is_current,
+    isLastDay: x.is_last_day,
   }));
 }
 
@@ -193,14 +190,16 @@ export async function userInProject(
   const r = await db.query(
     `SELECT 1 FROM sys.sys_project_members
       WHERE project_member_project_id = $1 AND project_member_user_id = $2
-        AND project_member_starts_on <= CURRENT_DATE
-        AND (project_member_ends_on IS NULL OR project_member_ends_on >= CURRENT_DATE)
+        AND project_member_starts_on <= ${OGGI_A_ROMA_SQL}
+        AND (project_member_ends_on IS NULL OR project_member_ends_on >= ${OGGI_A_ROMA_SQL})
       LIMIT 1`, [projectId, userId]);
   return r.rowCount === 1;
 }
 
-/** Se questa persona GUIDA adesso il progetto. Il capo si legge dall'appartenenza: non
- *  esiste nessuna colonna da interrogare, ed e' la decisione di F2. */
+/** Se questa persona GUIDA il progetto. Il capo si legge dall'appartenenza: non esiste nessuna
+ *  colonna da interrogare, ed e' la decisione di F2. Un capo non ha una scadenza: se finisce oggi e'
+ *  perche' qualcuno lo ha appena tolto. Vede il progetto fino a mezzanotte, come chiunque ne esce, ma
+ *  non lo gestisce piu', o ribalterebbe la decisione che lo riguarda. */
 export async function userLeadsProject(
   db: Eseguibile, projectId: string, userId: string,
 ): Promise<boolean> {
@@ -208,8 +207,8 @@ export async function userLeadsProject(
     `SELECT 1 FROM sys.sys_project_members
       WHERE project_member_project_id = $1 AND project_member_user_id = $2
         AND project_member_role = 'LEAD'
-        AND project_member_starts_on <= CURRENT_DATE
-        AND (project_member_ends_on IS NULL OR project_member_ends_on >= CURRENT_DATE)
+        AND project_member_starts_on <= ${OGGI_A_ROMA_SQL}
+        AND (project_member_ends_on IS NULL OR project_member_ends_on > ${OGGI_A_ROMA_SQL})
       LIMIT 1`, [projectId, userId]);
   return r.rowCount === 1;
 }
@@ -265,63 +264,104 @@ export async function updateProgress(
       WHERE project_id = $1`, [id, pct, actorId]);
 }
 
-/** Chi guida ADESSO il progetto, o `null`. Serve a dare un errore parlante prima che sia
- *  l'indice unico parziale a fermare la scrittura con un messaggio da database. */
-export async function currentLead(
-  db: Eseguibile, projectId: string,
+/** Un altro capo la cui finestra si accavalla con quella chiesta, o `null`. Chi finisce il giorno in
+ *  cui il nuovo comincia non si accavalla: si toglie il capo vecchio e si nomina il nuovo lo stesso
+ *  giorno. L'indice unico del database vede solo due capi senza fine. */
+export async function altroCapo(
+  db: Eseguibile, projectId: string, userId: string, startsOn: string, endsOn: string | null,
 ): Promise<string | null> {
   const r = await db.query<{ project_member_user_id: string }>(
     `SELECT project_member_user_id FROM sys.sys_project_members
-      WHERE project_member_project_id = $1 AND project_member_role = 'LEAD'
-        AND project_member_ends_on IS NULL
-      LIMIT 1`, [projectId]);
+      WHERE project_member_project_id = $1 AND project_member_user_id <> $2 AND project_member_role = 'LEAD'
+        AND (project_member_ends_on IS NULL OR project_member_ends_on > $3::date)
+        AND ($4::date IS NULL OR project_member_starts_on < $4::date)
+      LIMIT 1`, [projectId, userId, startsOn, endsOn]);
   return r.rows[0]?.project_member_user_id ?? null;
 }
 
+/** Ferma le altre scritture sui membri di questo progetto finché la transazione non finisce, e dice
+ *  che giorno è a Roma. */
+export async function bloccaMembri(db: Eseguibile, projectId: string): Promise<string> {
+  const r = await db.query<{ oggi: string }>(
+    `SELECT to_char(${OGGI_A_ROMA_SQL}, 'YYYY-MM-DD') AS oggi FROM sys.sys_projects WHERE project_id = $1 FOR UPDATE`, [projectId]);
+  return r.rows[0]!.oggi;
+}
+
+export interface Appartenenza { memberId: string; role: string; startsOn: string; endsOn: string | null; toltaOggi: boolean }
+
+/** L'appartenenza non ancora finita di una persona, in corso o futura: la prima che comincia. Se i
+ *  dati ne portano due, quella che finisce oggi viene per ultima. */
+export async function appartenenzaAperta(
+  db: Eseguibile, projectId: string, userId: string,
+): Promise<Appartenenza | null> {
+  const r = await db.query<Appartenenza>(
+    `SELECT project_member_id AS "memberId", project_member_role AS role,
+            to_char(project_member_starts_on, 'YYYY-MM-DD') AS "startsOn",
+            to_char(project_member_ends_on, 'YYYY-MM-DD') AS "endsOn",
+            project_member_metadata ->> 'toltaIl' IS NOT DISTINCT FROM to_char(${OGGI_A_ROMA_SQL}, 'YYYY-MM-DD') AS "toltaOggi"
+       FROM sys.sys_project_members
+      WHERE project_member_project_id = $1 AND project_member_user_id = $2
+        AND (project_member_ends_on IS NULL OR project_member_ends_on >= ${OGGI_A_ROMA_SQL})
+      ORDER BY project_member_ends_on IS NOT DISTINCT FROM ${OGGI_A_ROMA_SQL}, project_member_starts_on, project_member_id
+      LIMIT 1`, [projectId, userId]);
+  return r.rows[0] ?? null;
+}
+
 /**
+ * Scrive l'appartenenza: aggiorna quella aperta se c'e' (`memberId`), altrimenti ne apre una.
+ *
  * ⚠ NIENTE `ON CONFLICT`, e non e' una svista: misurato sullo schema vivo il 2026-09-09,
  * `sys_project_members` **non ha** un vincolo unico su (progetto, persona). Ne ha uno
  * PARZIALE, `sys_project_members_one_open_lead_idx`, che impone **un solo LEAD aperto per
- * progetto** — un vincolo diverso e piu' interessante. Un `ON CONFLICT (project, user)`
- * sarebbe morto a runtime con «no unique or exclusion constraint matching».
- *
- * Quindi: si aggiorna l'appartenenza APERTA se c'e', altrimenti se ne apre una. Il
- * chiamante lavora dentro una transazione, cosi' i due passi non si separano.
+ * progetto**. Che le scritture non si accavallino lo garantisce `bloccaMembri`, nella
+ * transazione del chiamante.
  */
-export async function upsertMember(
+export async function scriviMembro(
   db: Eseguibile, projectId: string, userId: string, tenantId: string,
-  body: ProjectMemberUpsertBody, actorId: string,
+  m: { memberId: string | null; role: string; startsOn: string; endsOn: string | null }, actorId: string,
 ): Promise<void> {
-  const agg = await db.query(
-    `UPDATE sys.sys_project_members
-        SET project_member_role = $4,
-            project_member_starts_on = coalesce($5::date, project_member_starts_on),
-            project_member_ends_on = $6,
-            updated_at = now(), updated_by = $7
-      WHERE project_member_project_id = $1 AND project_member_user_id = $2
-        AND (project_member_ends_on IS NULL OR project_member_ends_on >= CURRENT_DATE)`,
-    [projectId, userId, tenantId, body.role, body.startsOn ?? null, body.endsOn ?? null, actorId]);
-  if ((agg.rowCount ?? 0) > 0) return;
-
+  if (m.memberId) {
+    await db.query(
+      `UPDATE sys.sys_project_members
+          SET project_member_role = $2, project_member_starts_on = $3, project_member_ends_on = $4,
+              project_member_metadata = project_member_metadata - 'toltaIl',
+              updated_at = now(), updated_by = $5
+        WHERE project_member_id = $1`,
+      [m.memberId, m.role, m.startsOn, m.endsOn, actorId]);
+    return;
+  }
   await db.query(
     `INSERT INTO sys.sys_project_members
        (project_member_project_id, project_member_user_id, project_member_tenant_id,
         project_member_role, project_member_starts_on, project_member_ends_on,
         created_by, updated_by)
-     VALUES ($1,$2,$3,$4,coalesce($5::date, CURRENT_DATE),$6,$7,$7)`,
-    [projectId, userId, tenantId, body.role, body.startsOn ?? null, body.endsOn ?? null, actorId]);
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$7)`,
+    [projectId, userId, tenantId, m.role, m.startsOn, m.endsOn, actorId]);
+}
+
+/** Se la persona è in forza presso questo cliente: nessuno entra in un progetto di un altro (I5), e
+ *  chi è uscito non può lavorarci. Per guidarlo serve anche un'utenza attiva: chi è sospeso non entra. */
+export async function personaDelCliente(db: Eseguibile, userId: string, tenantId: string, guida: boolean): Promise<boolean> {
+  const r = await db.query(
+    `SELECT 1 FROM sys.sys_users u WHERE u.user_id = $1 AND u.user_tenant_id = $2 AND ${personaInForza("u")}
+        AND (NOT $3 OR u.user_status = 'ACTIVE')`, [userId, tenantId, guida]);
+  return r.rowCount === 1;
 }
 
 /** Chiude l'appartenenza invece di cancellarla: la finestra temporale esiste per sapere
- *  «chi c'era quando», e una DELETE butterebbe via proprio quel dato (F2). */
+ *  «chi c'era quando», e una DELETE butterebbe via proprio quel dato (F2). `toltaIl` distingue chi è stato
+ *  tolto oggi da chi aveva oggi come ultimo giorno previsto: la data è la stessa, la decisione no. */
 export async function closeMember(
   db: Eseguibile, projectId: string, userId: string, actorId: string,
 ): Promise<boolean> {
   const r = await db.query(
     `UPDATE sys.sys_project_members
-        SET project_member_ends_on = CURRENT_DATE, updated_at = now(), updated_by = $3
+        SET project_member_ends_on = ${OGGI_A_ROMA_SQL}, updated_at = now(), updated_by = $3,
+            project_member_metadata = project_member_metadata || jsonb_build_object('toltaIl', to_char(${OGGI_A_ROMA_SQL}, 'YYYY-MM-DD'))
       WHERE project_member_project_id = $1 AND project_member_user_id = $2
-        AND (project_member_ends_on IS NULL OR project_member_ends_on > CURRENT_DATE)`,
+        AND project_member_starts_on <= ${OGGI_A_ROMA_SQL}
+        AND (project_member_ends_on IS NULL OR project_member_ends_on >= ${OGGI_A_ROMA_SQL})
+        AND project_member_metadata ->> 'toltaIl' IS DISTINCT FROM to_char(${OGGI_A_ROMA_SQL}, 'YYYY-MM-DD')`,
     [projectId, userId, actorId]);
   return (r.rowCount ?? 0) > 0;
 }

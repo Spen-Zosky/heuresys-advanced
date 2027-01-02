@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Cattaneo, Benedetta",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=3d8156ce-c028-4412-b342-5b1dc9e63d29",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:28:38.168Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: gap_analysis:read",
+   "requestId": "8061c3b3-34b0-470e-8732-f3cac22e141e"
+  }
+ }
+}

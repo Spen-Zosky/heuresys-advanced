@@ -1,0 +1,86 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/matching/users/e3db4cba-44f8-4d55-b61b-467246573190/positions",
+ "stato": 200,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T06:19:30.883Z",
+ "corpo": {
+  "items": [
+   {
+    "positionId": "cc53d151-3387-4fa9-ae0d-09708c8d6c55",
+    "positionCode": "POS-DIR-COMPL-SPCM-1",
+    "positionTitle": "Specialista Compliance",
+    "jobRoleId": "dcaf40f2-2a57-4ef0-a501-dc89c83b90ab",
+    "score": 0.7318828179000523
+   },
+   {
+    "positionId": "30fa8090-8c44-4fa9-b910-dfcd67a595c2",
+    "positionCode": "POS-DIR-COMPL-SPCM-91",
+    "positionTitle": "Specialista Compliance",
+    "jobRoleId": "dcaf40f2-2a57-4ef0-a501-dc89c83b90ab",
+    "score": 0.7318828179000523
+   },
+   {
+    "positionId": "0088c2f9-2c13-5a7a-af68-9a2d062c2c9d",
+    "positionCode": "POS-AUDIT-HEAD",
+    "positionTitle": "Responsabile della Funzione Internal Audit",
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "score": 0.7309843627642252
+   },
+   {
+    "positionId": "04334068-a999-4808-bf13-4279b66424be",
+    "positionCode": "POS-DIR-AUDIT-AUDI-1",
+    "positionTitle": "Auditor",
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "score": 0.7309843627642252
+   },
+   {
+    "positionId": "8c8a6953-cf93-42f9-89fc-0abf8ce495a3",
+    "positionCode": "POS-DIR-AUDIT-AUDI-2",
+    "positionTitle": "Internal Auditor",
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "score": 0.7309843627642252
+   },
+   {
+    "positionId": "e55463af-592c-4130-af5e-91582f0f8941",
+    "positionCode": "POS-DIR-AUDIT-AUDI-3",
+    "positionTitle": "Internal Auditor",
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "score": 0.7309843627642252
+   },
+   {
+    "positionId": "36cc5150-0c6d-4b46-a891-5256c3151416",
+    "positionCode": "POS-CMD-DIR-HR",
+    "positionTitle": "Responsabile della Direzione Risorse Umane",
+    "jobRoleId": "163a63a0-e29c-4ad5-8b29-183a5817ace0",
+    "score": 0.718686291321969
+   },
+   {
+    "positionId": "000006b3-996d-4b88-9fe4-a83733b0684f",
+    "positionCode": "POS-00000338",
+    "positionTitle": "Responsabile della Divisione Operations",
+    "jobRoleId": "81818377-eb33-4b0e-a67d-73797a109cd1",
+    "score": 0.7076043611706061
+   },
+   {
+    "positionId": "c88ab166-42a5-4732-baf0-c98a1eb96d8e",
+    "positionCode": "POS-DIR-LEGAL-LEGA-1",
+    "positionTitle": "Legale",
+    "jobRoleId": "bf63b944-9911-4967-ac1a-4f1d9ca25dd1",
+    "score": 0.7071887730796289
+   },
+   {
+    "positionId": "f96fabbf-d4d8-4951-ada9-20197e79c0ea",
+    "positionCode": "POS-DIR-LEGAL-LEGA-91",
+    "positionTitle": "Legale",
+    "jobRoleId": "bf63b944-9911-4967-ac1a-4f1d9ca25dd1",
+    "score": 0.7071887730796289
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 6
+ }
+}

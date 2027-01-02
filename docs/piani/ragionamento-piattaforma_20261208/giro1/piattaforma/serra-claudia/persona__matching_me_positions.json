@@ -1,0 +1,23 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Serra, Claudia",
+ "metodo": "GET",
+ "path": "/v1/matching/me/positions",
+ "stato": 200,
+ "ms": 22,
+ "raccolto_il": "2026-12-08T06:30:20.887Z",
+ "corpo": {
+  "items": [
+   {
+    "positionId": "7066afc4-5c6d-4e25-ba10-ec0c35d6e269",
+    "positionCode": "POS-CMD-DIV-COMM",
+    "positionTitle": "Responsabile della Divisione Crediti",
+    "jobRoleId": "153f269a-d158-415a-b2d3-78cc0304e0a7",
+    "score": 0.6747876265199717
+   }
+  ],
+  "total": 1,
+  "evidenceCount": 7
+ }
+}

@@ -36,8 +36,8 @@ async function attendiFeedbackOk(page: Page, testid: string): Promise<void> {
 }
 
 test.describe.serial("#54 F4 — recruiting, ciclo intero con login reale", () => {
-  test.describe("con un mandato HR (federica.marchetti)", () => {
-    test.use({ storageState: storageStateFor("tenantAdmin") });
+  test.describe("con un mandato HR (valentina.conti)", () => {
+    test.use({ storageState: storageStateFor("hrManager") });
 
     test("la voce di menu esiste e la pipeline si apre vuota o piena, mai rotta", async ({ page }) => {
       await page.goto("/recruiting");
@@ -131,7 +131,11 @@ test.describe.serial("#54 F4 — recruiting, ciclo intero con login reale", () =
     test("dettaglio: stadio, colloquio, valutazione, offerta — e il rifiuto senza motivo", async ({ page }) => {
       await page.goto("/recruiting/candidates");
       const scheda = page.getByTestId("candidate-row").filter({ hasText: CAND_LAST });
-      await scheda.getByTestId("candidate-application-link").click();
+      // dalla navigazione A + C (#795) la candidatura, che sta in un altro ramo della barra, si apre in
+      // una finestra sopra l'elenco; il dettaglio qui si prova sulla pagina intera, al suo indirizzo
+      const href = await scheda.getByTestId("candidate-application-link").getAttribute("href");
+      expect(href).toMatch(/^\/recruiting\/applications\/[0-9a-f-]+$/);
+      await page.goto(href!);
       await page.waitForURL(/\/recruiting\/applications\/[0-9a-f-]+$/);
       await expect(page.getByTestId("application-page")).toBeVisible();
       await expect(page.getByTestId("application-stage")).toHaveText(/Candidato|Applied/);
@@ -142,7 +146,7 @@ test.describe.serial("#54 F4 — recruiting, ciclo intero con login reale", () =
       await expect(page.getByTestId("application-stage")).toHaveText(/Candidato|Applied/);
 
       await page.getByTestId("application-stage-select").selectOption("SCREENING");
-      await expect(page.getByTestId("application-stage")).toHaveText(/Screening/);
+      await expect(page.getByTestId("application-stage")).toHaveText(/Prima valutazione|Screening/);
 
       // colloquio
       await page.getByTestId("interview-kind").selectOption("TECHNICAL");

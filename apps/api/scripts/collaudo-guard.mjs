@@ -62,3 +62,21 @@ export function eDiCollaudoDa({ nodeEnv, postgresDb, hostname, postgresHost, pos
   if (nodeEnv !== "test") return false;
   return dbSiDichiaraDiCollaudo(postgresDb) || suGemelloLocale({ hostname, postgresHost, postgresPort });
 }
+
+/**
+ * Un fattore MFA di una identita' di COLLAUDO non si decifra con la chiave corrente: succede
+ * quando la copia usa-e-getta viene da un modello cifrato altrove e il runner non ha quella
+ * MFA_ENCRYPTION_KEY. I segreti TOTP di collaudo sono rigenerabili a ogni provisioning, quindi in
+ * collaudo si RUOTA (cancella+ricrea). Questa e' la GUARDIA che decide se la rotazione e' ammessa:
+ * fuori dal collaudo LANCIA, perche' rigenerare un secondo fattore in produzione e' il guasto stesso
+ * che la guardia esiste per impedire. Non tocca il database: decide soltanto. `ambienteDiCollaudo` e'
+ * il verdetto di `eDiCollaudoDa` (macchina + nome del database), non il solo `NODE_ENV`.
+ */
+export function esigiCollaudoPerRotazioneMfa(ambienteDiCollaudo, email, causa) {
+  if (!ambienteDiCollaudo) {
+    throw new Error(
+      `${email}: fattore MFA non decifrabile con la chiave corrente e ambiente NON di collaudo: ` +
+        `non si rigenera un secondo fattore in produzione, fermati e guarda (${causa})`,
+    );
+  }
+}

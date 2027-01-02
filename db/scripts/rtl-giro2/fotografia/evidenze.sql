@@ -1,0 +1,1 @@
+select e.user_learning_evidence_id, e.user_learning_evidence_user_id, e.user_learning_evidence_module_id, (e.user_learning_evidence_completed_at at time zone 'Europe/Rome')::date::text, coalesce(e.user_learning_evidence_score::text,'') from sys.sys_user_learning_evidence e where e.user_learning_evidence_tenant_id='86ba7a65-217f-48ba-8ce5-5c09b40a66b0' order by 2,4,1;

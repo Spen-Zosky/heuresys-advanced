@@ -10,6 +10,7 @@ import { isPlatform, type ActorContext } from "../../lib/actor.js";
 export type { ActorContext };
 import { NotFoundError, ForbiddenError } from "../../errors/index.js";
 import { resolveOrgReadScope, canReadOrgTarget } from "../../lib/scope/resolver.js";
+import { haMandatoHr } from "../../lib/scope/mandati.js";
 import type {
   SurveyTemplateListQuery, CreateSurveyTemplateBody, UpdateSurveyTemplateBody,
   SurveyListQuery, CreateSurveyBody, UpdateSurveyBody,
@@ -39,6 +40,22 @@ function assertVisible(a: ActorContext, rowTenantId: string, resource: string): 
 async function orgAllowList(a: ActorContext): Promise<string[] | undefined> {
   const scope = await resolveOrgReadScope(pool, a);
   return scope.kind === "subtree" || scope.kind === "self" ? scope.userIdAllowList : undefined;
+}
+
+/**
+ * Giro 1 del ragionamento (G1-9, 8/12/2026): una risposta di clima NOMINATIVA la legge la persona
+ * che l'ha data e chi ha un mandato HR sul tenant intero (HRMS_MANAGER, PEOPLE_MANAGER). Un capo no: per la
+ * sua squadra ci sono i risultati aggregati di `/v1/engagement`, con la soglia di anonimato di 5
+ * (`K_ANONIMATO_MINIMO`). Prima il capo leggeva chi aveva detto che cosa nel proprio sottoalbero.
+ */
+async function risposteAllowList(a: ActorContext): Promise<string[] | undefined> {
+  // Giro 2 (13/12/2026): l'ampiezza di tenant da sola non basta. Il DPO (perimetro del tenant
+  // mascherato, ADR-0036 §5, D11) e la piattaforma (mandato tecnico, ADR-0032) vedono il tenant
+  // intero ma non chi ha detto che cosa: per loro valgono i risultati aggregati, come per il capo.
+  if (!haMandatoHr(a)) return [a.userId];
+  const scope = await resolveOrgReadScope(pool, a);
+  if (scope.kind === "all" || scope.kind === "tenant") return undefined;
+  return [a.userId];
 }
 
 /** Resolve the tenant a write lands in. */
@@ -129,14 +146,13 @@ export const surveysService = {
   },
 
   // ── Responses (read-only, nested under a survey) ──
-  // #235 — chi ha detto cosa sul clima aziendale si legge SOLO dentro la propria catena
-  // organizzativa (I18: l'appartenenza funzionale non apre un dato sensibile). Self resta
-  // sempre leggibile: `resolveOrgReadScope` mette l'attore nella propria allow-list (I17).
+  // #235 — chi ha detto cosa sul clima aziendale: dal giro 1 (G1-9) solo la persona stessa e i
+  // mandati sul tenant intero, vedi `risposteAllowList`.
   async listResponses(a: ActorContext, surveyId: string, query: SurveyResponseListQuery) {
     const s = await repo.findSurveyById(pool, surveyId);
     if (!s) throw new NotFoundError("Survey");
     assertVisible(a, s.tenantId, "Survey");
-    return repo.listResponsesBySurvey(pool, surveyId, query, await orgAllowList(a));
+    return repo.listResponsesBySurvey(pool, surveyId, query, await risposteAllowList(a));
   },
   async getResponse(a: ActorContext, id: string) {
     const r = await repo.findResponseById(pool, id);
@@ -147,6 +163,8 @@ export const surveysService = {
     if (r.subjectUserId && !(await canReadOrgTarget(pool, a, r.subjectUserId, r.tenantId))) {
       throw new NotFoundError("Survey response");
     }
+    const ammessi = await risposteAllowList(a);
+    if (ammessi && r.subjectUserId !== a.userId) throw new NotFoundError("Survey response");
     return r;
   },
 };

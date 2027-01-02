@@ -24,6 +24,7 @@
  */
 
 import type { Pool, PoolClient } from "pg";
+import { OGGI_A_ROMA_SQL } from "../date-only.js";
 
 export type DbConnector = Pool | PoolClient;
 
@@ -61,9 +62,9 @@ export const PARTECIPANTI_OGGI_SQL = `(
       ON upa.user_position_assignment_position_id = pp.process_participant_position_id
      AND upa.user_position_assignment_tenant_id = pp.process_participant_tenant_id
      AND upa.user_position_assignment_status = 'ACTIVE'
-     AND upa.user_position_assignment_start_date <= current_date
+     AND upa.user_position_assignment_start_date <= ${OGGI_A_ROMA_SQL}
      AND (upa.user_position_assignment_end_date IS NULL
-          OR upa.user_position_assignment_end_date >= current_date)
+          OR upa.user_position_assignment_end_date >= ${OGGI_A_ROMA_SQL})
 )`;
 
 /**

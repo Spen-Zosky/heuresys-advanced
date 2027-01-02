@@ -1,0 +1,266 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Bianchi, Luca",
+ "metodo": "GET",
+ "path": "/v1/analytics/overtime",
+ "stato": 200,
+ "ms": 78,
+ "raccolto_il": "2026-12-08T06:15:52.032Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "totalRequests": 1393,
+  "totalHours": 1411.7,
+  "totalCompensationEur": 3159.69,
+  "byStatus": [
+   {
+    "status": "APPROVED",
+    "count": 1373,
+    "hours": 1355.5,
+    "compensationEur": null
+   },
+   {
+    "status": "PAID",
+    "count": 18,
+    "hours": 51.3,
+    "compensationEur": 3159.69
+   },
+   {
+    "status": "REJECTED",
+    "count": 2,
+    "hours": 4.9,
+    "compensationEur": 275.98
+   }
+  ],
+  "byType": [
+   {
+    "type": "WEEKDAY",
+    "count": 1385,
+    "hours": 1386.5
+   },
+   {
+    "type": "WEEKEND",
+    "count": 8,
+    "hours": 25.2
+   }
+  ],
+  "monthly": [
+   {
+    "month": "2023-08",
+    "count": 24,
+    "hours": 28
+   },
+   {
+    "month": "2023-09",
+    "count": 29,
+    "hours": 28
+   },
+   {
+    "month": "2023-10",
+    "count": 35,
+    "hours": 35.5
+   },
+   {
+    "month": "2023-11",
+    "count": 25,
+    "hours": 27
+   },
+   {
+    "month": "2023-12",
+    "count": 21,
+    "hours": 22
+   },
+   {
+    "month": "2024-01",
+    "count": 29,
+    "hours": 30.5
+   },
+   {
+    "month": "2024-02",
+    "count": 24,
+    "hours": 20
+   },
+   {
+    "month": "2024-03",
+    "count": 23,
+    "hours": 28
+   },
+   {
+    "month": "2024-04",
+    "count": 29,
+    "hours": 31.5
+   },
+   {
+    "month": "2024-05",
+    "count": 35,
+    "hours": 31
+   },
+   {
+    "month": "2024-06",
+    "count": 27,
+    "hours": 31
+   },
+   {
+    "month": "2024-07",
+    "count": 26,
+    "hours": 22.5
+   },
+   {
+    "month": "2024-08",
+    "count": 18,
+    "hours": 16
+   },
+   {
+    "month": "2024-09",
+    "count": 23,
+    "hours": 22.5
+   },
+   {
+    "month": "2024-10",
+    "count": 31,
+    "hours": 27.5
+   },
+   {
+    "month": "2024-11",
+    "count": 35,
+    "hours": 35
+   },
+   {
+    "month": "2024-12",
+    "count": 18,
+    "hours": 13.5
+   },
+   {
+    "month": "2025-01",
+    "count": 32,
+    "hours": 31
+   },
+   {
+    "month": "2025-02",
+    "count": 40,
+    "hours": 39.5
+   },
+   {
+    "month": "2025-03",
+    "count": 31,
+    "hours": 29
+   },
+   {
+    "month": "2025-04",
+    "count": 37,
+    "hours": 36
+   },
+   {
+    "month": "2025-05",
+    "count": 29,
+    "hours": 26.5
+   },
+   {
+    "month": "2025-06",
+    "count": 27,
+    "hours": 24.5
+   },
+   {
+    "month": "2025-07",
+    "count": 36,
+    "hours": 33.5
+   },
+   {
+    "month": "2025-08",
+    "count": 21,
+    "hours": 25
+   },
+   {
+    "month": "2025-09",
+    "count": 34,
+    "hours": 38.7
+   },
+   {
+    "month": "2025-10",
+    "count": 37,
+    "hours": 52.7
+   },
+   {
+    "month": "2025-11",
+    "count": 195,
+    "hours": 210.8
+   },
+   {
+    "month": "2025-12",
+    "count": 82,
+    "hours": 84.5
+   },
+   {
+    "month": "2026-01",
+    "count": 28,
+    "hours": 24.5
+   },
+   {
+    "month": "2026-02",
+    "count": 29,
+    "hours": 27
+   },
+   {
+    "month": "2026-03",
+    "count": 38,
+    "hours": 34
+   },
+   {
+    "month": "2026-04",
+    "count": 33,
+    "hours": 30.5
+   },
+   {
+    "month": "2026-05",
+    "count": 46,
+    "hours": 42.5
+   },
+   {
+    "month": "2026-06",
+    "count": 32,
+    "hours": 32
+   },
+   {
+    "month": "2026-07",
+    "count": 27,
+    "hours": 25.5
+   },
+   {
+    "month": "2026-08",
+    "count": 21,
+    "hours": 21.5
+   },
+   {
+    "month": "2026-09",
+    "count": 24,
+    "hours": 25.5
+   },
+   {
+    "month": "2026-10",
+    "count": 32,
+    "hours": 33
+   },
+   {
+    "month": "2026-11",
+    "count": 30,
+    "hours": 34.5
+   }
+  ],
+  "byOrgUnit": [
+   {
+    "dimension": "Direzione Back Office",
+    "count": 862,
+    "hours": 865.7
+   },
+   {
+    "dimension": "Direzione Pagamenti",
+    "count": 531,
+    "hours": 546
+   }
+  ],
+  "generatedAt": "2026-12-08T06:15:52.025Z"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "vista": "persona",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fiore, Tommaso",
+ "metodo": "GET",
+ "path": "/v1/me/kpis",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T06:22:43.213Z",
+ "corpo": {
+  "items": [
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "8cf636b1-2818-4c5c-8e1b-9fab9ab27a4d",
+    "kpiCode": "BP-010-KPI-03",
+    "kpiName": "Scostamento del conto economico della negoziazione in cambi",
+    "unit": "EUR",
+    "polarity": "TARGET_RANGE",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": {
+     "kpiTargetId": "c0faa1b5-75ec-5509-8572-ca16d0d1263f",
+     "periodStart": "2026-01-01",
+     "periodEnd": "2026-12-31",
+     "targetValue": "150000.0000",
+     "minimumValue": "300000.0000",
+     "stretchValue": "50000.0000",
+     "unit": "EUR"
+    }
+   }
+  ],
+  "total": 1
+ }
+}

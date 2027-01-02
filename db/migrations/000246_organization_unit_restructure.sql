@@ -92,7 +92,8 @@ UPDATE sys.sys_organization_units AS ou
     -- funzione di controllo, che assorbe anche il ruolo di protezione dei dati
     ('DIR-COMPL',   'Direzione Compliance e Protezione Dati')
   ) AS r(codice, nome_nuovo)
- WHERE ou.organization_unit_code = r.codice;
+ WHERE ou.organization_unit_code = r.codice
+   AND ou.organization_unit_name IS DISTINCT FROM r.nome_nuovo;
 
 -- ───────────────────────────────────────────────────────────────────────────────
 -- B. CAMBIO DI TIPO — Compliance non e' una divisione
@@ -106,7 +107,11 @@ UPDATE sys.sys_organization_units
                                       FROM sys.sys_organization_unit_types
                                      WHERE organization_unit_type_code = 'DEPARTMENT'),
        updated_at                = now()
- WHERE organization_unit_code = 'DIR-COMPL';
+ WHERE organization_unit_code = 'DIR-COMPL'
+   AND (organization_unit_type, organization_unit_type_id) IS DISTINCT FROM
+       ('DEPARTMENT', (SELECT organization_unit_type_id
+                         FROM sys.sys_organization_unit_types
+                        WHERE organization_unit_type_code = 'DEPARTMENT'));
 
 -- ───────────────────────────────────────────────────────────────────────────────
 -- C. SPOSTAMENTI
@@ -121,7 +126,10 @@ UPDATE sys.sys_organization_units
        updated_at                  = now()
  WHERE organization_unit_code IN (
    'DIV-RETAIL', 'DIV-CRED', 'DIV-OPS', 'DIV-IT', 'DIV-CFO', 'DIV-HR', 'DIV-MKT'
- );
+ )
+   AND (organization_unit_parent_id, organization_unit_relation) IS DISTINCT FROM
+       ((SELECT organization_unit_id FROM sys.sys_organization_units
+          WHERE organization_unit_code = 'DG'), 'LINEA');
 
 --    C2. le 3 filiali esistenti passano sotto le Aree territoriali.
 --        Prima erano figlie dirette della divisione, senza livello intermedio.
@@ -135,7 +143,10 @@ UPDATE sys.sys_organization_units AS ou
     ('FIL-BS-CEN', 'AREA-BSBG'),
     ('FIL-BG-CEN', 'AREA-BSBG')
   ) AS m(filiale, area)
- WHERE ou.organization_unit_code = m.filiale;
+ WHERE ou.organization_unit_code = m.filiale
+   AND ou.organization_unit_parent_id IS DISTINCT FROM
+       (SELECT organization_unit_id FROM sys.sys_organization_units
+         WHERE organization_unit_code = m.area);
 
 --    C3. le 2 funzioni di controllo escono dalla linea ed entrano in staff.
 --        Risk Management e Antiriciclaggio erano DENTRO la Divisione Risk &
@@ -147,7 +158,10 @@ UPDATE sys.sys_organization_units
                                        WHERE organization_unit_code = 'RTL'),
        organization_unit_relation  = 'STAFF',
        updated_at                  = now()
- WHERE organization_unit_code IN ('DIR-RISKM', 'DIR-AML');
+ WHERE organization_unit_code IN ('DIR-RISKM', 'DIR-AML')
+   AND (organization_unit_parent_id, organization_unit_relation) IS DISTINCT FROM
+       ((SELECT organization_unit_id FROM sys.sys_organization_units
+          WHERE organization_unit_code = 'RTL'), 'STAFF');
 
 -- ───────────────────────────────────────────────────────────────────────────────
 -- D. LO STAFF AL CEO — cinque unita
@@ -161,7 +175,10 @@ UPDATE sys.sys_organization_units
                                         FROM sys.sys_organization_units
                                        WHERE organization_unit_code = 'RTL'),
        updated_at                  = now()
- WHERE organization_unit_code = 'DIR-COMPL';
+ WHERE organization_unit_code = 'DIR-COMPL'
+   AND (organization_unit_parent_id, organization_unit_relation) IS DISTINCT FROM
+       ((SELECT organization_unit_id FROM sys.sys_organization_units
+          WHERE organization_unit_code = 'RTL'), 'STAFF');
 
 -- ───────────────────────────────────────────────────────────────────────────────
 -- E. AUTO-VERIFICA

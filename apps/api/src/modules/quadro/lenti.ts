@@ -15,19 +15,21 @@
  * Le lenti contano persone, posizioni, richieste: mai un nome né un importo individuale. Quelle
  * su rischio d'uscita e retribuzioni girano solo per i mandati HR (`soloMandatoHR`).
  */
+import { nelRegistroCritiche } from "../../lib/posizioni-critiche.js";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 import type { AreaQuadro, Insight } from "@heuresys/shared";
 import { pool } from "../../db/client.js";
 import { contaSegnalazioniAperte } from "../whistleblowing/repository.js";
 
 /* Le persone attive del perimetro. */
-const PP = `pp AS (
+export const PP = `pp AS (
   SELECT u.user_id, u.user_tenant_id FROM sys.sys_users u
    WHERE u.user_status = 'ACTIVE' AND u.user_type IS DISTINCT FROM 'SERVICE'
      AND ($1::uuid[] IS NULL OR u.user_tenant_id = ANY($1::uuid[]))
      AND ($2::uuid[] IS NULL OR u.user_id = ANY($2::uuid[])))`;
 
 /* Le posizioni attive del perimetro: tutto il cliente, o le unità in cui lavora il perimetro. */
-const POS = `pos AS (
+export const POS = `pos AS (
   SELECT p.* FROM sys.sys_positions p
    WHERE p.position_is_active
      AND ($1::uuid[] IS NULL OR p.position_tenant_id = ANY($1::uuid[]))
@@ -44,6 +46,7 @@ const OCCUPATA = `EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
 
 export interface Lente {
   chiave: string;
+  /** la prima area è la proprietaria: la lente compare solo nelle pagine che aprono quella (e sul cruscotto, che le apre tutte) */
   aree: AreaQuadro[];
   soloMandatoHR?: boolean;
   /** la lente ha senso solo guardando se stessi (area «personale») */
@@ -88,9 +91,9 @@ export const LENTI: Lente[] = [
   /* ---------------- organizzazione e posizioni ---------------- */
   {
     chiave: "posizioni-critiche-scoperte",
-    aree: ["organizzazione", "posizioni"],
+    aree: ["posizioni", "organizzazione"],
     sql: `WITH ${POS} SELECT count(*)::int AS valore, NULL::int AS prima FROM pos
-           WHERE pos.position_criticality IN ('CRITICAL','HIGH') AND NOT ${OCCUPATA}`,
+           WHERE ${nelRegistroCritiche("pos.position_id")} AND NOT ${OCCUPATA}`,
     leggi: (v, _p, L) =>
       v === 0
         ? { tono: "positivo", titolo: L.t("Tutte le posizioni critiche hanno un titolare", "Every critical position has a holder"), dettaglio: L.t("Nessun processo importante è senza una persona che lo presidia.", "No important process is without someone looking after it."), azione: null }
@@ -102,8 +105,26 @@ export const LENTI: Lente[] = [
           },
   },
   {
+    chiave: "alta-criticita-scoperte",
+    aree: ["posizioni", "organizzazione"],
+    sql: `WITH ${POS} SELECT count(*)::int AS valore, NULL::int AS prima FROM pos
+           WHERE pos.position_criticality = 'HIGH' AND NOT ${nelRegistroCritiche("pos.position_id")} AND NOT ${OCCUPATA}`,
+    leggi: (v, _p, L) =>
+      v === 0
+        ? null
+        : {
+            tono: "attenzione",
+            titolo: L.t(
+              `${L.n(v)} ${L.p(v, "posizione di criticità alta è scoperta", "posizioni di criticità alta sono scoperte", "", "")}`,
+              `${L.n(v)} high-criticality ${L.p(v, "", "", "position is unfilled", "positions are unfilled")}`,
+            ),
+            dettaglio: L.t("Non sono fra le posizioni critiche, ma senza titolare rallentano un processo importante.", "They are not critical positions, but without a holder they slow down an important process."),
+            azione: { etichetta: L.t("Vedi le posizioni", "See the positions"), href: "/positions" },
+          },
+  },
+  {
     chiave: "posizioni-scoperte",
-    aree: ["organizzazione", "posizioni"],
+    aree: ["posizioni", "organizzazione"],
     sql: `WITH ${POS} SELECT count(*) FILTER (WHERE NOT ${OCCUPATA})::int AS valore, count(*)::int AS prima FROM pos`,
     leggi: (v, tot, L) =>
       v === 0 || !tot
@@ -120,9 +141,9 @@ export const LENTI: Lente[] = [
   },
   {
     chiave: "critiche-senza-successore",
-    aree: ["organizzazione", "posizioni"],
+    aree: ["posizioni", "organizzazione"],
     sql: `WITH ${POS} SELECT count(*)::int AS valore, NULL::int AS prima FROM pos
-           WHERE pos.position_criticality IN ('CRITICAL','HIGH')
+           WHERE ${nelRegistroCritiche("pos.position_id")}
              AND NOT EXISTS (SELECT 1 FROM sys.sys_succession_pools sp
                                JOIN sys.sys_successor_candidates sc ON sc.successor_candidate_pool_id = sp.succession_pool_id
                               WHERE sp.succession_pool_position_id = pos.position_id)`,
@@ -132,6 +153,27 @@ export const LENTI: Lente[] = [
         : {
             tono: "rischio",
             titolo: L.t(`${L.n(v)} ${L.p(v, "posizione critica non ha", "posizioni critiche non hanno", "", "")} un successore`, `${L.n(v)} critical ${L.p(v, "", "", "position has", "positions have")} no successor`),
+            dettaglio: L.t("Se il titolare lascia, non c'è nessuno preparato a prenderne il posto.", "If the holder leaves, no one is ready to take their place."),
+            azione: { etichetta: L.t("Pianifica la successione", "Plan the succession"), href: "/career-succession" },
+          },
+  },
+  {
+    chiave: "alta-criticita-senza-successore",
+    aree: ["posizioni", "organizzazione"],
+    sql: `WITH ${POS} SELECT count(*)::int AS valore, NULL::int AS prima FROM pos
+           WHERE pos.position_criticality = 'HIGH' AND NOT ${nelRegistroCritiche("pos.position_id")}
+             AND NOT EXISTS (SELECT 1 FROM sys.sys_succession_pools sp
+                               JOIN sys.sys_successor_candidates sc ON sc.successor_candidate_pool_id = sp.succession_pool_id
+                              WHERE sp.succession_pool_position_id = pos.position_id)`,
+    leggi: (v, _p, L) =>
+      v === 0
+        ? null
+        : {
+            tono: "attenzione",
+            titolo: L.t(
+              `${L.n(v)} ${L.p(v, "posizione di criticità alta non ha", "posizioni di criticità alta non hanno", "", "")} un successore`,
+              `${L.n(v)} high-criticality ${L.p(v, "", "", "position has", "positions have")} no successor`,
+            ),
             dettaglio: L.t("Se il titolare lascia, non c'è nessuno preparato a prenderne il posto.", "If the holder leaves, no one is ready to take their place."),
             azione: { etichetta: L.t("Pianifica la successione", "Plan the succession"), href: "/career-succession" },
           },
@@ -148,7 +190,7 @@ export const LENTI: Lente[] = [
         ? null
         : {
             tono: "attenzione",
-            titolo: L.t(`${L.n(v)} ${L.p(v, "unità organizzativa non ha", "unità organizzative non hanno", "", "")} un responsabile`, `${L.n(v)} ${L.p(v, "", "", "organisational unit has", "organisational units have")} no manager`),
+            titolo: L.t(`${L.n(v)} ${L.p(v, "unità organizzativa non ha", "unità organizzative non hanno", "", "")} un responsabile`, `${L.n(v)} ${L.p(v, "", "", "organizational unit has", "organizational units have")} no manager`),
             dettaglio: L.t("Senza responsabile nessuno approva ferie, valutazioni e richieste di quell'unità.", "Without a manager, no one approves leave, reviews and requests for that unit."),
             azione: { etichetta: L.t("Apri l'organigramma", "Open the org chart"), href: "/organization/org-chart" },
           },
@@ -167,7 +209,7 @@ export const LENTI: Lente[] = [
             tono: "attenzione",
             titolo: L.t(`${L.n(v)} ${L.p(v, "responsabile ha", "responsabili hanno", "", "")} più di 12 riporti diretti`, `${L.n(v)} ${L.p(v, "", "", "manager has", "managers have")} more than 12 direct reports`),
             dettaglio: L.t("Oltre una dozzina di riporti diretti il responsabile fatica a seguire ciascuno: valuta un livello intermedio.", "Beyond a dozen direct reports a manager struggles to follow each one: consider an intermediate level."),
-            azione: { etichetta: L.t("Diagnosi dell'organizzazione", "Organisation diagnosis"), href: "/organization" },
+            azione: { etichetta: L.t("Diagnosi dell'organizzazione", "Organization diagnosis"), href: "/organization" },
           },
   },
   /* ---------------- persone ---------------- */
@@ -194,7 +236,7 @@ export const LENTI: Lente[] = [
     aree: ["persone", "retribuzioni"],
     sql: `WITH ${PP} SELECT count(DISTINCT c.user_contract_user_id)::int AS valore, NULL::int AS prima
             FROM sys.sys_user_contracts c JOIN pp ON pp.user_id = c.user_contract_user_id
-           WHERE c.user_contract_end_date BETWEEN current_date AND current_date + 90`,
+           WHERE c.user_contract_end_date BETWEEN ${OGGI_A_ROMA_SQL} AND ${OGGI_A_ROMA_SQL} + 90`,
     leggi: (v, _p, L) =>
       v === 0
         ? null
@@ -205,31 +247,14 @@ export const LENTI: Lente[] = [
             azione: { etichetta: L.t("Vedi le persone", "See the people"), href: "/users" },
           },
   },
-  {
-    chiave: "rischio-di-uscita",
-    aree: ["persone", "valutazioni"],
-    soloMandatoHR: true,
-    sql: `WITH ${PP} SELECT count(*)::int AS valore, NULL::int AS prima FROM (
-            SELECT DISTINCT ON (f.flight_risk_score_user_id) f.flight_risk_score_band
-              FROM sys.sys_flight_risk_scores f JOIN pp ON pp.user_id = f.flight_risk_score_user_id
-             ORDER BY f.flight_risk_score_user_id, f.flight_risk_score_computed_at DESC) x
-           WHERE x.flight_risk_score_band IN ('HIGH','CRITICAL')`,
-    leggi: (v, _p, L) =>
-      v === 0
-        ? null
-        : {
-            tono: "rischio",
-            titolo: L.t(`${L.n(v)} ${L.p(v, "persona ha", "persone hanno", "", "")} un rischio d'uscita alto`, `${L.n(v)} ${L.p(v, "", "", "person has", "people have")} a high risk of leaving`),
-            dettaglio: L.t("Il modello incrocia anzianità, straordinari, assenze, obiettivi, clima e posizione nella banda.", "The model combines tenure, overtime, absences, goals, climate and position within the band."),
-            azione: { etichetta: L.t("Vedi i segnali", "See the signals"), href: "/insights" },
-          },
-  },
+  // «rischio-di-uscita» SPENTA (giro 1 del ragionamento, decisione di Enzo dell'8/12/2026): il
+  // rischio di uscita calcolato è spento per tutti (GIUDIZI_SPENTI) e la lente non lo legge più.
   {
     chiave: "certificazioni-in-scadenza",
-    aree: ["persone", "formazione"],
+    aree: ["formazione", "persone"],
     sql: `WITH ${PP} SELECT count(*)::int AS valore, NULL::int AS prima
             FROM sys.sys_user_certifications c JOIN pp ON pp.user_id = c.user_certification_user_id
-           WHERE c.user_certification_expires_date BETWEEN current_date AND current_date + 60`,
+           WHERE c.user_certification_expires_date BETWEEN ${OGGI_A_ROMA_SQL} AND ${OGGI_A_ROMA_SQL} + 60`,
     leggi: (v, _p, L) =>
       v === 0
         ? null
@@ -245,7 +270,7 @@ export const LENTI: Lente[] = [
     chiave: "richieste-assenza-in-attesa",
     aree: ["assenze", "approvazioni"],
     sql: `WITH ${PP} SELECT count(*)::int AS valore,
-                 count(*) FILTER (WHERE r.request_start_date < current_date + 7)::int AS prima
+                 count(*) FILTER (WHERE r.request_start_date < ${OGGI_A_ROMA_SQL} + 7)::int AS prima
             FROM sys.sys_time_off_requests r JOIN pp ON pp.user_id = r.request_subject_user_id
            WHERE r.request_status = 'PENDING'`,
     leggi: (v, imminenti, L) =>
@@ -265,7 +290,7 @@ export const LENTI: Lente[] = [
     aree: ["assenze"],
     sql: `WITH ${PP} SELECT count(DISTINCT b.balance_subject_user_id)::int AS valore, NULL::int AS prima
             FROM sys.sys_time_off_balances b JOIN pp ON pp.user_id = b.balance_subject_user_id
-           WHERE b.balance_year = extract(year FROM current_date)::int
+           WHERE b.balance_year = extract(year FROM ${OGGI_A_ROMA_SQL})::int
              AND b.balance_leave_type IN ('VACATION', 'PERSONAL')
              AND coalesce(b.balance_total_days,0) + coalesce(b.balance_carryover_days,0)
                  + coalesce(b.balance_adjustment_days,0) - coalesce(b.balance_used_days,0) > 20`,
@@ -283,10 +308,10 @@ export const LENTI: Lente[] = [
     chiave: "giorni-di-assenza-30",
     aree: ["assenze"],
     sql: `WITH ${PP} SELECT
-            coalesce(sum(r.request_days_requested) FILTER (WHERE r.request_start_date >= current_date - 30), 0)::int AS valore,
-            coalesce(sum(r.request_days_requested) FILTER (WHERE r.request_start_date >= current_date - 60 AND r.request_start_date < current_date - 30), 0)::int AS prima
+            coalesce(sum(r.request_days_requested) FILTER (WHERE r.request_start_date >= ${OGGI_A_ROMA_SQL} - 30), 0)::int AS valore,
+            coalesce(sum(r.request_days_requested) FILTER (WHERE r.request_start_date >= ${OGGI_A_ROMA_SQL} - 60 AND r.request_start_date < ${OGGI_A_ROMA_SQL} - 30), 0)::int AS prima
             FROM sys.sys_time_off_requests r JOIN pp ON pp.user_id = r.request_subject_user_id
-           WHERE r.request_status = 'APPROVED' AND r.request_start_date <= current_date`,
+           WHERE r.request_status = 'APPROVED' AND r.request_start_date <= ${OGGI_A_ROMA_SQL}`,
     leggi: (v, prima, L) =>
       v === 0 && !prima
         ? null
@@ -302,7 +327,7 @@ export const LENTI: Lente[] = [
     chiave: "obiettivi-a-rischio",
     aree: ["obiettivi", "valutazioni"],
     sql: `WITH ${PP} SELECT count(*) FILTER (WHERE g.goal_status IN ('AT_RISK','BLOCKED'))::int AS valore,
-                 count(*) FILTER (WHERE g.goal_due_date < current_date)::int AS prima
+                 count(*) FILTER (WHERE g.goal_due_date < ${OGGI_A_ROMA_SQL})::int AS prima
             FROM sys.sys_goals g JOIN pp ON pp.user_id = coalesce(g.goal_subject_user_id, g.goal_owner_user_id)
            WHERE g.goal_status NOT IN ('COMPLETED','CANCELLED')`,
     leggi: (v, scaduti, L) =>
@@ -323,7 +348,7 @@ export const LENTI: Lente[] = [
     chiave: "valutazioni-aperte",
     aree: ["valutazioni"],
     sql: `WITH ${PP} SELECT count(*)::int AS valore,
-                 count(*) FILTER (WHERE r.review_period_end < current_date - 30)::int AS prima
+                 count(*) FILTER (WHERE r.review_period_end < ${OGGI_A_ROMA_SQL} - 30)::int AS prima
             FROM sys.sys_performance_reviews r JOIN pp ON pp.user_id = r.review_subject_user_id
            WHERE r.review_status IN ('DRAFT','IN_PROGRESS','SUBMITTED')`,
     leggi: (v, ritardo, L) =>
@@ -346,7 +371,7 @@ export const LENTI: Lente[] = [
                  count(*) FILTER (WHERE la.user_learning_assignment_is_mandatory)::int AS prima
             FROM sys.sys_user_learning_assignments la JOIN pp ON pp.user_id = la.user_learning_assignment_user_id
            WHERE la.user_learning_assignment_status = 'OVERDUE'
-              OR (la.user_learning_assignment_status IN ('ASSIGNED','IN_PROGRESS') AND la.user_learning_assignment_deadline < current_date)`,
+              OR (la.user_learning_assignment_status IN ('ASSIGNED','IN_PROGRESS') AND la.user_learning_assignment_deadline < ${OGGI_A_ROMA_SQL})`,
     leggi: (v, obbligatori, L) =>
       v === 0
         ? { tono: "positivo", titolo: L.t("Nessuna formazione in ritardo", "No training overdue"), dettaglio: L.t("Ogni percorso assegnato è nei tempi.", "Every assigned path is on schedule."), azione: null }
@@ -363,7 +388,7 @@ export const LENTI: Lente[] = [
   {
     chiave: "selezioni-lunghe",
     aree: ["selezione", "posizioni"],
-    sql: `SELECT count(*) FILTER (WHERE j.requisition_opened_on < current_date - 60)::int AS prima, count(*)::int AS valore
+    sql: `SELECT count(*) FILTER (WHERE j.requisition_opened_on < ${OGGI_A_ROMA_SQL} - 60)::int AS prima, count(*)::int AS valore
             FROM sys.sys_job_requisitions j
            WHERE j.requisition_status = 'OPEN' AND $2::uuid[] IS NULL
              AND ($1::uuid[] IS NULL OR j.requisition_tenant_id = ANY($1::uuid[]))`,
@@ -382,16 +407,20 @@ export const LENTI: Lente[] = [
   {
     chiave: "approvazioni-in-attesa",
     aree: ["approvazioni"],
-    sql: `SELECT count(*)::int AS valore, NULL::int AS prima FROM sys.sys_approval_requests ar
-           WHERE ar.approval_request_status = 'PENDING' AND $2::uuid[] IS NULL
-             AND ($1::uuid[] IS NULL OR ar.approval_request_tenant_id = ANY($1::uuid[]))`,
+    // conta i passi che aspettano un'azione di chi guarda ($1 = [chi guarda]), non le richieste ancora
+    // aperte: dopo la sua decisione l'avviso torna verde anche se la richiesta aspetta un altro approvatore
+    personale: true,
+    sql: `SELECT count(*)::int AS valore, NULL::int AS prima
+            FROM sys.sys_approval_steps s JOIN sys.sys_approval_requests ar ON ar.approval_request_id = s.approval_step_request_id
+           WHERE s.approval_step_status = 'PENDING' AND ar.approval_request_status = 'PENDING'
+             AND s.approval_step_approver_user_id = ($1::uuid[])[1]`,
     leggi: (v, _p, L) =>
       v === 0
         ? null
         : {
             tono: "informazione",
-            titolo: L.t(`${L.n(v)} ${L.p(v, "richiesta aspetta", "richieste aspettano", "", "")} un'approvazione`, `${L.n(v)} ${L.p(v, "", "", "request is", "requests are")} waiting for approval`),
-            dettaglio: L.t("Sono le decisioni ferme nel flusso di approvazione del cliente.", "These are the decisions stalled in the client's approval flow."),
+            titolo: L.t(`${L.n(v)} ${L.p(v, "richiesta aspetta", "richieste aspettano", "", "")} la tua decisione`, `${L.n(v)} ${L.p(v, "", "", "request is", "requests are")} waiting for your decision`),
+            dettaglio: L.t("Sono i passi di approvazione che toccano a te: una volta decisi, l'avviso torna verde.", "These are the approval steps that are yours: once you decide, the alert turns green."),
             azione: { etichetta: L.t("Approvazioni", "Approvals"), href: "/approvals" },
           },
   },
@@ -464,7 +493,7 @@ export const LENTI: Lente[] = [
     chiave: "documenti-da-rivedere",
     aree: ["contenuti"],
     sql: `SELECT count(*) FILTER (WHERE d.document_status = 'in_review')::int AS valore,
-                  count(*) FILTER (WHERE d.document_status = 'published' AND d.document_expires_date < current_date)::int AS prima
+                  count(*) FILTER (WHERE d.document_status = 'published' AND d.document_expires_date < ${OGGI_A_ROMA_SQL})::int AS prima
              FROM sys.sys_content_documents d
             WHERE $2::uuid[] IS NULL AND ($1::uuid[] IS NULL OR d.document_tenant_id = ANY($1::uuid[]))`,
     leggi: (v, scaduti, L) =>
@@ -500,7 +529,7 @@ export const LENTI: Lente[] = [
   {
     chiave: "progetti-oltre-la-scadenza",
     aree: ["progetti"],
-    sql: `SELECT count(*) FILTER (WHERE p.project_ends_on < current_date)::int AS valore, count(*)::int AS prima
+    sql: `SELECT count(*) FILTER (WHERE p.project_ends_on < ${OGGI_A_ROMA_SQL})::int AS valore, count(*)::int AS prima
              FROM sys.sys_projects p
             WHERE p.project_status = 'ACTIVE' AND $2::uuid[] IS NULL
               AND ($1::uuid[] IS NULL OR p.project_tenant_id = ANY($1::uuid[]))`,
@@ -563,7 +592,7 @@ export const LENTI: Lente[] = [
     sql: `SELECT coalesce(sum(coalesce(b.balance_total_days,0) + coalesce(b.balance_carryover_days,0)
                  + coalesce(b.balance_adjustment_days,0) - coalesce(b.balance_used_days,0)), 0)::int AS valore, NULL::int AS prima
             FROM sys.sys_time_off_balances b
-           WHERE b.balance_subject_user_id = ($1::uuid[])[1] AND b.balance_year = extract(year FROM current_date)::int
+           WHERE b.balance_subject_user_id = ($1::uuid[])[1] AND b.balance_year = extract(year FROM ${OGGI_A_ROMA_SQL})::int
              -- forense 16/11: ferie e permessi, non la malattia (175 giorni «da godere» di media)
              AND b.balance_leave_type IN ('VACATION', 'PERSONAL')`,
     leggi: (v, _p, L) => ({
@@ -579,7 +608,7 @@ export const LENTI: Lente[] = [
     chiave: "miei-obiettivi",
     aree: ["personale"],
     personale: true,
-    sql: `SELECT count(*) FILTER (WHERE g.goal_status IN ('AT_RISK','BLOCKED') OR g.goal_due_date < current_date)::int AS valore,
+    sql: `SELECT count(*) FILTER (WHERE g.goal_status IN ('AT_RISK','BLOCKED') OR g.goal_due_date < ${OGGI_A_ROMA_SQL})::int AS valore,
                  count(*)::int AS prima
             FROM sys.sys_goals g
            WHERE coalesce(g.goal_subject_user_id, g.goal_owner_user_id) = ($1::uuid[])[1]
@@ -600,7 +629,7 @@ export const LENTI: Lente[] = [
     chiave: "mia-formazione",
     aree: ["personale"],
     personale: true,
-    sql: `SELECT count(*) FILTER (WHERE la.user_learning_assignment_deadline < current_date + 30)::int AS valore, count(*)::int AS prima
+    sql: `SELECT count(*) FILTER (WHERE la.user_learning_assignment_deadline < ${OGGI_A_ROMA_SQL} + 30)::int AS valore, count(*)::int AS prima
             FROM sys.sys_user_learning_assignments la
            WHERE la.user_learning_assignment_user_id = ($1::uuid[])[1]
              AND la.user_learning_assignment_status IN ('ASSIGNED','IN_PROGRESS','OVERDUE')`,

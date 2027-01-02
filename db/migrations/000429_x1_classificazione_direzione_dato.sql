@@ -112,7 +112,7 @@ VALUES
   ('sys_content_media', 'nativo', 'solo rotta API trovata, 0 righe, nessun writer di importazione'),
   ('sys_content_versions', 'ibrido', 'RATIFICATA X-1 (2026-09-19, regola ''il secondo scrittore conta solo se continua a scrivere''): regola meccanica: scrittori API multipli e scrittore di importazione coesistono'),
   ('sys_continuous_feedback', 'importato', 'nessuna rotta API di scrittura trovata; righe_con_provenienza combacia esattamente con righe'),
-  ('sys_critical_positions', 'importato', 'talent-review/repository.ts:382,390 la legge soltanto (catalogo, nessuna riga persona)'),
+  ('sys_critical_positions', 'ibrido', 'EMENDATO per la mig 000533 (2026-11-29): le righe nascono dall''importazione e dall''anagrafica: marcare o smarcare critica una posizione (rotte del modulo positions) le iscrive o le toglie tramite trigger, e il modulo ne scrive la motivazione; in precedenza solo importata'),
   ('sys_critical_role_coverage_status', 'importato', 'nessuna rotta API di scrittura trovata'),
   ('sys_dashboard_block_data_classes', 'importato', 'dashboard/repository.ts:328 la legge soltanto; popolata da INSERT calcolato dentro la migrazione 000316'),
   ('sys_dashboard_blocks', 'importato', 'dashboard/repository.ts:324 la legge soltanto'),
@@ -283,7 +283,7 @@ VALUES
   ('sys_user_learning_assignments', 'ibrido', 'RATIFICATA X-1 (2026-09-19, regola ''il secondo scrittore conta solo se continua a scrivere''): regola meccanica: scrittore API (iscrizione self-service a un percorso) E scrittori di importazione (seed storia36, riconciliazione) coesistono'),
   ('sys_user_learning_evidence', 'importato', 'nessuna rotta di scrittura (solo SELECT in evidence/repository.ts:63); scritta da seed storia36/rtl-rebuild/riconciliazione'),
   ('sys_user_pay_slips', 'importato', 'RATIFICATA X-1 (2026-09-19, regola ''il secondo scrittore conta solo se continua a scrivere''): D6'),
-  ('sys_user_position_assignments', 'importato', 'nessuna rotta CRUD nativa trovata (il gesto assegnazione persona-posizione non e'' ancora costruito: e'' G-1, fase F6 del mandato); gli unici scrittori in apps/ap'),
+  ('sys_user_position_assignments', 'ibrido', 'EMENDATO per la mig 000448 (2026-11-29): due scrittori applicativi reali, la materializzazione o l''importazione approvata e il gesto nativo di G-1 (trasferimento approvato, approvals/effects/position-assignment.ts); prima era importato e la 000448 lo correggeva dopo la sentinella 000447, che a ogni deploy vedeva le righe NATIVO come violazioni'),
   ('sys_user_preferences', 'nativo', 'unico scrittore e'' l''API self-service (preferenze tema/palette/lingua); nessun writer di importazione trovato'),
   ('sys_user_professional_experiences', 'importato', 'nessuna rotta di scrittura (solo SELECT in me/repository.ts:2017); scritta da seed storia36 e dal meccanismo di avanzamento'),
   ('sys_user_profile_embeddings', 'nativo', 'unico scrittore e'' la rotta POST /reindex (matching:admin) che ricalcola gli embedding dalle evidenze di competenza; nessun writer di importazione dati-cliente'),
@@ -365,6 +365,8 @@ VALUES
   ('sys_mandate_act_audit', 'infrastruttura', 'EMENDATO per la mig 000475 (ADR-0050 D4): popolata da un trigger di database, registro di audit degli atti di mandato'),
   ('sys_agent_capabilities', 'infrastruttura', 'EMENDATO per la mig 000480 (ADR-0053 A1, ADR-0056 D2): catalogo di piattaforma delle capacita'' degli agenti, nessun dato di un tenant'),
   ('sys_agent_capability_operations', 'infrastruttura', 'EMENDATO per la mig 000480 (ADR-0053 A1, ADR-0056 D2): elenco chiuso delle operazioni di una capacita'' con la classe A/B/C, nessun dato di un tenant'),
+  ('sys_ui_structure_versions', 'infrastruttura', 'EMENDATO per la mig 000542: versioni della struttura della barra laterale (bozza, pubblicata, archivio), uguale per tutti i tenant, scritte solo dall''API da PLATFORM_ADMIN, nessun dato di un tenant'),
+  ('sys_ui_structure_nodes', 'infrastruttura', 'EMENDATO per la mig 000542: nodi (gruppi, rami, voci) di una versione della struttura della barra laterale, nessun dato di un tenant'),
   ('sys_agent_capability_activations', 'nativo', 'EMENDATO per la mig 000480 (ADR-0053 A1): attivazioni di una capacita'' per tenant, scritte solo dall''API, nessuno scrittore di importazione'),
   ('sys_agent_conversations', 'nativo', 'EMENDATO per la mig 000483 (ADR-0056 D4): conversazioni di una persona con l''assistente, scritte solo dall''API, nessuno scrittore di importazione'),
   ('sys_agent_activities', 'nativo', 'EMENDATO per la mig 000483 (ADR-0056 D4): attivita'' dell''assistente in una conversazione, scritte solo dall''API'),
@@ -387,7 +389,33 @@ VALUES
   ('sys_scenario_equity_checks', 'nativo', 'EMENDATO per la mig 000515 (ADR-0063 D5, F3a): controlli di equita'' dichiarati di un''opzione di scenario, scritte solo dall''API'),
   ('sys_scenario_shadow_units', 'nativo', 'EMENDATO per la mig 000515 (ADR-0063 D5, F3a): struttura ombra: unita'' copiate per uno scenario, scritte solo dall''API'),
   ('sys_scenario_shadow_positions', 'nativo', 'EMENDATO per la mig 000515 (ADR-0063 D5, F3a): struttura ombra: posizioni copiate per uno scenario, scritte solo dall''API'),
-  ('sys_scenario_shadow_assignments', 'nativo', 'EMENDATO per la mig 000515 (ADR-0063 D5, F3a): struttura ombra: titolari copiati per uno scenario, scritte solo dall''API');
+  ('sys_scenario_shadow_assignments', 'nativo', 'EMENDATO per la mig 000515 (ADR-0063 D5, F3a): struttura ombra: titolari copiati per uno scenario, scritte solo dall''API'),
+  ('sys_agent_signals', 'nativo', 'EMENDATO per la mig 000522 (ADR-0063 E6, F4a): segnalazioni degli agenti a una persona del tenant, scritte solo dal segnalatore'),
+  ('sys_ghost_units', 'nativo', 'EMENDATO per la mig 000523 (ADR-0063 D2, G1): storia dell''organizzazione ghost, derivata dall''albero delle unita'' e scritta solo da sys.sys_ghost_riforma'),
+  ('sys_cockpit_indicators', 'nativo', 'EMENDATO per la mig 000528 (ADR-0063 D2): catalogo degli strumenti del cockpit dei ruoli ghost, della piattaforma'),
+  ('sys_cockpit_thresholds', 'nativo', 'EMENDATO per la mig 000528 (ADR-0063 D3): soglie del cockpit per tenant, proposte dall''agente e approvate dalla persona'),
+  ('sys_cockpit_indicator_snapshots', 'nativo', 'EMENDATO per la mig 000528 (ADR-0063 D2): fotografie degli strumenti del cockpit, scritte dal giro notturno'),
+  ('sys_cockpit_alert_acks', 'nativo', 'EMENDATO per la mig 000528 (ADR-0063 D3): riconoscimenti e accantonamenti degli allarmi del cockpit, scritti dall''API'),
+  ('sys_employment_exit_assessments', 'nativo', 'EMENDATO per la mig 000529 (ADR-0063 D3): giudizi sulle uscite, proposti dall''agente e confermati dalla persona'),
+  ('sys_attrition_forecasts', 'nativo', 'EMENDATO per la mig 000529 (ADR-0063 D2): stime delle uscite, scritte dal modello di previsione'),
+  ('sys_headcount_plans', 'nativo', 'EMENDATO per la mig 000530 (ADR-0063 D3): piano dell''organico per unità e periodo, scritto e approvato dalla persona'),
+  ('sys_cockpit_interventions', 'nativo', 'EMENDATO per la mig 000530 (ADR-0063 D3): interventi del cockpit preparati dall''agente e confermati dalla persona'),
+  ('sys_cockpit_models', 'nativo', 'EMENDATO per la mig 000548 (ADR-0063 D2): modelli di cockpit della piattaforma, uno per tipo di ruolo ghost'),
+  ('sys_cockpit_deployments', 'nativo', 'EMENDATO per la mig 000548 (ADR-0063 D3): stato del cockpit di un tenant, deciso dal mandato di piattaforma'),
+  ('sys_cockpit_deployment_events', 'nativo', 'EMENDATO per la mig 000548 (ADR-0063 D3): storia degli stati del cockpit, scritta dal database'),
+  ('sys_cockpit_squads', 'nativo', 'EMENDATO per la mig 000564 (ADR-0063 D2): squadre dei modelli di cockpit della piattaforma, scritte dalla catena'),
+  ('sys_cockpit_model_indicators', 'nativo', 'EMENDATO per la mig 000564 (ADR-0063 D2): strumenti dei modelli di cockpit della piattaforma, scritti dalla catena'),
+  ('sys_cockpit_deployment_kpis', 'nativo', 'EMENDATO per la mig 000564 (ADR-0063 D2-D3): obiettivi del tenant agganciati alle squadre del suo cockpit, decisi dalla persona'),
+  ('sys_assistant_knowledge_sources', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): fonti della biblioteca dell''assistente, scritte solo dal caricatore della biblioteca, nessuno scrittore di importazione'),
+  ('sys_assistant_knowledge_texts', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): testi distinti e vettori della biblioteca dell''assistente, scritti solo dal caricatore'),
+  ('sys_assistant_knowledge_chunks', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): pezzi della biblioteca dell''assistente, scritti solo dal caricatore'),
+  ('sys_assistant_knowledge_refresh_queue', 'infrastruttura', 'EMENDATO per la mig 000546 (ADR-0065): registro dei pezzi da rifare della biblioteca dell''assistente, scritto al cambio del dato e svuotato dal giro'),
+  ('sys_content_document_audiences', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): pubblico dichiarato di un documento aziendale, scritto solo dall''API'),
+  ('sys_assistant_tenant_settings', 'nativo', 'EMENDATO per la mig 000546 (ADR-0065): scelte del tenant sull''assistente, scritte solo dall''API'),
+  ('sys_assistant_question_routes', 'infrastruttura', 'EMENDATO per la mig 000552 (ADR-0065 D11): strade delle risposte dell''assistente, telemetria senza la persona, scritta solo dall''API'),
+  ('sys_assistant_knowledge_proposals', 'infrastruttura', 'EMENDATO per la mig 000552 (ADR-0065 D11): proposte settimanali per la mappa dei concetti, della piattaforma, scritte dal giro settimanale'),
+  ('sys_benefit_plans', 'nativo', 'EMENDATO per la mig 000554 (piano pagine mancanti 4c): catalogo dei piani di welfare e benefit del tenant, scritto dalla catena per RTL e in futuro dall''API'),
+  ('sys_user_benefit_enrollments', 'nativo', 'EMENDATO per la mig 000554 (piano pagine mancanti 4c): adesioni delle persone ai piani di welfare, ricavate dai contratti dalla catena per RTL e in futuro scritte dall''API');
 
 INSERT INTO sys.sys_classificazione_direzione_dato (tabella, stato, motivo)
 SELECT tabella, stato, motivo FROM _classificazione_000429
@@ -411,15 +439,15 @@ BEGIN
   -- database vuoto le due misure coincidono (315); su uno gia' popolato le righe in piu'
   -- appartengono ad altri file e non sono un errore di questo.
   SELECT count(*) INTO n_dich FROM _classificazione_000429;
-  IF n_dich <> 336 THEN
-    RAISE EXCEPTION '000429: il file dichiara % righe di classificazione, attese 336', n_dich;
+  IF n_dich <> 364 THEN
+    RAISE EXCEPTION '000429: il file dichiara % righe di classificazione, attese 364', n_dich;
   END IF;
 
   SELECT count(*) INTO n_proprie
     FROM _classificazione_000429 d
     JOIN sys.sys_classificazione_direzione_dato c ON c.tabella = d.tabella AND c.stato = d.stato;
-  IF n_proprie <> 336 THEN
-    RAISE EXCEPTION '000429: attese 336 righe di classificazione di questo file, trovate %', n_proprie;
+  IF n_proprie <> 364 THEN
+    RAISE EXCEPTION '000429: attese 364 righe di classificazione di questo file, trovate %', n_proprie;
   END IF;
 
   SELECT count(*) INTO n_non_class FROM sys.v_tabelle_non_classificate;
@@ -436,14 +464,27 @@ BEGIN
   -- 70 nativo e 46 infrastruttura da 000507: sys_tenant_process_facets e sys_process_facet_values.
   -- 71 nativo da 000509: sys_tenant_process_step_mappings.
   -- 82 nativo da 000515: le undici tabelle del motore degli scenari (F3a).
-  IF n_ibrido <> 77 OR n_nativo <> 82 OR n_importato <> 131 OR n_infra <> 46 THEN
-    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 77/82/131/46)',
+  -- 83 nativo da 000522: sys_agent_signals (F4a).
+  -- 84 nativo da 000523: sys_ghost_units, la storia dell'organizzazione ghost (G1).
+  -- 88 nativo da 000528: le quattro tabelle del cockpit dei ruoli ghost.
+  -- 90 nativo da 000529: giudizi sulle uscite e stime delle uscite.
+  -- 92 nativo da 000530: piano dell'organico e interventi del cockpit.
+  -- 95 nativo da 000548: modelli di cockpit, cockpit dei ruoli in un tenant e la loro storia.
+  -- 78 ibrido e 130 importato da 000448: sys_user_position_assignments e' ibrido gia' qui, prima
+  --   della sentinella 000447 (altrimenti ogni deploy la riportava a importato fino alla 000448).
+  -- 79 ibrido e 129 importato da 000533: sys_critical_positions passa da importato a ibrido.
+  -- 48 infrastruttura da 000542: le due tabelle della struttura della barra laterale.
+  -- 100 nativo e 49 infrastruttura con la 000548 (tre tabelle del cockpit, native) e la 000546.
+  -- 51 infrastruttura da 000552: le strade delle risposte e le proposte settimanali dell'assistente.
+  -- 102 nativo da 000554: il catalogo dei piani di welfare e le adesioni delle persone.
+  IF n_ibrido <> 79 OR n_nativo <> 105 OR n_importato <> 129 OR n_infra <> 51 THEN
+    RAISE EXCEPTION '000429: conteggio inatteso — ibrido=% nativo=% importato=% infrastruttura=% (attesi 79/105/129/51)',
       n_ibrido, n_nativo, n_importato, n_infra;
   END IF;
 
   SELECT count(*) INTO n_tot FROM sys.sys_classificazione_direzione_dato;
   n_altre := n_tot - n_proprie;
-  RAISE NOTICE '000429: 336 tabelle classificate (77 ibrido, 82 nativo, 131 importato, 46 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
+  RAISE NOTICE '000429: 364 tabelle classificate (79 ibrido, 105 nativo, 129 importato, 51 infrastruttura); altre righe gia'' presenti, di altri file: %; v_tabelle_non_classificate a zero.', n_altre;
 END $$;
 
 COMMIT;

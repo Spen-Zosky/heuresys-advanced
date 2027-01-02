@@ -60,6 +60,54 @@ else
   printf '  \033[33mskip\033[0m shellcheck not installed here (gate active on CI runner)\n'
 fi
 
+# ------------------------------------------- B2. migrazioni una-tantum
+# 2027-01-02: `awk | grep -q` con pipefail riconosceva il segno «una-tantum» solo quasi sempre, e
+# sotto carico la catena RIAPPLICAVA migrazioni che cancellano righe. Qui gira il vero migrate.sh
+# su una catena finta, con uno psql finto che risponde dal registro della fixture.
+section "migrate.sh — una migrazione una-tantum gia' applicata si salta sempre"
+UT="$RUN_TMP/una-tantum"
+mkdir -p "$UT/bin" "$UT/bin-awk"
+cat > "$UT/bin/psql" <<'PSQL'
+#!/usr/bin/env bash
+[ "${FINTO_ROTTO:-}" = 1 ] && { echo "connessione rifiutata" >&2; exit 2; }
+case "$*" in
+  *to_regclass*) echo "${FINTO_REGISTRO:-t}" ;;
+  *file_name*) [ "${FINTO_REGISTRO:-t}" = t ] && cat "$UT_ALBERO/registro" || { echo "relation does not exist" >&2; exit 1; } ;;
+  *) echo toccato >> "$UT_ALBERO/toccato"; cat > /dev/null ;;
+esac
+PSQL
+# awk che sbaglia come sbagliava la pipe: dice «non e' una-tantum» e basta.
+printf '#!/usr/bin/env bash\ncase "$*" in *@migrate*) exit 1;; esac\nexec %s "$@"\n' "$(command -v awk)" > "$UT/bin-awk/awk"
+chmod +x "$UT/bin/psql" "$UT/bin-awk/awk"
+# Testata lunga come quelle vere (piu' di un blocco di scrittura di awk): e' li' che si perdeva il segno.
+{ echo '-- @migrate: once'; for i in $(seq 1 120); do echo "-- riga $i di una testata lunga che racconta perche' esiste questa migrazione"; done; echo 'SELECT 1;'; } > "$UT/modello.sql"
+UT_SHA="$(sha256sum < "$UT/modello.sql" | cut -d' ' -f1)"
+# albero <nome> <quante>: un repo minimo con tante una-tantum, tutte gia' nel registro
+albero() {
+  local d="$UT/$1" i
+  mkdir -p "$d/db/scripts" "$d/db/migrations" "$d/deploy/postgres"
+  cp db/scripts/migrate.sh "$d/db/scripts/"; cp deploy/postgres/env-proprietario.sh "$d/deploy/postgres/"
+  printf 'POSTGRES_HOST=finto\nPOSTGRES_PORT=1\nPOSTGRES_DB=finto\nPOSTGRES_USER=finto\nPOSTGRES_PASSWORD=finto\n' > "$d/.env"
+  for i in $(seq 100001 $((100000 + $2))); do cp "$UT/modello.sql" "$d/db/migrations/${i}_x.sql"; echo "${i}_x.sql|$UT_SHA" >> "$d/registro"; done
+}
+corsa() { UT_ALBERO="$UT/$1" PATH="${2:-$UT/bin}:$UT/bin:$PATH" HEURESYS_PROPRIETARIO_DB_ENV="$UT/assente" MIGRATE_DRY_RUN="${DRY:-1}" bash "$UT/$1/db/scripts/migrate.sh" "$UT/$1/.env" 2>&1; }
+# Dieci corse insieme si fanno carico a vicenda: 5000 riconoscimenti, zero errori ammessi.
+albero tante 500; UT_PID=""
+for g in $(seq 1 10); do corsa tante > "$UT/giro$g" & UT_PID="$UT_PID $!"; done
+# shellcheck disable=SC2086
+wait $UT_PID
+UT_OK="$(cat "$UT"/giro* | grep -c "applicherebbe 0 file, salterebbe 500")"
+if [ "$UT_OK" = 10 ]; then ok "5000 riconoscimenti sotto carico, nessuna una-tantum da riapplicare"; else fail "una-tantum da riapplicare sotto carico: $(cat "$UT"/giro* | grep applicherebbe | sort | uniq -c | tr '\n' ';')"; fi
+albero una 1
+o="$(FINTO_ROTTO=1 corsa una)"; r=$?
+if [ $r != 0 ] && printf '%s' "$o" | grep 'FERMO: il registro' >/dev/null; then ok "registro illeggibile: si ferma, non lo crede vuoto"; else fail "registro illeggibile: exit $r ($o)"; fi
+o="$(FINTO_REGISTRO=f corsa una)"; r=$?
+if [ $r = 0 ] && printf '%s' "$o" | grep 'applicherebbe 1 file, salterebbe 0' >/dev/null; then ok "database nuovo, senza registro: applica tutto"; else fail "database nuovo: exit $r ($o)"; fi
+o="$(DRY=0 corsa una "$UT/bin-awk")"; r=$?
+if [ $r != 0 ] && [ ! -e "$UT/una/toccato" ] && printf '%s' "$o" | grep 'FERMO: 100001_x.sql' >/dev/null; then ok "segno letto in due modi diversi: si ferma prima di toccare il database"; else fail "segno discorde: exit $r ($o)"; fi
+echo '-- cambiata' >> "$UT/una/db/migrations/100001_x.sql"; o="$(corsa una)"
+if printf '%s' "$o" | grep 'applicherebbe 1 file, salterebbe 0' >/dev/null; then ok "una-tantum cambiata dopo l'applicazione: torna ad applicarsi"; else fail "una-tantum cambiata: $o"; fi
+
 # ------------------------------------- C. env-key-merge.sh merge core (fixtures)
 section "env-key-merge.sh — merge_env_into fixtures (ENV_MERGE_LOCAL)"
 T="$(mktemp -d)"   # sotto RUN_TMP: lo ripulisce il trap EXIT di testa
@@ -162,10 +210,10 @@ qa_artifacts/report.md
 README.md
 .github/workflows/lint.yml"
   while IFS= read -r p; do
-    if printf '%s\n' "$p" | grep -qE "$DEPLOY_PATHS_RE"; then ok "deploy-relevant: $p"; else fail "expected deploy-relevant: $p"; fi
+    if printf '%s\n' "$p" | grep -E "$DEPLOY_PATHS_RE" >/dev/null; then ok "deploy-relevant: $p"; else fail "expected deploy-relevant: $p"; fi
   done <<< "$should_deploy"
   while IFS= read -r p; do
-    if printf '%s\n' "$p" | grep -qE "$DEPLOY_PATHS_RE"; then fail "expected NOT deploy-relevant: $p"; else ok "not deploy-relevant: $p"; fi
+    if printf '%s\n' "$p" | grep -E "$DEPLOY_PATHS_RE" >/dev/null; then fail "expected NOT deploy-relevant: $p"; else ok "not deploy-relevant: $p"; fi
   done <<< "$should_skip"
 else
   fail "DEPLOY_PATHS_RE non caricabile da scripts/lib/deploy-paths.sh"
@@ -223,7 +271,7 @@ else fail "resilience/fail-loud wiring missing"; fi
 #     riga vecchia per spiegare cosa e' cambiato, ed e' giusto che la citi. Un test che
 #     non distingue il codice dal commento costringerebbe a cancellare la spiegazione
 #     per far tacere un grep — cioe' a pagare la prova con la memoria del perche'.
-if grep -vE '^[[:space:]]*#' "$CP" | grep -qE 'ssh[^|]*clone-vm-db\.sh'; then
+if grep -vE '^[[:space:]]*#' "$CP" | grep -E 'ssh[^|]*clone-vm-db\.sh' >/dev/null; then
   fail "close-propagate lancia ancora clone-vm-db.sh via ssh in primo piano (#236 F2)"
 else ok "close-propagate arma il clone invece di appenderlo alla sessione (#236 F2)"; fi
 if grep -q 'arma-clone.sh' "$CP"; then
@@ -331,7 +379,7 @@ if [ -f "$VC" ]; then
   # H9: `DISALLINEATO` NON deve tornare nel vocabolario dell'ecosistema. Stamp diversi
   #     non sono un guasto: `--delta` salta un host col payload invariato, quindi due host
   #     allineati in momenti diversi hanno contenuto uguale e stamp diversi.
-  if sed -n '/verifica_ecosistema()/,/^}/p' "$VC" | grep -q 'V_ECO="DISALLINEATO"'; then
+  if sed -n '/verifica_ecosistema()/,/^}/p' "$VC" | grep 'V_ECO="DISALLINEATO"' >/dev/null; then
     fail "verifica-cloni: stamp diversi tornano a produrre DISALLINEATO (falso allarme strutturale)"
   else ok "verifica-cloni: stamp diversi non sono un guasto (si giudica sulla corsa piu' vecchia)"; fi
 else
@@ -389,7 +437,7 @@ AE="scripts/align-claude-ecosystem.sh"
 if [ -f "$AE" ]; then
   # I1: il marcatore si scrive PRIMA del wipe. Dopo lascerebbe scoperta la morte durante
   #     il backup stesso, che e' dentro la finestra pericolosa.
-  if awk '/segna_incorso "\$kind"/{s=NR} /backup_remote$/{if(s && NR>s){print "ok"; exit}}' "$AE" | grep -q ok; then
+  if awk '/segna_incorso "\$kind"/{s=NR} /backup_remote$/{if(s && NR>s){print "ok"; exit}}' "$AE" | grep ok >/dev/null; then
     ok "align-ecosystem: il marcatore si scrive PRIMA del wipe"
   else fail "align-ecosystem: segna_incorso non precede backup_remote"; fi
   # I2: e si toglie a corsa conclusa
@@ -398,14 +446,14 @@ if [ -f "$AE" ]; then
   else fail "align-ecosystem: manca togli_incorso — l'host resterebbe INTERROTTO per sempre"; fi
   # I3: anche dopo un rollback riuscito. Un host ripristinato ha uno stato coerente:
   #     lasciarlo marcato sarebbe un allarme su un guasto gia' riparato (come R2, S1084).
-  if sed -n '/^rollback_host()/,/^}/p' "$AE" | grep -q 'togli_incorso'; then
+  if sed -n '/^rollback_host()/,/^}/p' "$AE" | grep 'togli_incorso' >/dev/null; then
     ok "align-ecosystem: il rollback toglie il marcatore (niente allarme su un host riparato)"
   else fail "align-ecosystem: dopo un rollback l'host resterebbe dichiarato INTERROTTO"; fi
   # I4: IL DIFETTO TROVATO DALLA PROVA — `--delta` non deve saltare un host a meta'.
   #     La sentinella c'e' anche su un host incompleto (la scrive push_payload, prima
   #     della fine), quindi il criterio «payload invariato + sentinella» da solo avrebbe
   #     lasciato rotta la macchina dicendo «skip».
-  if sed -n '/DELTA" = 1 \] && \[ -f "\$MARKER"/,/^  fi/p' "$AE" | grep -q 'ecosystem-align.INCORSO'; then
+  if sed -n '/DELTA" = 1 \] && \[ -f "\$MARKER"/,/^  fi/p' "$AE" | grep 'ecosystem-align.INCORSO' >/dev/null; then
     ok "align-ecosystem: --delta NON salta un host lasciato a meta' (#236 F4)"
   else fail "align-ecosystem: --delta salterebbe un host a meta' — il rimedio non riparerebbe"; fi
 else
@@ -793,10 +841,71 @@ if [ -f "$CG" ] && [ -f "$DW" ]; then
   { [ "$rc" = 1 ] && <<<"$out" grep -q 'NON VERDE'; } \
     && ok "atlante: atlas-freshness rosso anche sul commit dell'atlante => non deploya" \
     || fail "atlante ancora rosso ($rc: $out)"
+
+  # --- 28/11/2026: UN DEPLOY FALLITO NON SI RITENTA OGNI 5 MINUTI.
+  #     Quel giorno la 000287 ha fermato il deploy di b35904bd alle 14:36 UTC e il timer l'ha
+  #     rilanciato a ogni tick, riapplicando ogni volta 000001-000286. Qui vm-deploy.sh e' un
+  #     sostituto che esce 7 e conta le proprie chiamate.
+  cp "$F/af_green.json" "$F/persha/$SHA_AF_ATLANTE.json"
+  rm -f "$W/.deploy-watch-state"
+  printf '#!/usr/bin/env bash\necho x >> "%s/chiamate"\nexit "${STUB_RC:-7}"\n' "$F" > "$W/scripts/vm-deploy.sh"
+  dwr() { BLOCCO_FILE="$W/.blocco-prova" BLOCCO_GH=true CI_GATE_FIXTURE="$F/persha" REPO_DIR="$W" bash "$W/scripts/deploy-watch.sh" "$@" 2>&1; }
+  chiamate() { wc -l < "$F/chiamate" 2>/dev/null | tr -d ' ' || echo 0; }
+  out="$(dwr)"; rc=$?
+  { [ "$rc" = 7 ] && grep -q "^fallito:$SHA_AF_ARMATO" "$W/.deploy-watch-state" && [ "$(chiamate)" = 1 ]; } \
+    && ok "deploy fallito: esce con il codice di vm-deploy e scrive fallito:<sha>" || fail "deploy fallito non registrato ($rc: $out)"
+  out="$(dwr)"; rc=$?
+  { [ "$rc" = 0 ] && <<<"$out" grep -q "FALLITO" && [ "$(chiamate)" = 1 ]; } \
+    && ok "deploy fallito: il tick dopo NON ritenta (vm-deploy non richiamato)" || fail "deploy fallito ritentato in automatico ($rc, chiamate $(chiamate): $out)"
+  out="$(STUB_RC=0 dwr --riprova)"; rc=$?
+  { [ "$rc" = 0 ] && [ "$(chiamate)" = 2 ] && [ ! -s "$W/.deploy-watch-state" ]; } \
+    && ok "deploy fallito: --riprova ritenta una volta, e il verde toglie il blocco" || fail "--riprova ($rc, chiamate $(chiamate): $out)"
+  printf 'fallito:%s 2026-11-28T14:36:19Z rc=1\n' "$SHA_FIX" > "$W/.deploy-watch-state"
+  out="$(STUB_RC=0 dwr)"; rc=$?
+  { [ "$rc" = 0 ] && [ "$(chiamate)" = 3 ]; } \
+    && ok "deploy fallito di un altro sha: un commit nuovo armato riparte da solo" || fail "sha nuovo bloccato dal fallimento vecchio ($rc: $out)"
+  out="$(dwr --boh)"; rc=$?
+  [ "$rc" = 2 ] && ok "deploy-watch: argomento sconosciuto => 2" || fail "deploy-watch argomento sconosciuto ($rc)"
   rm -rf "$F"
 else
   fail "$CG o $DW mancante"
 fi
+
+# ------------------- 29/11/2026: verifica-deploy legge il deploy fallito (revisione di #609)
+# Prima un deploy caduto a meta' con la CI verde si leggeva IN-VOLO ed usciva 0, mentre il
+# sorvegliante, da #609, non lo ritenta piu'. Tutto offline: gh, ssh, curl e systemctl finti.
+section "verifica-deploy.sh — un deploy fallito e non ritentato e' DISALLINEATO"
+VD="$(mktemp -d)"; mkdir -p "$VD/bin" "$VD/home/heuresys-advanced/pg_dump_snapshots"
+VD_SHA="$(git rev-parse HEAD)"
+printf '%s\n' 0000000000000000000000000000000000000000 > "$VD/home/heuresys-advanced/pg_dump_snapshots/LAST_GOOD_SHA"
+printf '#!/usr/bin/env bash\necho "5 5 0 0"\n' > "$VD/bin/gh"
+printf '#!/usr/bin/env bash\ncase "$*" in *showcase*) printf 404 ;; *) printf 200 ;; esac\n' > "$VD/bin/curl"
+printf '#!/usr/bin/env bash\necho active\n' > "$VD/bin/systemctl"
+printf '#!/usr/bin/env bash\n[ "$1" = -G ] && { echo "hostname 192.0.2.77"; exit 0; }\nHOME="%s/home" PATH="%s/bin:$PATH" bash -c "${@: -1}"\n' "$VD" "$VD" > "$VD/bin/ssh"
+chmod +x "$VD/bin/"*
+vd() { PATH="$VD/bin:$PATH" HOSTS=finto HOSTS_FACOLTATIVI= bash scripts/verifica-deploy.sh "$VD_SHA" 2>&1; }
+out="$(vd)"; rc=$?
+{ [ "$rc" = 0 ] && <<<"$out" grep -q 'VERDETTO: IN-VOLO'; } \
+  && ok "verifica-deploy: host indietro, CI verde, nessun fallimento => IN-VOLO (come prima)" || fail "verifica-deploy IN-VOLO ($rc: $out)"
+printf 'fallito:%s 2026-11-28T14:36:19Z rc=1\n' "$VD_SHA" > "$VD/home/heuresys-advanced/.deploy-watch-state"
+out="$(vd)"; rc=$?
+{ [ "$rc" = 1 ] && <<<"$out" grep -q 'VERDETTO: DISALLINEATO' && <<<"$out" grep -q 'riprova'; } \
+  && ok "verifica-deploy: deploy fallito sullo sha atteso => DISALLINEATO, esce 1, dice come ripartire" || fail "verifica-deploy fallito ($rc: $out)"
+printf 'fallito:%s 2026-11-28T14:36:19Z rc=1\n' 1111111111111111111111111111111111111111 > "$VD/home/heuresys-advanced/.deploy-watch-state"
+out="$(vd)"; rc=$?
+{ [ "$rc" = 0 ] && <<<"$out" grep -q 'VERDETTO: IN-VOLO'; } \
+  && ok "verifica-deploy: fallimento di un altro sha => non accusa lo sha atteso" || fail "verifica-deploy fallito altro sha ($rc: $out)"
+# Revisione di #628, rilievo 5: con gh muto il verdetto era NON-VERIFICATO (2) anche col fallimento letto.
+printf 'fallito:%s 2026-11-28T14:36:19Z rc=1\n' "$VD_SHA" > "$VD/home/heuresys-advanced/.deploy-watch-state"
+printf '#!/usr/bin/env bash\nexit 1\n' > "$VD/bin/gh"
+out="$(vd)"; rc=$?
+{ [ "$rc" = 1 ] && <<<"$out" grep -q 'VERDETTO: DISALLINEATO'; } \
+  && ok "verifica-deploy: CI non misurabile ma deploy fallito letto => DISALLINEATO (il fatto vince sul non so)" || fail "verifica-deploy fallito con gh muto ($rc: $out)"
+rm -f "$VD/home/heuresys-advanced/.deploy-watch-state"
+out="$(vd)"; rc=$?
+{ [ "$rc" = 2 ] && <<<"$out" grep -q 'VERDETTO: NON-VERIFICATO'; } \
+  && ok "verifica-deploy: CI non misurabile e nessun fallimento => resta NON-VERIFICATO" || fail "verifica-deploy gh muto senza fallimento ($rc: $out)"
+rm -rf "$VD"
 
 section "#217 I3 — il deploy non aspetta piu' la CI (e il rosso resta rosso)"
 # IL DIFETTO CHE QUESTI TEST IMPEDISCONO. `deploy-watch.sh` e `vm-deploy.sh` facevano alla
@@ -870,7 +979,7 @@ if [ -f "$AD" ] && [ -f "$AC" ]; then
   git init -q --bare "$B"
   git init -q "$W"; git -C "$W" config user.email t@t; git -C "$W" config user.name t
   git -C "$W" config commit.gpgsign false
-  mkdir -p "$W/scripts"; cp "$AD" "$W/scripts/"
+  mkdir -p "$W/scripts/lib"; cp "$AD" "$W/scripts/"; cp scripts/lib/prova-catena.sh "$W/scripts/lib/"
   echo x > "$W/f"; git -C "$W" add -A >/dev/null; git -C "$W" commit -qm c1
   git -C "$W" remote add origin "$B"; git -C "$W" push -q origin HEAD:refs/heads/main
   SHA1="$(git -C "$W" rev-parse HEAD)"
@@ -904,6 +1013,75 @@ if [ -f "$AD" ] && [ -f "$AC" ]; then
   { [ "$rc" = 1 ] && [ "$(git -C "$B" rev-parse refs/heads/prod)" = "$SHA_DIV" ]; } \
     && ok "arma-deploy: non-fast-forward => esce 1 e NON forza la ref di produzione" \
     || fail "arma-deploy non-fast-forward ($rc: $out — prod=$(git -C "$B" rev-parse --short refs/heads/prod))"
+
+  # G5 DENTRO L'ATTO (29/11/2026, revisione di #609): la chiusura di sessione e align-clones armano
+  # con arma-deploy.sh senza passare da rilascia.sh, quindi la prova della catena sta qui.
+  git -C "$W" push -qf origin "$SHA1:refs/heads/prod"
+  mkdir -p "$W/db/migrations"; echo "SELECT 1;" > "$W/db/migrations/000001_a.sql"
+  git -C "$W" add -A >/dev/null; git -C "$W" commit -qm catena
+  echo "000001_a.sql:altra" > "$T/registro"
+  out="$(RILASCIO_REGISTRO="$T/registro" RILASCIO_CATENA_ESITO=1 arma)"; rc=$?
+  { [ "$rc" = 1 ] && <<<"$out" grep -q 'G5' && [ "$(git -C "$B" rev-parse refs/heads/prod)" = "$SHA1" ]; } \
+    && ok "arma-deploy G5: catena in attesa e rossa sulla copia della produzione => NON arma (anche dalla chiusura)" \
+    || fail "arma-deploy G5 rosso ($rc: $out)"
+  out="$(RILASCIO_REGISTRO="$T/registro" RILASCIO_CATENA_ESITO=1 arma --dry-run)"; rc=$?
+  [ "$rc" = 1 ] && ok "arma-deploy G5: anche il dry-run si ferma (rilascia.sh --dry-run lo vede)" || fail "arma-deploy G5 dry-run ($rc: $out)"
+  out="$( (cd "$W" && RILASCIO_PROD_HOST=nessun-host-g5.invalid bash scripts/arma-deploy.sh) 2>&1)"; rc=$?
+  { [ "$rc" = 3 ] && <<<"$out" grep -q 'NON ARMATO DA QUI' && [ "$(git -C "$B" rev-parse refs/heads/prod)" = "$SHA1" ]; } \
+    && ok "arma-deploy G5: fuori dalla macchina di produzione => NON arma, esito distinto (3, si arma dalla VM)" \
+    || fail "arma-deploy G5 fuori dalla produzione ($rc: $out)"
+  out="$(RILASCIO_REGISTRO="$T/registro" RILASCIO_CATENA_ESITO=0 arma)"; rc=$?
+  { [ "$rc" = 0 ] && [ "$(git -C "$B" rev-parse refs/heads/prod)" = "$(git -C "$W" rev-parse HEAD)" ]; } \
+    && ok "arma-deploy G5: catena verde sulla copia della produzione => arma" || fail "arma-deploy G5 verde ($rc: $out)"
+  # Rilievo 1 della revisione di #628: su un gemello (linux-pc, Debian) sudo -u postgres risponde e il
+  # database si chiama heuresys_advanced, ma e' una copia. Gemello finto: hostname -I ha l'indirizzo
+  # dell'host atteso, c'e' la copia rilasciata, sudo risponde al registro; cambia solo il commento.
+  # Con la libreria di #609/265ee8f il caso COPIA armava (registro letto => verde).
+  G="$T/gemello"; mkdir -p "$G/bin" "$G/home/heuresys-servizio/advanced-produzione"
+  printf '#!/usr/bin/env bash\n[ "$1" = -G ] && echo "hostname 192.0.2.10"\n' > "$G/bin/ssh"
+  printf '#!/usr/bin/env bash\n[ "$1" = hosts ] && echo "192.0.2.10 prod.finta"\n' > "$G/bin/getent"
+  printf '#!/usr/bin/env bash\n[ "$1" = -I ] && echo "10.0.0.5 192.0.2.10" || echo gemello\n' > "$G/bin/hostname"
+  printf '#!/usr/bin/env bash\ncase "$*" in *shobj_description*) cat "%s/commento" ;; *sys_schema_migrations*) echo "000001_a.sql:altra" ;; esac\n' "$G" > "$G/bin/sudo"
+  chmod +x "$G/bin/"*
+  g5() { (cd "$W" && PATH="$G/bin:$PATH" HOME="$G/home" RILASCIO_CATENA_ESITO=0 bash -c '. scripts/lib/prova-catena.sh && prova_catena HEAD .') 2>&1; }
+  echo "COPIA di lavoro su debian" > "$G/commento"
+  out="$(g5)"; rc=$?
+  { [ "$rc" = 3 ] && <<<"$out" grep -q 'segnato come copia'; } \
+    && ok "prova_catena: database segnato COPIA (gemello) => non armabile da qui, mai un verde sulla copia" || fail "prova_catena COPIA ($rc: $out)"
+  : > "$G/commento"
+  out="$(g5)"; rc=$?
+  { [ "$rc" = 0 ] && <<<"$out" grep -q 'catena intera'; } \
+    && ok "prova_catena: indirizzo, copia rilasciata e database senza COPIA => prova la catena" || fail "prova_catena produzione finta ($rc: $out)"
+  rm -rf "$G/home/heuresys-servizio"
+  out="$(g5)"; rc=$?
+  { [ "$rc" = 3 ] && <<<"$out" grep -q 'advanced-produzione'; } \
+    && ok "prova_catena: senza la copia rilasciata => non armabile da qui" || fail "prova_catena senza copia rilasciata ($rc: $out)"
+  mkdir -p "$G/home/heuresys-servizio/advanced-produzione"
+  printf '#!/usr/bin/env bash\n[ "$1" = -I ] && echo "10.0.0.5" || echo gemello\n' > "$G/bin/hostname"
+  out="$(g5)"; rc=$?
+  { [ "$rc" = 3 ] && <<<"$out" grep -q 'non e. oracle-vm-default'; } \
+    && ok "prova_catena: indirizzo diverso da quello della VM => non armabile da qui" || fail "prova_catena indirizzo ($rc: $out)"
+  # Rilievo 7: RILASCIO_DB (e RILASCIO_PROD_HOST) su un origin vero fanno leggere un altro registro.
+  R7="$T/origine-vera"; git clone -q "$W" "$R7"; git -C "$R7" remote set-url origin https://github.com/esempio/finto.git
+  out="$( (cd "$R7" && RILASCIO_DB=altro_db bash -c '. scripts/lib/prova-catena.sh && prova_catena HEAD .') 2>&1)"; rc=$?
+  { [ "$rc" = 1 ] && <<<"$out" grep -q 'origin reale'; } \
+    && ok "prova_catena: RILASCIO_DB su un origin reale => fermo" || fail "prova_catena RILASCIO_DB origin reale ($rc: $out)"
+  # Rilievo 6: due prove insieme non fanno due copie della produzione.
+  if command -v flock >/dev/null; then
+    printf '#!/usr/bin/env bash\n[ "$1" = -I ] && echo "10.0.0.5 192.0.2.10" || echo gemello\n' > "$G/bin/hostname"
+    mkdir -p "$W/db/scripts"; printf '#!/usr/bin/env bash\nexit 0\n' > "$W/db/scripts/ci-rehearsal.sh"
+    mkdir -p "$G/home/.cache/heuresys-rehearsal"
+    ( flock 9; sleep 4 ) 9>"$G/home/.cache/heuresys-rehearsal/prova-catena.lock" &
+    sleep 1
+    out="$( (cd "$W" && PATH="$G/bin:$PATH" HOME="$G/home" XDG_CACHE_HOME= RILASCIO_LOCK_ATTESA=1 bash -c '. scripts/lib/prova-catena.sh && prova_catena HEAD .') 2>&1)"; rc=$?
+    wait
+    { [ "$rc" = 1 ] && <<<"$out" grep -q "un'altra prova della catena"; } \
+      && ok "prova_catena: un'altra prova in corso => aspetta e poi si ferma, niente seconda copia" || fail "prova_catena lock ($rc: $out)"
+    rm -rf "$W/db/scripts"
+  fi
+  rm -f "$W/scripts/lib/prova-catena.sh"; echo z >> "$W/f"; git -C "$W" commit -qam senza-guardia
+  out="$(arma)"; rc=$?
+  [ "$rc" = 1 ] && ok "arma-deploy: senza scripts/lib/prova-catena.sh non arma" || fail "arma-deploy senza G5 ($rc: $out)"
   rm -rf "$T"
 
   # L'INNESTO in align-clones. Controllo strutturale, ma costruito per essere falsificabile:
@@ -917,6 +1095,26 @@ if [ -f "$AD" ] && [ -f "$AC" ]; then
     fail "align-clones: la chiamata ad arma-deploy manca o non e' guardata da DEPLOY=1"
   fi
 
+  # Revisione di #628, rilievo 2: il deploy sincrono di align-clones applica la catena SUBITO, quindi
+  # la G5 deve stare prima di vm-deploy-remote, non solo nell'armamento in fondo.
+  if awk '!/^[[:space:]]*#/ && /g5_prima_del_deploy "\$kind"/ {g=NR}
+          !/^[[:space:]]*#/ && /vm-deploy-remote\.sh" "\$HOST"/ {d=NR}
+          END {exit !(g && d && g < d && d - g < 6)}' "$AC"; then
+    ok "align-clones: la G5 gira prima del deploy sincrono per host (la catena non si applica senza prova)"
+  else
+    fail "align-clones: il deploy sincrono non e' preceduto dalla G5"
+  fi
+  if grep -vE '^[[:space:]]*#' "$AC" | grep 'ssh .*bash scripts/arma-deploy\.sh' >/dev/null; then
+    ok "align-clones: arma sulla VM (fuori dalla VM la G5 rifiuterebbe a deploy gia' fatto)"
+  else
+    fail "align-clones: l'armamento non gira sulla VM"
+  fi
+  if grep -vE '^[[:space:]]*#' scripts/close-propagate.sh | grep 'arm_rc" = 3' >/dev/null; then
+    ok "close-propagate: «non armato da qui» (3) e' un esito distinto, non un FAILED arma"
+  else
+    fail "close-propagate: l'uscita 3 di arma-deploy non e' distinta"
+  fi
+
   # UN ARMAMENTO, UNA RIGA DI DIARIO. E' il rumore che #217 vuole togliere dal rendiconto
   # (13 propaga, 19 deploy, 16 arma in una sola sessione). Qui si conta davvero, sul diario
   # vero, deviato nella sandbox con HEURESYS_CLOSE_LOG.
@@ -924,7 +1122,7 @@ if [ -f "$AD" ] && [ -f "$AC" ]; then
   git init -q --bare "$B2"
   git init -q "$W2"; git -C "$W2" config user.email t@t; git -C "$W2" config user.name t
   git -C "$W2" config commit.gpgsign false
-  mkdir -p "$W2/scripts" "$W2/.handoff"; cp "$AD" scripts/close-log.sh "$W2/scripts/"
+  mkdir -p "$W2/scripts/lib" "$W2/.handoff"; cp "$AD" scripts/close-log.sh "$W2/scripts/"; cp scripts/lib/prova-catena.sh "$W2/scripts/lib/"
   echo x > "$W2/f"; git -C "$W2" add -A >/dev/null; git -C "$W2" commit -qm c1
   git -C "$W2" remote add origin "$B2"; git -C "$W2" push -q origin HEAD:refs/heads/main
   ( cd "$W2" && HEURESYS_CLOSE_LOG="$T2/diario.ndjson" bash scripts/arma-deploy.sh >/dev/null 2>&1 )
@@ -1277,7 +1475,7 @@ rm -rf "$_MKD"
 # I COMMENTI NON CONTANO, e ignorarlo e' costato un rosso: la spiegazione di cio' che e' stato
 # tolto CITA la riga tolta, quindi il primo pattern trovava se' stesso — lo stesso difetto di
 # #194 e del grep di #198 T4, incontrato per la terza volta. Si guardano solo le righe di codice.
-if grep -vE '^[[:space:]]*#' scripts/align-clones.sh | grep -qE 'rm\b[^|;]*\$MARKER'; then
+if grep -vE '^[[:space:]]*#' scripts/align-clones.sh | grep -E 'rm\b[^|;]*\$MARKER' >/dev/null; then
   fail "align-clones cancella ancora il marcatore (una riga rm lo colpisce)"
 else
   ok "nessun rm nel sorgente colpisce il marcatore"
@@ -1316,10 +1514,10 @@ if [ -f "$CP" ]; then
 
   if [ -n "$ARM_LINE" ]; then
     for p in scripts/deploy-watch.sh db/migrations/000300_x.sql apps/api/src/server.ts deploy/systemd/x.timer; do
-      if printf '%s\n' "$p" | grep -qE "$ARM_PATHS_RE"; then ok "arma su: $p"; else fail "doveva armare su $p"; fi
+      if printf '%s\n' "$p" | grep -E "$ARM_PATHS_RE" >/dev/null; then ok "arma su: $p"; else fail "doveva armare su $p"; fi
     done
     for p in docs/kb/SOT_STATE.md .handoff/STATE.md README.md qa_artifacts/r.md; do
-      if printf '%s\n' "$p" | grep -qE "$ARM_PATHS_RE"; then fail "NON doveva armare su $p"; else ok "non arma su: $p"; fi
+      if printf '%s\n' "$p" | grep -E "$ARM_PATHS_RE" >/dev/null; then fail "NON doveva armare su $p"; else ok "non arma su: $p"; fi
     done
   fi
 
@@ -2086,15 +2284,15 @@ RT="$(mktemp -d)"
   git init -q --bare origin.git
   git clone -q origin.git w 2>/dev/null; cd w
   git config user.email t@t; git config user.name t
-  mkdir scripts; cp "$ROOT/scripts/rilascia.sh" "$ROOT/scripts/arma-deploy.sh" scripts/
+  mkdir -p scripts/lib; cp "$ROOT/scripts/rilascia.sh" "$ROOT/scripts/arma-deploy.sh" scripts/; cp "$ROOT/scripts/lib/prova-catena.sh" scripts/lib/
   git add .; git commit -qm A; git push -q origin HEAD:refs/heads/main HEAD:refs/heads/prod
   echo b > b; git add b; git commit -qm B; git push -q origin HEAD:refs/heads/main
   git switch -q -c laterale; echo c > c; git add c; git commit -qm C; git push -q origin HEAD:refs/heads/laterale
   git switch -q --detach origin/main 2>/dev/null || git checkout -q main
-  touch "$RT/dump"; echo "$RT/dump" > "$RT/mark"
+  touch "$RT/dump"; echo "$RT/dump" > "$RT/mark"; echo "000001_x.sql:nessuno" > "$RT/registro"
 ) >/dev/null 2>&1
 W="$RT/w"; B="$(git -C "$W" rev-parse origin/main)"; C="$(git -C "$W" rev-parse laterale)"; A="$(git -C "$W" rev-parse origin/prod)"
-rl() { ( cd "$W" && RILASCIO_BACKUP_MARK="$RT/mark" RILASCIO_NO_RINNOVO=1 "$@" ) >/dev/null 2>&1; }
+rl() { ( cd "$W" && RILASCIO_BACKUP_MARK="$RT/mark" RILASCIO_NO_RINNOVO=1 RILASCIO_REGISTRO="$RT/registro" "$@" ) >/dev/null 2>&1; }
 prod_e() { [ "$(git -C "$RT/origin.git" rev-parse refs/heads/prod)" = "$1" ]; }
 rl env RILASCIO_CI_STATO="6 5 0 1" bash scripts/rilascia.sh "$B"; e=$?
 [ $e = 1 ] && prod_e "$A" && ok "rilascia: CI rossa -> fermo, prod non si muove" || fail "rilascia: CI rossa non ferma (exit $e)"
@@ -2120,6 +2318,8 @@ rl env RILASCIO_CI_STATO="6 6 0 0" bash scripts/rilascia.sh "$B"; e=$?
 [ $e = 1 ] && prod_e "$C" && ok "rilascia: servirebbe un force-push -> fermo" || fail "rilascia: non fast-forward non ferma (exit $e)"
 ( cd "$ROOT" && RILASCIO_CI_STATO="6 6 0 0" ARMA_DRYRUN=1 bash scripts/rilascia.sh HEAD --dry-run ) >/dev/null 2>&1; e=$?
 [ $e = 1 ] && ok "rilascia: variabili di test su origin reale -> fermo" || fail "rilascia: variabili di test accettate su origin reale (exit $e)"
+( cd "$ROOT" && RILASCIO_CATENA_ESITO=0 ARMA_DRYRUN=1 bash scripts/rilascia.sh HEAD --dry-run ) >/dev/null 2>&1; e=$?
+[ $e = 1 ] && ok "rilascia: RILASCIO_CATENA_ESITO su origin reale -> fermo (G5 non si scavalca)" || fail "rilascia: G5 scavalcabile su origin reale (exit $e)"
 # G0 (22/11): cartella indietro rispetto a origin/main => ff-only e si prosegue; divergente => fermo
 git -C "$W" reset -q --hard "$A" 2>/dev/null; git -C "$RT/origin.git" update-ref refs/heads/prod "$A"
 rl env RILASCIO_CI_STATO="6 6 0 0" bash scripts/rilascia.sh "$B" --dry-run; e=$?
@@ -2127,6 +2327,22 @@ rl env RILASCIO_CI_STATO="6 6 0 0" bash scripts/rilascia.sh "$B" --dry-run; e=$?
 git -C "$W" reset -q --hard "$A"; echo x > "$W/x"; git -C "$W" add x; git -C "$W" -c user.email=t@t -c user.name=t commit -qm locale
 rl env RILASCIO_CI_STATO="6 6 0 0" bash scripts/rilascia.sh "$B"; e=$?
 [ $e = 1 ] && prod_e "$A" && ok "rilascia G0: cartella divergente => fermo, prod non si muove" || fail "rilascia G0 divergente (exit $e)"
+# G5 (28/11/2026): se il deploy riapplichera' la catena, la catena si prova sulla copia della
+# produzione, e un rosso lì ferma il rilascio. Il caso vero: la 000287 cadeva a meta' deploy.
+git -C "$W" reset -q --hard "$B"; git -C "$RT/origin.git" update-ref refs/heads/prod "$B"
+mkdir -p "$W/db/migrations"; echo "SELECT 1;" > "$W/db/migrations/000002_y.sql"
+git -C "$W" add db; git -C "$W" -c user.email=t@t -c user.name=t commit -qm D; git -C "$W" push -q origin HEAD:refs/heads/main
+D="$(git -C "$W" rev-parse HEAD)"
+rl env RILASCIO_CI_STATO="6 6 0 0" RILASCIO_CATENA_ESITO=1 bash scripts/rilascia.sh "$D"; e=$?
+[ $e = 1 ] && prod_e "$B" && ok "rilascia G5: migrazione in attesa + catena rossa sulla copia della produzione => fermo" || fail "rilascia G5 catena rossa non ferma (exit $e)"
+: > "$RT/registro.vuoto"
+rl env RILASCIO_CI_STATO="6 6 0 0" RILASCIO_CATENA_ESITO=0 RILASCIO_REGISTRO="$RT/registro.vuoto" bash scripts/rilascia.sh "$D"; e=$?
+[ $e = 1 ] && prod_e "$B" && ok "rilascia G5: registro della produzione vuoto => fermo (non si dichiara sicuro al buio)" || fail "rilascia G5 registro vuoto (exit $e)"
+echo "000002_y.sql:$(git -C "$W" show "$D:db/migrations/000002_y.sql" | sha256sum | awk '{print $1}')" > "$RT/registro.allineato"
+rl env RILASCIO_CI_STATO="6 6 0 0" RILASCIO_CATENA_ESITO=1 RILASCIO_REGISTRO="$RT/registro.allineato" bash scripts/rilascia.sh "$D" --dry-run; e=$?
+[ $e = 0 ] && prod_e "$B" && ok "rilascia G5: niente in attesa => la catena non gira al deploy, la prova non serve" || fail "rilascia G5 niente in attesa (exit $e)"
+rl env RILASCIO_CI_STATO="6 6 0 0" RILASCIO_CATENA_ESITO=0 bash scripts/rilascia.sh "$D"; e=$?
+[ $e = 0 ] && prod_e "$D" && ok "rilascia G5: catena verde sulla copia della produzione => arma" || fail "rilascia G5 verde non arma (exit $e)"
 rm -rf "$RT"
 # 23/11: vm-deploy.sh (senza copia rilasciata) si allinea allo sha armato, non alla punta
 section "sync-target.sh — DEPLOY_SHA vince su origin/<ramo> (prova R1 sul gemello)"
@@ -2179,10 +2395,17 @@ BR="$(mktemp -d)"
 cat > "$BR/gh" <<'GHFINTO'
 #!/usr/bin/env bash
 echo "$*" >> "$BR_LOG"
-case "$*" in "pr list"*) printf '%s\n' aaa111 bbb222 ;; esac
+case "$*" in
+  "pr list"*statusCheckRollup*)
+    [ -z "${BR_LISTA_ROTTA:-}" ] || exit 1
+    # con BR_JSON il gh finto applica con jq vero il filtro passato dallo script (ultimo argomento)
+    if [ -n "${BR_JSON:-}" ]; then jq -r "${!#}" "$BR_JSON"; else cat "$BR_ROLLUP" 2>/dev/null || true; fi ;;
+  "pr list"*) printf '%s\n' aaa111 bbb222 ;;
+  *"statuses/${BR_ROTTA:-nessuna}"*) exit 1 ;;
+esac
 GHFINTO
 chmod +x "$BR/gh"
-br() { BR_LOG="$BR/log" BLOCCO_GH="$BR/gh" BLOCCO_FILE="$BR/stato/rilascio-armato" BLOCCO_REPO=o/r BLOCCO_TAG_REMOTE= \
+br() { BR_LOG="$BR/log" BR_ROLLUP="$BR/rollup" BLOCCO_GH="$BR/gh" BLOCCO_FILE="$BR/stato/rilascio-armato" BLOCCO_REPO=o/r BLOCCO_TAG_REMOTE= \
        bash "$ROOT/scripts/blocco-rilascio.sh" "$@" >/dev/null 2>&1; }
 stati() { grep -c "statuses/.* state=$1 " "$BR/log" 2>/dev/null || true; }
 br attivo; [ $? = 1 ] && ok "senza blocco: attivo -> 1" || fail "senza blocco attivo non esce 1"
@@ -2190,7 +2413,7 @@ br attivo; [ $? = 1 ] && ok "senza blocco: attivo -> 1" || fail "senza blocco at
 br attivo; [ $? = 0 ] && ok "dopo arma: attivo -> 0" || fail "dopo arma attivo non esce 0"
 [ "$(stati failure)" = 2 ] && ok "arma: failure su tutte le PR aperte (2)" || fail "arma: failure pubblicati $(stati failure)"
 : > "$BR/log"; br riconcilia ffff000000000000
-[ ! -s "$BR/log" ] && ok "riconcilia senza cambi di stato: nessuna chiamata" || fail "riconcilia ripubblica senza cambi"
+! grep -q "statuses/" "$BR/log" && ok "riconcilia senza cambi di stato: nessuna pubblicazione" || fail "riconcilia ripubblica senza cambi"
 br attivo; [ $? = 0 ] && ok "sha diverso in produzione: il blocco resta" || fail "blocco tolto con sha diverso"
 : > "$BR/log"; br riconcilia 1234567890abcdef
 br attivo; [ $? = 1 ] && ok "DEPLOYATO (sha armato in produzione): blocco tolto" || fail "DEPLOYATO non toglie il blocco"
@@ -2210,6 +2433,45 @@ grep -q "statuses/ccc333 .*state=failure" "$BR/log" && ok "stato-pr con blocco -
 br togli prova
 br attivo; [ $? = 1 ] && ok "togli: blocco tolto a mano" || fail "togli non toglie"
 br boh; [ $? = 2 ] && ok "comando sconosciuto -> 2" || fail "comando sconosciuto non esce 2"
+# 07/12: senza il workflow, riconcilia copre le PR nuove (senza stato) e quelle con lo stato sbagliato
+printf '%s\n' 'aaa111 SUCCESS' 'bbb222 MANCA' 'ccc333 FAILURE' > "$BR/rollup"
+: > "$BR/log"; br riconcilia
+[ "$(stati success)" = 2 ] && grep -q "statuses/bbb222 " "$BR/log" && grep -q "statuses/ccc333 " "$BR/log" && ! grep -q "statuses/aaa111 " "$BR/log" \
+  && ok "riconcilia: pubblica dove manca o e' diverso, non dove e' gia' giusto" || fail "riconcilia sulle teste aperte ($(stati success))"
+printf '%s\n' 'aaa111 SUCCESS' 'bbb222 SUCCESS' 'ccc333 SUCCESS' > "$BR/rollup"
+: > "$BR/log"; br riconcilia; br riconcilia
+[ "$(stati success)" = 0 ] && ok "riconcilia due volte su teste gia' giuste: nessuna pubblicazione" || fail "riconcilia non idempotente ($(stati success))"
+printf '%s\n' 'aaa111 MANCA' 'bbb222 MANCA' > "$BR/rollup"
+: > "$BR/log"; BR_ROTTA=aaa111 br riconcilia; e=$?
+[ $e = 0 ] && grep -q "statuses/bbb222 " "$BR/log" && ok "una PR che non si pubblica non ferma le altre" || fail "errore su una PR fatale (exit $e)"
+br arma 99; printf '%s\n' 'ddd444 MANCA' 'eee555 FAILURE' > "$BR/rollup"
+: > "$BR/log"; br riconcilia
+[ "$(stati failure)" = 1 ] && grep -q "statuses/ddd444 .*state=failure" "$BR/log" && ok "con rilascio armato la PR nuova riceve failure" || fail "PR nuova con blocco ($(stati failure))"
+# l'unica transizione che sbaglierebbe verso l'aperto: blocco armato, testa rimasta «success»
+printf '%s\n' 'fff666 SUCCESS' > "$BR/rollup"
+: > "$BR/log"; br riconcilia
+[ "$(stati failure)" = 1 ] && grep -q "statuses/fff666 .*state=failure" "$BR/log" && ok "armato + testa gia' success: parte una failure" || fail "success lasciata aperta con blocco ($(stati failure))"
+printf '%s\n' 'ggg777 PENDING' 'hhh888 ERROR' > "$BR/rollup"
+: > "$BR/log"; br riconcilia
+[ "$(stati failure)" = 2 ] && ok "stato pending o error: si ripubblica" || fail "pending/error non ripubblicati ($(stati failure))"
+br togli prova
+: > "$BR/log"
+out="$(BR_LOG="$BR/log" BR_LISTA_ROTTA=1 BLOCCO_GH="$BR/gh" BLOCCO_FILE="$BR/stato/rilascio-armato" BLOCCO_REPO=o/r BLOCCO_TAG_REMOTE= \
+       bash "$ROOT/scripts/blocco-rilascio.sh" riconcilia 2>&1)"; e=$?
+[ $e = 0 ] && ! grep -q "statuses/" "$BR/log" && printf '%s' "$out" | grep -q "non controllato" \
+  && ok "elenco delle PR che fallisce: esce 0, nessuna pubblicazione, lo dice" || fail "elenco fallito (exit $e: $out)"
+# il filtro jq VERO dello script: un check-run omonimo non vale come stato, lo StatusContext si'
+cat > "$BR/rollup.json" <<'ROLLUP'
+[{"headRefOid":"iii999","statusCheckRollup":[
+   {"__typename":"CheckRun","name":"rilascio-libero","conclusion":"FAILURE"},
+   {"__typename":"StatusContext","context":"rilascio-libero","state":"SUCCESS"}]},
+ {"headRefOid":"jjj000","statusCheckRollup":[
+   {"__typename":"CheckRun","name":"rilascio-libero","conclusion":"SUCCESS"}]},
+ {"headRefOid":"kkk111","statusCheckRollup":[]}]
+ROLLUP
+: > "$BR/log"; BR_JSON="$BR/rollup.json" br riconcilia
+[ "$(stati success)" = 2 ] && ! grep -q "statuses/iii999 " "$BR/log" && grep -q "statuses/jjj000 " "$BR/log" && grep -q "statuses/kkk111 " "$BR/log" \
+  && ok "filtro jq reale: legge lo StatusContext e ignora il check-run omonimo" || fail "filtro jq ($(stati success): $(grep statuses/ "$BR/log" | tr '\n' ' '))"
 rm -rf "$BR"
 # ------------------------------------------------- guardia dei valori J3* (20/11/2026)
 section "guardia valori: un testo che il codice o le migrazioni leggono non si traduce"
@@ -2278,7 +2540,7 @@ printf '#!/bin/sh\necho MINGW64_NT-10.0\n' > "$HK/bin/uname"
 printf '#!/bin/sh\necho "PS:$*"\n' > "$HK/bin/powershell.exe"
 chmod +x "$HK/bin/uname" "$HK/bin/powershell.exe"
 o="$(PATH="$HK/bin:$PATH" CLAUDE_PROJECT_DIR="$ROOT" sh "$SB" 2>&1)"
-if printf '%s' "$o" | grep -q 'PS:.*session-boot.ps1 -ProjectRoot'; then ok "Windows simulato: usa powershell.exe -File session-boot.ps1"; else fail "Windows simulato: ramo PowerShell non scelto ($o)"; fi
+if printf '%s' "$o" | grep 'PS:.*session-boot.ps1 -ProjectRoot' >/dev/null; then ok "Windows simulato: usa powershell.exe -File session-boot.ps1"; else fail "Windows simulato: ramo PowerShell non scelto ($o)"; fi
 # H5: gli altri hook (.sh) escono 0 senza input su ogni sistema. Dalla fixture: precompact
 # scrive nel diario del repo in cui gira, e non deve essere quello vero.
 for h in precompact-journal.sh qualita-lint.sh; do

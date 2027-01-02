@@ -27,10 +27,10 @@ const STEPS: Step[] = [
   { state: "tenantAdmin", route: "/organization/org-chart", file: "02-org-chart.png" },
   { state: "tenantAdmin", route: "/positions", file: "03-positions.png" },
   { state: "tenantAdmin", route: "/analytics/skills", file: "04-skills.png" },
-  { state: "tenantAdmin", route: "/insights/succession-readiness", file: "05-succession.png" },
+  // Giro 1 del ragionamento (8/12/2026): i quadri 05 (prontezza calcolata) e 08 (occupazioni ESCO)
+  // mostravano giudizi spenti per tutti e sono usciti dal giro pubblico (apps/web/src/app/demo/page.tsx).
   { state: "tenantAdmin", route: "/org-director", file: "06-maturity.png" },
   { state: "tenantAdmin", route: "/process-owner", file: "07-raci.png" },
-  { state: "employee", route: "/me/matching", file: "08-matching.png" },
   { state: "manager", route: "/me/team", file: "09-team.png" },
   { state: "tenantAdmin", route: "/dashboard", file: "10-dashboard.png" },
 ];

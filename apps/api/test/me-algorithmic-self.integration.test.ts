@@ -82,40 +82,23 @@ describe("/v1/me — ciò che un algoritmo dice di me (#126)", () => {
     expect(pulseAttesi).toBeGreaterThan(0);
   });
 
-  it("vedo le predizioni calcolate su di me, col modello che le ha prodotte", async () => {
+  // Giro 1 (decisione di Enzo dell'8/12/2026, GIUDIZI_SPENTI): le previsioni di prestazione sono
+  // spente per tutti, anche per la persona su cui sono state calcolate. Le righe restano
+  // (ADR-0035), la rotta risponde 410 con il motivo invece dei numeri.
+  it("le predizioni su di me sono spente: 410 JUDGMENT_SWITCHED_OFF, e le righe restano", async () => {
     const s = await login(suite, emailConPredizioni);
     const res = await suite.app.inject({
       method: "GET", url: "/v1/me/predictions", headers: { cookie: ch(s.cookies) },
     });
-    expect(res.statusCode).toBe(200);
-    const b = res.json() as {
-      total: number;
-      items: { type: string; value: number | null; modelName: string | null; computedAt: string | null }[];
-    };
-    expect(b.total).toBe(predizioniAttese);
-    // Il punteggio non esce nudo: la data esce sempre, e il posto per il modello c'è
-    // nel contratto. Che oggi il modello sia vuoto NON e' una scelta di questa rotta:
-    // e' un difetto del DATO, misurato il 2026-08-13 — tutte le 468 predizioni hanno
-    // `prediction_model_id` NULL, mentre in `sys_predictive_models` i modelli sono 4 e
-    // attivi. Registrato come debito; qui si asserisce il contratto, non si cementa il
-    // buco (se un giorno il collegamento tornera', questa riga restera' vera).
-    expect(b.items.every((i) => "modelName" in i)).toBe(true);
-    expect(b.items.every((i) => i.computedAt !== null)).toBe(true);
-  });
-
-  it("le predizioni su di me sono SOLO mie: il totale coincide con quello del database", async () => {
-    const s = await login(suite, emailConPredizioni);
-    const res = await suite.app.inject({
-      method: "GET", url: "/v1/me/predictions", headers: { cookie: ch(s.cookies) },
-    });
-    const b = res.json() as { total: number };
+    expect(res.statusCode).toBe(410);
+    const b = res.json() as { error: { code: string; details: { spento: string; motivo: string; alternativa: null } } };
+    expect(b.error.code).toBe("JUDGMENT_SWITCHED_OFF");
+    expect(b.error.details.spento).toBe("PREVISIONI");
+    expect(b.error.details.motivo.length).toBeGreaterThan(0);
     const tot = await uno<{ n: string }>(
       `SELECT count(*)::text AS n FROM sys.sys_model_predictions WHERE prediction_subject_user_id = $1`,
       [s.userId]);
-    expect(b.total).toBe(Number(tot?.n ?? -1));
-    // e non è il totale di tutti: se lo fosse, la rotta perderebbe i dati di 155 persone
-    const globale = await uno<{ n: string }>(`SELECT count(*)::text AS n FROM sys.sys_model_predictions`);
-    expect(b.total).toBeLessThan(Number(globale?.n ?? 0));
+    expect(Number(tot?.n ?? 0)).toBe(predizioniAttese);
   });
 
   it("come allievo vedo i miei abbinamenti; il lato mentore resta chiuso", async () => {
@@ -153,6 +136,8 @@ describe("/v1/me — ciò che un algoritmo dice di me (#126)", () => {
     for (const i of b.items as unknown as Record<string, unknown>[]) {
       expect(i).not.toHaveProperty("recommendationRank");
       expect(i).not.toHaveProperty("mentorUserId");
+      // G1-11 (giro 1): nemmeno il livello di competenza dell'altra persona.
+      expect(i).not.toHaveProperty("mentorLevel");
     }
   });
 

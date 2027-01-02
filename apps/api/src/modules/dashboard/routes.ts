@@ -1,7 +1,8 @@
 /**
  * apps/api/src/modules/dashboard/routes.ts
  * 4 endpoint: GET /v1/dashboard/widgets (role-gated) · /catalog · /catalog/:code
- * · /catalog/:code/data (#142 F3b — i dati dentro le viste).
+ * · /catalog/:code/data (#142 F3b — i dati dentro le viste) · /qualita e /qualita/dettaglio/:code
+ * (la salute dei dati della Panoramica, 6/12/2026).
  */
 
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
@@ -12,9 +13,14 @@ import {
   DashboardCodeParamSchema,
   DashboardDataResponseSchema,
   DashboardDetailResponseSchema,
+  DashboardQualitaDettaglioParamsSchema,
+  DashboardQualitaDettaglioResponseSchema,
+  DashboardQualitaQuerySchema,
+  DashboardQualitaResponseSchema,
   DashboardWidgetsResponseSchema,
 } from "@heuresys/shared";
 import { dashboardService } from "./service.js";
+import { qualitaService } from "./qualita.js";
 import { requirePermission } from "../../middleware/rbac.js";
 
 export const dashboardRoutes: FastifyPluginAsyncZod = async (app) => {
@@ -49,4 +55,21 @@ export const dashboardRoutes: FastifyPluginAsyncZod = async (app) => {
       response: { 200: DashboardDataResponseSchema },
     },
   }, async (req) => dashboardService.getDashboardData(actor(req), req.params.code));
+
+  // La salute dei dati della Panoramica (6/12/2026): chi vedeva «Panoramica azienda» (Amministratore
+  // di Sistema, Direttore HR, Amministratore del tenant, Amministratore delegato) vede la qualità dei
+  // dati del suo tenant; il mandato di piattaforma nomina il tenant.
+  app.get("/qualita", {
+    preHandler: [requirePermission("dashboard_company:view")],
+    schema: { querystring: DashboardQualitaQuerySchema, response: { 200: DashboardQualitaResponseSchema } },
+  }, async (req) => qualitaService.panoramica(actor(req), req.query.tenantId));
+
+  app.get("/qualita/dettaglio/:code", {
+    preHandler: [requirePermission("dashboard_company:view")],
+    schema: {
+      params: DashboardQualitaDettaglioParamsSchema,
+      querystring: DashboardQualitaQuerySchema,
+      response: { 200: DashboardQualitaDettaglioResponseSchema },
+    },
+  }, async (req) => qualitaService.dettaglio(actor(req), req.params.code, req.query.tenantId));
 };

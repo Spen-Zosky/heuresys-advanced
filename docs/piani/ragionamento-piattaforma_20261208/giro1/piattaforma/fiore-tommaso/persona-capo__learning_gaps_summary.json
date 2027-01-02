@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fiore, Tommaso",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps/summary",
+ "stato": 403,
+ "ms": 4,
+ "raccolto_il": "2026-12-08T06:22:48.175Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: gap_analysis:read",
+   "requestId": "0dad24a1-1b67-417a-b70e-22453969b724"
+  }
+ }
+}

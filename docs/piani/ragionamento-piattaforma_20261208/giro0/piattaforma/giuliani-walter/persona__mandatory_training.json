@@ -1,0 +1,74 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Giuliani, Walter",
+ "metodo": "GET",
+ "path": "/v1/mandatory-training",
+ "stato": 200,
+ "ms": 25,
+ "raccolto_il": "2026-12-08T04:07:18.729Z",
+ "corpo": {
+  "totals": {
+   "all": 18,
+   "people": 1,
+   "byState": {
+    "COMPLETATA": 14,
+    "ESONERATA": 0,
+    "SCADUTA": 1,
+    "IN_SCADENZA": 0,
+    "IN_CORSO": 2,
+    "DA_INIZIARE": 1
+   }
+  },
+  "items": [
+   {
+    "assignmentId": "beba4f1f-f06f-5023-aec4-30b07167acde",
+    "userId": "4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+    "userName": "Giuliani, Walter",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+    "kind": "MODULO",
+    "deadline": "2026-07-31",
+    "daysLeft": -130,
+    "state": "SCADUTA"
+   },
+   {
+    "assignmentId": "43d4e5f9-c9a5-4382-8682-b7bc264756c2",
+    "userId": "4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+    "userName": "Giuliani, Walter",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "Basilea III - Requisiti patrimoniali",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "74f427aa-5f3f-466d-856d-80bfdfcaaf30",
+    "userId": "4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+    "userName": "Giuliani, Walter",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "Gestione del rischio di liquidità",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "6542b1a2-71c6-426e-a1de-0148e5c0398a",
+    "userId": "4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+    "userName": "Giuliani, Walter",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "Gestione del rischio di mercato",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   }
+  ]
+ }
+}

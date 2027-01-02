@@ -17,13 +17,14 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { pool, closePool } from "../src/db/client.js";
 import { loginRaw } from "./helpers/login.js";
+import { approvalService } from "../src/modules/approvals/service.js";
 import {
   unCapoConSottoposti, unSottopostoOrganizzativo, unEstraneoOrganizzativo, type Attore,
 } from "./helpers/org-actors.js";
 import { delegationChainUserIds, orgSubtreeUserIds, ownUnitIds } from "../src/lib/scope/org.js";
 import { cognomeNomeSql } from "../src/lib/nome-persona-sql.js";
 
-const AMMINISTRA = "federica.marchetti@rtl-bank.org";
+const AMMINISTRA = "responsabile-hr@collaudo.invalid";
 
 let t: TestApp;
 let capo: Attore;
@@ -59,13 +60,17 @@ async function chiama(email: string, method: "GET" | "POST", url: string, payloa
   });
 }
 
-/** Una richiesta di approvazione con il capo come approvatore, creata dall'amministratore. */
+/**
+ * Una richiesta di approvazione con il capo come approvatore, creata dall'amministratore. Passa dal servizio, come
+ * fanno i moduli: dalla rotta generica un tipo con una regola (approvals/regole.ts) non si apre.
+ */
 async function richiestaPerIlCapo(resourceType: string, title: string, resourceId?: string) {
-  const r = await chiama(AMMINISTRA, "POST", "/v1/approvals", {
+  const chi = await pool.query<{ userId: string; tenantId: string }>(
+    `SELECT user_id AS "userId", user_tenant_id AS "tenantId" FROM sys.sys_users WHERE user_email = $1`, [AMMINISTRA],
+  );
+  const req = await approvalService.createRequest({ ...chi.rows[0]!, roles: ["HRMS_MANAGER"] }, {
     title, resourceType, approverUserIds: [capo.userId], ...(resourceId ? { resourceId } : {}),
-  });
-  expect(r.statusCode, `richiesta ${resourceType}: ${r.statusCode} ${r.body.slice(0, 300)}`).toBe(200);
-  const req = r.json() as { approvalRequestId: string };
+  }, { tipoRiservato: true });
   const passo = await pool.query<{ id: string }>(
     `SELECT approval_step_id AS id FROM sys.sys_approval_steps WHERE approval_step_request_id = $1`,
     [req.approvalRequestId],

@@ -50,7 +50,7 @@ ON CONFLICT (ui_interface_code) DO NOTHING;
 -- Canone i18n (ADR-0029): italiano in riga, inglese come sovrapposizione, campo canonico.
 INSERT INTO sys.sys_reference_translations (entity_table, entity_id, field, locale, text, source)
 SELECT 'sys_ui_interfaces', i.ui_interface_id, 'ui_interface_label', 'en',
-       'Consolidation with the prototype', 'MANUAL'
+       'Prototype consolidation', 'MANUAL'
   FROM sys.sys_ui_interfaces i
  WHERE i.ui_interface_code = 'tenant-consolidation'
 ON CONFLICT (entity_table, entity_id, field, locale)

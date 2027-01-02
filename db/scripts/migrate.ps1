@@ -90,8 +90,14 @@ foreach ($f in $files) {
     $sha = (Get-FileHash -Algorithm SHA256 $f.FullName).Hash.ToLower()
 
     # Il marcatore si cerca solo nella TESTATA: piu' avanti sarebbe prosa, e una
-    # migrazione che PARLA di `@migrate: once` non deve auto-marcarsi.
-    $head = Get-Content -LiteralPath $f.FullName -TotalCount 20
+    # migrazione che PARLA di `@migrate: once` non deve auto-marcarsi. La testata e'
+    # il blocco di commenti e righe vuote prima della prima istruzione, come in
+    # migrate.sh (giro 3 del ragionamento, voce G3-4).
+    $head = @()
+    foreach ($riga in (Get-Content -LiteralPath $f.FullName)) {
+        if ($riga -notmatch '^\s*(--.*)?$') { break }
+        $head += $riga
+    }
     $isOnce = [bool]($head | Where-Object { $_ -match '^--\s*@migrate:\s*once\s*$' })
     if ((-not $ForceAll) -and $isOnce -and $Ledger.ContainsKey($f.Name) -and $Ledger[$f.Name] -eq $sha) {
         Write-Host "[migrate] SALTATA $($f.Name) (una-tantum, gia' applicata con la stessa impronta)"

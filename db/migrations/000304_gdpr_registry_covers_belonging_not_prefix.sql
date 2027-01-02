@@ -185,7 +185,9 @@ SET gdpr_map_data_class       = EXCLUDED.gdpr_map_data_class,
     gdpr_map_erasure_strategy = EXCLUDED.gdpr_map_erasure_strategy,
     gdpr_map_reference_kind   = EXCLUDED.gdpr_map_reference_kind,
     gdpr_map_legal_basis      = EXCLUDED.gdpr_map_legal_basis,
-    updated_at                = now();
+    updated_at = now()
+WHERE (sys.sys_gdpr_data_map.gdpr_map_data_class, sys.sys_gdpr_data_map.gdpr_map_erasure_strategy, sys.sys_gdpr_data_map.gdpr_map_reference_kind, sys.sys_gdpr_data_map.gdpr_map_legal_basis)
+  IS DISTINCT FROM (EXCLUDED.gdpr_map_data_class, EXCLUDED.gdpr_map_erasure_strategy, EXCLUDED.gdpr_map_reference_kind, EXCLUDED.gdpr_map_legal_basis);
 
 -- [mandato K, R-0] sys_platform_user_tenant_assignments (mig 000421) e' nata DOPO le 27 righe
 -- di questo file, ma il controllo (a) sotto gira in QUESTO file e vede l'intero schema: stessa

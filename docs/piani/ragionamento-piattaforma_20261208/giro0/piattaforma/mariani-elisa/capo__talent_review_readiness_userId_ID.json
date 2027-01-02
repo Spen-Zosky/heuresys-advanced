@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Alessandro",
+ "metodo": "GET",
+ "path": "/v1/talent-review/readiness?userId=6b331339-93df-440d-aaf8-9e63ae211a64",
+ "stato": 403,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:06:47.559Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: talent:read",
+   "requestId": "da823f39-9652-406f-a1b3-ada6469b5c64"
+  }
+ }
+}

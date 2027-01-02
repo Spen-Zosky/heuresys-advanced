@@ -21,6 +21,8 @@ import type { Pool } from "pg";
 import { E2E_FIXTURE_LABEL, FIXTURE_TOTP_SECRETS } from "./mfa-fixture-secrets.js";
 import { passwordFor, TEST_PERSONA_PASSWORD } from "./personas.js";
 import { contaLoginVero, leggiSessione, salvaSessione } from "./session-cache.js";
+import { profiloPer } from "./profili-di-prova.js";
+import { userPermissionCodes } from "../../src/middleware/rbac.js";
 
 /** Anything with a Fastify-style inject() (the TestApp's instance). */
 interface Injectable {
@@ -28,6 +30,8 @@ interface Injectable {
     method: "POST";
     url: string;
     payload: Record<string, unknown>;
+    cookies?: Record<string, string>;
+    headers?: Record<string, string>;
   }): Promise<InjectResponse>;
 }
 interface InjectResponse {
@@ -86,6 +90,8 @@ export async function loginRaw<A extends Injectable>(
   // file che passano di qui di impersonare qualunque utente senza cambiare una
   // riga. Passarne una esplicita resta possibile (test di password errata).
   password?: string,
+  /** ADR-0066: il profilo con cui entrare, per chi ha più ruoli (vedi profili-di-prova.ts). */
+  opts: { profilo?: string } = {},
 ): Promise<Awaited<ReturnType<A["inject"]>>> {
   // Z-262: assente o segnaposto → si deriva dall'email dell'utente che stiamo
   // autenticando. Una password esplicita e diversa passa invariata: i test che
@@ -98,18 +104,56 @@ export async function loginRaw<A extends Injectable>(
   // arrivare altrove, e servirgli una sessione già pronta risponderebbe a una domanda
   // diversa da quella posta. L'access token è un JWT stateless: resta valido anche dopo
   // il rollback della transazione del file che lo ha ottenuto (D-52).
+  // ADR-0066: la sessione dipende dal profilo, quindi anche la sua copia salvata.
+  const profilo = opts.profilo ?? profiloPer(email);
+  const chiave = profilo ? `${email}#${profilo}` : email;
   if (derivata) {
-    const salvata = leggiSessione(email);
+    const salvata = leggiSessione(chiave);
     if (salvata) return rispostaDaCache(salvata) as Awaited<ReturnType<A["inject"]>>;
   }
   if (derivata) contaLoginVero(email);
+
+  /** ADR-0066 D2: dalla sessione di sola scelta al profilo voluto dalla prova. */
+  const scegli = async (r: InjectResponse): Promise<InjectResponse> => {
+    const b = r.json() as { status?: string; profiles?: string[]; csrfToken?: string };
+    if (b.status !== "role_selection_required") return r;
+    const profili = b.profiles ?? [];
+    // Una prova scritta prima di ADR-0066 che non dichiara il profilo entrava con l'unione dei
+    // ruoli: qui entra con il profilo che porta più permessi, il più vicino a quello che
+    // intendeva. Solo nelle prove: nel prodotto la scelta resta alla persona.
+    const scelto =
+      profilo && profili.includes(profilo)
+        ? profilo
+        : [...profili].sort(
+            (x, y) =>
+              userPermissionCodes({ roles: [y, "USER"] }).length - userPermissionCodes({ roles: [x, "USER"] }).length ||
+              x.localeCompare(y),
+          )[0];
+    if (!scelto) throw new Error(`login ${email}: sessione di scelta senza profili`);
+    const cookies: Record<string, string> = {};
+    for (const c of r.cookies) cookies[c.name] = c.value;
+    const s = await app.inject({
+      method: "POST",
+      url: "/v1/auth/active-role",
+      payload: { roleCode: scelto },
+      cookies,
+      headers: { "x-csrf-token": b.csrfToken ?? "" },
+    });
+    if (s.statusCode !== 200) throw new Error(`login ${email}: scelta del profilo ${scelto} → ${s.statusCode} ${s.body}`);
+    return s;
+  };
 
   const r1 = await app.inject({ method: "POST", url: "/v1/auth/login", payload: { email, password: pw } });
   if (r1.statusCode !== 200) throw new Error(`login ${email}: ${r1.statusCode}`);
   const b1 = r1.json() as { status?: string; challengeToken?: string };
   if (b1.status === "success" || b1.status === undefined) {
-    if (derivata) salvaSessione(email, r1);
+    if (derivata) salvaSessione(chiave, r1);
     return r1 as Awaited<ReturnType<A["inject"]>>;
+  }
+  if (b1.status === "role_selection_required") {
+    const s = await scegli(r1);
+    if (derivata) salvaSessione(chiave, s);
+    return s as Awaited<ReturnType<A["inject"]>>;
   }
   if (b1.status === "mfa_required") {
     const r2 = await app.inject({
@@ -118,6 +162,11 @@ export async function loginRaw<A extends Injectable>(
       payload: { email, password: pw, challengeToken: b1.challengeToken, mfaCode: totpFor(email) },
     });
     const b2 = r2.json() as { status?: string };
+    if (r2.statusCode === 200 && b2.status === "role_selection_required") {
+      const s = await scegli(r2);
+      if (derivata) salvaSessione(chiave, s);
+      return s as Awaited<ReturnType<A["inject"]>>;
+    }
     if (r2.statusCode !== 200 || b2.status !== "success") {
       // D-55 instrumentation: il flake intermittente è un 500 INTERNAL_ERROR il
       // cui stack VIVE nel log server (`errorHandler` → "Unhandled error"). Il
@@ -127,7 +176,7 @@ export async function loginRaw<A extends Injectable>(
         `login ${email}: TOTP step-2 failed (${r2.statusCode} ${JSON.stringify(b2)}; x-request-id=${String(reqId)} — per il 500 intermittente D-55 cerca "Unhandled error" con questo reqId nel log del run)`,
       );
     }
-    if (derivata) salvaSessione(email, r2);
+    if (derivata) salvaSessione(chiave, r2);
     return r2 as Awaited<ReturnType<A["inject"]>>;
   }
   if (b1.status === "mfa_enrollment_required") {

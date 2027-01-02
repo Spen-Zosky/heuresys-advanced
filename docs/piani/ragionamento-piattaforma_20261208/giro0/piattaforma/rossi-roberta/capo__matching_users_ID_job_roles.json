@@ -1,0 +1,86 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Cattaneo, Benedetta",
+ "metodo": "GET",
+ "path": "/v1/matching/users/3d8156ce-c028-4412-b342-5b1dc9e63d29/job-roles",
+ "stato": 200,
+ "ms": 29,
+ "raccolto_il": "2026-12-08T04:10:13.079Z",
+ "corpo": {
+  "items": [
+   {
+    "jobRoleId": "3966e441-f4ed-4912-a68e-ab7db1125ef2",
+    "jobRoleCode": "PROTO-2-2",
+    "jobRoleName": "consulente finanziario corporate",
+    "seniorityLevel": "MID",
+    "score": 0.7312267717269143
+   },
+   {
+    "jobRoleId": "b4e25125-83d8-4555-96d7-c462e0874b96",
+    "jobRoleCode": "PROTO-2-8",
+    "jobRoleName": "consulente finanziario corporate",
+    "seniorityLevel": "MID",
+    "score": 0.7312267717269143
+   },
+   {
+    "jobRoleId": "89125dac-9fa7-49ed-af7d-6072d662606b",
+    "jobRoleCode": "RTL-ROLE-INVESTMENT-ADVISOR",
+    "jobRoleName": "Consulente Investimenti",
+    "seniorityLevel": "MID",
+    "score": 0.7230602223650964
+   },
+   {
+    "jobRoleId": "e25e8391-a72d-4516-918d-0aa2744f173e",
+    "jobRoleCode": "PROTO-2-13",
+    "jobRoleName": "controllore finanziario",
+    "seniorityLevel": "MID",
+    "score": 0.7213436422362874
+   },
+   {
+    "jobRoleId": "60da9d82-8597-4fc2-ac98-3dba65e80715",
+    "jobRoleCode": "PROTO-2-10",
+    "jobRoleName": "consulente economico/consulente economica",
+    "seniorityLevel": "MID",
+    "score": 0.7152918554124792
+   },
+   {
+    "jobRoleId": "ea359f3f-84ff-424b-bd37-ff43d2e405f4",
+    "jobRoleCode": "PROTO-2-9",
+    "jobRoleName": "analista dei costi",
+    "seniorityLevel": "MID",
+    "score": 0.7125468049104213
+   },
+   {
+    "jobRoleId": "140c7b31-bb5a-4495-865c-590512d5fc29",
+    "jobRoleCode": "PROTO-2-3",
+    "jobRoleName": "pianificatore finanziario",
+    "seniorityLevel": "MID",
+    "score": 0.7061325363859806
+   },
+   {
+    "jobRoleId": "bb12a12d-9eaf-463d-a5a6-6372385c4f82",
+    "jobRoleCode": "PROTO-6-2",
+    "jobRoleName": "consulente creditizio/consulente creditizia",
+    "seniorityLevel": "MID",
+    "score": 0.7054848257944262
+   },
+   {
+    "jobRoleId": "ae73a07e-73db-463f-a688-ccbf56dbf66c",
+    "jobRoleCode": "PROTO-2-4",
+    "jobRoleName": "consulente finanziario",
+    "seniorityLevel": "MID",
+    "score": 0.6998186014652144
+   },
+   {
+    "jobRoleId": "d9b03772-a905-46ac-ab49-fe7875005457",
+    "jobRoleCode": "RTL-FX",
+    "jobRoleName": "Trader Cambi e Mercati Monetari",
+    "seniorityLevel": "MID",
+    "score": 0.6976357231549688
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 5
+ }
+}

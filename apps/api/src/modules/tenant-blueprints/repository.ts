@@ -573,38 +573,34 @@ export async function findSnapshot(
 }
 
 /**
- * Gli utenti che possono firmare un fascicolo: chi detiene `tenant_blueprint:approve`.
- *
- * `tenantId` filtra a chi appartiene DAVVERO quel fascicolo. Prima di R-5 (mig 000430,
- * mandato K) `tenant_blueprint:approve` stava solo su ruoli di piattaforma e un elenco
- * globale non creava ambiguita'. R-5 lo ha concesso anche a `TENANT_ADMIN` — un ruolo
- * PER TENANT — quindi un elenco senza filtro può restituire gli amministratori di PIÙ
- * aziende diverse: `approvalService.createRequest` rifiuta correttamente un elenco del
- * genere ("Cross-tenant approvers"), perché un amministratore di un'altra azienda non ha
- * alcun titolo a firmare questo fascicolo. Un fascicolo senza azienda (`tenantId: null`,
- * una trattativa) non ha NESSUN titolare fra i `TENANT_ADMIN`: nessuno di loro possiede
- * quella trattativa, quindi l'elenco è vuoto e il chiamante riceve `BLUEPRINT_NO_APPROVER`
- * — corretto, non un difetto: nessuno dovrebbe poter approvare l'accordo di un'altra azienda.
+ * Chi firma un fascicolo, fra chi detiene `tenant_blueprint:approve`: gli amministratori della sua
+ * azienda (ADR-0042, R-5: il cliente approva e possiede); se l'azienda non ne ha ancora, o il fascicolo
+ * è una trattativa senza azienda, i ruoli di piattaforma, che valgono per ogni azienda qualunque sia il
+ * loro tenant di casa. Mai le due firme insieme: una richiesta di approvazione vive in un tenant solo
+ * (I5) e `approvalService.createRequest` rifiuta un elenco misto. È la stessa scelta dell'importazione
+ * di persone (`tenant-import-runs`).
  */
 export async function findApprovers(db: Db, tenantId: string | null): Promise<Array<{ userId: string }>> {
-  // Un ruolo DI PIATTAFORMA (auth_role_is_platform, oggi solo PLATFORM_ADMIN) resta
-  // approvatore per QUALUNQUE tenant a prescindere dal proprio user_tenant_id "di casa"
-  // (I-G #35: e' lo stesso difetto gia' corretto per IMPLEMENTATION_CONSULTANT in R-8 —
-  // il tenant di residenza di un ruolo di piattaforma non e' il perimetro su cui opera).
-  // Un ruolo DI TENANT (es. TENANT_ADMIN, R-5) resta filtrato per user_tenant_id = $1:
-  // e' li' che serve il confine "cross-tenant approvers" che questa funzione difende.
   const r = await db.query<{ user_id: string }>(
-    `SELECT DISTINCT u.user_id
-       FROM sys.sys_users u
-       JOIN sys.sys_user_auth_roles ur
-         ON ur.user_auth_role_user_id = u.user_id AND ur.user_auth_role_revoked_at IS NULL
-       JOIN sys.sys_auth_role_permissions rp ON rp.auth_role_id = ur.user_auth_role_role_id
-       JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
-       JOIN sys.sys_auth_roles role ON role.auth_role_id = ur.user_auth_role_role_id
-      WHERE p.auth_permission_code = 'tenant_blueprint:approve'
-        AND u.user_status = 'ACTIVE'
-        AND (role.auth_role_is_platform OR u.user_tenant_id = $1)
-      ORDER BY u.user_id`,
+    `WITH firmatari AS (
+       SELECT u.user_id,
+              COALESCE(u.user_tenant_id = $1::uuid, false) AS dell_azienda,
+              bool_or(role.auth_role_is_platform) AS di_piattaforma
+         FROM sys.sys_users u
+         JOIN sys.sys_user_auth_roles ur
+           ON ur.user_auth_role_user_id = u.user_id AND ur.user_auth_role_revoked_at IS NULL
+         JOIN sys.sys_auth_role_permissions rp
+           ON rp.auth_role_id = ur.user_auth_role_role_id AND rp.revoked_at IS NULL
+         JOIN sys.sys_auth_permissions p ON p.auth_permission_id = rp.auth_permission_id
+         JOIN sys.sys_auth_roles role ON role.auth_role_id = ur.user_auth_role_role_id
+        WHERE p.auth_permission_code = 'tenant_blueprint:approve'
+          AND u.user_status = 'ACTIVE'
+        GROUP BY u.user_id, u.user_tenant_id
+     )
+     SELECT user_id FROM firmatari
+      WHERE dell_azienda
+         OR (di_piattaforma AND NOT EXISTS (SELECT 1 FROM firmatari WHERE dell_azienda))
+      ORDER BY user_id`,
     [tenantId],
   );
   return r.rows.map((x) => ({ userId: x.user_id }));

@@ -1,0 +1,24 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/me/skill-gap-scores",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:13:53.931Z",
+ "corpo": {
+  "items": [
+   {
+    "skillGapScoreId": "904e196a-818d-494b-8a91-0c286bc3246d",
+    "positionId": "d2555156-09ff-43a9-99ca-d686f97df5c4",
+    "positionTitle": "Responsabile della Divisione Risorse Umane e Organizzazione",
+    "score": "31.88",
+    "segment": "MINOR_GAP",
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   }
+  ],
+  "total": 1
+ }
+}

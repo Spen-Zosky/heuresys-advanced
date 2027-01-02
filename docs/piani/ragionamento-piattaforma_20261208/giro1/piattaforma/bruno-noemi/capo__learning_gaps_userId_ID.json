@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Gatti, Cristina",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=046685d4-c58d-4a22-a03b-eb5e74d6f9c3",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:17:33.389Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: gap_analysis:read",
+   "requestId": "fb51ecff-4f6e-4e7c-8d1a-793a5a72e2c2"
+  }
+ }
+}

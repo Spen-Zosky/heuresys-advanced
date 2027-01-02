@@ -449,12 +449,28 @@ describe("/v1/auth/mfa EMAIL_OTP factor (MVP-4)", () => {
     });
     const tok3 = (step1c.json() as { challengeToken: string }).challengeToken;
     const goodCode = app.mailer.lastOtpCode()!;
-    const ok = await app.app.inject({
+    let ok = await app.app.inject({
       method: "POST",
       url: "/v1/auth/login",
       payload: { email: OTP_EMAIL, password: OTP_PASSWORD, challengeToken: tok3, mfaCode: goodCode },
     });
     expect(ok.statusCode).toBe(200);
+    // ADR-0066: se sulla copia di collaudo la persona ha più profili, dopo il secondo fattore
+    // passa dalla scelta; qui si sceglie il primo e la sessione piena arriva da lì.
+    const passo = ok.json() as { status: string; profiles?: string[]; csrfToken?: string };
+    if (passo.status === "role_selection_required") {
+      expect(passo.profiles?.length ?? 0).toBeGreaterThan(1);
+      const jar: Record<string, string> = {};
+      for (const c of ok.cookies) jar[c.name] = c.value;
+      ok = await app.app.inject({
+        method: "POST",
+        url: "/v1/auth/active-role",
+        payload: { roleCode: passo.profiles![0] },
+        cookies: jar,
+        headers: { "x-csrf-token": passo.csrfToken ?? "" },
+      });
+      expect(ok.statusCode).toBe(200);
+    }
     const okJson = ok.json() as { status: string; user?: { userId: string } };
     expect(okJson.status).toBe("success");
     expect(okJson.user?.userId).toBe(userId);

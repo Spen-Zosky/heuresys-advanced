@@ -6,11 +6,12 @@
  * `isInForce` è **derivato in SQL, non memorizzato**: una colonna «in vigore» sarebbe vera
  * il giorno che la scrivi e falsa il giorno dopo, e nessuno se ne accorgerebbe. La regola è
  * una sola e sta qui: stato `ACTIVE`, decorrenza non futura, scadenza assente o non passata.
+ * «Oggi» è il giorno di Roma (`OGGI_A_ROMA_SQL`), non quello della sessione del database.
  */
 import type { Pool, PoolClient } from "pg";
 import type { Delegation, DelegationListQuery } from "@heuresys/shared";
 import { delegationKindOf } from "@heuresys/shared";
-import { toDateOnly } from "../../lib/date-only.js";
+import { OGGI_A_ROMA_SQL, toDateOnly } from "../../lib/date-only.js";
 
 export type DbConnector = Pool | PoolClient;
 
@@ -44,8 +45,8 @@ const SELEZIONE = `
   nullif(trim(both ', ' from coalesce(ud.user_last_name,'') || ', ' || coalesce(ud.user_first_name,'')), '') AS delegator_name,
   nullif(trim(both ', ' from coalesce(ue.user_last_name,'') || ', ' || coalesce(ue.user_first_name,'')), '') AS delegate_name,
   (d.user_delegation_status = 'ACTIVE'
-   AND d.user_delegation_starts_on <= current_date
-   AND (d.user_delegation_ends_on IS NULL OR d.user_delegation_ends_on >= current_date)) AS is_in_force`;
+   AND d.user_delegation_starts_on <= ${OGGI_A_ROMA_SQL}
+   AND (d.user_delegation_ends_on IS NULL OR d.user_delegation_ends_on >= ${OGGI_A_ROMA_SQL})) AS is_in_force`;
 
 const DA = `
   FROM sys.sys_user_delegations d
@@ -101,8 +102,8 @@ export async function listDelegations(
   }
   if (filtro.inForce === true) {
     where.push(`d.user_delegation_status = 'ACTIVE'
-                AND d.user_delegation_starts_on <= current_date
-                AND (d.user_delegation_ends_on IS NULL OR d.user_delegation_ends_on >= current_date)`);
+                AND d.user_delegation_starts_on <= ${OGGI_A_ROMA_SQL}
+                AND (d.user_delegation_ends_on IS NULL OR d.user_delegation_ends_on >= ${OGGI_A_ROMA_SQL})`);
   }
   const clausola = `WHERE ${where.join(" AND ")}`;
 
@@ -219,8 +220,8 @@ export async function chainDelegationsInForceReceived(
         AND d.user_delegation_delegate_id = $2
         AND d.user_delegation_scope IN ('APPROVALS', 'PROCESS_STEP')
         AND d.user_delegation_status = 'ACTIVE'
-        AND d.user_delegation_starts_on <= current_date
-        AND (d.user_delegation_ends_on IS NULL OR d.user_delegation_ends_on >= current_date)
+        AND d.user_delegation_starts_on <= ${OGGI_A_ROMA_SQL}
+        AND (d.user_delegation_ends_on IS NULL OR d.user_delegation_ends_on >= ${OGGI_A_ROMA_SQL})
       ORDER BY d.created_at`,
     [tenantId, delegateUserId],
   );
@@ -356,8 +357,8 @@ export async function upcomingApprovedAbsences(
        FROM sys.sys_time_off_requests
       WHERE request_tenant_id = $1 AND request_subject_user_id = $2
         AND request_status = 'APPROVED'
-        AND request_end_date >= current_date
-        AND request_start_date <= current_date + $3::int
+        AND request_end_date >= ${OGGI_A_ROMA_SQL}
+        AND request_start_date <= ${OGGI_A_ROMA_SQL} + $3::int
       ORDER BY request_start_date`,
     [tenantId, userId, giorni],
   );

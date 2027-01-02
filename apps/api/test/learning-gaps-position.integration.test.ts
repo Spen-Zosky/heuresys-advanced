@@ -38,7 +38,7 @@ let storicheConPosizione = 0;
 beforeAll(async () => {
   t = await buildTestApp();
 
-  const login = await loginRaw(t.app, "federica.marchetti@rtl-bank.org");
+  const login = await loginRaw(t.app, "responsabile-hr@collaudo.invalid");
   cookies = (login.cookies as { name: string; value: string }[])
     .map((c) => `${c.name}=${c.value}`)
     .join("; ");

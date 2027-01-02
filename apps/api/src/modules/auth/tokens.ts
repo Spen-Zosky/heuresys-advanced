@@ -127,6 +127,18 @@ export function setEnrollmentCookies(reply: FastifyReply, bundle: EnrollmentCook
 }
 
 /**
+ * ADR-0066 D2: la sessione di sola scelta del profilo. Come l'iscrizione: solo il gettone di
+ * accesso (claim `psel`, roles []) e il CSRF, nessun token di rinnovo. In più toglie un token di
+ * rinnovo rimasto da una sessione precedente: un rinnovo silenzioso non deve riportare in vita il
+ * profilo di prima mentre la persona sta scegliendo.
+ */
+export function setSelectionCookies(reply: FastifyReply, bundle: EnrollmentCookieBundle): void {
+  setEnrollmentCookies(reply, bundle);
+  reply.clearCookie(COOKIES.REFRESH, { path: REFRESH_COOKIE_PATH });
+  reply.clearCookie(COOKIES.REFRESH, { path: LEGACY_REFRESH_COOKIE_PATH });
+}
+
+/**
  * Clears all three auth cookies. Must mirror the path attributes used on set,
  * otherwise the browser keeps the cookie alive.
  */

@@ -1,0 +1,34 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/talent-review/fit?userId=69a302ac-46fb-4428-8b1f-b94e80a5e048",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T04:01:25.429Z",
+ "corpo": {
+  "items": [
+   {
+    "fitScoreId": "b3b1caa2-1aa6-474d-bc07-e5de20722dac",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "69a302ac-46fb-4428-8b1f-b94e80a5e048",
+    "subjectUserName": "Gallo, Roberta",
+    "positionId": "3f0176c7-9321-4503-8901-e26bff35262d",
+    "positionTitle": "Cassiere",
+    "dimension": "OVERALL",
+    "score": 66.68,
+    "payload": {
+     "source_id": "82f7f1c7-ba3e-4d35-aa43-95b10d146da6",
+     "source_table": "skill_gap_analyses",
+     "analysis_type": "individual_role",
+     "coverage_score": 61.72,
+     "proficiency_score": 60.93
+    },
+    "computedAt": "2026-05-13T00:00:00.000Z",
+    "createdAt": "2026-06-03T20:50:57.274Z"
+   }
+  ],
+  "total": 1
+ }
+}

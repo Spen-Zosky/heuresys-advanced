@@ -5,8 +5,9 @@
  */
 
 import type { Pool, PoolClient } from "pg";
+import { NESSUNA_POSIZIONE } from "../../lib/scope/squadra-vuota.js";
 import { cognomeNomeSql } from "../../lib/nome-persona-sql.js";
-import { soloPersone } from "../../lib/scope/persone.js";
+import { personaInForza, soloPersone } from "../../lib/scope/persone.js";
 import type {
   DashboardCounters,
   DashboardLearningDeadline,
@@ -14,6 +15,7 @@ import type {
   DashboardTrend,
   DashboardTrendKey,
 } from "@heuresys/shared";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
 export type DbConnector = Pool | PoolClient;
 
@@ -51,12 +53,12 @@ export async function getDashboardCounters(
          JOIN sys.sys_users u ON u.user_id = a.user_position_assignment_user_id
         WHERE a.user_position_assignment_position_id = ANY($1::uuid[])
           AND a.user_position_assignment_status = 'ACTIVE'
-          AND ${soloPersone("u")}`,
+          AND ${personaInForza("u")}`,
       [scope.teamPositionIds],
     );
     userCount = Number(r1.rows[0]?.c ?? 0);
 
-    positionCount = scope.teamPositionIds.length;
+    positionCount = scope.teamPositionIds.filter((id) => id !== NESSUNA_POSIZIONE).length;
 
     const r3 = await q.query<{ c: string }>(
       `SELECT count(DISTINCT position_organization_unit_id)::text AS c
@@ -91,7 +93,7 @@ export async function getDashboardCounters(
       learning_gaps: string;
     }>(
       `SELECT
-         (SELECT count(*) FROM sys.sys_users u WHERE u.user_tenant_id = $1 AND ${soloPersone("u")})::text AS users,
+         (SELECT count(*) FROM sys.sys_users u WHERE u.user_tenant_id = $1 AND ${personaInForza("u")})::text AS users,
          (SELECT count(*) FROM sys.sys_positions WHERE position_tenant_id = $1 AND position_is_active = true)::text AS positions,
          (SELECT count(*) FROM sys.sys_organization_units WHERE organization_unit_tenant_id = $1)::text AS ous,
          (SELECT count(*) FROM sys.sys_learning_paths WHERE learning_path_tenant_id = $1)::text AS learning_paths,
@@ -114,7 +116,7 @@ export async function getDashboardCounters(
       learning_gaps: string;
     }>(
       `SELECT
-         (SELECT count(*) FROM sys.sys_users u WHERE ${soloPersone("u")})::text AS users,
+         (SELECT count(*) FROM sys.sys_users u WHERE ${personaInForza("u")})::text AS users,
          (SELECT count(*) FROM sys.sys_positions WHERE position_is_active = true)::text AS positions,
          (SELECT count(*) FROM sys.sys_organization_units)::text AS ous,
          (SELECT count(*) FROM sys.sys_learning_paths)::text AS learning_paths,
@@ -457,28 +459,46 @@ export async function unitaNelPerimetroOrganizzativo(
   return r.rows.map((x) => x.ou_id);
 }
 
-/** Trend entities backed by a real creation/detection timestamp. */
+/**
+ * Trend entities, contati alla DATA DI COMPETENZA (giro 1 del ragionamento, G1-6, 8/12/2026).
+ * Prima la serie contava le righe per data di CARICAMENTO (`created_at`): dopo un'importazione la
+ * tendenza era sempre 0%. Ora ogni settimana conta ciò che era in essere alla sua fine: persone
+ * assunte e non ancora cessate, posizioni e unità valide. I percorsi formativi (un catalogo) e i
+ * divari formativi (data di rilevazione non verificata) non hanno più una tendenza.
+ * `presente` è la condizione su una riga `t` alla data DATA (fine della settimana).
+ */
 const TREND_ENTITIES: ReadonlyArray<{
   key: DashboardTrendKey;
   table: string;
-  tsColumn: string;
   tenantColumn: string;
-  /** Additional row filter (columns prefixed with the `t` alias). */
-  extraWhere: string;
+  presente: string;
 }> = [
-  { key: "users", table: "sys.sys_users", tsColumn: "created_at", tenantColumn: "user_tenant_id", extraWhere: `AND ${soloPersone("t")}` },
-  { key: "positions", table: "sys.sys_positions", tsColumn: "created_at", tenantColumn: "position_tenant_id", extraWhere: "AND t.position_is_active = true" },
-  { key: "organizationUnits", table: "sys.sys_organization_units", tsColumn: "created_at", tenantColumn: "organization_unit_tenant_id", extraWhere: "" },
-  { key: "learningPaths", table: "sys.sys_learning_paths", tsColumn: "created_at", tenantColumn: "learning_path_tenant_id", extraWhere: "" },
-  { key: "learningGaps", table: "sys.sys_learning_gaps", tsColumn: "learning_gap_detected_at", tenantColumn: "learning_gap_tenant_id", extraWhere: "" },
+  {
+    key: "users", table: "sys.sys_users", tenantColumn: "user_tenant_id",
+    presente: `t.user_type IS DISTINCT FROM 'SERVICE' AND EXISTS (
+      SELECT 1 FROM sys.sys_user_employment e
+       WHERE e.user_employment_user_id = t.user_id
+         AND e.user_employment_hire_date <= DATA
+         AND (e.user_employment_termination_date IS NULL OR e.user_employment_termination_date > DATA))`,
+  },
+  {
+    key: "positions", table: "sys.sys_positions", tenantColumn: "position_tenant_id",
+    presente: `t.position_effective_from <= DATA AND (t.position_effective_to IS NULL OR t.position_effective_to > DATA)`,
+  },
+  {
+    key: "organizationUnits", table: "sys.sys_organization_units", tenantColumn: "organization_unit_tenant_id",
+    presente: `t.organization_unit_effective_from <= DATA AND (t.organization_unit_effective_to IS NULL OR t.organization_unit_effective_to > DATA)`,
+  },
 ];
 
 function trendDelta(current: number, previousWeek: number): {
-  deltaPct: number;
+  deltaPct: number | null;
   direction: DashboardTrend["direction"];
 } {
   if (current === previousWeek) return { deltaPct: 0, direction: "flat" };
-  if (previousWeek === 0) return { deltaPct: current > 0 ? 100 : 0, direction: current > 0 ? "up" : "flat" };
+  // Giro 1 del ragionamento (G1-14): da zero non c'è una percentuale. Prima si scriveva +100%,
+  // un numero inventato; ora la variazione «non si sa» e la pagina non la mostra.
+  if (previousWeek === 0) return { deltaPct: null, direction: "up" };
   const pct = ((current - previousWeek) / previousWeek) * 100;
   return { deltaPct: Math.round(pct * 10) / 10, direction: current > previousWeek ? "up" : "down" };
 }
@@ -504,41 +524,20 @@ export async function getDashboardTrends(
       params.push(scope.tenantId);
       tenantClause = `AND t.${e.tenantColumn} = $${params.length}`;
     }
+    // La fine di ogni settimana (domenica), l'ultima è oggi: la serie dice quanti erano in essere.
+    const presente = e.presente.replaceAll("DATA", "wk.d");
     const r = await q.query<{ c: number }>(
       `WITH wk AS (
-         SELECT generate_series(
-           date_trunc('week', now()) - ($1::int - 1) * interval '1 week',
-           date_trunc('week', now()),
-           interval '1 week'
-         ) AS w
-       ),
-       bounds AS (SELECT min(w) AS first_w, max(w) AS last_w FROM wk),
-       inc AS (
-         SELECT date_trunc('week', t.${e.tsColumn}) AS wb, count(*)::int AS n
-           FROM ${e.table} t, bounds b
-          WHERE t.${e.tsColumn} >= b.first_w
-            AND t.${e.tsColumn} <  b.last_w + interval '1 week'
-            ${tenantClause}
-            ${e.extraWhere}
-          GROUP BY 1
-       ),
-       baseline AS (
-         SELECT count(*)::int AS n
-           FROM ${e.table} t, bounds b
-          WHERE t.${e.tsColumn} < b.first_w
-            ${tenantClause}
-            ${e.extraWhere}
+         SELECT least((w + interval '6 days')::date, ${OGGI_A_ROMA_SQL}) AS d
+           FROM generate_series(
+             date_trunc('week', ${OGGI_A_ROMA_SQL}::timestamp) - ($1::int - 1) * interval '1 week',
+             date_trunc('week', ${OGGI_A_ROMA_SQL}::timestamp),
+             interval '1 week'
+           ) AS w
        )
-       -- Cumulative weekly count = rows before the window (baseline) + running sum of
-       -- per-week increments. Two scans total (baseline + inc) instead of one correlated
-       -- count(*) re-scanning the table per week bucket. Output is identical. F-005.
-       SELECT (
-         (SELECT n FROM baseline)
-         + (SUM(COALESCE(i.n, 0)) OVER (ORDER BY wk.w))
-       )::int AS c
-       FROM wk
-       LEFT JOIN inc i ON i.wb = wk.w
-       ORDER BY wk.w`,
+       SELECT (SELECT count(*) FROM ${e.table} t WHERE ${presente} ${tenantClause})::int AS c
+         FROM wk
+        ORDER BY wk.d`,
       params,
     );
     const series = r.rows.map((row) => Number(row.c));

@@ -19,7 +19,8 @@
 import type { ComponentProps, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { EmptyState, ErrorState, Spinner } from "@heuresys/ui";
-import { Inbox, Lock } from "lucide-react";
+import { Inbox, Lock, PowerOff } from "lucide-react";
+import type { GiudizioSpentoId } from "@heuresys/shared";
 import { isApiError, NetworkError, SessionExpiredError, testoErrore, testoPerLaPersona } from "@/lib/api/errors";
 
 /**
@@ -193,4 +194,24 @@ export function StatoDellaQuery({
     return <StatoVuoto livelloTitolo={livelloTitolo} {...(vuotoTitolo ? { titolo: vuotoTitolo } : {})} {...(vuotoMotivo ? { motivo: vuotoMotivo } : {})} />;
   }
   return <>{children}</>;
+}
+
+/**
+ * Un giudizio SPENTO per tutti (giro 1 del ragionamento, decisione di Enzo dell'8/12/2026,
+ * `GIUDIZI_SPENTI` di @heuresys/shared): la pagina o la scheda dice perché non mostra numeri e
+ * che cosa resta, invece di un errore o di un vuoto. Il testo vive nelle due lingue
+ * (`common:giudizioSpento.<id>`), il motivo della fonte unica è il suo originale italiano.
+ */
+export function StatoSpento({ giudizio, livelloTitolo, testId = "stato-spento" }: { giudizio: GiudizioSpentoId; livelloTitolo?: LivelloTitolo; testId?: string }) {
+  const { t } = useTranslation();
+  return (
+    <div data-testid={testId} data-stato="spento" data-giudizio={giudizio}>
+      <EmptyState
+        icon={<PowerOff className="h-6 w-6" aria-hidden="true" />}
+        title={t(`common:giudizioSpento.titolo.${giudizio}`)}
+        description={t(`common:giudizioSpento.motivo.${giudizio}`)}
+        headingLevel={livelloTitolo}
+      />
+    </div>
+  );
 }

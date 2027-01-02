@@ -2,7 +2,7 @@
  * apps/api/test/talent-review.integration.test.ts — A/L3 (#29).
  *
  * READ-only API over six dormant talent-intelligence tables. Talent = EVALUATION,
- * org-gated (ADR-0027 F3): PLATFORM_ADMIN → all; TENANT_ADMIN (HR mandate) → whole
+ * org-gated (ADR-0027 F3): PLATFORM_ADMIN → all; HRMS_MANAGER (HR mandate) → whole
  * tenant; MANAGER → transitive org sub-tree; USER → 403 (no self-view by product
  * decision). Critical positions/coverage are position-level (catalog, no org gate).
  * All expectations derive from the LIVE DB.
@@ -13,6 +13,7 @@ import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 import { orgSubtreeUserIds } from "../src/lib/scope/org.js";
+import { EquitaDichiarazioneSchema } from "@heuresys/shared";
 
 const PWD = TEST_PERSONA_PASSWORD;
 const BANDS = new Set(["LOW", "MEDIUM", "HIGH"]);
@@ -44,12 +45,12 @@ describe("#29 A/L3 talent-review 9-box read", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
     admin = await login(suite, "platform-test-admin@collaudo.invalid");
-    federica = await login(suite, "governo@collaudo.invalid"); // TENANT_ADMIN (HR mandate)
+    federica = await login(suite, "responsabile-hr@collaudo.invalid"); // HRMS_MANAGER (HR mandate)
     paolo = await login(suite, "paolo.caputo@rtl-bank.org"); // MANAGER
     tommaso = await login(suite, "tommaso.fiore@rtl-bank.org"); // USER (paolo's report, no talent:read)
     const t = await pool.query<{ user_tenant_id: string }>(
       `SELECT user_tenant_id FROM sys.sys_users WHERE user_email = $1`,
-      ["governo@collaudo.invalid"]);
+      ["responsabile-hr@collaudo.invalid"]);
     rtlTenantId = t.rows[0]!.user_tenant_id;
     paoloSubtree = await orgSubtreeUserIds(pool, await userId("paolo.caputo@rtl-bank.org"));
   });
@@ -73,7 +74,7 @@ describe("#29 A/L3 talent-review 9-box read", () => {
     expect(body.items.length).toBe(1);
   });
 
-  it("TENANT_ADMIN (HR mandate) nine-box total == own-tenant count (live-derived)", async () => {
+  it("HRMS_MANAGER (HR mandate) nine-box total == own-tenant count (live-derived)", async () => {
     const live = await liveCount(
       `SELECT count(*)::text AS n FROM sys.sys_talent_scores WHERE talent_score_tenant_id = $1`,
       [rtlTenantId]);
@@ -135,11 +136,12 @@ describe("#29 A/L3 talent-review 9-box read", () => {
 
   // ── fit / readiness / succession: org axis (PLATFORM_ADMIN == whole live table) ──
 
-  it("fit/readiness/succession PLATFORM_ADMIN totals match the live tables", async () => {
+  // Giro 3, G3-1: readiness e succession sono spente con la prontezza calcolata (righe importate
+  // dal sistema vecchio); il 410 lo prova giudizi-spenti.integration.test.ts. I loro casi di prima
+  // si recuperano con `git show` da questo file prima del giro 3.
+  it("fit PLATFORM_ADMIN total matches the live table", async () => {
     const cases: [string, string][] = [
       ["/v1/talent-review/fit", "sys.sys_employee_position_fit_scores"],
-      ["/v1/talent-review/readiness", "sys.sys_readiness_scores"],
-      ["/v1/talent-review/succession", "sys.sys_succession_scores"],
     ];
     for (const [url, table] of cases) {
       const live = await liveCount(`SELECT count(*)::text AS n FROM ${table}`);
@@ -151,23 +153,10 @@ describe("#29 A/L3 talent-review 9-box read", () => {
     }
   });
 
-  it("readiness MANAGER is org-scoped to sub-tree subjects (I18)", async () => {
-    const expected = await liveCount(
-      `SELECT count(*)::text AS n FROM sys.sys_readiness_scores WHERE readiness_score_user_id = ANY($1::uuid[])`,
-      [paoloSubtree]);
-    const r = await suite.app.inject({
-      method: "GET", url: "/v1/talent-review/readiness?limit=200", headers: { cookie: ch(paolo.cookies) },
-    });
-    expect(r.statusCode).toBe(200);
-    const body = r.json() as { items: { userId: string }[]; total: number };
-    expect(body.total).toBe(expected);
-    expect(body.items.every((i) => paoloSubtree.includes(i.userId))).toBe(true);
-  });
-
   // ── critical positions / coverage: catalog (tenant-only, no org gate) ───────
 
   it("critical-positions catalog: PLATFORM_ADMIN total == whole live table", async () => {
-    const live = await liveCount(`SELECT count(*)::text AS n FROM sys.sys_critical_positions`);
+    const live = await liveCount(`SELECT count(*)::text AS n FROM sys.sys_critical_positions JOIN sys.sys_positions ON position_id = critical_position_position_id AND position_is_active`);
     const r = await suite.app.inject({
       method: "GET", url: "/v1/talent-review/critical-positions?limit=200", headers: { cookie: ch(admin.cookies) },
     });
@@ -194,9 +183,9 @@ describe("#29 A/L3 talent-review 9-box read", () => {
   });
 
   it("critical-coverage catalog: PLATFORM_ADMIN all; TENANT_ADMIN own-tenant (live-derived)", async () => {
-    const liveAll = await liveCount(`SELECT count(*)::text AS n FROM sys.sys_critical_positions`);
+    const liveAll = await liveCount(`SELECT count(*)::text AS n FROM sys.sys_critical_positions JOIN sys.sys_positions ON position_id = critical_position_position_id AND position_is_active`);
     const liveRtl = await liveCount(
-      `SELECT count(*)::text AS n FROM sys.sys_critical_positions WHERE critical_position_tenant_id = $1`,
+      `SELECT count(*)::text AS n FROM sys.sys_critical_positions JOIN sys.sys_positions ON position_id = critical_position_position_id AND position_is_active WHERE critical_position_tenant_id = $1`,
       [rtlTenantId]);
     const rA = await suite.app.inject({
       method: "GET", url: "/v1/talent-review/critical-coverage?limit=200", headers: { cookie: ch(admin.cookies) },
@@ -236,5 +225,39 @@ describe("#29 A/L3 talent-review 9-box read", () => {
       if (i.ready6moCount !== undefined) expect(i.ready6moCount).toBe(atteso(i.positionId, "READY_6_MONTHS"));
       if (i.ready1yCount !== undefined) expect(i.ready1yCount).toBe(atteso(i.positionId, "READY_1_YEAR"));
     }
+  });
+
+  it("E12: il 9-box dichiara l'equità sull'intera popolazione del perimetro, non sulla pagina", async () => {
+    const casi = [
+      { url: "/v1/talent-review/nine-box?limit=1", tabella: "sys_talent_scores", prefisso: "talent_score", favorevole: "POTENZIALE_ALTO", ingressi: ["latest_overall_rating", "latest_potential_rating"] },
+    ];
+    for (const c of casi) {
+      const persone = await liveCount(
+        `SELECT count(DISTINCT ${c.prefisso}_user_id)::text AS n FROM sys.${c.tabella} WHERE ${c.prefisso}_tenant_id = $1`,
+        [rtlTenantId]);
+      const r = await suite.app.inject({ method: "GET", url: c.url, headers: { cookie: ch(federica.cookies) } });
+      expect(r.statusCode).toBe(200);
+      const body = r.json() as { items: unknown[]; equita: unknown };
+      const d = EquitaDichiarazioneSchema.parse(body.equita);
+      expect(body.items.length).toBeLessThanOrEqual(1);
+      // la pagina è di una riga e il filtro restringe, ma il confronto vale per tutto il tenant
+      expect(d.persone).toBe(persone);
+      expect(d.esitoFavorevole).toBe(c.favorevole);
+      expect(d.ingressi).toEqual(c.ingressi);
+      expect(d.ingressiProtetti).toEqual([]);
+      expect(d.tratti.map((t) => t.tratto)).toEqual(["GENERE", "ETA", "NAZIONALITA", "STATO_CIVILE"]);
+      const testo = JSON.stringify(d);
+      expect(testo).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/);
+      expect(testo).not.toMatch(/\b(19|20)\d\d-\d\d-\d\d\b/);
+    }
+  });
+
+  it("E12: il MANAGER vede la dichiarazione del solo suo sottoalbero", async () => {
+    const persone = await liveCount(
+      `SELECT count(DISTINCT talent_score_user_id)::text AS n FROM sys.sys_talent_scores WHERE talent_score_user_id = ANY($1::uuid[])`,
+      [paoloSubtree]);
+    const r = await suite.app.inject({ method: "GET", url: "/v1/talent-review/nine-box?limit=1", headers: { cookie: ch(paolo.cookies) } });
+    expect(r.statusCode).toBe(200);
+    expect(EquitaDichiarazioneSchema.parse((r.json() as { equita: unknown }).equita).persone).toBe(persone);
   });
 });

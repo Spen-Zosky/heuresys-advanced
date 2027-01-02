@@ -18,7 +18,7 @@
  */
 import { useMemo, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { disponiAlbero } from "@/lib/organigramma-nodi";
+import { disponiAlbero, ID_STAFF } from "@/lib/organigramma-nodi";
 import type { UnitaBlocco } from "@/lib/organigramma-blocchi";
 import { AreaNavigabile, ATTR_OGGETTO } from "./area-navigabile";
 
@@ -34,7 +34,7 @@ export function OrganigrammaNodi({
 }) {
   const { t } = useTranslation("common");
   const [chiusi, setChiusi] = useState<ReadonlySet<string>>(new Set());
-  const a = useMemo(() => disponiAlbero(unita, chiusi), [unita, chiusi]);
+  const a = useMemo(() => disponiAlbero(unita, chiusi, t("organigramma.staffDg")), [unita, chiusi, t]);
   const radice = a.nodi.find((n) => n.livello === 0);
   const apriChiudi = (id: string) => setChiusi((s) => {
     const n = new Set(s);
@@ -54,8 +54,10 @@ export function OrganigrammaNodi({
             <text data-etichetta-societa="" x={radice.x} y={22} textAnchor="middle" fontSize={15} fontWeight={700} style={{ fill: "var(--foreground)" }}>{a.etichetta}</text>
           ) : null}
           <path d={a.linee.join("")} fill="none" style={{ stroke: "var(--muted-foreground)" }} strokeWidth={1.2} />
+          {a.lineeStaff.length ? <path d={a.lineeStaff.join("")} fill="none" style={{ stroke: "var(--muted-foreground)" }} strokeWidth={1.2} strokeDasharray="5 3" /> : null}
           {a.nodi.map((n) => {
             const daAprire = n.u.apri ?? n.u.id;
+            const gruppoStaff = n.u.id === ID_STAFF;
             const scelto = evidenzia?.has(n.u.id) || evidenzia?.has(daAprire) || false;
             const colore = n.livello === 0 ? "var(--foreground)" : n.u.filiale ? "var(--palette-3)" : "var(--palette-1)";
             // Le unità con figlie hanno il nome sopra il pallino (a destra passano i tratti verso le
@@ -71,7 +73,7 @@ export function OrganigrammaNodi({
                 tabIndex={onApri ? 0 : undefined}
                 aria-label={`${n.u.nome}, ${t("organigramma.conSotto", { count: n.u.addettiTotali })}`}
                 aria-expanded={n.figlie ? !n.chiuso : undefined}
-                onDoubleClick={onApri ? (e) => { e.stopPropagation(); onApri(daAprire); } : undefined}
+                onDoubleClick={onApri && !gruppoStaff ? (e) => { e.stopPropagation(); onApri(daAprire); } : undefined}
                 onKeyDown={tasto(daAprire, n.figlie)}
                 style={{ cursor: "pointer", outline: "none" }}
                 className="focus-visible:opacity-80"

@@ -71,7 +71,7 @@ export function SemanticSearchPanel() {
       },
       {
         header: t("semanticSearch.colIsco"),
-        cell: (m) => <span className="text-xs text-muted-foreground">{m.iscoCode ?? "—"}</span>,
+        cell: (m) => <span className="text-xs text-muted-foreground" data-grezzo>{m.iscoCode ?? "—"}</span>,
       },
       {
         header: t("semanticSearch.colScore"),

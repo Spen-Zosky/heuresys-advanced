@@ -1,0 +1,63 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/insights/users/69a302ac-46fb-4428-8b1f-b94e80a5e048/flight-risk",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:01:24.921Z",
+ "corpo": {
+  "userId": "69a302ac-46fb-4428-8b1f-b94e80a5e048",
+  "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+  "displayName": "Gallo, Roberta",
+  "score": 36.28,
+  "band": "LOW",
+  "features": [
+   {
+    "feature": "tenure",
+    "raw": 9.256673511293634,
+    "normalized": 23.59,
+    "weight": 0.15,
+    "contribution": 3.54
+   },
+   {
+    "feature": "attendance",
+    "raw": 0.017328825021132713,
+    "normalized": 4.04,
+    "weight": 0.2,
+    "contribution": 0.81
+   },
+   {
+    "feature": "kpi",
+    "raw": 0.9866331658291457,
+    "normalized": 2.67,
+    "weight": 0.25,
+    "contribution": 0.67
+   },
+   {
+    "feature": "engagement",
+    "raw": 1.5972193685364018,
+    "normalized": 85.07,
+    "weight": 0.25,
+    "contribution": 21.27
+   },
+   {
+    "feature": "comp",
+    "raw": 0,
+    "normalized": 100,
+    "weight": 0.1,
+    "contribution": 10
+   },
+   {
+    "feature": "promotion",
+    "raw": 126,
+    "normalized": 0,
+    "weight": 0.05,
+    "contribution": 0
+   }
+  ],
+  "modelVersion": "flight-risk-v1",
+  "computedAt": "2026-12-08T02:17:05.758Z"
+ }
+}

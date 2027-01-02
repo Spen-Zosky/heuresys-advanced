@@ -30,7 +30,7 @@ describe("/v1/learning-modules/* integration", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
     platformS = await login(suite, "platform-test-admin@collaudo.invalid");
-    tenantS = await login(suite, "governo@collaudo.invalid");
+    tenantS = await login(suite, "responsabile-hr@collaudo.invalid");
   });
 
   afterAll(async () => {

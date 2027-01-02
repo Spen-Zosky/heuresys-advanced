@@ -11,7 +11,7 @@
 import { test, expect, type APIRequestContext } from "@playwright/test";
 import { API_BASE, PERSONAS, storageStateFor, completeApiLogin } from "./fixtures";
 
-const AUTHOR = PERSONAS.tenantAdmin;
+const AUTHOR = PERSONAS.hrManager;
 
 const PNG = Buffer.concat([
   Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
@@ -25,7 +25,7 @@ async function authorCsrf(request: APIRequestContext): Promise<string> {
 }
 
 test.describe("cap4 CMS P3 /content/[id] — media attachments (live)", () => {
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  test.use({ storageState: storageStateFor("hrManager") });
   test.setTimeout(120_000);
 
   test("upload → list → download → delete, full live loop", async ({ page, request }) => {

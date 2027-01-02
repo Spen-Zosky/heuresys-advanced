@@ -1,0 +1,4 @@
+persona	unita	dal	al	tipo	stato
+#nascita: sys.sys_user_demographics.user_demographics_birth_date					
+#nascita: sys.sys_user_family_members.user_family_member_birth_date					
+#nascita: sys.sys_user_demographics.user_demographics_birth_place					

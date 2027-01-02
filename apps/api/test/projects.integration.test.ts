@@ -56,7 +56,7 @@ let membroUserId: string;
 describe("/v1/projects/* integration (#143 F4)", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
-    tenantS = await login(suite, "governo@collaudo.invalid");
+    tenantS = await login(suite, "responsabile-hr@collaudo.invalid");
 
     // Il capo: chi guida adesso il progetto con piu' membri, fra le persone che hanno
     // credenziali di collaudo. Non si sceglie per nome — si chiede al dato chi lo e'.
@@ -294,6 +294,56 @@ describe("/v1/projects/* integration (#143 F4)", () => {
     });
     expect(chiuso.statusCode).toBe(200);
     await pool.query(`DELETE FROM sys.sys_projects WHERE project_id = $1`, [p.projectId]);
+  });
+
+  it("chi non vede tutti i progetti e ne crea uno lo vede e lo guida; chi li vede tutti non ne diventa il capo", async () => {
+    const crea = (s: typeof leadS, nome: string) => suite.app.inject({
+      method: "POST", url: "/v1/projects", headers: { cookie: ch(s.cookies), "x-csrf-token": s.csrfToken },
+      payload: { code: `TEST-G3-${nome}-${Date.now().toString(36).toUpperCase()}`, name: "Progetto di chi lo crea" },
+    });
+    type Creato = { projectId: string; canManage: boolean; members: Array<{ userId: string; role: string; endsOn: string | null }> };
+    const r = await crea(leadS, "CAPO");
+    expect(r.statusCode, r.body).toBe(201);
+    const p = r.json() as Creato;
+    const io = await pool.query<{ id: string }>(`SELECT user_id AS id FROM sys.sys_users WHERE user_email = $1`, [leadEmail]);
+    expect(p).toMatchObject({ canManage: true, members: [{ userId: io.rows[0]!.id, role: "LEAD", endsOn: null }] });
+    const letto = await suite.app.inject({ method: "GET", url: `/v1/projects/${p.projectId}`, headers: { cookie: ch(leadS.cookies) } });
+    expect(letto.statusCode).toBe(200);
+
+    const delMandato = await crea(tenantS, "HR");
+    expect(delMandato.statusCode).toBe(201);
+    expect((delMandato.json() as Creato).members).toEqual([]);
+  });
+
+  it("il mandato aggiunge una persona al progetto, le cambia ruolo e la toglie, dalle rotte", async () => {
+    // Le regole stanno in `progetti-persone.integration.test.ts`; qui il giro HTTP intero, che
+    // rispondeva 500 a ogni aggiunta e che nessuna prova chiamava.
+    const nuovo = await pool.query<{ id: string }>(
+      `SELECT u.user_id AS id FROM sys.sys_users u
+         JOIN sys.sys_projects p ON p.project_id = $1 AND p.project_tenant_id = u.user_tenant_id
+        WHERE u.user_status = 'ACTIVE' AND u.user_type IS DISTINCT FROM 'SERVICE'
+          AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment e
+                           WHERE e.user_employment_user_id = u.user_id AND e.user_employment_termination_date IS NOT NULL)
+          AND NOT EXISTS (SELECT 1 FROM sys.sys_project_members m
+                           WHERE m.project_member_project_id = $1 AND m.project_member_user_id = u.user_id)
+        ORDER BY 1 LIMIT 1`, [ledProjectId]);
+    const userId = nuovo.rows[0]!.id;
+    const url = `/v1/projects/${ledProjectId}/members/${userId}`;
+    const headers = { cookie: ch(tenantS.cookies), "x-csrf-token": tenantS.csrfToken };
+    type Membri = { members: Array<{ userId: string; role: string; endsOn: string | null }> };
+    const suo = (r: { json: () => unknown }) => (r.json() as Membri).members.filter((m) => m.userId === userId);
+
+    const aggiunta = await suite.app.inject({ method: "PUT", url, headers, payload: { role: "MEMBER" } });
+    expect(aggiunta.statusCode, aggiunta.body).toBe(200);
+    expect(suo(aggiunta)).toMatchObject([{ role: "MEMBER", endsOn: null }]);
+
+    const cambio = await suite.app.inject({ method: "PUT", url, headers, payload: { role: "OBSERVER" } });
+    expect(cambio.statusCode, cambio.body).toBe(200);
+    expect(suo(cambio)).toMatchObject([{ role: "OBSERVER", endsOn: null }]);
+
+    const tolta = await suite.app.inject({ method: "DELETE", url, headers });
+    expect(tolta.statusCode, tolta.body).toBe(200);
+    expect(suo(tolta)[0]!.endsOn).not.toBeNull();
   });
 
   it("senza CSRF una scrittura non passa", async () => {

@@ -26,6 +26,8 @@
  */
 // DEVE restare il primo import: neutralizza le credenziali API prima che
 // qualunque altro modulo del grafo (incl. l'SDK) possa leggerle.
+import { StradaDelGiro } from "./strada-del-giro.js";
+import { rigaLingua } from "./istruzioni.js";
 import "./subscription-auth.js";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { ApprovalRegistry, type ApprovalDecision } from "./approval-bridge.js";
@@ -38,14 +40,31 @@ import { eseguiGiro } from "./giro.js";
 import { PonteVista, RegistroEsiti, contestoPagina, leggiEsito, leggiPagina, notaSugliEsiti } from "./comandi-vista.js";
 import { ContatorePersone } from "./persone-distinte.js";
 import { caricaSoglie } from "./soglie-persone.js";
-import { ConversazioniAperte, ammessoAllAssistente, leggiLimiti, modelloAgenti } from "./limiti.js";
+import {
+  ConversazioniAperte,
+  PRIORITA_NUOVA,
+  PRIORITA_RIPRESA,
+  ammessoAllAssistente,
+  leggiLimiti,
+  modelloAgenti,
+  testoCodaScaduta,
+  testoInCoda,
+  type IngressoInCoda,
+} from "./limiti.js";
 import { DbRegistroCapacita } from "./capacita.js";
 import { runHrAgent } from "./sdk-agent.js";
+import { applicaKpiDurevole, kpiDurevoleAcceso, messaggioPerIlModello, richiestaKpiDaChiamata } from "./kpi-durevole.js";
+import { bareToolName } from "./mcp-tool-names.js";
 import { servi, type RichiestaProposta } from "./research-propose.js";
-import { giudica, LottoNonValido } from "./consolidation-propose.js";
+import { cercaSulWeb, type RichiestaWeb } from "./web-search.js";
+import { giudica, LottoNonValido, traduciMotivi } from "./consolidation-propose.js";
 import type { GatePrincipal } from "./write-gate.js";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/** O1: tetto della catena durevole (proposta, decisione, applicazione) e margine prima che il cancello scada. */
+const CATENA_KPI_MAX_MS = 30_000;
+const CATENA_KPI_MIN_MS = 5_000;
+const MARGINE_CANCELLO_MS = 2_000;
 
 const PORT = Number(process.env.AGENT_GATEWAY_PORT ?? 8790);
 /** Il codice con cui l'assistente si presenta all'API (gettone e superficie). */
@@ -97,6 +116,20 @@ const esitiVista = new RegistroEsiti();
 // e non solo alla prima conversazione: un nome sbagliato nell'ambiente ferma il servizio subito,
 // invece di scoprirsi davanti alla prima persona.
 const LIMITI = leggiLimiti();
+
+/**
+ * Il passaggio del sito verso il gateway (rewrite di Next) chiude dopo 30 secondi senza dati: prova
+ * dal vivo del 2026-11-26, la quinta conversazione in coda cadeva con «network error». Finché lo
+ * stream è aperto si manda una riga vuota ogni 10 secondi: il lettore SSE della pagina la ignora.
+ */
+const BATTITO_MS = 10_000;
+function battito(res: ServerResponse): () => void {
+  const t = setInterval(() => {
+    if (res.headersSent && !res.writableEnded && !res.destroyed) res.write("\n\n");
+  }, BATTITO_MS);
+  t.unref();
+  return () => clearInterval(t);
+}
 const MODELLO = modelloAgenti();
 const conversazioni = new ConversazioniAperte(LIMITI);
 const pool = auditPool();
@@ -267,7 +300,32 @@ const server = createServer(async (req, res) => {
         res.end(JSON.stringify({ ok: true, resolved: false, status: registrata.status }));
         return;
       }
-      const esito = approvals.resolveAs(approvalId, decision as ApprovalDecision, chi);
+      // HEURESYS-AI-20261212, O1 (kpi-durevole.ts, interruttore spento per difetto): la modifica di un indicatore
+      // consentita dalla persona diventa un'approvazione durevole, creata, decisa e applicata con la sessione di lei;
+      // al modello torna l'esito, non il permesso di scrivere.
+      // Revisione, rilievo 1: la scadenza della voce si ferma PRIMA della catena (trattieni), la catena ha un tetto
+      // dentro il tempo che restava, e l'esito si consegna sempre: il cancello non vede scadere una richiesta mentre
+      // l'API sta scrivendo.
+      let altrove: { messaggio: string; scritta: boolean } | undefined;
+      if (decision === "allow" && kpiDurevoleAcceso()) {
+        const contesto = approvals.contesto(approvalId, chi);
+        const richiesta = contesto ? richiestaKpiDaChiamata(bareToolName(contesto.tool), contesto.input) : null;
+        const resto = richiesta ? approvals.trattieni(approvalId, chi) : undefined;
+        if (richiesta && resto !== undefined) {
+          const tetto = Math.min(CATENA_KPI_MAX_MS, resto - MARGINE_CANCELLO_MS);
+          if (tetto < CATENA_KPI_MIN_MS) {
+            altrove = { messaggio: "Il tempo della richiesta era quasi scaduto: niente è stato scritto e nessuna richiesta è nata. Chiedi di nuovo.", scritta: false };
+          } else {
+            const durevole = await applicaKpiDurevole(HEURESYS_API, {
+              cookieAccess: approvatore,
+              cookieCsrf: parseCookies(req.headers.cookie).get("hrx_csrf") ?? "",
+              csrfHeader: typeof req.headers["x-csrf-token"] === "string" ? req.headers["x-csrf-token"] : "",
+            }, { ...richiesta, ...(contesto?.versioneVista !== undefined ? { versioneVista: contesto.versioneVista } : {}) }, undefined, tetto);
+            altrove = { messaggio: messaggioPerIlModello(durevole), scritta: durevole.ok };
+          }
+        }
+      }
+      const esito = approvals.resolveAs(approvalId, decision as ApprovalDecision, chi, altrove);
       if (esito === "not-owner") {
         res.writeHead(403, { "content-type": "application/json" });
         res.end(JSON.stringify({ error: "APPROVER_NOT_REQUESTER", resolved: false }));
@@ -314,6 +372,40 @@ const server = createServer(async (req, res) => {
       return;
     }
 
+    // ADR-0065 R5b — la ricerca sul web dell'assistente: riceve una domanda già filtrata dall'API e
+    // restituisce risultati grezzi. Stesso segreto della ricerca; senza, non esiste (web-search.ts).
+    if (req.method === "POST" && req.url === "/web/search") {
+      if (!RESEARCH_TOKEN) {
+        res.writeHead(503, { "content-type": "application/json" });
+        res.end(JSON.stringify({ error: "WEB_SEARCH_DISABLED", message: "AGENT_GATEWAY_RESEARCH_TOKEN non configurato" }));
+        return;
+      }
+      if (req.headers["x-research-token"] !== RESEARCH_TOKEN) {
+        res.writeHead(401, { "content-type": "application/json" });
+        res.end(JSON.stringify({ error: "BAD_TOKEN" }));
+        return;
+      }
+      let richiesta: RichiestaWeb;
+      try {
+        richiesta = JSON.parse((await readBody(req)) || "{}") as RichiestaWeb;
+      } catch {
+        res.writeHead(400, { "content-type": "application/json" });
+        res.end(JSON.stringify({ error: "BAD_JSON" }));
+        return;
+      }
+      try {
+        const esito = await cercaSulWeb(richiesta);
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(JSON.stringify(esito));
+      } catch (err) {
+        // Il motivo resta nel log del gateway: all'API basta sapere che non è riuscita.
+        console.error("[web/search]", err);
+        res.writeHead(502, { "content-type": "application/json" });
+        res.end(JSON.stringify({ error: "WEB_SEARCH_FAILED" }));
+      }
+      return;
+    }
+
     // AC-6 — il giudice del consolidamento del tenant: riceve un lotto di voci strutturali e
     // restituisce proposte. Nessuno strumento, nessuna persona nel lotto, nessuna decisione.
     if (req.method === "POST" && req.url === "/consolidation/propose") {
@@ -350,6 +442,40 @@ const server = createServer(async (req, res) => {
       return;
     }
 
+    // I motivi delle proposte in inglese: per le proposte salvate senza (comando
+    // `consolidation:translate-reasons`). Stessa chiave del giudice, stesso modello, nessuno strumento.
+    if (req.method === "POST" && req.url === "/consolidation/translate") {
+      if (!CONSOLIDATION_TOKEN) {
+        res.writeHead(503, { "content-type": "application/json" });
+        res.end(JSON.stringify({ error: "CONSOLIDATION_DISABLED", message: "AGENT_GATEWAY_CONSOLIDATION_TOKEN non configurato" }));
+        return;
+      }
+      if (req.headers["x-consolidation-token"] !== CONSOLIDATION_TOKEN) {
+        res.writeHead(401, { "content-type": "application/json" });
+        res.end(JSON.stringify({ error: "BAD_TOKEN" }));
+        return;
+      }
+      let corpo: { motivi?: unknown };
+      try {
+        corpo = JSON.parse((await readBody(req)) || "{}") as { motivi?: unknown };
+      } catch {
+        res.writeHead(400, { "content-type": "application/json" });
+        res.end(JSON.stringify({ error: "BAD_JSON" }));
+        return;
+      }
+      try {
+        const tr = await traduciMotivi(corpo.motivi);
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(JSON.stringify({ translations: [...tr].map(([id, reasonEn]) => ({ id, reasonEn })) }));
+      } catch (err) {
+        const rifiuto = err instanceof LottoNonValido;
+        if (!rifiuto) console.error("[consolidation/translate]", err);
+        res.writeHead(rifiuto ? 422 : 502, { "content-type": "application/json" });
+        res.end(JSON.stringify(rifiuto ? { error: "BAD_BATCH", message: err.message } : { error: "TRANSLATE_FAILED" }));
+      }
+      return;
+    }
+
     if (req.method === "POST" && req.url === "/agent") {
       const cookies = parseCookies(req.headers.cookie);
       const cookieAccess = cookies.get("hrx_access");
@@ -374,9 +500,9 @@ const server = createServer(async (req, res) => {
         res.end(JSON.stringify({ error: "PERSON_NOT_ADMITTED" }));
         return;
       }
-      let corpo: { prompt?: unknown; conversationId?: unknown; pagina?: unknown };
+      let corpo: { prompt?: unknown; conversationId?: unknown; pagina?: unknown; lingua?: unknown };
       try {
-        corpo = JSON.parse((await readBody(req)) || "{}") as { prompt?: unknown; conversationId?: unknown; pagina?: unknown };
+        corpo = JSON.parse((await readBody(req)) || "{}") as { prompt?: unknown; conversationId?: unknown; pagina?: unknown; lingua?: unknown };
       } catch {
         res.writeHead(400, { "content-type": "application/json" });
         res.end(JSON.stringify({ error: "BAD_JSON" }));
@@ -410,23 +536,59 @@ const server = createServer(async (req, res) => {
       // ADR-0056 T3: quante conversazioni insieme, per persona e in tutto il servizio. Il posto si
       // prende dopo il gettone, perché è il gettone a dire chi è la persona, e si libera nel
       // `finally` qui sotto quando il GIRO finisce, non quando si chiude la finestra (T6b).
-      const posto = conversazioni.entra(gettone.persona.userId);
-      if (!posto.ok) {
+      const lingua = corpo.lingua === "en" ? "en" : "it";
+      let posto: Extract<IngressoInCoda, { ok: true }>;
+      const subito = conversazioni.entra(gettone.persona.userId);
+      if (subito.ok) {
+        posto = subito;
+      } else if (subito.motivo === "PERSONA") {
         res.writeHead(429, { "content-type": "application/json" });
-        res.end(JSON.stringify({
-          error: posto.motivo === "PERSONA" ? "TOO_MANY_CONVERSATIONS_PERSON" : "TOO_MANY_CONVERSATIONS",
-          limite: posto.motivo === "PERSONA" ? LIMITI.perPersona : LIMITI.totali,
-        }));
+        res.end(JSON.stringify({ error: "TOO_MANY_CONVERSATIONS_PERSON", limite: LIMITI.perPersona }));
         return;
+      } else {
+        // Il servizio è pieno: l'abbonamento è uno solo e le persone di un tenant intero ci passano
+        // (piano AI-driven F0a). Invece del rifiuto la conversazione aspetta il suo turno, e la
+        // persona vede a che punto è. Chi riprende una conversazione già aperta passa avanti.
+        res.writeHead(200, {
+          "content-type": "text/event-stream",
+          "cache-control": "no-cache, no-transform",
+          connection: "keep-alive",
+          "x-accel-buffering": "no",
+        });
+        const chiusa = new AbortController();
+        res.on("close", () => chiusa.abort());
+        const scriviCoda = (testo: string) => {
+          if (!res.writableEnded && !res.destroyed) res.write(`event: nota\ndata: ${JSON.stringify({ testo })}\n\n`);
+        };
+        const fermaBattito = battito(res);
+        const attesa = await conversazioni.attendi(gettone.persona.userId, {
+          priorita: typeof conversationId === "string" ? PRIORITA_RIPRESA : PRIORITA_NUOVA,
+          attesaMaxMs: LIMITI.codaMs,
+          segnale: chiusa.signal,
+          posizione: (pos, tot) => scriviCoda(testoInCoda(lingua, pos, tot)),
+        }).finally(fermaBattito);
+        if (!attesa.ok) {
+          if (attesa.motivo === "ATTESA_SCADUTA" && !res.writableEnded && !res.destroyed) {
+            res.write(`event: error\ndata: ${JSON.stringify({ message: "QUEUE_TIMEOUT" })}\n\n`);
+            scriviCoda(testoCodaScaduta(lingua));
+          }
+          if (!res.writableEnded && !res.destroyed) res.end();
+          return;
+        }
+        posto = attesa;
       }
+      const fermaBattitoGiro = battito(res);
       try {
         // Due client con lo stesso gettone: quello dell'agente alimenta il contatore delle persone,
         // quello del registro no (le risposte del registro non sono letture dell'agente).
-        const client = new HeuresysClient({ baseUrl: HEURESYS_API, session: gettone.session, agente: AGENTE_ASSISTENTE });
+        const client = new HeuresysClient({ baseUrl: HEURESYS_API, session: gettone.session, agente: AGENTE_ASSISTENTE, lingua });
         const clientRegistro = new HeuresysClient({ baseUrl: HEURESYS_API, session: gettone.session, agente: AGENTE_ASSISTENTE });
         // Le letture del giro (omissis.ts): se sono tutte negate, la risposta è il messaggio fisso.
         const esitiLetture = new EsitiLetture();
         client.collegaEsiti(esitiLetture);
+        // R3b del piano RAG: da quale strada è arrivata la risposta (strada-del-giro.ts).
+        const stradaGiro = new StradaDelGiro();
+        client.collegaStrada(stradaGiro);
 
         // ADR-0056 D4 (T6b): la conversazione e il giro stanno nel database, attraverso l'API.
         // Se non si riesce a salvarli il giro non parte: una conversazione che la persona non
@@ -463,7 +625,7 @@ const server = createServer(async (req, res) => {
           registro.conversazione.personsSeen,
         );
 
-        res.writeHead(200, {
+        if (!res.headersSent) res.writeHead(200, {
           "content-type": "text/event-stream",
           // no-transform: senza, la compressione di Next sul rewrite /agent-gateway accumula lo
           // stream e i page_command arrivano alla pagina a fine giro, dopo che l'attesa dell'esito
@@ -482,7 +644,7 @@ const server = createServer(async (req, res) => {
         // va al modello in un blocco marcato, e i comandi della vista tornano alla finestra.
         const pagina = leggiPagina(corpo.pagina);
         const vista = new PonteVista({ pagina, registro: esitiVista, owner: gettone.persona.userId, scrivi, finestraAperta });
-        const mandato = pagina ? `${contestoPagina(pagina)}\n\n${prompt}` : prompt;
+        const mandato = `${rigaLingua(lingua)}\n\n${pagina ? `${contestoPagina(pagina)}\n\n${prompt}` : prompt}`;
 
         await eseguiGiro({
           registro,
@@ -493,10 +655,16 @@ const server = createServer(async (req, res) => {
           durataMs: LIMITI.durataMs,
           approvalTimeoutMs: APPROVAL_TIMEOUT_MS,
           scrivi,
-          nota: () => notaSugliEsiti(vista.esiti),
+          nota: () => [notaSugliEsiti(vista.esiti), esitiLetture.notaConferma(lingua)].filter((x): x is string => !!x).join("\n\n") || null,
+          serveConferma: () => esitiLetture.serveConferma(),
           scrittureNonSalvate: () => client.consumaScrittureFallite(),
-          rifiuto: () => esitiLetture.rifiuto(),
+          rifiuto: () => esitiLetture.rifiuto(lingua),
           attesa: { sospendi: posto.sospendi, riprendi: posto.riprendi },
+          // O1, revisione rilievo 3: la versione dell'indicatore quando la richiesta si apre (lettura con il gettone)
+          versioneKpi: async (id) => {
+            const k = await client.call<{ updatedAt?: unknown }>("GET", `/kpi-definitions/${encodeURIComponent(id)}`);
+            return typeof k?.updatedAt === "string" ? k.updatedAt : undefined;
+          },
           // Il costo e la durata del giro vanno nel registro delle chiamate dell'agente. Col gettone
           // d'agente: l'API non accetta questa scrittura da nessun altro (403).
           chiamata: async (c) => {
@@ -518,6 +686,7 @@ const server = createServer(async (req, res) => {
               audit: auditSink,
               principal,
               maxTurns: LIMITI.giri,
+              lingua,
               abortController: o.abortController,
               contatore: o.contatore,
               conversationId: o.conversationId,
@@ -526,7 +695,19 @@ const server = createServer(async (req, res) => {
             }),
         });
         if (!res.writableEnded && !res.destroyed) res.end();
+        // La strada del giro va nel registro delle domande. Col gettone d'agente (l'API non la
+        // accetta da altri); la domanda la rende generica l'API. Un guasto qui non tocca la risposta.
+        try {
+          await clientRegistro.call("POST", "/assistant-knowledge/question-routes", {
+            route: stradaGiro.strada(),
+            ...(pagina?.percorso ? { page: pagina.percorso.slice(0, 500) } : {}),
+            question: prompt.slice(0, 500),
+          });
+        } catch (e) {
+          console.error(JSON.stringify({ level: "warn", phase: "agent-gateway", msg: "strada del giro non registrata", error: String(e).slice(0, 300) }));
+        }
       } finally {
+        fermaBattitoGiro();
         posto.esci();
       }
       return;

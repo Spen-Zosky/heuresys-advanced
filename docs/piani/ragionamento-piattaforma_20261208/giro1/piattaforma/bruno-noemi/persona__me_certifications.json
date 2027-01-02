@@ -1,0 +1,155 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Bruno, Noemi",
+ "metodo": "GET",
+ "path": "/v1/me/certifications",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T06:16:57.418Z",
+ "corpo": {
+  "items": [
+   {
+    "userCertificationId": "28369525-6755-5a84-b24a-daebd62c37c3",
+    "name": "Iscrizione RUI - Sez. D (Banche e intermediari finanziari)",
+    "issuer": "IVASS",
+    "issuedDate": "2026-04-13",
+    "expiresDate": "2031-04-27",
+    "credentialId": "RUI-E-046685D4",
+    "documentUri": null,
+    "metadata": {
+     "storia36": "C4",
+     "rinnovo_di": "1a4f30a3-3672-4beb-9a5f-da8034a31ed4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T13:39:14.438Z",
+    "updatedAt": "2026-07-28T13:39:14.438Z"
+   },
+   {
+    "userCertificationId": "9f40c9a2-54e7-5122-b487-8ccbb1e39e4d",
+    "name": "Certificazione EFPA European Financial Advisor (MiFID II)",
+    "issuer": "EFPA Italia",
+    "issuedDate": "2026-03-25",
+    "expiresDate": "2031-04-10",
+    "credentialId": "EFPA-EFA-046685D4",
+    "documentUri": null,
+    "metadata": {
+     "storia36": "C4",
+     "rinnovo_di": "993c9dbd-d252-44e5-9ba2-698718b0ff01",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T13:39:14.438Z",
+    "updatedAt": "2026-07-28T13:39:14.438Z"
+   },
+   {
+    "userCertificationId": "6a219a5e-66b5-4a3c-9d29-88b6294cf7e3",
+    "name": "Chartered Financial Analyst (CFA)",
+    "issuer": "CFA Institute",
+    "issuedDate": "2024-04-25",
+    "expiresDate": "2027-11-30",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "094bb5bf-d195-4a46-b58c-e33db07f86dc"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "13228e9f-aacd-5d81-bceb-60193c352ca7",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-24",
+    "expiresDate": "2028-07-30",
+    "credentialId": "ATT-9A42C72233",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "40162e5a-6a4d-5364-8d98-1012b866d521",
+    "name": "Iscrizione RUI - Sez. D (Banche e intermediari finanziari)",
+    "issuer": "IVASS",
+    "issuedDate": "2021-04-04",
+    "expiresDate": "2026-04-28",
+    "credentialId": "RUI-E-046685D4",
+    "documentUri": null,
+    "metadata": {
+     "storia36": "C4",
+     "rinnovo_di": "1a4f30a3-3672-4beb-9a5f-da8034a31ed4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T13:39:14.438Z",
+    "updatedAt": "2026-07-28T13:39:14.438Z"
+   },
+   {
+    "userCertificationId": "0f92bddf-b5db-5b4f-bb40-c9bc37166844",
+    "name": "Certificazione EFPA European Financial Advisor (MiFID II)",
+    "issuer": "EFPA Italia",
+    "issuedDate": "2021-03-20",
+    "expiresDate": "2026-04-11",
+    "credentialId": "EFPA-EFA-046685D4",
+    "documentUri": null,
+    "metadata": {
+     "storia36": "C4",
+     "rinnovo_di": "993c9dbd-d252-44e5-9ba2-698718b0ff01",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T13:39:14.438Z",
+    "updatedAt": "2026-07-28T13:39:14.438Z"
+   },
+   {
+    "userCertificationId": "89806b69-cf4f-552f-879e-a708d6280135",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2018-07-14",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-BC2360733A",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "1a4f30a3-3672-4beb-9a5f-da8034a31ed4",
+    "name": "Iscrizione RUI - Sez. D (Banche e intermediari finanziari)",
+    "issuer": "IVASS",
+    "issuedDate": "2016-04-30",
+    "expiresDate": "2021-04-29",
+    "credentialId": "RUI-E-046685D4",
+    "documentUri": null,
+    "metadata": {
+     "nome_precedente": "Iscrizione RUI - Sez. E (Intermediari Assicurativi)",
+     "storia36_repair": "C4-sezione-rui"
+    },
+    "createdAt": "2026-07-21T21:21:41.251Z",
+    "updatedAt": "2026-07-28T13:37:27.349Z"
+   },
+   {
+    "userCertificationId": "993c9dbd-d252-44e5-9ba2-698718b0ff01",
+    "name": "Certificazione EFPA European Financial Advisor (MiFID II)",
+    "issuer": "EFPA Italia",
+    "issuedDate": "2016-04-13",
+    "expiresDate": "2021-04-12",
+    "credentialId": "EFPA-EFA-046685D4",
+    "documentUri": null,
+    "metadata": {},
+    "createdAt": "2026-07-21T21:21:41.251Z",
+    "updatedAt": "2026-07-21T21:21:41.251Z"
+   }
+  ],
+  "total": 9
+ }
+}

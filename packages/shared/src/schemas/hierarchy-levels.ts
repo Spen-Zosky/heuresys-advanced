@@ -28,8 +28,12 @@ export const LivelloNonValutabileSchema = z.object({
 });
 export type LivelloNonValutabile = z.infer<typeof LivelloNonValutabileSchema>;
 
-/** Da dove viene l'ordine dei livelli: dal contratto collettivo caricato in un modello. ASSENTE = nessun contratto caricato, nulla da dire. */
-export const SCALA_FONTE_VALUES = ["MODELLO", "ATTIVAZIONI", "ASSENTE"] as const;
+/**
+ * Da dove viene l'ordine dei livelli: dal contratto collettivo caricato in un modello. ATTIVAZIONI = i modelli che il tenant ha
+ * attivi; CORSA = il modello più recente caricato per il tenant (registro delle corse), usato solo quando i modelli attivi non
+ * portano il contratto; ASSENTE = nessun contratto caricato, nulla da dire.
+ */
+export const SCALA_FONTE_VALUES = ["MODELLO", "ATTIVAZIONI", "CORSA", "ASSENTE"] as const;
 
 export const HierarchyLevelsCheckQuerySchema = z.object({
   /** Un modello (versione di variante) non ancora attivato: se manca, si controlla l'organigramma del tenant. */
@@ -37,11 +41,30 @@ export const HierarchyLevelsCheckQuerySchema = z.object({
 });
 export type HierarchyLevelsCheckQuery = z.infer<typeof HierarchyLevelsCheckQuerySchema>;
 
+/** Un livello della scala come il contratto collettivo lo chiama: il codice resta per i confronti, a video va il nome. */
+export const LivelloDellaScalaSchema = z.object({
+  codice: z.string(),
+  nome: z.string().nullable(),
+  minimoAnnuo: z.number().nullable(),
+});
+export type LivelloDellaScala = z.infer<typeof LivelloDellaScalaSchema>;
+
 export const HierarchyLevelsCheckResponseSchema = z.object({
   oggetto: z.enum(["MODELLO", "TENANT"]),
-  scala: z.object({ fonte: z.enum(SCALA_FONTE_VALUES), livelli: z.array(z.string()) }),
+  scala: z.object({
+    fonte: z.enum(SCALA_FONTE_VALUES),
+    livelli: z.array(z.string()),
+    /** Gli stessi livelli di `livelli`, nello stesso ordine, con nome e minimo annuo (pagina Livelli gerarchici). */
+    dettagli: z.array(LivelloDellaScalaSchema),
+  }),
   unitaControllate: z.number().int(),
   avvisi: z.array(AvvisoGerarchiaSchema),
   nonValutabili: z.array(LivelloNonValutabileSchema),
+  /**
+   * [collaudo B, P1.7] Sull'organigramma del tenant: quante righe (avvisi più non valutabili) esistono
+   * fuori dalla catena di chi guarda e non gli si mostrano, perché nominano persone con il loro livello.
+   * 0 per il mandato HR, il DPO e la piattaforma; assente sul controllo di un modello.
+   */
+  fuoriPerimetro: z.number().int().optional(),
 });
 export type HierarchyLevelsCheckResponse = z.infer<typeof HierarchyLevelsCheckResponseSchema>;

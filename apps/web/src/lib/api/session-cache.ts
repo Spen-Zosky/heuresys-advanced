@@ -41,7 +41,8 @@ export function leggiCopia<T>(chiave: string): Copia<T> | undefined {
     const raw = s.getItem(PREFISSO + chiave);
     if (!raw) return undefined;
     const c = JSON.parse(raw) as Copia<T>;
-    if (typeof c?.savedAt !== "number" || Date.now() - c.savedAt > FRESCHEZZA_MS) return undefined;
+    // Una copia senza dato non è una copia: si rilegge dall'API.
+    if (c?.data == null || typeof c.savedAt !== "number" || Date.now() - c.savedAt > FRESCHEZZA_MS) return undefined;
     return c;
   } catch {
     return undefined;
@@ -50,7 +51,7 @@ export function leggiCopia<T>(chiave: string): Copia<T> | undefined {
 
 export function scriviCopia<T>(chiave: string, data: T): T {
   const s = archivio();
-  if (s) {
+  if (s && data != null) {
     try {
       s.setItem(PREFISSO + chiave, JSON.stringify({ data, savedAt: Date.now() } satisfies Copia<T>));
     } catch {

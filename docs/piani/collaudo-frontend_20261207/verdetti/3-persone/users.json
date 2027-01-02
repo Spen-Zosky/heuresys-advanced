@@ -1,0 +1,1359 @@
+{
+  "rotta": "/users",
+  "gruppo": "GESTIONE DELLE PERSONE",
+  "sottogruppo": "",
+  "voce": "Persone",
+  "file": "apps/web/src/app/(authenticated)/users/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:3-19 e users/page.tsx:34 la voce «Persone» apre l'amministrazione delle utenze (tipi persona, utenza di servizio, titolare segnaposto); il registro delle voci la segna `requires_admin` (db/migrations/000050_sys_ui_interfaces_registry.sql:85): il gruppo delle persone chiede l'anagrafica di chi lavora",
+      "gravita": "media",
+      "classe": "utenze-al-posto-delle-persone",
+      "proposta": "«Persone» mostra chi lavora (attivi, con unità, posizione, contratto, ingresso); l'amministrazione delle utenze torna in Accessi"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:131-140 titolo e conteggio senza perimetro; users/service.ts:83-97 per chi guida un'unità il server restringe al suo sotto-albero, per la Direzione HR è il tenant: la pagina non lo dice",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Sotto il titolo: «RTL Bank, tutto il tenant» oppure «la tua catena: Direzione X», con la data"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "voce senza sottogruppo e senza sorelle (lib/menu-albero.ts:281)"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:131-190 solo il dettaglio: nessuna sintesi dell'organico, nessuna tendenza, nessuna eccezione",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Testa con organico attivo, ingressi e uscite dei 12 mesi, persone senza posizione; poi l'elenco"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione da ricomporre"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "users/service.ts:83-97 il perimetro viene da resolveOrgReadScope (tenant, sotto-albero o se stessi); users/service.ts:146-151 il filtro di tenant vale solo per chi vede tutti i tenant"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:131-140 titolo «Utenti» e «N persone»: non dice di quale tenant né se è la catena di chi guarda",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Perimetro e data in testa, come nelle pagine curate"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:34 e users/page.tsx:159-170 lo stesso elenco tiene persone, utenze di servizio e titolari segnaposto: due contesti, l'anagrafica e l'amministrazione tecnica",
+      "gravita": "media",
+      "classe": "utenze-al-posto-delle-persone",
+      "proposta": "Persone qui; utenze di servizio e segnaposto nella pagina degli accessi"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è un catalogo comune"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:62-69 la lista chiede il solo tipo, mai lo stato; users/repository.ts:107-118 lo stato filtra solo se passato; db/seeds/storia36/15_uscite.sql:25 chi è uscito resta con utenza DEACTIVATED: «N persone» (locales/it/admin.json users.countKind.STANDARD) conta anche gli ex dipendenti e non coincide con l'organico attivo",
+      "gravita": "grave",
+      "classe": "definizioni-diverse-di-persona",
+      "proposta": "Predefinito: solo persone attive; filtro di stato esposto; il conteggio dice «N persone attive»"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:131-155 nessuna data; l'origine c'è solo come pulsante della tabella (data-table-panel.tsx:242)",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Data del dato accanto al conteggio"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:104-106 chi non ha posizione è «Nessuna posizione attiva», non una cella vuota"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "nomi, posizioni e sedi dal dato",
+      "misura": "processo A: elenco con RTL, confronto a campione con l'organigramma",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "conteggio di persone detto nel testo (locales/it/admin.json users.countKind)"
+    },
+    {
+      "criteri": [
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "fotografia di oggi"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "titoli delle posizioni dal dato",
+      "misura": "processo A: titoli coerenti con una banca, con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:108-115 la sede è la filiale più vicina risalendo l'albero (users/repository.ts:147): chi lavora in Sede Centrale o in una direzione senza filiale riceve «—»",
+      "misura": "processo A: quante righe hanno la sede vuota con il filtro Persone, con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "residui di prova si vedono solo nel dato",
+      "misura": "processo A: elenco con RTL, cercare nomi o utenze di prova",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:62-69 paginazione del server con il totale (users/repository.ts:121-125)"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna data a video"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "users/repository.ts:147 posizione e sede scelte per ogni persona: una persona con due incarichi attivi",
+      "misura": "processo A: conteggio delle persone con più di un incarico attivo in RTL e loro righe",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:3-19 il commento parla di regole di visibilità delle utenze; chi apre «Persone» cerca chi lavora dove, da quando e con quale contratto, e la pagina non lo dice",
+      "gravita": "media",
+      "classe": "utenze-al-posto-delle-persone",
+      "proposta": "Dichiarare la domanda: chi lavora oggi nel mio perimetro, chi entra, chi esce, chi è senza posizione"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:71-129 un elenco anagrafico: nessun dato per gestire o prevedere (ingressi, uscite, scadenze di contratto)",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi dell'organico e delle sue eccezioni sopra l'elenco"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:140 il conteggio non ha confronto (mese prima, anno prima)",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Accanto al conteggio la variazione sui 12 mesi"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun andamento dell'organico nei 36 mesi della storia di RTL",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Linea dell'organico attivo per mese, 36 mesi"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/lenti.ts:215-231 (persone senza posizione), quadro/lenti.ts:232-247 (contratti in scadenza) e quadro/lenti.ts:582-598 mandano a /users, ma /users apre solo l'area «accessi» (lib/quadro-aree.ts:58) e l'elenco non ha un filtro che mostri quelle persone",
+      "gravita": "grave",
+      "classe": "segnale-che-non-apre-il-suo-elenco",
+      "proposta": "Su /users le lenti delle persone, e un filtro nell'indirizzo che apre l'elenco delle persone segnalate"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun dato sommerso: persone senza posizione, contratti in scadenza, ex dipendenti con utenza non emergono",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Riquadri delle eccezioni con il loro elenco"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:156-190 filtri per tipo e tenant soltanto; users/repository.ts:107-118 l'API accetta anche stato e ricerca",
+      "gravita": "media",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "Filtri per stato, unità e sede, e ricerca per nome"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:154 ordine fisso per cognome: le eccezioni non vengono prima",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Ordine per eccezione quando si arriva da un segnale"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenco anagrafico: proiezione e scenari dell'organico non sono il suo compito"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenco senza riquadri"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:116-122 la colonna Tenant compare solo per chi vede tutti i tenant"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:77-83 il nome apre /users/<id>"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "users/repository.ts:107-118 stato e ricerca accettati dall'API e mai offerti dalla pagina",
+      "gravita": "media",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "Esporre stato e ricerca, o toglierli dall'API"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una coda di lavoro"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabella per un elenco di persone"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-09",
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:82 nome «Cognome, Nome»; users/page.tsx:84-88 tipo in parole; users/page.tsx:96-102 posizione con l'unità"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "conteggi con le forme di i18next; nessun numero grezzo"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:123-127 stato con EnumStatusBadge, colori del dominio userStatus"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun decimale"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun legame disegnato"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json users.columns: «Cognome, Nome», «Ruolo nell'organizzazione», «Sede», «Stato»"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun codice a video"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "testi in locales/it; titoli delle posizioni dal dato",
+      "misura": "processo A: pagina in italiano e in inglese",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Persone», titolo «Utenti», filtro «Tutte le utenze», vuoto «Nessun utente», conteggio «N persone» (locales/it/admin.json users)",
+      "gravita": "media",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un solo nome: «Persone» per chi lavora; «utenze» solo nella pagina degli accessi"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:82 `cognomeNome`"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json users.countKind con _one e le forme plurali"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la descrizione dice che cosa si trova (users.description)"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json users.emptyDescription «Non ci sono utenti con questi filtri»: dice il motivo"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«N persone» conta anche le utenze disattivate degli ex dipendenti (vedi VD-01)",
+      "gravita": "media",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«N persone attive», oppure il filtro di stato nel conteggio"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura con un aiuto"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Ruolo nell'organizzazione» è la posizione; nessun nome usato per due concetti nella pagina"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:71-129 mancano data di ingresso, tipo di contratto e responsabile, che servono a chi gestisce le persone",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Colonne Unità, Ingresso, Contratto, Responsabile; il tipo di utenza esce"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazioni parlanti («Cognome, Nome», «Ruolo nell'organizzazione»)"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "quattro o cinque colonne corte; sotto md si ripiegano (data-table-panel.tsx:205-216)"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:62-69 paginazione del server"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:154 ordine fisso per cognome, nessuna colonna ordinabile",
+      "gravita": "lieve",
+      "classe": "nessuna-ricerca-ne-ordinamento-in-tabella",
+      "proposta": "Ordinamento per nome, unità, sede"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:156-190 nessuna ricerca per nome, anche se l'API la offre (users/repository.ts:107-118); il filtro «Mostra» parla di tipi di utenza",
+      "gravita": "media",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "Ricerca per nome e filtri per stato, unità e sede"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:123-127 lo stato chiude la riga"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:112 «—» per la sede anche quando la persona lavora in una sede che non è una filiale",
+      "misura": "processo A: righe con sede vuota con RTL (vedi VD-08)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga», che ripete le colonne (data-table-panel.tsx:296-311); il nome invece apre la persona",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Il clic sulla riga apre /users/<id>"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna colonna da sommare"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola tabella"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è un tabulato",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi dell'organico nel primo schermo"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una tabella paginata"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:381-382 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:381 `max-w-7xl`"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun dato evidenziato: le eccezioni hanno lo stesso peso delle altre righe",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Eccezioni in evidenza"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo di scrittura"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:266-271 il clic sulla riga apre una scheda che ripete la riga",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Il clic apre la persona"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "filtri e collegamenti agiscono"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna azione di scrittura nell'elenco"
+    },
+    {
+      "criteri": [
+        "IN-04",
+        "IN-05",
+        "IN-08",
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:299 la scheda della riga usa MODALE.media e ripete le colonne",
+      "gravita": "lieve",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Togliere la scheda o farne la sintesi della persona"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la riga è cliccabile e lo sembra (data-table-panel.tsx:266-278)"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:46-47 tipo e tenant nello stato della pagina, non nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "Filtri nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/shell.json nav.voci: «Persone» è una sola parola con l'iniziale maiuscola"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Persone» (locales/it/shell.json), titolo «Utenti» (locales/it/admin.json users.title)",
+      "gravita": "lieve",
+      "classe": "titolo-diverso-dalla-voce",
+      "proposta": "Titolo «Persone»"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "users/routes.ts:31-41 `user:read`; db/migrations/000050_sys_ui_interfaces_registry.sql:85 la voce è `requires_admin`: chi la vede dipende dai ruoli",
+      "misura": "processo A: voce e pagina con un capo filiale, con la Responsabile Direzione HR e con il TENANT_ADMIN di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "rotta della barra (lib/menu-albero.ts:281)"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:34 utenze di servizio e titolari segnaposto stanno nel gruppo GESTIONE DELLE PERSONE",
+      "gravita": "media",
+      "classe": "utenze-al-posto-delle-persone",
+      "proposta": "Le utenze tecniche nel gruppo di amministrazione"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:144-146; components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro della tabella",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro di righe nella forma della tabella"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json users.emptyTitle e emptyDescription"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:147-157 errore con il messaggio"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'accesso negato è quello di StatoErrore (data-table-panel.tsx:147-157)",
+      "misura": "processo A: /users con una persona senza `user:read`",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una sola chiamata di dati (la lista dei tenant è un filtro)"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/quadro-aree.ts:58 /users apre solo le lenti di «accessi» (quadro/lenti.ts:445-480, utenze senza ruolo e senza secondo fattore): nessun segnale sulle persone, anche se le lenti delle persone puntano qui",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Aree «persone» e «accessi» su /users, con il loro elenco"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "le lenti di accesso hanno titolo e dettaglio (quadro/lenti.ts:445-480); se il quadro mostra regola e data si vede a pagina aperta",
+      "misura": "processo A: quadro su /users con il TENANT_ADMIN di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta da confermare"
+    },
+    {
+      "criteri": [
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna modifica a video"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "testi delle lenti composti in italiano (quadro/lenti.ts:445-480)"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna sintesi in frase: solo l'elenco",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Una frase in testa: «412 persone attive, 3 senza posizione, 5 contratti in scadenza»"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:121-123 la tabella si dichiara all'assistente e GET /v1/users è la stessa chiamata"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna approvazione"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "users/page.tsx:123-127 stato a parole"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "collegamenti e filtri con testo"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:247 intestazioni a 11 px in maiuscolo; corpo `text-sm`"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "PageHeader con h1 (data-table-panel.tsx:381-382)"
+    },
+    {
+      "criteri": [
+        "RS-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato sensibile a video (nome, posizione, sede, stato)"
+    },
+    {
+      "criteri": [
+        "RS-02"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun aggregato"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "users/service.ts:83-97 si vede solo il proprio perimetro"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando di scrittura"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday «Find Workers» cerca per nome con faccette su sede, profilo e organizzazione, con i conteggi per faccetta (doc.workday.com, letto il 2026-12-07); qui un elenco di utenze senza ricerca",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Elenco persone con ricerca e faccette per unità, sede, contratto, stato, e i conteggi"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "chi valuta il prodotto apre «Persone» e trova l'amministrazione delle utenze",
+      "gravita": "media",
+      "classe": "utenze-al-posto-delle-persone",
+      "proposta": "Vedi PC-01"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "con RTL popolata l'elenco è pieno",
+      "misura": "processo A: /users con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna storia: ingressi e uscite dei 36 mesi non si vedono",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Andamento dell'organico"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "DataTablePanel comune, come le pagine curate"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le persone arrivano dai flussi reali del tenant (assunzioni e uscite della storia di RTL)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione interna"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/lenti.ts:215-231 (persone senza posizione), quadro/lenti.ts:232-247 (contratti in scadenza) e quadro/lenti.ts:582-598 mandano a /users, ma /users apre solo l'area «accessi» (lib/quadro-aree.ts:58) e l'elenco non ha un filtro che mostri quelle persone",
+      "gravita": "grave",
+      "classe": "segnale-che-non-apre-il-suo-elenco",
+      "proposta": "Su /users le lenti delle persone, e un filtro nell'indirizzo che apre l'elenco delle persone segnalate"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra percentuali di raggiungimento di obiettivi o indicatori"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:124-127 mostra lo stato dell'utenza dal solo user_status, ma il login chiede anche un'identità attiva e una credenziale corrente (auth/repository.ts:58-65): un'utenza «Attiva» con l'identità disattivata non entra",
+      "gravita": "lieve",
+      "classe": "configurato-mostrato-come-vigente",
+      "proposta": "Mostrare lo stato dell'accesso come lo calcola il login (utenza, identità, credenziale), o segnalare le utenze attive senza identità o credenziale valida"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non confronta grandezze che maturano durante l'anno con una soglia"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non presenta obblighi con un termine o una norma"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra a chi guarda un punteggio calcolato su di lui"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina è un solo elenco senza schede (page.tsx:134-155)"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non raccoglie decisioni da dare a nome di chi guarda"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le due lenti degli accessi girano solo con `$2::uuid[] IS NULL` (quadro/lenti.ts:449, :467): per un capo, che arriva qui con user:list (db/migrations/000005_auth_foundation.sql:510), contano zero, e per lo zero scrivono in verde «Ogni utenza attiva ha un ruolo» e «Tutte le utenze hanno il secondo fattore» (quadro/lenti.ts:455, :475): affermazioni sulla sicurezza da verifiche mai fatte sul suo perimetro",
+      "gravita": "grave",
+      "classe": "verifica-esclusa-contata-come-fatta",
+      "proposta": "Quando il perimetro non è il cliente, togliere dal conto le lenti di tutto il cliente e non trasformare in «positivo» uno zero che viene dal filtro"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "TENANT_ADMIN, che apre /users con user:list (db/migrations/000210_tenant_admin_permission_allowlist.sql:223) ed è chi deve decidere sulle utenze senza ruolo (quadro/risoluzione.ts:61), è `self` (scope/resolver.ts:161-162): il filtro gli toglie le lenti degli accessi (quadro/service.ts:55-60) e il ripiego gli mostra obiettivi e formazione propri (quadro/service.ts:61-65)",
+      "gravita": "media",
+      "classe": "segnali-non-pertinenti-alla-pagina",
+      "proposta": "Dare le lenti degli accessi a chi governa le utenze (mandato tecnico) sul suo cliente, invece del ripiego personale"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha campi mascherati"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce dichiara PERSONAL (db/migrations/000315_classi_di_dato_delle_voci_di_menu.sql:58)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nome, indirizzo e stato dell'utenza sono il mestiere del mandato tecnico (ADR-0067); la pagina non mostra retribuzioni, valutazioni né offerte (page.tsx:62-83, :124-127)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "users/repository.ts:95-97 filtra il tenant passato dal servizio"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra dati riservati (valutazione, retribuzione, rischio, successione) che compaiano altrove con un'altra regola"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "in questa pagina la persona non scrive niente di sé"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra previsioni né proiezioni"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di scenari: non c'è un'ipotesi da porre"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/risoluzione.ts:111 il primo passo del percorso aperto da «Risolvi» (components/quadro-insight.tsx:53-63) dice «L'agente di area elenca che cosa è fuori posto e propone la correzione», ma chi elenca è una query SQL con soglie fisse (quadro/lenti.ts:4-7): una regola presentata come agente",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Chiamare il passo «Regola del quadro» e dire quale query conta, finché un agente con nome e scheda non fa davvero quel lavoro"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "quadro/risoluzione.ts:111 nomina «l'agente di area» senza un nome e senza un rimando alla sua scheda: chi guarda non sa quale Capo di divisione (ADR-0063) firma il segnale né dove leggerne il mandato",
+      "gravita": "lieve",
+      "classe": "organizzazione-ghost-senza-agenti",
+      "proposta": "Dare a ogni segnale l'agente che lo produce, con il nome e il collegamento alla sua scheda; finché l'agente non esiste, non nominarlo"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "shared/src/schemas/quadro.ts:39-51 l'insight non ha un campo di giudizio, e la voce del quadro (components/quadro-insight.tsx:34-77) offre solo «Risolvi» o il rimando: chi riceve il segnale non può dire se è stato utile né perché",
+      "gravita": "media",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Aggiungere a ogni voce del quadro «utile / inutile / sbagliato perché…», con una rotta che registri il giudizio e lo restituisca alla lente o all'agente (ADR-0063 D7)"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di governo degli agenti: non c'è un agente da sospendere, riprendere o limitare"
+    }
+  ]
+}

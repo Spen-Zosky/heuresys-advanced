@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/user-timeline/summary?userId=4713beaf-b74d-46d7-8b79-13805cb43f3e",
+ "stato": 403,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T03:58:07.438Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: timeline:read",
+   "requestId": "cb2b3665-234b-4bd5-92c3-355ba1d2a7b7"
+  }
+ }
+}

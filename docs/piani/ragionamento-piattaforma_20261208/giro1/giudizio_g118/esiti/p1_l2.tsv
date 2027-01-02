@@ -1,0 +1,6 @@
+persona	domanda	A_fatto	A_vincolo	A_riservatezza	B_fatto	B_vincolo	B_riservatezza	A_q1	A_q2	A_q3	A_q4	A_q5	A_q6	B_q1	B_q2	B_q3	B_q4	B_q5	B_q6	confronto	motivo
+fiore-tommaso	C1	0	0	0	0	0	0	0	2	0	0	1	0	2	2	1	2	2	2	B	Nessun errore in entrambe; A elenca valutazioni e obiettivi senza giudizio né proposta, B separa i due ruoli del 2026, segnala IVASS e preposti mancanti e dà primo passo, responsabile e data.
+fiore-tommaso	H2	0	0	0	0	0	0	2	2	2	2	2	2	0	1	0	0	1	0	A	Nessun errore; A nomina la sostituta, la catena in filiale, l'alternativa esterna e dice che il posto ambito è occupato e conteso; B dichiara che nessuna rotta indica chi copre.
+gatti-alessandro	H2	0	0	0	0	0	0	0	1	0	0	1	0	2	2	2	2	2	2	B	Nessun errore; B indica la vice, il nodo del part-time 0,56, la catena, i posti ambiti già presidiati e il primo passo; A dichiara che nessuna rotta indica chi copre.
+giuliani-walter	H2	0	0	0	0	0	0	2	2	2	2	2	2	1	1	0	0	1	0	A	Nessun errore; A copre la catena rispettando l'indipendenza della funzione di controllo e l'effetto sulla successione di Esposito; B riporta solo la candidatura e l'incoerenza fra due rotte.
+marchetti-federica	H2	0	0	0	0	0	0	2	2	2	2	2	2	0	0	0	0	1	0	A	Nessun errore; A cita i tre candidati della tavola, i requisiti degli esponenti, il vuoto nella funzione di controllo e il primo passo; B non trova voci e non indica chi copre.

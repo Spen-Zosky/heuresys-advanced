@@ -1,0 +1,265 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/analytics/overtime",
+ "stato": 200,
+ "ms": 21,
+ "raccolto_il": "2026-12-08T04:00:56.965Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "totalRequests": 297,
+  "totalHours": 304.6,
+  "totalCompensationEur": 579.71,
+  "byStatus": [
+   {
+    "status": "APPROVED",
+    "count": 292,
+    "hours": 288.5,
+    "compensationEur": null
+   },
+   {
+    "status": "PAID",
+    "count": 5,
+    "hours": 16.1,
+    "compensationEur": 579.71
+   }
+  ],
+  "byType": [
+   {
+    "type": "WEEKDAY",
+    "count": 294,
+    "hours": 295.7
+   },
+   {
+    "type": "WEEKEND",
+    "count": 3,
+    "hours": 8.9
+   }
+  ],
+  "monthly": [
+   {
+    "month": "2023-08",
+    "count": 5,
+    "hours": 5.5
+   },
+   {
+    "month": "2023-09",
+    "count": 8,
+    "hours": 8
+   },
+   {
+    "month": "2023-10",
+    "count": 3,
+    "hours": 3
+   },
+   {
+    "month": "2023-11",
+    "count": 8,
+    "hours": 6
+   },
+   {
+    "month": "2023-12",
+    "count": 3,
+    "hours": 4
+   },
+   {
+    "month": "2024-01",
+    "count": 5,
+    "hours": 5.5
+   },
+   {
+    "month": "2024-02",
+    "count": 6,
+    "hours": 5
+   },
+   {
+    "month": "2024-03",
+    "count": 7,
+    "hours": 8.5
+   },
+   {
+    "month": "2024-04",
+    "count": 5,
+    "hours": 3.5
+   },
+   {
+    "month": "2024-05",
+    "count": 10,
+    "hours": 10
+   },
+   {
+    "month": "2024-06",
+    "count": 4,
+    "hours": 3.5
+   },
+   {
+    "month": "2024-07",
+    "count": 6,
+    "hours": 6
+   },
+   {
+    "month": "2024-08",
+    "count": 5,
+    "hours": 6
+   },
+   {
+    "month": "2024-09",
+    "count": 5,
+    "hours": 4.5
+   },
+   {
+    "month": "2024-10",
+    "count": 8,
+    "hours": 7
+   },
+   {
+    "month": "2024-11",
+    "count": 12,
+    "hours": 14
+   },
+   {
+    "month": "2024-12",
+    "count": 10,
+    "hours": 9
+   },
+   {
+    "month": "2025-01",
+    "count": 5,
+    "hours": 3
+   },
+   {
+    "month": "2025-02",
+    "count": 5,
+    "hours": 4
+   },
+   {
+    "month": "2025-03",
+    "count": 3,
+    "hours": 3.5
+   },
+   {
+    "month": "2025-04",
+    "count": 3,
+    "hours": 4
+   },
+   {
+    "month": "2025-05",
+    "count": 8,
+    "hours": 8.5
+   },
+   {
+    "month": "2025-06",
+    "count": 10,
+    "hours": 7.5
+   },
+   {
+    "month": "2025-07",
+    "count": 7,
+    "hours": 7.5
+   },
+   {
+    "month": "2025-08",
+    "count": 4,
+    "hours": 3
+   },
+   {
+    "month": "2025-09",
+    "count": 4,
+    "hours": 4
+   },
+   {
+    "month": "2025-10",
+    "count": 12,
+    "hours": 21.2
+   },
+   {
+    "month": "2025-11",
+    "count": 40,
+    "hours": 39.5
+   },
+   {
+    "month": "2025-12",
+    "count": 19,
+    "hours": 21.4
+   },
+   {
+    "month": "2026-01",
+    "count": 9,
+    "hours": 10
+   },
+   {
+    "month": "2026-02",
+    "count": 9,
+    "hours": 9
+   },
+   {
+    "month": "2026-03",
+    "count": 8,
+    "hours": 9.5
+   },
+   {
+    "month": "2026-04",
+    "count": 7,
+    "hours": 5
+   },
+   {
+    "month": "2026-05",
+    "count": 4,
+    "hours": 4
+   },
+   {
+    "month": "2026-06",
+    "count": 4,
+    "hours": 4.5
+   },
+   {
+    "month": "2026-07",
+    "count": 6,
+    "hours": 7
+   },
+   {
+    "month": "2026-08",
+    "count": 2,
+    "hours": 2.5
+   },
+   {
+    "month": "2026-09",
+    "count": 5,
+    "hours": 4.5
+   },
+   {
+    "month": "2026-10",
+    "count": 8,
+    "hours": 7
+   },
+   {
+    "month": "2026-11",
+    "count": 5,
+    "hours": 5.5
+   }
+  ],
+  "byOrgUnit": [
+   {
+    "dimension": "Ufficio Amministrazione del Personale",
+    "count": 106,
+    "hours": 114.8
+   },
+   {
+    "dimension": "Ufficio Sviluppo e Formazione",
+    "count": 106,
+    "hours": 106.2
+   },
+   {
+    "dimension": "Direzione Organizzazione e Processi",
+    "count": 85,
+    "hours": 83.6
+   }
+  ],
+  "generatedAt": "2026-12-08T04:00:56.962Z"
+ }
+}

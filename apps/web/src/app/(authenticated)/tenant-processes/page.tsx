@@ -23,6 +23,7 @@ import { PageHeader } from "@/components/intestazione-pagina";
 import { OggettoContato } from "@/components/processo/oggetto-contato";
 import { SchedePagina } from "@/components/schede-pagina";
 import { MatriceProcessi } from "@/components/processo/matrice-processi";
+import { GrafoRelazioni, MappaProcessi } from "@/components/processo/mappa-processi";
 import { Badge } from "@heuresys/ui";
 import { NomeOppure } from "@/components/senza-nome";
 
@@ -68,6 +69,7 @@ export default function TenantProcessesPage() {
   );
   const conTenant = tenants.length > 1;
   const righe = useMemo(() => (q.data?.items ?? []).filter((p) => !tenant || p.tenantId === tenant), [q.data, tenant]);
+  const scelto = tenant || tenants[0]?.[0];
   const columns = useMemo(() => buildColumns(t, (v) => fmt.numero(v), conTenant), [t, fmt, conTenant]);
 
   const tabella = (
@@ -108,9 +110,11 @@ export default function TenantProcessesPage() {
       <SchedePagina
         schede={[
           { id: "elenco", titolo: t("processiDelTenant.matrice.elenco"), conteggio: q.data ? righe.length : null, contenuto: tabella },
-          // La matrice chiede sempre il tenant dei processi in elenco: un mandato di piattaforma con un
-          // solo tenant in elenco (RTL) senza il parametro riceveva quella del proprio tenant, vuota.
-          { id: "matrice", titolo: t("processiDelTenant.matrice.scheda"), contenuto: <MatriceProcessi tenantId={tenant || tenants[0]?.[0]} /> },
+          // Matrice, mappa e grafo chiedono sempre il tenant dei processi in elenco: un mandato di piattaforma
+          // con un solo tenant in elenco (RTL) senza il parametro riceveva quella del proprio tenant, vuota.
+          { id: "mappa", titolo: t("processiDelTenant.viste.mappa"), contenuto: <MappaProcessi tenantId={scelto} /> },
+          { id: "matrice", titolo: t("processiDelTenant.matrice.scheda"), contenuto: <MatriceProcessi tenantId={scelto} /> },
+          { id: "relazioni", titolo: t("processiDelTenant.viste.grafo"), contenuto: <GrafoRelazioni tenantId={scelto} /> },
         ]}
       />
     </div>

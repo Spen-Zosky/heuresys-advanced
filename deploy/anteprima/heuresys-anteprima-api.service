@@ -1,0 +1,28 @@
+# Template dell'ANTEPRIMA (ADR-0068). Lo rende e lo installa `scripts/anteprima.sh installa`.
+# NON sta in deploy/systemd/ apposta: vm-deploy.sh installa e accende tutto cio' che trova li'.
+[Unit]
+Description=Heuresys Advanced — ANTEPRIMA, API (copia usa e getta, database heuresys_advanced_anteprima)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@@UTENTE@@
+Group=@@GRUPPO@@
+WorkingDirectory=@@LINK@@/apps/api
+Environment=PATH=@@NODE_BIN@@:/usr/local/bin:/usr/bin:/bin
+Environment=NODE_ENV=production
+# .env e .secrets sono quelli dell'anteprima (@@BASE@@), collegati dentro la copia da anteprima.sh
+Environment=HEURESYS_REPO_ROOT=@@LINK@@
+ExecStart=@@NODE_BIN@@/node dist/server.js
+# la produzione ha la precedenza su CPU e disco
+Nice=10
+IOSchedulingClass=idle
+MemoryHigh=1500M
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target

@@ -99,15 +99,51 @@ describe("#56 F2 — VRIO scorecard", () => {
     expect(b.weights.inimitability).toEqual({ ...IW });
   });
 
-  it("the headcount is the tenant's real workforce (people, not service accounts), not a constant", async () => {
+  it("the headcount is the tenant's real workforce IN FORCE today (people, not service accounts, not leavers)", async () => {
     const b = (await vrio(tenantAdmin)).json() as Scorecard;
+    // scritto per esteso, non con personaInForza: la prova non deve condividere il predicato che verifica
     const { rows } = await pool.query<{ n: string }>(
       `SELECT count(*)::text AS n FROM sys.sys_users u
          JOIN sys.sys_tenancies t ON t.tenant_id = u.user_tenant_id
-        WHERE t.tenant_name = 'RTL Bank' AND u.user_type NOT IN ('SERVICE', 'GENERATED_INCUMBENT')`,
+        WHERE t.tenant_name = 'RTL Bank' AND u.user_type NOT IN ('SERVICE', 'GENERATED_INCUMBENT')
+          AND u.user_status <> 'DEACTIVATED'
+          AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment e
+                           WHERE e.user_employment_user_id = u.user_id
+                             AND e.user_employment_termination_date <= current_date)`,
     );
     expect(b.headcount).toBe(Number(rows[0]?.n));
     for (const it of b.items) expect(it.evidence.headcount).toBe(b.headcount);
+  });
+
+  it("F3c: a leaver (deactivated, or with the termination date passed) counts neither in the headcount nor as a holder", async () => {
+    const prima = (await vrio(tenantAdmin)).json() as Scorecard;
+    const gruppo = prima.items.find((i) => i.evidence.holders > 0);
+    if (!gruppo) throw new Error("nessun gruppo con titolari: il caso da provare non c'è");
+    const { rows: sk } = await pool.query<{ tenant_id: string; skill_id: string }>(
+      `SELECT t.tenant_id, s.skill_id FROM sys.sys_tenancies t, sys.sys_skills s
+        WHERE t.tenant_name = 'RTL Bank' AND s.skill_group_id = $1 ORDER BY s.skill_id LIMIT 1`,
+      [gruppo.skillGroupId],
+    );
+    const { tenant_id: tenantId, skill_id: skillId } = sk[0]!;
+    // due ex dipendenti dentro la transazione del file (rollback a fine file): una utenza
+    // disattivata e una ancora attiva ma con la cessazione già arrivata; entrambi con la competenza
+    for (const [email, stato] of [["ex.disattivata@prova-vrio.invalid", "DEACTIVATED"], ["ex.cessata@prova-vrio.invalid", "ACTIVE"]] as const) {
+      const u = await pool.query<{ user_id: string }>(
+        `INSERT INTO sys.sys_users (user_tenant_id, user_email, user_display_name, user_status, user_type)
+         VALUES ($1, $2, $2, $3, 'STANDARD') RETURNING user_id`, [tenantId, email, stato]);
+      const uid = u.rows[0]!.user_id;
+      await pool.query(
+        `INSERT INTO sys.sys_user_employment (user_employment_user_id, user_employment_tenant_id,
+           user_employment_hire_date, user_employment_termination_date, user_employment_status)
+         VALUES ($1, $2, DATE '2015-01-01', current_date - 10, 'TERMINATED')`, [uid, tenantId]);
+      await pool.query(
+        `INSERT INTO sys.sys_user_skills (user_skill_tenant_id, user_skill_user_id, user_skill_skill_id, user_skill_proficiency)
+         VALUES ($1, $2, $3, 'EXPERT')`, [tenantId, uid, skillId]);
+    }
+    const dopo = (await vrio(tenantAdmin)).json() as Scorecard;
+    expect(dopo.headcount).toBe(prima.headcount);
+    const g = dopo.items.find((i) => i.skillGroupId === gruppo.skillGroupId);
+    expect(g?.evidence.holders).toBe(gruppo.evidence.holders);
   });
 
   it("every dimension is in [0,1] and every group is a real, in-play capability", async () => {

@@ -116,7 +116,7 @@ export const timeOffService = {
       );
     }
 
-    const managerId = await repo.findDirectManagerUserId(pool, actor.userId);
+    const managerId = await repo.findPersonApproverUserId(pool, actor.userId);
     if (!managerId) {
       throw new ConflictError("No direct manager resolvable for the requester", "NO_APPROVER_RESOLVABLE");
     }
@@ -137,7 +137,7 @@ export const timeOffService = {
         reason: body.reason ?? null,
       },
       approverUserIds: [managerId],
-    });
+    }, { tipoRiservato: true });
 
     return {
       approvalRequestId: created.approvalRequestId,

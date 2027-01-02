@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fabbri, Daniela",
+ "metodo": "GET",
+ "path": "/v1/predictions?subjectUserId=69a302ac-46fb-4428-8b1f-b94e80a5e048",
+ "stato": 403,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T04:06:06.630Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: predictions:read",
+   "requestId": "c0fae196-9fc8-4cb0-8d39-317b0070c383"
+  }
+ }
+}

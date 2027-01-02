@@ -94,12 +94,42 @@ fi
 FORCE_ALL="${MIGRATE_FORCE_ALL:-0}"
 declare -A LEDGER=()
 if [[ "$FORCE_ALL" != "1" ]]; then
-  # `|| true`: su un database nuovo la tabella non esiste ancora e non e' un errore.
-  while IFS='|' read -r l_file l_sha; do
-    [[ -n "$l_file" ]] && LEDGER["$l_file"]="$l_sha"
-  done < <("${PSQL[@]}" -tA -F'|' -c \
-      "SELECT file_name, sha256 FROM sys.sys_schema_migrations" 2>/dev/null | tr -d '\r' || true)
+  # Un registro che non si legge non e' un registro vuoto: con il registro vuoto ogni
+  # una-tantum verrebbe riapplicata. Vuoto lo e' solo dove la tabella non esiste ancora.
+  registro_c_e="$("${PSQL[@]}" -tA -c "SELECT to_regclass('sys.sys_schema_migrations') IS NOT NULL" | tr -d '\r')" \
+    || { echo "[migrate] FERMO: il registro delle migrazioni non si legge, non so che cosa saltare." >&2; exit 1; }
+  if [[ "$registro_c_e" == "t" ]]; then
+    registro="$("${PSQL[@]}" -tA -F'|' -c "SELECT file_name, sha256 FROM sys.sys_schema_migrations" | tr -d '\r')" \
+      || { echo "[migrate] FERMO: il registro delle migrazioni non si legge, non so che cosa saltare." >&2; exit 1; }
+    while IFS='|' read -r l_file l_sha; do
+      [[ -n "$l_file" ]] && LEDGER["$l_file"]="$l_sha"
+    done <<< "$registro"
+  elif [[ "$registro_c_e" != "f" ]]; then
+    echo "[migrate] FERMO: risposta inattesa sul registro delle migrazioni ($registro_c_e)." >&2; exit 1
+  fi
 fi
+
+# Il marcatore si cerca solo nella TESTATA: piu' avanti sarebbe prosa, e una migrazione che
+# PARLA di `@migrate: once` non deve auto-marcarsi. La testata e' il blocco di commenti e righe
+# vuote prima della prima istruzione, non le prime 20 righe: con la finestra fissa 13 migrazioni
+# (000370-000413) avevano il marcatore alla riga 33-73, sempre subito prima della prima
+# istruzione, e si rieseguivano a ogni deploy (giro 3 del ragionamento, voce G3-4).
+#
+# Decide awk DA SOLO, senza pipe. Fino al 2027-01-02 era `awk ... | grep -q`: grep esce al primo
+# riscontro, awk prende SIGPIPE se sta ancora scrivendo, `pipefail` rende falsa la condizione e
+# la una-tantum viene RIAPPLICATA. Misurato sotto carico: circa 4 volte su 100 per file.
+una_tantum() {
+  awk '!/^[[:space:]]*(--.*)?$/{exit} /^--[[:space:]]*@migrate:[[:space:]]*once[[:space:]]*$/{t=1; exit} END{exit !t}' "$1"
+}
+# La stessa domanda con un altro strumento (solo bash), per il controllo qui sotto.
+una_tantum_riletta() {
+  local riga
+  while IFS= read -r riga || [[ -n "$riga" ]]; do
+    [[ "$riga" =~ ^[[:space:]]*(--.*)?$ ]] || return 1
+    [[ "$riga" =~ ^--[[:space:]]*@migrate:[[:space:]]*once[[:space:]]*$ ]] && return 0
+  done < "$1"
+  return 1
+}
 
 # La decisione si prende QUI, fuori dalla pipe: `flusso | psql` mette la funzione in
 # una subshell, e un contatore incrementato li' dentro non sopravvive al `|`. Il
@@ -108,12 +138,14 @@ declare -A SHA=() SKIP=()
 for f in "${files[@]}"; do
   fname=$(basename "$f")
   SHA["$fname"]=$(sha256sum "$f" | awk '{print $1}')
-  # Il marcatore si cerca solo nella TESTATA: piu' avanti sarebbe prosa, e una
-  # migrazione che PARLA di `@migrate: once` non deve auto-marcarsi.
-  if [[ "$FORCE_ALL" != "1" ]] \
-     && head -20 "$f" | grep -qE '^--[[:space:]]*@migrate:[[:space:]]*once[[:space:]]*$' \
-     && [[ "${LEDGER[$fname]:-}" == "${SHA[$fname]}" ]]; then
-    SKIP["$fname"]=1
+  # Gia' registrata con la stessa impronta e una-tantum: si salta. Se i due modi di leggere il
+  # marcatore non concordano ci si ferma PRIMA di toccare il database: riapplicarla per sbaglio
+  # puo' cancellare righe, e nessuno se ne accorgerebbe.
+  if [[ "$FORCE_ALL" != "1" && "${LEDGER[$fname]:-}" == "${SHA[$fname]}" ]]; then
+    a=no; una_tantum "$f" && a=si
+    b=no; una_tantum_riletta "$f" && b=si
+    [[ "$a" == "$b" ]] || { echo "[migrate] FERMO: $fname e' gia' applicata e il marcatore una-tantum si legge in due modi diversi." >&2; exit 1; }
+    [[ "$a" == "si" ]] && SKIP["$fname"]=1
   fi
 done
 skipped=${#SKIP[@]}

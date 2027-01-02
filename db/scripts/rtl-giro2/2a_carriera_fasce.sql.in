@@ -1,0 +1,204 @@
+-- Giro 2, onda 2a (Enzo 13/12/2026, decisione 3 dell'8/12): carriera, fasce e livelli di RTL Bank portati allo stato del modello della banca.
+-- GENERATO da genera_2a.py a partire da questo modello (2a_carriera_fasce.sql.in) e dalla fotografia dati/*.psv: non si modifica a mano.
+-- Regole R1-R5 in genera_2a.py e in LEGGIMI.md. In breve: retribuzioni e livelli non si toccano; ogni posizione, attiva o storica, ha la
+-- fascia della sua natura; ogni scarto fra persona e posizione è un'eccezione dichiarata nel contratto; ogni passaggio di incarico ha un
+-- movimento e un evento di carriera; nessun incarico comincia prima dell'assunzione e l'evento HIRE porta la data di assunzione.
+-- Idempotente: la seconda corsa non cambia niente e non aggiunge righe al giornale.
+-- Giornale: staging.rtl_giro2_undo (onda '2a'), una riga per campo cambiato con il valore di prima; ritorno in 2a_ritorno.sql.
+-- Guardie prima: fasce del database uguali a quelle del modello, ogni posizione, persona e incarico del modello presente.
+-- Guardie dopo: buste paga, retribuzioni dei contratti e numero di incarichi identici a prima.
+\set ON_ERROR_STOP on
+\set rtl '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+BEGIN;
+SET LOCAL TimeZone = 'Europe/Rome';
+
+CREATE TABLE IF NOT EXISTS staging.rtl_giro2_undo (
+  salvato_il timestamptz NOT NULL DEFAULT now(),
+  onda       text NOT NULL,
+  tabella    text NOT NULL,
+  chiave     uuid NOT NULL,
+  campo      text NOT NULL,
+  prima      jsonb,
+  dopo       jsonb,
+  PRIMARY KEY (onda, tabella, chiave, campo)
+);
+
+CREATE TEMP TABLE g2a_fasce(codice text PRIMARY KEY, minimo numeric, massimo numeric) ON COMMIT DROP;
+INSERT INTO g2a_fasce VALUES
+  ('SP-2', 24000, 34000), ('SP-1', 28000, 42000), ('PR-3', 32000, 50000), ('PR-2', 42000, 65000), ('PR-1', 55000, 82000),
+  ('IT-3', 35000, 58000), ('IT-2', 50000, 85000), ('IT-1', 75000, 120000), ('MG-2', 65000, 100000), ('MG-1', 85000, 130000),
+  ('EX-2', 120000, 190000), ('EX-1', 180000, 280000);
+
+CREATE TEMP TABLE g2a_pos(codice text PRIMARY KEY, fascia text NOT NULL, natura text NOT NULL, livello_min text NOT NULL, livello_max text NOT NULL) ON COMMIT DROP;
+INSERT INTO g2a_pos VALUES
+@@POSIZIONI@@;
+
+CREATE TEMP TABLE g2a_ecc(user_id uuid PRIMARY KEY, eccezioni jsonb NOT NULL) ON COMMIT DROP;
+INSERT INTO g2a_ecc VALUES
+@@ECCEZIONI@@;
+
+CREATE TEMP TABLE g2a_mov(assegnazione uuid PRIMARY KEY, persona uuid NOT NULL, data date NOT NULL, movimento text NOT NULL, evento text NOT NULL,
+  da_posizione text NOT NULL, a_posizione text NOT NULL, da_fascia text NOT NULL, a_fascia text NOT NULL, testo text NOT NULL) ON COMMIT DROP;
+INSERT INTO g2a_mov VALUES
+@@MOVIMENTI@@;
+
+-- Fotografia di ciò che non deve cambiare.
+CREATE TEMP TABLE g2a_intatto ON COMMIT DROP AS
+SELECT (SELECT count(*) FROM sys.sys_user_pay_slips WHERE user_pay_slip_tenant_id = :'rtl') AS buste,
+       (SELECT coalesce(sum(user_pay_slip_gross_pay), 0) FROM sys.sys_user_pay_slips WHERE user_pay_slip_tenant_id = :'rtl') AS lordo,
+       (SELECT coalesce(sum(user_contract_gross_annual_salary), 0) FROM sys.sys_user_contracts WHERE user_contract_tenant_id = :'rtl') AS ral,
+       (SELECT string_agg(user_contract_ccnl_level, ',' ORDER BY user_contract_id) FROM sys.sys_user_contracts WHERE user_contract_tenant_id = :'rtl') AS livelli,
+       (SELECT count(*) FROM sys.sys_user_position_assignments WHERE user_position_assignment_tenant_id = :'rtl') AS incarichi;
+
+-- Guardie prima.
+DO $g$ DECLARE n int; m int; BEGIN
+  SELECT count(*) INTO n FROM g2a_fasce f JOIN sys.sys_compensation_bands b
+    ON b.compensation_band_code = f.codice AND b.compensation_band_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+   AND b.compensation_band_min_eur = f.minimo AND b.compensation_band_max_eur = f.massimo;
+  IF n <> 12 THEN RAISE EXCEPTION '2a: le fasce di RTL nel database non coincidono con il modello (% su 12)', n; END IF;
+  SELECT count(*) INTO n FROM g2a_pos g JOIN sys.sys_positions p ON p.position_code = g.codice AND p.position_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0';
+  IF n <> @@N_POSIZIONI@@ THEN RAISE EXCEPTION '2a: posizioni del modello trovate % su @@N_POSIZIONI@@', n; END IF;
+  SELECT count(*) INTO m FROM sys.sys_positions WHERE position_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0';
+  IF m <> n THEN RAISE EXCEPTION '2a: RTL ha % posizioni, il modello ne conosce %: rifare la fotografia', m, n; END IF;
+  IF to_regclass('staging.rtl_allinea_livelli_undo') IS NOT NULL THEN
+    EXECUTE $q$SELECT count(*) FROM staging.rtl_allinea_livelli_undo j JOIN sys.sys_user_contracts c ON c.user_contract_user_id = j.user_id
+      WHERE array_position(ARRAY['3A1L','3A2L','3A3L','3A4L','QD1','QD2','QD3','QD4','Dirigente'], c.user_contract_ccnl_level)
+          < array_position(ARRAY['3A1L','3A2L','3A3L','3A4L','QD1','QD2','QD3','QD4','Dirigente'], j.contratto_livello_prima)$q$ INTO n;
+    IF n > 0 THEN RAISE EXCEPTION '2a: % persone ancora sotto il livello di prima di A1: va applicato prima 2a0_nessuno_scende.sql', n; END IF;
+  END IF;
+  SELECT count(*) INTO n FROM g2a_ecc e JOIN sys.sys_users u ON u.user_id = e.user_id AND u.user_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0';
+  IF n <> @@N_ECCEZIONI@@ THEN RAISE EXCEPTION '2a: persone con eccezione trovate % su @@N_ECCEZIONI@@', n; END IF;
+  SELECT count(*) INTO n FROM g2a_mov g JOIN sys.sys_user_position_assignments a
+    ON a.user_position_assignment_id = g.assegnazione AND a.user_position_assignment_user_id = g.persona;
+  IF n <> @@N_MOVIMENTI@@ THEN RAISE EXCEPTION '2a: incarichi del modello trovati % su @@N_MOVIMENTI@@', n; END IF;
+END $g$;
+
+-- 1. Fascia di ogni posizione (R2).
+CREATE TEMP TABLE g2a_fascia_pos ON COMMIT DROP AS
+SELECT p.position_id, b.compensation_band_id AS fascia, pc.position_compensation_profile_id AS profilo, pc.compensation_band_id AS fascia_prima
+  FROM g2a_pos g
+  JOIN sys.sys_positions p ON p.position_code = g.codice AND p.position_tenant_id = :'rtl'
+  JOIN sys.sys_compensation_bands b ON b.compensation_band_code = g.fascia AND b.compensation_band_tenant_id = :'rtl'
+  LEFT JOIN sys.sys_position_compensation_profiles pc ON pc.position_id = p.position_id;
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2a', 'sys_position_compensation_profiles', position_id, CASE WHEN profilo IS NULL THEN 'ins' ELSE 'compensation_band_id' END,
+       to_jsonb(fascia_prima), to_jsonb(fascia)
+  FROM g2a_fascia_pos WHERE fascia_prima IS DISTINCT FROM fascia
+ON CONFLICT DO NOTHING;
+INSERT INTO sys.sys_position_compensation_profiles(position_compensation_profile_id, position_id, position_compensation_profile_tenant_id, compensation_band_id)
+SELECT uuid_generate_v5('6f1d2c3a-9b0e-4c55-8a51-2a7e3f0c1d20'::uuid, 'giro2:2a:profilo:' || position_id), position_id, :'rtl', fascia
+  FROM g2a_fascia_pos WHERE profilo IS NULL;
+UPDATE sys.sys_position_compensation_profiles pc SET compensation_band_id = f.fascia
+  FROM g2a_fascia_pos f WHERE pc.position_id = f.position_id AND f.profilo IS NOT NULL AND pc.compensation_band_id IS DISTINCT FROM f.fascia;
+
+-- 2. Natura e livelli attesi nella posizione (R2), letti dal giro 3.
+CREATE TEMP TABLE g2a_meta_pos ON COMMIT DROP AS
+SELECT p.position_id, p.position_metadata -> 'giro2' AS prima,
+       jsonb_build_object('onda', '2a', 'natura', g.natura, 'fascia', g.fascia, 'livello_min', g.livello_min, 'livello_max', g.livello_max) AS dopo
+  FROM g2a_pos g JOIN sys.sys_positions p ON p.position_code = g.codice AND p.position_tenant_id = :'rtl';
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2a', 'sys_positions', position_id, 'position_metadata.giro2', prima, dopo FROM g2a_meta_pos WHERE prima IS DISTINCT FROM dopo
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_positions p SET position_metadata = coalesce(p.position_metadata, '{}'::jsonb) || jsonb_build_object('giro2', m.dopo)
+  FROM g2a_meta_pos m WHERE p.position_id = m.position_id AND m.prima IS DISTINCT FROM m.dopo;
+
+-- 3. Eccezioni dichiarate nel contratto più recente della persona (R3); chi non ne ha più perde la voce.
+CREATE TEMP TABLE g2a_meta_contr ON COMMIT DROP AS
+SELECT c.user_contract_id, c.user_contract_metadata -> 'giro2' AS prima,
+       CASE WHEN e.user_id IS NULL THEN NULL ELSE jsonb_build_object('onda', '2a', 'eccezioni', e.eccezioni) END AS dopo
+  FROM (SELECT DISTINCT ON (user_contract_user_id) * FROM sys.sys_user_contracts WHERE user_contract_tenant_id = :'rtl'
+         ORDER BY user_contract_user_id, user_contract_start_date DESC NULLS LAST, user_contract_id) c
+  LEFT JOIN g2a_ecc e ON e.user_id = c.user_contract_user_id;
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2a', 'sys_user_contracts', user_contract_id, 'user_contract_metadata.giro2', prima, dopo FROM g2a_meta_contr WHERE prima IS DISTINCT FROM dopo
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_user_contracts c
+   SET user_contract_metadata = CASE WHEN m.dopo IS NULL THEN coalesce(c.user_contract_metadata, '{}'::jsonb) - 'giro2'
+                                     ELSE coalesce(c.user_contract_metadata, '{}'::jsonb) || jsonb_build_object('giro2', m.dopo) END
+  FROM g2a_meta_contr m WHERE c.user_contract_id = m.user_contract_id AND m.prima IS DISTINCT FROM m.dopo;
+
+-- 4. Nessun incarico prima dell'assunzione (R5).
+CREATE TEMP TABLE g2a_inizi ON COMMIT DROP AS
+SELECT a.user_position_assignment_id AS id, a.user_position_assignment_start_date AS prima, e.user_employment_hire_date AS dopo
+  FROM sys.sys_user_position_assignments a
+  JOIN sys.sys_user_employment e ON e.user_employment_user_id = a.user_position_assignment_user_id
+ WHERE a.user_position_assignment_tenant_id = :'rtl' AND a.user_position_assignment_start_date < e.user_employment_hire_date
+   AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= e.user_employment_hire_date);
+DO $g$ DECLARE n int; BEGIN
+  SELECT count(*) INTO n FROM g2a_inizi;
+  IF n > 48 THEN RAISE EXCEPTION '2a: % incarichi da riportare all''assunzione, la misura del 13/12 ne contava 48: rifare la fotografia', n; END IF;
+  SELECT count(*) INTO n FROM sys.sys_user_position_assignments a JOIN sys.sys_user_employment e ON e.user_employment_user_id = a.user_position_assignment_user_id
+   WHERE a.user_position_assignment_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0' AND a.user_position_assignment_end_date < e.user_employment_hire_date;
+  IF n > 0 THEN RAISE EXCEPTION '2a: % incarichi finiti prima dell''assunzione: la regola non li sa trattare', n; END IF;
+END $g$;
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2a', 'sys_user_position_assignments', id, 'user_position_assignment_start_date', to_jsonb(prima), to_jsonb(dopo) FROM g2a_inizi
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_user_position_assignments a SET user_position_assignment_start_date = i.dopo FROM g2a_inizi i WHERE a.user_position_assignment_id = i.id;
+
+-- 5. Movimento di ogni incarico che segue un altro (R4).
+CREATE TEMP TABLE g2a_meta_ass ON COMMIT DROP AS
+SELECT a.user_position_assignment_id AS id, a.user_position_assignment_metadata -> 'giro2' AS prima,
+       jsonb_build_object('onda', '2a', 'movimento', g.movimento, 'da_posizione', g.da_posizione, 'da_fascia', g.da_fascia, 'a_fascia', g.a_fascia) AS dopo
+  FROM g2a_mov g JOIN sys.sys_user_position_assignments a ON a.user_position_assignment_id = g.assegnazione;
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2a', 'sys_user_position_assignments', id, 'user_position_assignment_metadata.giro2', prima, dopo FROM g2a_meta_ass WHERE prima IS DISTINCT FROM dopo
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_user_position_assignments a
+   SET user_position_assignment_metadata = coalesce(a.user_position_assignment_metadata, '{}'::jsonb) || jsonb_build_object('giro2', m.dopo)
+  FROM g2a_meta_ass m WHERE a.user_position_assignment_id = m.id AND m.prima IS DISTINCT FROM m.dopo;
+
+-- 6. Evento di carriera di ogni movimento (R4): chiave STORIA36::G2A::MOV::<incarico>.
+WITH nuovi AS (
+  INSERT INTO sys.sys_user_timeline_events(user_timeline_event_tenant_id, user_timeline_event_user_id, user_timeline_event_type,
+         user_timeline_event_occurred_at, user_timeline_event_source_table, user_timeline_event_source_id, user_timeline_event_summary,
+         user_timeline_event_payload, user_timeline_event_external_code)
+  SELECT :'rtl', g.persona, g.evento, (g.data + time '09:00') AT TIME ZONE 'Europe/Rome', 'sys_user_position_assignments', g.assegnazione, g.testo,
+         jsonb_build_object('onda', 'giro2-2a', 'movimento', g.movimento, 'da_posizione', g.da_posizione, 'a_posizione', g.a_posizione,
+                            'da_fascia', g.da_fascia, 'a_fascia', g.a_fascia),
+         'STORIA36::G2A::MOV::' || g.assegnazione
+    FROM g2a_mov g
+  ON CONFLICT (user_timeline_event_external_code) WHERE user_timeline_event_external_code IS NOT NULL DO NOTHING
+  RETURNING user_timeline_event_id)
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2a', 'sys_user_timeline_events', user_timeline_event_id, 'ins', NULL, NULL FROM nuovi
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_user_timeline_events t
+   SET user_timeline_event_type = g.evento, user_timeline_event_summary = g.testo,
+       user_timeline_event_occurred_at = (g.data + time '09:00') AT TIME ZONE 'Europe/Rome',
+       user_timeline_event_payload = jsonb_build_object('onda', 'giro2-2a', 'movimento', g.movimento, 'da_posizione', g.da_posizione,
+                                     'a_posizione', g.a_posizione, 'da_fascia', g.da_fascia, 'a_fascia', g.a_fascia)
+  FROM g2a_mov g
+ WHERE t.user_timeline_event_external_code = 'STORIA36::G2A::MOV::' || g.assegnazione
+   AND (t.user_timeline_event_type, t.user_timeline_event_summary, t.user_timeline_event_occurred_at) IS DISTINCT FROM
+       (g.evento, g.testo, (g.data + time '09:00') AT TIME ZONE 'Europe/Rome');
+
+-- 7. L'evento HIRE porta la data di assunzione (R5).
+CREATE TEMP TABLE g2a_hire ON COMMIT DROP AS
+SELECT t.user_timeline_event_id AS id, t.user_timeline_event_occurred_at AS prima,
+       (e.user_employment_hire_date + time '09:00') AT TIME ZONE 'Europe/Rome' AS dopo
+  FROM sys.sys_user_timeline_events t
+  JOIN sys.sys_user_employment e ON e.user_employment_user_id = t.user_timeline_event_user_id
+ WHERE t.user_timeline_event_tenant_id = :'rtl' AND t.user_timeline_event_type = 'HIRE'
+   AND (t.user_timeline_event_occurred_at AT TIME ZONE 'Europe/Rome')::date <> e.user_employment_hire_date;
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2a', 'sys_user_timeline_events', id, 'user_timeline_event_occurred_at', to_jsonb(prima), to_jsonb(dopo) FROM g2a_hire
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_user_timeline_events t SET user_timeline_event_occurred_at = h.dopo FROM g2a_hire h WHERE t.user_timeline_event_id = h.id;
+
+-- Guardie dopo: ciò che non doveva cambiare.
+DO $g$ DECLARE d record; BEGIN
+  SELECT i.buste = (SELECT count(*) FROM sys.sys_user_pay_slips WHERE user_pay_slip_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0') AS buste,
+         i.lordo = (SELECT coalesce(sum(user_pay_slip_gross_pay), 0) FROM sys.sys_user_pay_slips WHERE user_pay_slip_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0') AS lordo,
+         i.ral = (SELECT coalesce(sum(user_contract_gross_annual_salary), 0) FROM sys.sys_user_contracts WHERE user_contract_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0') AS ral,
+         i.livelli = (SELECT string_agg(user_contract_ccnl_level, ',' ORDER BY user_contract_id) FROM sys.sys_user_contracts WHERE user_contract_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0') AS livelli,
+         i.incarichi = (SELECT count(*) FROM sys.sys_user_position_assignments WHERE user_position_assignment_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0') AS incarichi
+    INTO d FROM g2a_intatto i;
+  IF NOT (d.buste AND d.lordo AND d.ral AND d.livelli AND d.incarichi) THEN
+    RAISE EXCEPTION '2a: è cambiato ciò che non doveva (buste %, lordo %, retribuzioni %, livelli %, incarichi %)', d.buste, d.lordo, d.ral, d.livelli, d.incarichi;
+  END IF;
+END $g$;
+
+SELECT ' ok 2a: giornale ' || count(*) || ' righe (' || string_agg(DISTINCT tabella, ', ') || ')' AS esito
+  FROM staging.rtl_giro2_undo WHERE onda = '2a';
+COMMIT;

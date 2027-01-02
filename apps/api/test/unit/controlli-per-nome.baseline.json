@@ -372,10 +372,10 @@
   "totale": 2
  },
  "modules/semantic-matching/service.ts": {
-  "predicati": 10,
+  "predicati": 9,
   "stringhe_ruolo": 4,
   "roles_includes": 1,
-  "totale": 15
+  "totale": 14
  },
  "modules/skill-aliases/service.ts": {
   "predicati": 2,
@@ -418,12 +418,6 @@
   "stringhe_ruolo": 0,
   "roles_includes": 0,
   "totale": 3
- },
- "modules/talent-review/service.ts": {
-  "predicati": 1,
-  "stringhe_ruolo": 0,
-  "roles_includes": 0,
-  "totale": 1
  },
  "modules/teams/service.ts": {
   "predicati": 5,
@@ -486,10 +480,10 @@
   "totale": 4
  },
  "modules/users/service.ts": {
-  "predicati": 11,
-  "stringhe_ruolo": 2,
-  "roles_includes": 2,
-  "totale": 15
+  "predicati": 8,
+  "stringhe_ruolo": 1,
+  "roles_includes": 1,
+  "totale": 10
  },
  "modules/visualization-edges/service.ts": {
   "predicati": 2,

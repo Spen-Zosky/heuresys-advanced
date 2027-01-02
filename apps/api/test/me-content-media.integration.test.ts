@@ -12,7 +12,7 @@ import { loginRaw } from "./helpers/login.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 
 const PWD = TEST_PERSONA_PASSWORD;
-const AUTHOR = "federica.marchetti@rtl-bank.org"; // TENANT_ADMIN (RTL) — content:update/publish
+const AUTHOR = "responsabile-hr@collaudo.invalid"; // HRMS_MANAGER di RTL: content:update/publish (000560 li toglie a TENANT_ADMIN)
 const EMPLOYEE = "tommaso.fiore@rtl-bank.org"; // USER (RTL) — me:content:read only
 const CROSS_TENANT = "platform-test-admin@collaudo.invalid"; // PLATFORM_ADMIN, tenant HEURESYS (≠ RTL)
 const PFX = "[me-media-it]";
@@ -54,12 +54,16 @@ describe("ESS media serve (/v1/me/content media)", () => {
     employeeCookie = (await login(EMPLOYEE)).cookie;
     crossCookie = (await login(CROSS_TENANT)).cookie;
 
-    // Author a throwaway document with an attached image (draft for now).
+    // Author a throwaway document with an attached image (draft for now), dentro una categoria
+    // del tenant: senza categoria non si pubblica (custodia C9b).
+    const cats = await suite.app.inject({ method: "GET", url: "/v1/content/categories", headers: { cookie: authorCookie } });
+    const categoryId = (cats.json() as { items: { categoryId: string }[] }).items[0]?.categoryId;
+    expect(categoryId, "il tenant dell'autore ha almeno una categoria di contenuto").toBeTruthy();
     const doc = await suite.app.inject({
       method: "POST",
       url: "/v1/content",
       headers: { cookie: authorCookie, "x-csrf-token": authorCsrf, "content-type": "application/json" },
-      payload: { title: `${PFX} ESS media doc`, body: `${PFX} body` },
+      payload: { title: `${PFX} ESS media doc`, body: `${PFX} body`, categoryId },
     });
     expect(doc.statusCode).toBe(200);
     documentId = (doc.json() as { documentId: string }).documentId;

@@ -30,8 +30,6 @@ const nomi = new Map<string, UserNames>();
 const ELENCHI: Array<[string, string, string]> = [
   ["/v1/talent-review/nine-box?limit=100", "userId", "subjectUserName"],
   ["/v1/talent-review/fit?limit=100", "userId", "subjectUserName"],
-  ["/v1/talent-review/readiness?limit=100", "userId", "subjectUserName"],
-  ["/v1/talent-review/succession?limit=100", "userId", "subjectUserName"],
   ["/v1/compensation/variable-pay?limit=100", "userId", "subjectUserName"],
   ["/v1/compensation/recommendations?limit=100", "userId", "subjectUserName"],
   ["/v1/compensation/reward-gates?limit=100", "userId", "userName"],
@@ -42,9 +40,9 @@ const ELENCHI: Array<[string, string, string]> = [
   // C20: gli obiettivi con lo stesso titolo si distinguono per la persona a cui appartengono.
   ["/v1/goals?limit=100", "subjectUserId", "subjectName"],
   // C21 (giro 18/11, G-RENDER): le tre viste di insights nominavano la persona con user_display_name.
-  ["/v1/insights/flight-risk", "userId", "displayName"],
-  ["/v1/insights/succession-readiness", "userId", "displayName"],
-  ["/v1/insights/skill-gap", "userId", "displayName"],
+  // Giro 1 (8/12/2026): quelle tre viste sono giudizi SPENTI e rispondono 410 a tutti
+  // (giudizi-spenti.integration.test.ts); la loro prova del nome torna con il giudizio, in
+  // test/_spenti/. Le righe erano: flight-risk, succession-readiness, skill-gap (userId, displayName).
 ];
 
 describe("C12: le persone degli elenchi si scrivono «Cognome, Nome» dall'API", () => {
@@ -55,11 +53,12 @@ describe("C12: le persone degli elenchi si scrivono «Cognome, Nome» dall'API",
       `SELECT u.user_email FROM sys.sys_users u
          JOIN sys.sys_user_auth_roles uar ON uar.user_auth_role_user_id = u.user_id AND uar.user_auth_role_revoked_at IS NULL
          JOIN sys.sys_auth_roles r ON r.auth_role_id = uar.user_auth_role_role_id
-        WHERE r.auth_role_code = 'TENANT_ADMIN' AND u.user_status = 'ACTIVE' AND u.user_email NOT LIKE '%@collaudo.invalid'
+        WHERE r.auth_role_code = 'HRMS_MANAGER' AND u.user_status = 'ACTIVE' AND u.user_email NOT LIKE '%@collaudo.invalid'
         ORDER BY u.user_email LIMIT 1`);
-    if (hrQ.rows.length === 0) throw new Error("nessun TENANT_ADMIN di persona nel database: la prova non ha chi la esegue");
+    // ADR-0067 e 000560: il mandato HR è HRMS_MANAGER; TENANT_ADMIN non legge più obiettivi, retribuzioni e successioni.
+    if (hrQ.rows.length === 0) throw new Error("nessun HRMS_MANAGER di persona nel database: la prova non ha chi la esegue");
     const hr = hrQ.rows[0]!;
-    const r = await loginRaw(suite.app, hr.user_email, passwordFor(hr.user_email));
+    const r = await loginRaw(suite.app, hr.user_email, passwordFor(hr.user_email), { profilo: "HRMS_MANAGER" });
     const cookies = new Map<string, string>();
     for (const c of r.cookies) cookies.set(c.name, c.value);
     cookie = ch(cookies);

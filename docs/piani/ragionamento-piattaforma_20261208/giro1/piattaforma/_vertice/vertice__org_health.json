@@ -1,0 +1,17 @@
+{
+ "vista": "vertice",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/org-health",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:16:36.090Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: org_director:read",
+   "requestId": "c62d2347-c692-4bda-b682-56d832a692c9"
+  }
+ }
+}

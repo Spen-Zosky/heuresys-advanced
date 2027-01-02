@@ -1,0 +1,1964 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/org-health",
+ "stato": 200,
+ "ms": 104,
+ "raccolto_il": "2026-12-08T04:01:59.349Z",
+ "corpo": {
+  "units": [
+   {
+    "orgUnitId": "81768905-c4ac-4fec-8332-d5d2875a881c",
+    "orgUnitName": "Direzione Risorse Umane",
+    "headcount": 1,
+    "index": 64.65,
+    "status": "HEALTHY",
+    "standing": "LAGGING",
+    "percentile": 0,
+    "coverage": 0.9,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.8194,
+      "sampleSize": 8,
+      "effectiveWeight": 0.2778
+     },
+     {
+      "dimension": "execution",
+      "score": 0.6875,
+      "sampleSize": 16,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "retention",
+      "score": 0.8755,
+      "sampleSize": 1,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "stability",
+      "score": 0,
+      "sampleSize": 67,
+      "effectiveWeight": 0.1667
+     },
+     {
+      "dimension": "performance",
+      "score": 0.6438,
+      "sampleSize": 4,
+      "effectiveWeight": 0.1111
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "b3297610-3b98-4293-a6da-07677308764b",
+    "orgUnitName": "Direzione Organizzazione e Processi",
+    "headcount": 1,
+    "index": 69.04,
+    "status": "HEALTHY",
+    "standing": "LAGGING",
+    "percentile": 0.0263,
+    "coverage": 0.65,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     },
+     {
+      "dimension": "execution",
+      "score": 0.75,
+      "sampleSize": 16,
+      "effectiveWeight": 0.3077
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6279,
+      "sampleSize": 1,
+      "effectiveWeight": 0.3077
+     },
+     {
+      "dimension": "stability",
+      "score": 0.8923,
+      "sampleSize": 845,
+      "effectiveWeight": 0.2308
+     },
+     {
+      "dimension": "performance",
+      "score": 0.3931,
+      "sampleSize": 4,
+      "effectiveWeight": 0.1538
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "d9e12877-0a83-48d1-948b-2dca7fcc5941",
+    "orgUnitName": "Ufficio Amministrazione del Personale",
+    "headcount": 1,
+    "index": 70.88,
+    "status": "HEALTHY",
+    "standing": "LAGGING",
+    "percentile": 0.0526,
+    "coverage": 0.9,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7361,
+      "sampleSize": 8,
+      "effectiveWeight": 0.2778
+     },
+     {
+      "dimension": "execution",
+      "score": 0.6923,
+      "sampleSize": 13,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "retention",
+      "score": 0.7205,
+      "sampleSize": 1,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9136,
+      "sampleSize": 845,
+      "effectiveWeight": 0.1667
+     },
+     {
+      "dimension": "performance",
+      "score": 0.3433,
+      "sampleSize": 3,
+      "effectiveWeight": 0.1111
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "aeee7c08-2681-4301-becd-a79d410054da",
+    "orgUnitName": "RTL Bank S.p.A.",
+    "headcount": 1,
+    "index": 73.44,
+    "status": "HEALTHY",
+    "standing": "LAGGING",
+    "percentile": 0.0789,
+    "coverage": 1,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7083,
+      "sampleSize": 8,
+      "effectiveWeight": 0.25
+     },
+     {
+      "dimension": "execution",
+      "score": 0.7692,
+      "sampleSize": 13,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "retention",
+      "score": 0.5797,
+      "sampleSize": 1,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9112,
+      "sampleSize": 845,
+      "effectiveWeight": 0.15
+     },
+     {
+      "dimension": "performance",
+      "score": 0.5708,
+      "sampleSize": 3,
+      "effectiveWeight": 0.1
+     },
+     {
+      "dimension": "maturity",
+      "score": 0.9373,
+      "sampleSize": 1,
+      "effectiveWeight": 0.1
+     }
+    ]
+   },
+   {
+    "orgUnitId": "3aaaff5a-f38c-4ec3-b880-3df88231b63a",
+    "orgUnitName": "Ufficio Sviluppo e Formazione",
+    "headcount": 1,
+    "index": 73.79,
+    "status": "HEALTHY",
+    "standing": "LAGGING",
+    "percentile": 0.1053,
+    "coverage": 0.9,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.6806,
+      "sampleSize": 8,
+      "effectiveWeight": 0.2778
+     },
+     {
+      "dimension": "execution",
+      "score": 0.9333,
+      "sampleSize": 15,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6931,
+      "sampleSize": 1,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9006,
+      "sampleSize": 845,
+      "effectiveWeight": 0.1667
+     },
+     {
+      "dimension": "performance",
+      "score": 0.3363,
+      "sampleSize": 4,
+      "effectiveWeight": 0.1111
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "71a5c281-9ff3-4a65-a973-8339a8423ce2",
+    "orgUnitName": "Filiale Dalmine",
+    "headcount": 5,
+    "index": 74.32,
+    "status": "HEALTHY",
+    "standing": "LAGGING",
+    "percentile": 0.1316,
+    "coverage": 0.9,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.75,
+      "sampleSize": 16,
+      "effectiveWeight": 0.2778
+     },
+     {
+      "dimension": "execution",
+      "score": 0.7846,
+      "sampleSize": 65,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "retention",
+      "score": 0.7174,
+      "sampleSize": 5,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9089,
+      "sampleSize": 4225,
+      "effectiveWeight": 0.1667
+     },
+     {
+      "dimension": "performance",
+      "score": 0.4465,
+      "sampleSize": 18,
+      "effectiveWeight": 0.1111
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "ebd6d8a1-be2b-4ebc-af2e-cb9f29841760",
+    "orgUnitName": "Direzione Affari Legali e Societari",
+    "headcount": 3,
+    "index": 74.39,
+    "status": "HEALTHY",
+    "standing": "LAGGING",
+    "percentile": 0.1579,
+    "coverage": 0.65,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     },
+     {
+      "dimension": "execution",
+      "score": 0.7436,
+      "sampleSize": 39,
+      "effectiveWeight": 0.3077
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6883,
+      "sampleSize": 3,
+      "effectiveWeight": 0.3077
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9164,
+      "sampleSize": 2535,
+      "effectiveWeight": 0.2308
+     },
+     {
+      "dimension": "performance",
+      "score": 0.5972,
+      "sampleSize": 10,
+      "effectiveWeight": 0.1538
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "c26c794a-e2e4-4453-ac6d-2d31f57c36e4",
+    "orgUnitName": "Direzione Compliance e Protezione Dati",
+    "headcount": 2,
+    "index": 74.4,
+    "status": "HEALTHY",
+    "standing": "LAGGING",
+    "percentile": 0.1842,
+    "coverage": 0.9,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7292,
+      "sampleSize": 16,
+      "effectiveWeight": 0.2778
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8148,
+      "sampleSize": 27,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6728,
+      "sampleSize": 2,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9077,
+      "sampleSize": 1690,
+      "effectiveWeight": 0.1667
+     },
+     {
+      "dimension": "performance",
+      "score": 0.5361,
+      "sampleSize": 7,
+      "effectiveWeight": 0.1111
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "df0c7864-cd22-4fe1-abc5-d2907335be0f",
+    "orgUnitName": "Direzione Infrastrutture",
+    "headcount": 3,
+    "index": 74.64,
+    "status": "HEALTHY",
+    "standing": "LAGGING",
+    "percentile": 0.2105,
+    "coverage": 1,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.75,
+      "sampleSize": 24,
+      "effectiveWeight": 0.25
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8095,
+      "sampleSize": 42,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "retention",
+      "score": 0.5942,
+      "sampleSize": 3,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9156,
+      "sampleSize": 2535,
+      "effectiveWeight": 0.15
+     },
+     {
+      "dimension": "performance",
+      "score": 0.4086,
+      "sampleSize": 9,
+      "effectiveWeight": 0.1
+     },
+     {
+      "dimension": "maturity",
+      "score": 1,
+      "sampleSize": 1,
+      "effectiveWeight": 0.1
+     }
+    ]
+   },
+   {
+    "orgUnitId": "705e9e85-1e8f-4981-9fc7-cc34d9c1f6a3",
+    "orgUnitName": "Filiale Milano Sempione",
+    "headcount": 8,
+    "index": 74.8,
+    "status": "HEALTHY",
+    "standing": "LAGGING",
+    "percentile": 0.2368,
+    "coverage": 0.9,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7431,
+      "sampleSize": 16,
+      "effectiveWeight": 0.2778
+     },
+     {
+      "dimension": "execution",
+      "score": 0.7982,
+      "sampleSize": 114,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "retention",
+      "score": 0.7065,
+      "sampleSize": 8,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9027,
+      "sampleSize": 6608,
+      "effectiveWeight": 0.1667
+     },
+     {
+      "dimension": "performance",
+      "score": 0.5112,
+      "sampleSize": 31,
+      "effectiveWeight": 0.1111
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "2d86c517-1426-4f22-9ccb-330503fdc503",
+    "orgUnitName": "Direzione Bilancio e Segnalazioni",
+    "headcount": 5,
+    "index": 74.96,
+    "status": "HEALTHY",
+    "standing": "LAGGING",
+    "percentile": 0.2632,
+    "coverage": 0.9,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7361,
+      "sampleSize": 8,
+      "effectiveWeight": 0.2778
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8485,
+      "sampleSize": 66,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6666,
+      "sampleSize": 5,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9068,
+      "sampleSize": 4022,
+      "effectiveWeight": 0.1667
+     },
+     {
+      "dimension": "performance",
+      "score": 0.5157,
+      "sampleSize": 15,
+      "effectiveWeight": 0.1111
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "8416e7d4-ded9-4f50-9199-b513ffa64da9",
+    "orgUnitName": "Filiale Sesto San Giovanni",
+    "headcount": 7,
+    "index": 75.01,
+    "status": "STRONG",
+    "standing": "LAGGING",
+    "percentile": 0.2895,
+    "coverage": 0.9,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.75,
+      "sampleSize": 40,
+      "effectiveWeight": 0.2778
+     },
+     {
+      "dimension": "execution",
+      "score": 0.7957,
+      "sampleSize": 93,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6923,
+      "sampleSize": 7,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9107,
+      "sampleSize": 5915,
+      "effectiveWeight": 0.1667
+     },
+     {
+      "dimension": "performance",
+      "score": 0.5337,
+      "sampleSize": 28,
+      "effectiveWeight": 0.1111
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "41b14fe4-1b17-47a1-a490-04d449a2f0f3",
+    "orgUnitName": "Divisione Finanza e Amministrazione",
+    "headcount": 1,
+    "index": 75.28,
+    "status": "STRONG",
+    "standing": "LAGGING",
+    "percentile": 0.3158,
+    "coverage": 1,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7361,
+      "sampleSize": 8,
+      "effectiveWeight": 0.25
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8333,
+      "sampleSize": 12,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6461,
+      "sampleSize": 1,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "stability",
+      "score": 0.916,
+      "sampleSize": 845,
+      "effectiveWeight": 0.15
+     },
+     {
+      "dimension": "performance",
+      "score": 0.4319,
+      "sampleSize": 4,
+      "effectiveWeight": 0.1
+     },
+     {
+      "dimension": "maturity",
+      "score": 0.9233,
+      "sampleSize": 1,
+      "effectiveWeight": 0.1
+     }
+    ]
+   },
+   {
+    "orgUnitId": "17c31724-a010-49dd-a2ac-7f77e5c6db2d",
+    "orgUnitName": "Divisione IT & Digital",
+    "headcount": 1,
+    "index": 76.16,
+    "status": "STRONG",
+    "standing": "MIDDLE",
+    "percentile": 0.3421,
+    "coverage": 1,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.75,
+      "sampleSize": 8,
+      "effectiveWeight": 0.25
+     },
+     {
+      "dimension": "execution",
+      "score": 0.7857,
+      "sampleSize": 14,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6522,
+      "sampleSize": 1,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9018,
+      "sampleSize": 845,
+      "effectiveWeight": 0.15
+     },
+     {
+      "dimension": "performance",
+      "score": 0.53,
+      "sampleSize": 4,
+      "effectiveWeight": 0.1
+     },
+     {
+      "dimension": "maturity",
+      "score": 0.9829,
+      "sampleSize": 1,
+      "effectiveWeight": 0.1
+     }
+    ]
+   },
+   {
+    "orgUnitId": "221c2d55-3b70-486b-ad69-811d49764991",
+    "orgUnitName": "Filiale Como",
+    "headcount": 5,
+    "index": 76.57,
+    "status": "STRONG",
+    "standing": "MIDDLE",
+    "percentile": 0.3684,
+    "coverage": 0.9,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7407,
+      "sampleSize": 24,
+      "effectiveWeight": 0.2778
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8714,
+      "sampleSize": 70,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "retention",
+      "score": 0.7157,
+      "sampleSize": 5,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9051,
+      "sampleSize": 4225,
+      "effectiveWeight": 0.1667
+     },
+     {
+      "dimension": "performance",
+      "score": 0.5075,
+      "sampleSize": 18,
+      "effectiveWeight": 0.1111
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "2b0cbc25-29ff-4562-9b83-6a257ce46e4a",
+    "orgUnitName": "Direzione Monitoraggio e Crediti Deteriorati",
+    "headcount": 8,
+    "index": 76.66,
+    "status": "STRONG",
+    "standing": "MIDDLE",
+    "percentile": 0.3947,
+    "coverage": 0.9,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7361,
+      "sampleSize": 8,
+      "effectiveWeight": 0.2778
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8649,
+      "sampleSize": 111,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6986,
+      "sampleSize": 8,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9108,
+      "sampleSize": 6760,
+      "effectiveWeight": 0.1667
+     },
+     {
+      "dimension": "performance",
+      "score": 0.566,
+      "sampleSize": 29,
+      "effectiveWeight": 0.1111
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "ffd7475c-0e35-46da-a375-f4b8665048f8",
+    "orgUnitName": "Direzione Governo e Supporto Rete",
+    "headcount": 5,
+    "index": 76.78,
+    "status": "STRONG",
+    "standing": "MIDDLE",
+    "percentile": 0.4211,
+    "coverage": 0.9,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7361,
+      "sampleSize": 24,
+      "effectiveWeight": 0.2778
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8356,
+      "sampleSize": 73,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "retention",
+      "score": 0.7268,
+      "sampleSize": 5,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9091,
+      "sampleSize": 4225,
+      "effectiveWeight": 0.1667
+     },
+     {
+      "dimension": "performance",
+      "score": 0.581,
+      "sampleSize": 17,
+      "effectiveWeight": 0.1111
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "824d200c-35c8-5638-8ed2-b0a5580978ce",
+    "orgUnitName": "Direzione Internal Audit",
+    "headcount": 4,
+    "index": 76.85,
+    "status": "STRONG",
+    "standing": "MIDDLE",
+    "percentile": 0.4474,
+    "coverage": 0.9,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7546,
+      "sampleSize": 24,
+      "effectiveWeight": 0.2778
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8246,
+      "sampleSize": 57,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "retention",
+      "score": 0.7557,
+      "sampleSize": 4,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "stability",
+      "score": 0.8976,
+      "sampleSize": 3380,
+      "effectiveWeight": 0.1667
+     },
+     {
+      "dimension": "performance",
+      "score": 0.5227,
+      "sampleSize": 13,
+      "effectiveWeight": 0.1111
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "3e55922c-db35-5a56-ab9b-f86b4474c390",
+    "orgUnitName": "Direzione Tesoreria e Mercati",
+    "headcount": 5,
+    "index": 76.91,
+    "status": "STRONG",
+    "standing": "MIDDLE",
+    "percentile": 0.4737,
+    "coverage": 0.9,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7222,
+      "sampleSize": 32,
+      "effectiveWeight": 0.2778
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8551,
+      "sampleSize": 69,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6614,
+      "sampleSize": 5,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9093,
+      "sampleSize": 4225,
+      "effectiveWeight": 0.1667
+     },
+     {
+      "dimension": "performance",
+      "score": 0.7193,
+      "sampleSize": 19,
+      "effectiveWeight": 0.1111
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "4a075f61-a36f-459e-aee1-f7a857a47ae1",
+    "orgUnitName": "Direzione Antiriciclaggio",
+    "headcount": 2,
+    "index": 76.96,
+    "status": "STRONG",
+    "standing": "MIDDLE",
+    "percentile": 0.5,
+    "coverage": 1,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7222,
+      "sampleSize": 16,
+      "effectiveWeight": 0.25
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8276,
+      "sampleSize": 29,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "retention",
+      "score": 0.7731,
+      "sampleSize": 2,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9006,
+      "sampleSize": 1690,
+      "effectiveWeight": 0.15
+     },
+     {
+      "dimension": "performance",
+      "score": 0.4546,
+      "sampleSize": 7,
+      "effectiveWeight": 0.1
+     },
+     {
+      "dimension": "maturity",
+      "score": 0.8834,
+      "sampleSize": 1,
+      "effectiveWeight": 0.1
+     }
+    ]
+   },
+   {
+    "orgUnitId": "2ee132a3-31cb-4779-826f-8a568483b089",
+    "orgUnitName": "Direzione Marketing e Comunicazione",
+    "headcount": 3,
+    "index": 76.98,
+    "status": "STRONG",
+    "standing": "MIDDLE",
+    "percentile": 0.5263,
+    "coverage": 0.9,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.713,
+      "sampleSize": 24,
+      "effectiveWeight": 0.2778
+     },
+     {
+      "dimension": "execution",
+      "score": 0.9091,
+      "sampleSize": 44,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6844,
+      "sampleSize": 3,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9148,
+      "sampleSize": 2535,
+      "effectiveWeight": 0.1667
+     },
+     {
+      "dimension": "performance",
+      "score": 0.5865,
+      "sampleSize": 12,
+      "effectiveWeight": 0.1111
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "eca7f20e-c4aa-4923-b3f8-7d6d8d4c2fdc",
+    "orgUnitName": "Filiale Milano Porta Romana",
+    "headcount": 8,
+    "index": 77.21,
+    "status": "STRONG",
+    "standing": "MIDDLE",
+    "percentile": 0.5526,
+    "coverage": 0.9,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7292,
+      "sampleSize": 32,
+      "effectiveWeight": 0.2778
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8378,
+      "sampleSize": 111,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "retention",
+      "score": 0.7129,
+      "sampleSize": 8,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9138,
+      "sampleSize": 6760,
+      "effectiveWeight": 0.1667
+     },
+     {
+      "dimension": "performance",
+      "score": 0.6541,
+      "sampleSize": 32,
+      "effectiveWeight": 0.1111
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "8031cdab-81ad-4877-a9c7-f7c4272f0cf8",
+    "orgUnitName": "Direzione Sviluppo Software e Canali Digitali",
+    "headcount": 4,
+    "index": 77.38,
+    "status": "STRONG",
+    "standing": "MIDDLE",
+    "percentile": 0.5789,
+    "coverage": 1,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7361,
+      "sampleSize": 32,
+      "effectiveWeight": 0.25
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8136,
+      "sampleSize": 59,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6112,
+      "sampleSize": 4,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9074,
+      "sampleSize": 3380,
+      "effectiveWeight": 0.15
+     },
+     {
+      "dimension": "performance",
+      "score": 0.7167,
+      "sampleSize": 12,
+      "effectiveWeight": 0.1
+     },
+     {
+      "dimension": "maturity",
+      "score": 0.97,
+      "sampleSize": 1,
+      "effectiveWeight": 0.1
+     }
+    ]
+   },
+   {
+    "orgUnitId": "f98f184c-db68-41f0-9c5a-5bbf78d51437",
+    "orgUnitName": "Filiale Varese",
+    "headcount": 5,
+    "index": 77.48,
+    "status": "STRONG",
+    "standing": "MIDDLE",
+    "percentile": 0.6053,
+    "coverage": 0.9,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7315,
+      "sampleSize": 24,
+      "effectiveWeight": 0.2778
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8529,
+      "sampleSize": 68,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6743,
+      "sampleSize": 5,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9162,
+      "sampleSize": 4225,
+      "effectiveWeight": 0.1667
+     },
+     {
+      "dimension": "performance",
+      "score": 0.7153,
+      "sampleSize": 19,
+      "effectiveWeight": 0.1111
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "ec74c524-c994-4501-8071-c02346c6a9a1",
+    "orgUnitName": "Filiale Monza",
+    "headcount": 6,
+    "index": 77.64,
+    "status": "STRONG",
+    "standing": "MIDDLE",
+    "percentile": 0.6316,
+    "coverage": 0.9,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7222,
+      "sampleSize": 32,
+      "effectiveWeight": 0.2778
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8415,
+      "sampleSize": 82,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "retention",
+      "score": 0.7312,
+      "sampleSize": 6,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9079,
+      "sampleSize": 5070,
+      "effectiveWeight": 0.1667
+     },
+     {
+      "dimension": "performance",
+      "score": 0.6753,
+      "sampleSize": 24,
+      "effectiveWeight": 0.1111
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "05ce0c71-e27e-4ed6-83a1-88592a0fd351",
+    "orgUnitName": "Filiale Brescia Centro",
+    "headcount": 8,
+    "index": 77.98,
+    "status": "STRONG",
+    "standing": "MIDDLE",
+    "percentile": 0.6579,
+    "coverage": 1,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7338,
+      "sampleSize": 48,
+      "effectiveWeight": 0.25
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8485,
+      "sampleSize": 99,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6729,
+      "sampleSize": 8,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9105,
+      "sampleSize": 6413,
+      "effectiveWeight": 0.15
+     },
+     {
+      "dimension": "performance",
+      "score": 0.5935,
+      "sampleSize": 29,
+      "effectiveWeight": 0.1
+     },
+     {
+      "dimension": "maturity",
+      "score": 0.9613,
+      "sampleSize": 1,
+      "effectiveWeight": 0.1
+     }
+    ]
+   },
+   {
+    "orgUnitId": "1e2339ef-6684-486b-8a38-d568809e9aae",
+    "orgUnitName": "Divisione Crediti",
+    "headcount": 1,
+    "index": 78.12,
+    "status": "STRONG",
+    "standing": "LEADING",
+    "percentile": 0.6842,
+    "coverage": 0.75,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     },
+     {
+      "dimension": "execution",
+      "score": 0.7692,
+      "sampleSize": 13,
+      "effectiveWeight": 0.2667
+     },
+     {
+      "dimension": "retention",
+      "score": 0.7935,
+      "sampleSize": 1,
+      "effectiveWeight": 0.2667
+     },
+     {
+      "dimension": "stability",
+      "score": 0.8911,
+      "sampleSize": 845,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "performance",
+      "score": 0.4563,
+      "sampleSize": 4,
+      "effectiveWeight": 0.1333
+     },
+     {
+      "dimension": "maturity",
+      "score": 0.9409,
+      "sampleSize": 1,
+      "effectiveWeight": 0.1333
+     }
+    ]
+   },
+   {
+    "orgUnitId": "7daeb6a4-4012-416e-a3d8-db11fe75f5f8",
+    "orgUnitName": "Ufficio Crediti PMI",
+    "headcount": 5,
+    "index": 78.38,
+    "status": "STRONG",
+    "standing": "LEADING",
+    "percentile": 0.7105,
+    "coverage": 1,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7535,
+      "sampleSize": 32,
+      "effectiveWeight": 0.25
+     },
+     {
+      "dimension": "execution",
+      "score": 0.7838,
+      "sampleSize": 74,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6855,
+      "sampleSize": 5,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9153,
+      "sampleSize": 4225,
+      "effectiveWeight": 0.15
+     },
+     {
+      "dimension": "performance",
+      "score": 0.7139,
+      "sampleSize": 16,
+      "effectiveWeight": 0.1
+     },
+     {
+      "dimension": "maturity",
+      "score": 0.9285,
+      "sampleSize": 1,
+      "effectiveWeight": 0.1
+     }
+    ]
+   },
+   {
+    "orgUnitId": "f835f168-a2a8-4fb6-a749-7056dcedddc9",
+    "orgUnitName": "Filiale Bergamo Centro",
+    "headcount": 8,
+    "index": 78.53,
+    "status": "STRONG",
+    "standing": "LEADING",
+    "percentile": 0.7368,
+    "coverage": 1,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7306,
+      "sampleSize": 40,
+      "effectiveWeight": 0.25
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8318,
+      "sampleSize": 107,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "retention",
+      "score": 0.7317,
+      "sampleSize": 8,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9133,
+      "sampleSize": 6760,
+      "effectiveWeight": 0.15
+     },
+     {
+      "dimension": "performance",
+      "score": 0.5533,
+      "sampleSize": 31,
+      "effectiveWeight": 0.1
+     },
+     {
+      "dimension": "maturity",
+      "score": 0.9768,
+      "sampleSize": 1,
+      "effectiveWeight": 0.1
+     }
+    ]
+   },
+   {
+    "orgUnitId": "1c6716fc-1520-492c-b4ee-c76c99878707",
+    "orgUnitName": "Direzione Rete Commerciale",
+    "headcount": 7,
+    "index": 78.85,
+    "status": "STRONG",
+    "standing": "LEADING",
+    "percentile": 0.7632,
+    "coverage": 0.9,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7361,
+      "sampleSize": 32,
+      "effectiveWeight": 0.2778
+     },
+     {
+      "dimension": "execution",
+      "score": 0.87,
+      "sampleSize": 100,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6927,
+      "sampleSize": 7,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9167,
+      "sampleSize": 5915,
+      "effectiveWeight": 0.1667
+     },
+     {
+      "dimension": "performance",
+      "score": 0.7563,
+      "sampleSize": 28,
+      "effectiveWeight": 0.1111
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "aba2ff30-7350-4119-accb-549a68e537aa",
+    "orgUnitName": "Direzione Pagamenti",
+    "headcount": 6,
+    "index": 78.93,
+    "status": "STRONG",
+    "standing": "LEADING",
+    "percentile": 0.7895,
+    "coverage": 1,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7118,
+      "sampleSize": 32,
+      "effectiveWeight": 0.25
+     },
+     {
+      "dimension": "execution",
+      "score": 0.9157,
+      "sampleSize": 83,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6688,
+      "sampleSize": 6,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9017,
+      "sampleSize": 4295,
+      "effectiveWeight": 0.15
+     },
+     {
+      "dimension": "performance",
+      "score": 0.6254,
+      "sampleSize": 19,
+      "effectiveWeight": 0.1
+     },
+     {
+      "dimension": "maturity",
+      "score": 0.9667,
+      "sampleSize": 1,
+      "effectiveWeight": 0.1
+     }
+    ]
+   },
+   {
+    "orgUnitId": "52c07fa8-a3dc-480a-ad1c-33c0a97d2212",
+    "orgUnitName": "Direzione Back Office",
+    "headcount": 9,
+    "index": 79.49,
+    "status": "STRONG",
+    "standing": "LEADING",
+    "percentile": 0.8158,
+    "coverage": 1,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.748,
+      "sampleSize": 56,
+      "effectiveWeight": 0.25
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8374,
+      "sampleSize": 123,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6717,
+      "sampleSize": 9,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "stability",
+      "score": 0.908,
+      "sampleSize": 7498,
+      "effectiveWeight": 0.15
+     },
+     {
+      "dimension": "performance",
+      "score": 0.6984,
+      "sampleSize": 27,
+      "effectiveWeight": 0.1
+     },
+     {
+      "dimension": "maturity",
+      "score": 1,
+      "sampleSize": 1,
+      "effectiveWeight": 0.1
+     }
+    ]
+   },
+   {
+    "orgUnitId": "0e9de83d-9965-46bf-8293-6d8845bb5295",
+    "orgUnitName": "Divisione Risorse Umane e Organizzazione",
+    "headcount": 1,
+    "index": 79.67,
+    "status": "STRONG",
+    "standing": "LEADING",
+    "percentile": 0.8421,
+    "coverage": 0.9,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.6944,
+      "sampleSize": 8,
+      "effectiveWeight": 0.2778
+     },
+     {
+      "dimension": "execution",
+      "score": 1,
+      "sampleSize": 14,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "retention",
+      "score": 0.7003,
+      "sampleSize": 1,
+      "effectiveWeight": 0.2222
+     },
+     {
+      "dimension": "stability",
+      "score": 0.8793,
+      "sampleSize": 845,
+      "effectiveWeight": 0.1667
+     },
+     {
+      "dimension": "performance",
+      "score": 0.7144,
+      "sampleSize": 4,
+      "effectiveWeight": 0.1111
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   },
+   {
+    "orgUnitId": "1ad5774b-20e1-4377-9b36-1f8fb204a7b0",
+    "orgUnitName": "Ufficio Crediti Retail",
+    "headcount": 4,
+    "index": 79.95,
+    "status": "STRONG",
+    "standing": "LEADING",
+    "percentile": 0.8684,
+    "coverage": 1,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.713,
+      "sampleSize": 24,
+      "effectiveWeight": 0.25
+     },
+     {
+      "dimension": "execution",
+      "score": 0.9074,
+      "sampleSize": 54,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6992,
+      "sampleSize": 4,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "stability",
+      "score": 0.8988,
+      "sampleSize": 3092,
+      "effectiveWeight": 0.15
+     },
+     {
+      "dimension": "performance",
+      "score": 0.6513,
+      "sampleSize": 12,
+      "effectiveWeight": 0.1
+     },
+     {
+      "dimension": "maturity",
+      "score": 1,
+      "sampleSize": 1,
+      "effectiveWeight": 0.1
+     }
+    ]
+   },
+   {
+    "orgUnitId": "85219cbf-6efb-4581-a72e-e58fce88c20a",
+    "orgUnitName": "Filiale Milano Centro",
+    "headcount": 7,
+    "index": 80.44,
+    "status": "STRONG",
+    "standing": "LEADING",
+    "percentile": 0.8947,
+    "coverage": 1,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.725,
+      "sampleSize": 40,
+      "effectiveWeight": 0.25
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8529,
+      "sampleSize": 102,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6708,
+      "sampleSize": 7,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9112,
+      "sampleSize": 5915,
+      "effectiveWeight": 0.15
+     },
+     {
+      "dimension": "performance",
+      "score": 0.861,
+      "sampleSize": 28,
+      "effectiveWeight": 0.1
+     },
+     {
+      "dimension": "maturity",
+      "score": 0.9564,
+      "sampleSize": 1,
+      "effectiveWeight": 0.1
+     }
+    ]
+   },
+   {
+    "orgUnitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "orgUnitName": "Direzione Gestione dei Rischi",
+    "headcount": 4,
+    "index": 80.51,
+    "status": "STRONG",
+    "standing": "LEADING",
+    "percentile": 0.9211,
+    "coverage": 1,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7292,
+      "sampleSize": 32,
+      "effectiveWeight": 0.25
+     },
+     {
+      "dimension": "execution",
+      "score": 0.85,
+      "sampleSize": 60,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "retention",
+      "score": 0.7507,
+      "sampleSize": 4,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9148,
+      "sampleSize": 3380,
+      "effectiveWeight": 0.15
+     },
+     {
+      "dimension": "performance",
+      "score": 0.7479,
+      "sampleSize": 14,
+      "effectiveWeight": 0.1
+     },
+     {
+      "dimension": "maturity",
+      "score": 0.9067,
+      "sampleSize": 1,
+      "effectiveWeight": 0.1
+     }
+    ]
+   },
+   {
+    "orgUnitId": "e0400296-70a7-43c9-9285-3f3a2586b1af",
+    "orgUnitName": "Direzione Istruttoria ed Erogazione",
+    "headcount": 1,
+    "index": 80.88,
+    "status": "STRONG",
+    "standing": "LEADING",
+    "percentile": 0.9474,
+    "coverage": 1,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7639,
+      "sampleSize": 8,
+      "effectiveWeight": 0.25
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8667,
+      "sampleSize": 15,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "retention",
+      "score": 0.829,
+      "sampleSize": 1,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9136,
+      "sampleSize": 845,
+      "effectiveWeight": 0.15
+     },
+     {
+      "dimension": "performance",
+      "score": 0.4781,
+      "sampleSize": 4,
+      "effectiveWeight": 0.1
+     },
+     {
+      "dimension": "maturity",
+      "score": 0.9387,
+      "sampleSize": 1,
+      "effectiveWeight": 0.1
+     }
+    ]
+   },
+   {
+    "orgUnitId": "3143be6b-fe95-4a00-9039-98edf7bf98bb",
+    "orgUnitName": "Divisione Operations",
+    "headcount": 1,
+    "index": 81.01,
+    "status": "STRONG",
+    "standing": "LEADING",
+    "percentile": 0.9737,
+    "coverage": 1,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": 0.7222,
+      "sampleSize": 8,
+      "effectiveWeight": 0.25
+     },
+     {
+      "dimension": "execution",
+      "score": 0.8667,
+      "sampleSize": 15,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "retention",
+      "score": 0.7732,
+      "sampleSize": 1,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9018,
+      "sampleSize": 845,
+      "effectiveWeight": 0.15
+     },
+     {
+      "dimension": "performance",
+      "score": 0.7063,
+      "sampleSize": 4,
+      "effectiveWeight": 0.1
+     },
+     {
+      "dimension": "maturity",
+      "score": 0.9567,
+      "sampleSize": 1,
+      "effectiveWeight": 0.1
+     }
+    ]
+   },
+   {
+    "orgUnitId": "ad68de91-2571-4f1d-b1a6-1d4e28c1abb3",
+    "orgUnitName": "Divisione Retail Banking",
+    "headcount": 1,
+    "index": 81.85,
+    "status": "STRONG",
+    "standing": "LEADING",
+    "percentile": 1,
+    "coverage": 0.75,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     },
+     {
+      "dimension": "execution",
+      "score": 1,
+      "sampleSize": 12,
+      "effectiveWeight": 0.2667
+     },
+     {
+      "dimension": "retention",
+      "score": 0.6327,
+      "sampleSize": 1,
+      "effectiveWeight": 0.2667
+     },
+     {
+      "dimension": "stability",
+      "score": 0.9183,
+      "sampleSize": 845,
+      "effectiveWeight": 0.2
+     },
+     {
+      "dimension": "performance",
+      "score": 0.5588,
+      "sampleSize": 4,
+      "effectiveWeight": 0.1333
+     },
+     {
+      "dimension": "maturity",
+      "score": 0.937,
+      "sampleSize": 1,
+      "effectiveWeight": 0.1333
+     }
+    ]
+   },
+   {
+    "orgUnitId": "fb5f18d6-ec49-4c24-a25a-75c0deb8a614",
+    "orgUnitName": "Direzione Generale",
+    "headcount": 0,
+    "index": null,
+    "status": "INSUFFICIENT_DATA",
+    "standing": "UNRANKED",
+    "percentile": null,
+    "coverage": 0,
+    "dimensions": [
+     {
+      "dimension": "engagement",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     },
+     {
+      "dimension": "execution",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     },
+     {
+      "dimension": "retention",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     },
+     {
+      "dimension": "stability",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     },
+     {
+      "dimension": "performance",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     },
+     {
+      "dimension": "maturity",
+      "score": null,
+      "sampleSize": 0,
+      "effectiveWeight": 0
+     }
+    ]
+   }
+  ],
+  "total": 40,
+  "organizationIndex": 77.2,
+  "summary": {
+   "STRONG": 28,
+   "HEALTHY": 11,
+   "WATCH": 0,
+   "CRITICAL": 0,
+   "INSUFFICIENT_DATA": 1
+  },
+  "weights": {
+   "engagement": 0.25,
+   "execution": 0.2,
+   "retention": 0.2,
+   "stability": 0.15,
+   "performance": 0.1,
+   "maturity": 0.1
+  },
+  "bands": {
+   "strong": 75,
+   "healthy": 60,
+   "watch": 45
+  },
+  "minCoverage": 0.5,
+  "distribution": {
+   "min": 64.65,
+   "median": 76.96,
+   "max": 81.85,
+   "spread": 17.2
+  },
+  "generatedAt": "2026-12-08T04:01:59.334Z"
+ }
+}

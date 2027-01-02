@@ -1,0 +1,65 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Lombardi, Matteo",
+ "metodo": "GET",
+ "path": "/v1/matching/users/ccaf1a08-0766-4735-80fe-9d46b050cd36/similar",
+ "stato": 200,
+ "ms": 17,
+ "raccolto_il": "2026-12-08T03:56:50.808Z",
+ "corpo": {
+  "items": [
+   {
+    "userId": "01da8b8e-f5cf-4258-8a84-a3e4d16331c5",
+    "displayName": "Luca Conti",
+    "score": 1
+   },
+   {
+    "userId": "0d52178e-edd9-4ac7-aecf-86fca868d4c5",
+    "displayName": "Alberto Serra",
+    "score": 1
+   },
+   {
+    "userId": "1381feaf-a63a-47e3-b4bc-ad920b1d833c",
+    "displayName": "Roberta Benedetti",
+    "score": 1
+   },
+   {
+    "userId": "13e2bce3-b882-48aa-8e6d-2713c0c2fba8",
+    "displayName": "Helena Negri",
+    "score": 1
+   },
+   {
+    "userId": "28b3232a-2201-4020-9c0c-cb01ad608da6",
+    "displayName": "Andrea Greco",
+    "score": 1
+   },
+   {
+    "userId": "374a3f53-c05a-4bfb-bcbf-27018f82b59e",
+    "displayName": "Matteo Lombardi",
+    "score": 1
+   },
+   {
+    "userId": "39955458-f72f-445e-a967-14805fba750b",
+    "displayName": "Laura Santoro",
+    "score": 1
+   },
+   {
+    "userId": "4da30a71-bfaf-4953-a3eb-3d6429db5b0a",
+    "displayName": "Giulia Monti",
+    "score": 1
+   },
+   {
+    "userId": "618fbe2f-cfea-45c1-9341-786406abb298",
+    "displayName": "Diego Fontana",
+    "score": 1
+   },
+   {
+    "userId": "636182b9-ea79-42de-89a7-9ccd8ee999b4",
+    "displayName": "Paolo Barbieri",
+    "score": 1
+   }
+  ],
+  "total": 10
+ }
+}

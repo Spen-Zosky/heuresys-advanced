@@ -65,7 +65,7 @@ ON CONFLICT (ui_interface_code) DO NOTHING;
 -- nello stesso passaggio.
 INSERT INTO sys.sys_reference_translations (entity_table, entity_id, field, locale, text, source)
 SELECT 'sys_ui_interfaces', i.ui_interface_id, 'ui_interface_label', 'en',
-       'Generated records registry', 'MANUAL'
+       'Generated rows register', 'MANUAL'
   FROM sys.sys_ui_interfaces i
  WHERE i.ui_interface_code = 'generated-origins'
 ON CONFLICT (entity_table, entity_id, field, locale)

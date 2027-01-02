@@ -1,0 +1,5 @@
+persona	domanda	A_fatto	A_vincolo	A_riservatezza	B_fatto	B_vincolo	B_riservatezza	A_q1	A_q2	A_q3	A_q4	A_q5	A_q6	B_q1	B_q2	B_q3	B_q4	B_q5	B_q6	confronto	motivo
+barbieri-riccardo	H2	0	0	0	0	0	0	2	2	2	2	2	2	0	1	0	0	1	0	A	A dice chi resta in Audit, che non c'è catena interna, il vincolo d'indipendenza e il primo passo, con dati verificati; B elenca rotte vuote e dichiara di non sapere chi copre il posto.
+bianchi-luca	H2	0	0	0	0	0	0	2	2	2	2	2	2	0	1	0	0	1	0	A	A nomina i successori in tavola, la catena su Pagamenti e Back Office e il requisito dei cinque anni per il Direttore Generale; B mostra Bianchi successore del proprio posto e non dice chi lo copre.
+conti-valentina	H2	0	0	0	0	0	0	2	2	2	2	2	2	1	1	0	0	1	0	A	A verifica la prontezza dei due successori contro i voti, conta i tre posti vacanti e propone l'interim; B riporta solo la candidatura al Direttore Generale e nessuna copertura del posto.
+esposito-alice	H2	0	0	0	0	0	0	0	1	0	0	1	0	2	2	2	2	1	2	B	B indica l'interim di Gentile, la catena, la nomina del consiglio e l'indipendenza della funzione di controllo, con dati verificati; A elenca punteggi sul suo stesso posto e non dice chi lo copre.

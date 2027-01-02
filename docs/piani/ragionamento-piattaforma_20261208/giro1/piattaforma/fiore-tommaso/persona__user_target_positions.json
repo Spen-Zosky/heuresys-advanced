@@ -1,0 +1,17 @@
+{
+ "vista": "persona",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fiore, Tommaso",
+ "metodo": "GET",
+ "path": "/v1/user-target-positions",
+ "stato": 403,
+ "ms": 4,
+ "raccolto_il": "2026-12-08T06:22:46.453Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: career_succession:read",
+   "requestId": "04eda207-5093-4eee-829a-75ee9ede3de1"
+  }
+ }
+}

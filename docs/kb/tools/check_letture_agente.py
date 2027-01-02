@@ -45,7 +45,10 @@ def voci_del_menu() -> list[str]:
     blocco = re.search(r"INSERT INTO barra_mappa.*?;", testo, re.S)
     if not blocco:
         raise SystemExit(2)
-    return re.findall(r"^\s*\('(/[^']*)'", blocco.group(0), re.M)
+    voci = re.findall(r"^\s*\('(/[^']*)'", blocco.group(0), re.M)
+    # La migrazione è la storia: una voce tolta dopo (menu-albero.ts) non è più nel menu e non si misura.
+    albero = (WEB_SRC / "lib" / "menu-albero.ts").read_text(encoding="utf-8")
+    return [v for v in voci if f'"{v}"' in albero]
 
 
 def segmenti(percorso: str) -> list[str]:

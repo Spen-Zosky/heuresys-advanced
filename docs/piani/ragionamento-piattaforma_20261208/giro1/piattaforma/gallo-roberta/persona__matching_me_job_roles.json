@@ -1,0 +1,86 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Gallo, Roberta",
+ "metodo": "GET",
+ "path": "/v1/matching/me/job-roles",
+ "stato": 200,
+ "ms": 20,
+ "raccolto_il": "2026-12-08T06:23:55.794Z",
+ "corpo": {
+  "items": [
+   {
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "jobRoleCode": "RTL-ROLE-GESTORE-PICCOLE-IMPRESE",
+    "jobRoleName": "Gestore Piccole Imprese",
+    "seniorityLevel": "MID",
+    "score": 0.6925871830588612
+   },
+   {
+    "jobRoleId": "20d72ee0-6dfd-4707-829f-b22d82399db0",
+    "jobRoleCode": "RTL-ROLE-CONSULENTE-CLIENTELA",
+    "jobRoleName": "Consulente Clientela",
+    "seniorityLevel": "MID",
+    "score": 0.6862093207893022
+   },
+   {
+    "jobRoleId": "0760ee01-8875-4a77-9f02-248ffe3b499d",
+    "jobRoleCode": "RTL-ROLE-SPECIALISTA-SUPPORTO-RETE",
+    "jobRoleName": "Specialista Qualità e Supporto Rete",
+    "seniorityLevel": "MID",
+    "score": 0.6771750202302984
+   },
+   {
+    "jobRoleId": "163a63a0-e29c-4ad5-8b29-183a5817ace0",
+    "jobRoleCode": "RTL-ROLE-HR-MANAGER",
+    "jobRoleName": "Responsabile Risorse Umane",
+    "seniorityLevel": "LEAD",
+    "score": 0.669653416327958
+   },
+   {
+    "jobRoleId": "6176ab0b-55cc-42ef-85d5-982cb5755758",
+    "jobRoleCode": "RTL-ROLE-SPECIALISTA-PAGAMENTI",
+    "jobRoleName": "Specialista Pagamenti",
+    "seniorityLevel": "MID",
+    "score": 0.6678200320629202
+   },
+   {
+    "jobRoleId": "2861a2ec-0b0c-4d96-8100-49b2da40c3f9",
+    "jobRoleCode": "RTL-ROLE-SPECIALISTA-FORMAZIONE",
+    "jobRoleName": "Specialista Formazione e Sviluppo",
+    "seniorityLevel": "MID",
+    "score": 0.6677225742298535
+   },
+   {
+    "jobRoleId": "2b6a94e8-4934-4093-b0a1-221a19204185",
+    "jobRoleCode": "RTL-ROLE-RISK-MANAGER",
+    "jobRoleName": "Responsabile Gestione Rischi",
+    "seniorityLevel": "LEAD",
+    "score": 0.6649765911692801
+   },
+   {
+    "jobRoleId": "208df728-9931-4e5a-a732-ab3c2bf1246a",
+    "jobRoleCode": "RTL-ROLE-ANALISTA-BILANCIO",
+    "jobRoleName": "Analista Bilancio e Segnalazioni",
+    "seniorityLevel": "MID",
+    "score": 0.6596150795252124
+   },
+   {
+    "jobRoleId": "94ee8e85-3b3d-4f01-a916-c8ff29f2e73b",
+    "jobRoleCode": "RTL-ROLE-SPECIALISTA-BACK-OFFICE",
+    "jobRoleName": "Specialista Back Office",
+    "seniorityLevel": "MID",
+    "score": 0.6589735816069832
+   },
+   {
+    "jobRoleId": "c0f944ca-0c8d-4821-9e14-6db2416614cb",
+    "jobRoleCode": "RTL-ROLE-ADDETTO-AMM-PERSONALE",
+    "jobRoleName": "Addetto Amministrazione del Personale",
+    "seniorityLevel": "MID",
+    "score": 0.658415095513928
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 5
+ }
+}

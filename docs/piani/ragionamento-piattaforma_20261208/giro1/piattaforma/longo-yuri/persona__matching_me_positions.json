@@ -1,0 +1,86 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Longo, Yuri",
+ "metodo": "GET",
+ "path": "/v1/matching/me/positions",
+ "stato": 200,
+ "ms": 23,
+ "raccolto_il": "2026-12-08T06:26:15.691Z",
+ "corpo": {
+  "items": [
+   {
+    "positionId": "3cbdf10f-c4fd-4063-b20e-88ede2d2a3af",
+    "positionCode": "POS-FIL-BG-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.6925871830588612
+   },
+   {
+    "positionId": "6d97a85b-20ec-476a-a050-0e9351a464f5",
+    "positionCode": "POS-FIL-BG-DAL-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.6925871830588612
+   },
+   {
+    "positionId": "e0baab63-5b98-4e22-ac7c-67c332447c20",
+    "positionCode": "POS-FIL-CO-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.6925871830588612
+   },
+   {
+    "positionId": "5e8e7f78-c120-42a0-b519-d72dfa5b1fa2",
+    "positionCode": "POS-FIL-MB-MON-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.6925871830588612
+   },
+   {
+    "positionId": "e5c20767-b409-4c73-a43a-415c0d441273",
+    "positionCode": "POS-FIL-MI-SSG-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.6925871830588612
+   },
+   {
+    "positionId": "76ca24f8-cd51-49b3-a771-8e0af64b065e",
+    "positionCode": "POS-FIL-VA-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "score": 0.6925871830588612
+   },
+   {
+    "positionId": "8c81b598-8da5-43e1-87c0-0e5abc7265f5",
+    "positionCode": "POS-FIL-BG-CEN-CONS-1",
+    "positionTitle": "Consulente Clientela",
+    "jobRoleId": "20d72ee0-6dfd-4707-829f-b22d82399db0",
+    "score": 0.6862093207893022
+   },
+   {
+    "positionId": "63a58f16-7b03-51ee-9b5e-fc4af1c9efe9",
+    "positionCode": "POS-FIL-BG-CEN-CONS-1-N7482",
+    "positionTitle": "Consulente Clientela",
+    "jobRoleId": "20d72ee0-6dfd-4707-829f-b22d82399db0",
+    "score": 0.6862093207893022
+   },
+   {
+    "positionId": "1a5ae4bb-6a7d-4cf3-ab3e-015443cf26a2",
+    "positionCode": "POS-FIL-BS-CEN-CONS-1",
+    "positionTitle": "Consulente di Filiale",
+    "jobRoleId": "20d72ee0-6dfd-4707-829f-b22d82399db0",
+    "score": 0.6862093207893022
+   },
+   {
+    "positionId": "4f17a824-cc69-4878-834a-da8e5becc0a7",
+    "positionCode": "POS-FIL-BS-CEN-CONS-2",
+    "positionTitle": "Consulente Clientela",
+    "jobRoleId": "20d72ee0-6dfd-4707-829f-b22d82399db0",
+    "score": 0.6862093207893022
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 5
+ }
+}

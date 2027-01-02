@@ -265,6 +265,15 @@ async function registra(
 // Le scritture del registro ancora in volo, in catena. Usata solo in modo serializzato.
 let inVolo: Promise<void> = Promise.resolve();
 
+/**
+ * Le scritture del registro lasciate in volo dalle risposte già partite (solo in modo serializzato).
+ * Le prove la aspettano prima di aprire una transazione propria: una scrittura del registro che
+ * arriva sul client della transazione del file mentre un savepoint è aperto lo distruggerebbe.
+ */
+export function registroInVolo(): Promise<void> {
+  return inVolo;
+}
+
 /** Aggancia il registro all'app. Va chiamata prima della registrazione delle rotte. */
 export function registraEventiDiValore(
   app: FastifyInstance,

@@ -32,7 +32,7 @@ const createdPathIds: string[] = [];
 describe("/v1/user-career-plans integration", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
-    tenantS = await login(suite, "governo@collaudo.invalid");
+    tenantS = await login(suite, "responsabile-hr@collaudo.invalid");
     managerS = await login(suite, "paolo.caputo@rtl-bank.org");
 
     const pr = await suite.app.inject({

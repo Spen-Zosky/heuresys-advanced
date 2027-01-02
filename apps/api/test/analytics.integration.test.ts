@@ -16,7 +16,11 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { closePool, pool } from "../src/db/client.js";
+import { personaInForza } from "../src/lib/scope/persone.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
+import { userWithRole } from "./helpers/actors.js";
+import { unManagerConPosizioniAttive } from "./helpers/org-actors.js";
+import { posizioniNelPerimetroOrganizzativo } from "../src/modules/dashboard/repository.js";
 
 const PWD = TEST_PERSONA_PASSWORD;
 
@@ -72,7 +76,7 @@ describe("GET /v1/analytics/* integration", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
     platformS = await login(suite, "platform-test-admin@collaudo.invalid");
-    tenantS = await login(suite, "governo@collaudo.invalid");
+    tenantS = await login(suite, "responsabile-hr@collaudo.invalid");
     employeeS = await login(suite, "tommaso.fiore@rtl-bank.org");
   });
 
@@ -108,7 +112,7 @@ describe("GET /v1/analytics/* integration", () => {
     const body = await getJson<WorkforceBody>("/v1/analytics/workforce", platformS);
     expect(body.scope.kind).toBe("PLATFORM");
     expect(body.scope.tenantId).toBeNull();
-    const expectedHeadcount = await num(`SELECT count(*)::text AS n FROM sys.sys_users WHERE user_type <> 'SERVICE'`);
+    const expectedHeadcount = await num(`SELECT count(*)::text AS n FROM sys.sys_users u WHERE ${personaInForza("u")}`);
     expect(body.totalHeadcount).toBe(expectedHeadcount);
     expect(body.byOrgUnit.length).toBeGreaterThan(0);
     expect(body.byJobRole.length).toBeGreaterThan(0);
@@ -130,18 +134,18 @@ describe("GET /v1/analytics/* integration", () => {
            ON a.user_position_assignment_user_id = u.user_id
           AND a.user_position_assignment_kind = 'PRIMARY' AND a.user_position_assignment_status = 'ACTIVE'
          LEFT JOIN sys.sys_positions p ON p.position_id = a.user_position_assignment_position_id
-        WHERE u.user_type <> 'SERVICE'`,
+        WHERE ${personaInForza("u")}`,
     );
     expect(body.byJobRole.length).toBe(titoli);
   });
 
-  it("workforce: TENANT_ADMIN sees TENANT scope filtered to own tenant", async () => {
+  it("workforce: HRMS_MANAGER sees TENANT scope filtered to own tenant", async () => {
     const body = await getJson<WorkforceBody>("/v1/analytics/workforce", tenantS);
     expect(body.scope.kind).toBe("TENANT");
     expect(body.scope.tenantId).not.toBeNull();
     // Own-tenant headcount equals the live per-tenant user count.
     const { rows } = await pool.query<{ n: string }>(
-      `SELECT count(*)::text AS n FROM sys.sys_users WHERE user_tenant_id = $1::uuid AND user_type <> 'SERVICE'`,
+      `SELECT count(*)::text AS n FROM sys.sys_users u WHERE u.user_tenant_id = $1::uuid AND ${personaInForza("u")}`,
       [body.scope.tenantId],
     );
     expect(body.totalHeadcount).toBe(Number(rows[0]?.n ?? 0));
@@ -166,6 +170,39 @@ describe("GET /v1/analytics/* integration", () => {
     // targetsCount across distinct KPIs sums to the total.
     const cntSum = body.byKpi.reduce((acc, k) => acc + k.targetsCount, 0);
     expect(cntSum).toBe(body.totalTargets);
+  });
+
+  // Giro 1 del ragionamento (G1-10, 8/12/2026): un capo vede i target della SUA squadra (le
+  // posizioni nel suo perimetro e le persone che le occupano), non i KPI di tutta la banca sotto
+  // l'etichetta TEAM. L'atteso si ricava dal perimetro e dal database, non si scrive.
+  it("G1-10 kpi: un capo vede solo i target della squadra, e i totali non superano quelli del tenant", async () => {
+    const capo = await unManagerConPosizioniAttive(pool);
+    const capoS = await login(suite, capo.email);
+    const r = await suite.app.inject({ method: "GET", url: "/v1/analytics/kpi", headers: { cookie: ch(capoS.cookies) } });
+    expect(r.statusCode, `${capo.email}: ${r.body.slice(0, 200)}`).toBe(200);
+    const team = r.json() as KpiBody;
+    expect(team.scope.kind).toBe("TEAM");
+    const tenant = await getJson<KpiBody>("/v1/analytics/kpi", tenantS);
+    expect(team.totalTargets).toBeLessThanOrEqual(tenant.totalTargets);
+    expect(team.distinctKpis).toBeLessThanOrEqual(tenant.distinctKpis);
+
+    const posizioni = await posizioniNelPerimetroOrganizzativo(pool, capo.userId);
+    expect(posizioni.length, "il capo scelto non ha posizioni nel perimetro: prova cieca").toBeGreaterThan(0);
+    const attesi = await pool.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM sys.sys_kpi_targets t
+        WHERE t.kpi_target_tenant_id = (SELECT user_tenant_id FROM sys.sys_users WHERE user_id = $1)
+          AND (t.kpi_target_position_id = ANY($2::uuid[])
+               OR t.kpi_target_user_id IN (SELECT a.user_position_assignment_user_id
+                                             FROM sys.sys_user_position_assignments a
+                                            WHERE a.user_position_assignment_kind = 'PRIMARY'
+                                              AND a.user_position_assignment_status = 'ACTIVE'
+                                              AND a.user_position_assignment_position_id = ANY($2::uuid[])))`,
+      [capo.userId, posizioni]);
+    expect(team.totalTargets).toBe(attesi.rows[0]!.n);
+    // La prova distingue il prima dal dopo solo se la banca ha target fuori dalla squadra.
+    if (team.totalTargets === tenant.totalTargets) {
+      console.warn("G1-10: i target della squadra coincidono con quelli del tenant, la prova è debole");
+    }
   });
 
   it("kpi: USER (employee) lacks analytics:view → 403", async () => {
@@ -246,7 +283,7 @@ describe("GET /v1/analytics/* integration", () => {
     expect(new Date(body.generatedAt).getTime()).toBeGreaterThan(0);
   });
 
-  it("attendance: TENANT_ADMIN sees TENANT scope (equals platform when the source is single-tenant)", async () => {
+  it("attendance: HRMS_MANAGER sees TENANT scope (equals platform when the source is single-tenant)", async () => {
     const platformBody = await getJson<AttendanceBody>("/v1/analytics/attendance", platformS);
     const body = await getJson<AttendanceBody>("/v1/analytics/attendance", tenantS);
     expect(body.scope.kind).toBe("TENANT");
@@ -332,7 +369,7 @@ describe("GET /v1/analytics/* integration", () => {
     expect(tecnico.totalProfiles).toBe(expectedProfilesTecnico);
     expect(tecnico.scatter).toBeUndefined();
 
-    // tenantS e' governo@collaudo.invalid (L3 del piano interfacce, 2026-11-04): mandato
+    // tenantS e' responsabile-hr@collaudo.invalid (L3 del piano interfacce, 2026-11-04): mandato
     // HR senza posizione, quindi la stessa soglia di catena del mandato tecnico. Il
     // conteggio grezzo con il vertice resta solo come limite superiore.
     const body = await getJson<CompensationBody>("/v1/analytics/compensation", tenantS);
@@ -365,7 +402,7 @@ describe("GET /v1/analytics/* integration", () => {
     expect(new Date(body.generatedAt).getTime()).toBeGreaterThan(0);
   });
 
-  it("compensation: TENANT_ADMIN sees TENANT scope (equals platform when single-tenant)", async () => {
+  it("compensation: HRMS_MANAGER sees TENANT scope (equals platform when single-tenant)", async () => {
     const platformBody = await getJson<CompensationBody>("/v1/analytics/compensation", platformS);
     const body = await getJson<CompensationBody>("/v1/analytics/compensation", tenantS);
     expect(body.scope.kind).toBe("TENANT");
@@ -469,7 +506,7 @@ describe("GET /v1/analytics/* integration", () => {
     expect(new Date(body.generatedAt).getTime()).toBeGreaterThan(0);
   });
 
-  it("skills: TENANT_ADMIN sees TENANT scope (equals platform when single-tenant)", async () => {
+  it("skills: HRMS_MANAGER sees TENANT scope (equals platform when single-tenant)", async () => {
     const platformBody = await getJson<SkillsBody>("/v1/analytics/skills", platformS);
     const body = await getJson<SkillsBody>("/v1/analytics/skills", tenantS);
     expect(body.scope.kind).toBe("TENANT");
@@ -562,7 +599,7 @@ describe("GET /v1/analytics/* integration", () => {
     expect(new Date(body.generatedAt).getTime()).toBeGreaterThan(0);
   });
 
-  it("skills-by-category: TENANT_ADMIN sees TENANT scope (equals platform when single-tenant)", async () => {
+  it("skills-by-category: HRMS_MANAGER sees TENANT scope (equals platform when single-tenant)", async () => {
     const platformBody = await getJson<SkillsByCategoryBody>("/v1/analytics/skills-by-category", platformS);
     const body = await getJson<SkillsByCategoryBody>("/v1/analytics/skills-by-category", tenantS);
     expect(body.scope.kind).toBe("TENANT");
@@ -660,7 +697,7 @@ describe("GET /v1/analytics/* integration", () => {
     expect(new Date(body.generatedAt).getTime()).toBeGreaterThan(0);
   });
 
-  it("org-network: TENANT_ADMIN sees TENANT scope (positions filtered to own tenant)", async () => {
+  it("org-network: HRMS_MANAGER sees TENANT scope (positions filtered to own tenant)", async () => {
     const body = await getJson<OrgNetworkBody>("/v1/analytics/org-network", tenantS);
     expect(body.scope.kind).toBe("TENANT");
     expect(body.scope.tenantId).not.toBeNull();
@@ -736,12 +773,31 @@ describe("GET /v1/analytics/* integration", () => {
   });
 
   it("D6: il compenso totale dello straordinario non somma le richieste respinte o annullate", async () => {
-    const body = await getJson<OvertimeBody>("/v1/analytics/overtime", platformS);
+    // [collaudo B, P1.5] Il compenso è retribuzione: lo legge in chiaro il mandato HR del tenant,
+    // non il mandato di piattaforma (ADR-0032). Si misura quindi sul tenant del mandato HR.
+    const body = await getJson<OvertimeBody>("/v1/analytics/overtime", tenantS);
+    const dove = `o.overtime_status NOT IN ('REJECTED', 'CANCELLED')
+          AND o.overtime_tenant_id = (SELECT user_tenant_id FROM sys.sys_users
+                                       WHERE user_email = 'responsabile-hr@collaudo.invalid')`;
     const atteso = await num(
-      `SELECT coalesce(round(sum(overtime_total_compensation), 2), 0)::text AS n
-         FROM sys.sys_overtime WHERE overtime_status NOT IN ('REJECTED', 'CANCELLED')`,
+      `SELECT coalesce(round(sum(o.overtime_total_compensation), 2), 0)::text AS n FROM sys.sys_overtime o WHERE ${dove}`,
     );
-    expect(body.totalCompensationEur ?? 0).toBeCloseTo(atteso, 1);
+    const senzaImporto = await num(
+      `SELECT count(*)::text AS n FROM sys.sys_overtime o WHERE ${dove} AND o.overtime_total_compensation IS NULL`,
+    );
+    expect(atteso, "nessun compenso di straordinario nel tenant: prova cieca").toBeGreaterThan(0);
+    if (senzaImporto > 0) {
+      // Giro 3, onda 3d: con anche una sola richiesta senza importo il totale non si sa, e non è la somma parziale.
+      expect(body.totalCompensationEur).toBeNull();
+    } else {
+      expect(body.totalCompensationEur ?? 0).toBeCloseTo(atteso, 1);
+    }
+  });
+
+  it("P1.5: al mandato di piattaforma il compenso dello straordinario arriva mascherato", async () => {
+    const body = await getJson<OvertimeBody & { masked?: string[] }>("/v1/analytics/overtime", platformS);
+    expect(body.totalCompensationEur).toBeNull();
+    expect(body.masked).toEqual(expect.arrayContaining(["totalCompensationEur"]));
   });
 
   it("overtime: PLATFORM_ADMIN sees the request rollup (derived live)", async () => {
@@ -808,7 +864,7 @@ describe("GET /v1/analytics/* integration", () => {
     expect(new Date(body.generatedAt).getTime()).toBeGreaterThan(0);
   });
 
-  it("overtime: TENANT_ADMIN sees TENANT scope (equals platform when single-tenant)", async () => {
+  it("overtime: HRMS_MANAGER sees TENANT scope (equals platform when single-tenant)", async () => {
     const platformBody = await getJson<OvertimeBody>("/v1/analytics/overtime", platformS);
     const body = await getJson<OvertimeBody>("/v1/analytics/overtime", tenantS);
     expect(body.scope.kind).toBe("TENANT");
@@ -894,7 +950,7 @@ describe("GET /v1/analytics/* integration", () => {
     expect(new Date(body.generatedAt).getTime()).toBeGreaterThan(0);
   });
 
-  it("skills-group-share: TENANT_ADMIN sees its own perimeter — the skills its people hold (I21)", async () => {
+  it("skills-group-share: HRMS_MANAGER sees its own perimeter — the skills its people hold (I21)", async () => {
     const platformBody = await getJson<SkillsGroupShareBody>("/v1/analytics/skills-group-share", platformS);
     const body = await getJson<SkillsGroupShareBody>("/v1/analytics/skills-group-share", tenantS);
     expect(body.scope.kind).toBe("TENANT");
@@ -911,5 +967,33 @@ describe("GET /v1/analytics/* integration", () => {
     expect(body.totalSkills).toBe(Number(held.rows[0]!.total));
     expect(body.totalGrouped).toBe(Number(held.rows[0]!.grouped));
     expect(body.totalGrouped).toBeLessThanOrEqual(platformBody.totalGrouped);
+  });
+  // [collaudo B, P1.5] Il livello TENANT lo danno anche PROCESS_OWNER e BLUEPRINT_MANAGER, per i
+  // processi e i cataloghi: quel livello legge statistiche, non le retribuzioni delle persone.
+  // Prima il responsabile di processo leggeva gli importi degli straordinari e la mappa delle
+  // retribuzioni come il Direttore HR. Ora i conteggi restano, gli importi no.
+  it("TENANT senza mandato HR (PROCESS_OWNER): conteggi sì, importi e scatter no", async () => {
+    const { rows: [rtl] } = await pool.query<{ id: string }>(`SELECT tenant_id AS id FROM sys.sys_tenancies WHERE tenant_code = 'RTL_BANK'`);
+    const po = await userWithRole("PROCESS_OWNER", { tenantId: rtl!.id });
+    const r = await loginRaw(suite.app, po.email, TEST_PERSONA_PASSWORD, { profilo: "PROCESS_OWNER" });
+    const cookies = new Map<string, string>();
+    for (const c of r.cookies) cookies.set(c.name, c.value);
+    const poS: S = { cookies };
+
+    const comp = await getJson<{ scope: { kind: string }; totalProfiles: number; scatter?: unknown; masked?: string[] }>(
+      "/v1/analytics/compensation", poS);
+    expect(comp.scope.kind).toBe("TENANT");
+    expect(comp.scatter).toBeUndefined();
+    expect(comp.masked).toContain("scatter");
+
+    const ot = await getJson<{ scope: { kind: string }; totalCompensationEur: number | null; masked?: string[] }>(
+      "/v1/analytics/overtime", poS);
+    expect(ot.scope.kind).toBe("TENANT");
+    expect(ot.totalCompensationEur).toBeNull();
+    expect(ot.masked).toContain("totalCompensationEur");
+
+    // Il Direttore HR, sullo stesso livello, li legge.
+    const hr = await getJson<{ totalCompensationEur: number | null; masked?: string[] }>("/v1/analytics/overtime", tenantS);
+    expect(hr.masked).toBeUndefined();
   });
 });

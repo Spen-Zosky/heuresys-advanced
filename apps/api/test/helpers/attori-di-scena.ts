@@ -24,7 +24,7 @@
  *               ALMENO UN sottoposto — la condizione e' verificata, non sperata.
  *   sottoposto  dentro l'albero delle UNITA' del capo, senza mandato proprio.
  *   estraneo    stesso tenant, FUORI da quell'albero, senza mandato proprio.
- *   hr          un TENANT_ADMIN: mandato HR, ampiezza di tenant (I20).
+ *   hr          un HRMS_MANAGER di RTL: mandato HR, ampiezza di tenant (I20, ADR-0067).
  *   piattaforma un PLATFORM_ADMIN: mandato tecnico, cross-tenant (ADR-0032).
  *
  * Tutti impersonabili (identita' attiva + secondo fattore): i test entrano davvero con
@@ -45,7 +45,7 @@
  */
 import { pool } from "../../src/db/client.js";
 
-import { platformAdmin, tenantAdmin } from "./actors.js";
+import { platformAdmin, mandatoHr } from "./actors.js";
 import {
   unCapoConSottoposti,
   unEstraneoOrganizzativo,
@@ -60,7 +60,7 @@ export interface AttoriDiScena {
   readonly sottoposto: Attore;
   /** Stesso tenant, fuori da quell'albero, senza mandato proprio (I19). */
   readonly estraneo: Attore;
-  /** TENANT_ADMIN — mandato HR, ampiezza di tenant (I20). */
+  /** HRMS_MANAGER — mandato HR, ampiezza di tenant (I20; ADR-0067: non più TENANT_ADMIN). */
   readonly hr: Attore;
   /** PLATFORM_ADMIN — mandato tecnico, cross-tenant (ADR-0032). */
   readonly piattaforma: Attore;
@@ -73,7 +73,7 @@ async function risolvi(): Promise<AttoriDiScena> {
   const [sottoposto, estraneo, hr, piattaforma] = await Promise.all([
     unSottopostoOrganizzativo(pool, capo.userId),
     unEstraneoOrganizzativo(pool, capo.userId),
-    tenantAdmin(),
+    mandatoHr(),
     platformAdmin(),
   ]);
   return {

@@ -271,6 +271,43 @@ describe("/v1/job-roles/* integration", () => {
     expect(daPiattaforma.statusCode).toBe(200);
   });
 
+  it("D1 — un cliente con job_role:update non modifica una voce del catalogo comune presente nel suo profilo (403), la piattaforma si'", async () => {
+    // Voce del catalogo (proprietario NULL) il cui codice sta nel profilo della banca:
+    // e' leggibile dal cliente, ma non scrivibile. Si deriva dal vivo, niente elenchi cablati.
+    const bancaId = (await pool.query<{ id: string }>(
+      `SELECT user_tenant_id AS id FROM sys.sys_users WHERE lower(user_email) = $1`,
+      ["tommaso.fiore@rtl-bank.org"],
+    )).rows[0]!.id;
+    const codici = await codiciDelProfilo(pool, bancaId, "job_roles");
+    const voce = await pool.query<{ id: string; name: string }>(
+      `SELECT job_role_id AS id, job_role_name AS name FROM sys.sys_job_roles
+        WHERE job_role_tenant_id IS NULL AND job_role_code = ANY($1::text[]) LIMIT 1`,
+      [codici],
+    );
+    expect(voce.rowCount, "nessuna voce comune nel profilo: la prova non discrimina").toBe(1);
+    const { id, name } = voce.rows[0]!;
+    const tenantAdmin = await login(suite, "responsabile-hr@collaudo.invalid");
+    const res = await suite.app.inject({
+      method: "PATCH",
+      url: `/v1/job-roles/${id}`,
+      headers: { cookie: ch(tenantAdmin.cookies), "x-csrf-token": tenantAdmin.csrfToken },
+      payload: { name: `${name} MODIFICATO` },
+    });
+    expect(res.statusCode).toBe(403);
+    expect((res.json() as ErrEnvelope).error.code).toBe("GLOBAL_JOB_ROLE_EDIT_FORBIDDEN");
+    const dopo = await pool.query<{ name: string }>(
+      `SELECT job_role_name AS name FROM sys.sys_job_roles WHERE job_role_id = $1`, [id]);
+    expect(dopo.rows[0]!.name).toBe(name);
+    // la piattaforma invece puo' (a nome identico: nessun cambiamento persistente)
+    const ok = await suite.app.inject({
+      method: "PATCH",
+      url: `/v1/job-roles/${id}`,
+      headers: { cookie: ch(platformS.cookies), "x-csrf-token": platformS.csrfToken },
+      payload: { name },
+    });
+    expect(ok.statusCode).toBe(200);
+  });
+
   it("B22 — il catalogo non si svuota: i ruoli fuori profilo restano nel catalogo di piattaforma", async () => {
     // La condizione che Enzo ha posto per iscritto, verificata sul dato e non sul discorso.
     const catalogo = await pool.query<{ n: string }>(
@@ -355,6 +392,52 @@ describe("/v1/job-roles/* integration", () => {
       expect(perimetro.codici.length, "il profilo coincide col catalogo intero: non filtra nulla")
         .toBeLessThan(Number(catalogo.rows[0]!.n));
     }
+  });
+
+  // Giro 3, G3-2 (I5). Il profilo si legge per codice: senza `job_role_tenant_id IS NULL`, la
+  // voce propria di un ALTRO cliente con un codice del profilo della banca passava il filtro
+  // (l'unicità è per cliente e codice, 000397). Si prova con una voce di HEURESYS.
+  it("G3-2 — la voce propria di un altro cliente con un codice del profilo della banca non si vede dalla banca", async () => {
+    const t = await pool.query<{ rtl: string; heu: string }>(
+      `SELECT (SELECT tenant_id FROM sys.sys_tenancies WHERE tenant_code = 'RTL_BANK') AS rtl,
+              (SELECT tenant_id FROM sys.sys_tenancies WHERE tenant_code = 'HEURESYS') AS heu`,
+    );
+    const { rtl, heu } = t.rows[0]!;
+    expect(rtl && heu, "servono RTL_BANK e HEURESYS").toBeTruthy();
+    const codici = await codiciDelProfilo(pool, rtl, "job_roles");
+    const cat = await pool.query<{ code: string; fam: string }>(
+      `SELECT job_role_code AS code, job_role_family_id AS fam FROM sys.sys_job_roles
+        WHERE job_role_tenant_id IS NULL AND job_role_code = ANY($1::text[])
+          AND NOT EXISTS (SELECT 1 FROM sys.sys_job_roles o
+                           WHERE o.job_role_tenant_id = $2 AND o.job_role_code = sys_job_roles.job_role_code)
+        ORDER BY job_role_code LIMIT 1`,
+      [codici, heu],
+    );
+    expect(cat.rowCount, "nessun codice del profilo della banca libero per HEURESYS").toBe(1);
+    const { code, fam } = cat.rows[0]!;
+    const ins = await pool.query<{ id: string }>(
+      `INSERT INTO sys.sys_job_roles (job_role_family_id, job_role_code, job_role_name, job_role_tenant_id)
+       VALUES ($1, $2, $3, $4) RETURNING job_role_id AS id`,
+      [fam, code, `${SUITE_PREFIX} voce propria di un altro cliente`, heu],
+    );
+    const id = ins.rows[0]!.id;
+    createdJobRoleIds.push(id);
+
+    const perId = await suite.app.inject({
+      method: "GET",
+      url: `/v1/job-roles/${id}`,
+      headers: { cookie: ch(userS.cookies) },
+    });
+    expect(perId.statusCode, "la banca legge per identificativo la voce di un altro cliente").toBe(404);
+
+    const elenco = await suite.app.inject({
+      method: "GET",
+      url: `/v1/job-roles?search=${encodeURIComponent(code)}&limit=200`,
+      headers: { cookie: ch(userS.cookies) },
+    });
+    expect(elenco.statusCode).toBe(200);
+    const ids = (elenco.json() as { items: { jobRoleId: string }[] }).items.map((r) => r.jobRoleId);
+    expect(ids, "la banca riceve nell'elenco la voce di un altro cliente").not.toContain(id);
   });
 
   it("POST without x-csrf-token header → 403", async () => {

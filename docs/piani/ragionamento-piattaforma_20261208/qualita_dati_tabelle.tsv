@@ -1,0 +1,590 @@
+schema	tabella	dominio	righe_tot	righe_rtl	ultima_data	fk_dichiarate	colonne_id_senza_fk	null_critici	check_categorici	note
+sys	sys_activity_classification_mappings	CATALOGHI_E_TASSONOMIE	3257	n/a	inserimento:2026-08-20	2	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_activity_classifications	CATALOGHI_E_TASSONOMIE	4304	n/a	inserimento:2026-08-20	1	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_advisor_suggestions	ASSISTENTE_E_AGENTI	90	90	dominio:2026-11-25;inserimento:2026-11-25	1	1: advisor_suggestion_subject_id	0	1/1	
+sys	sys_agent_activities	ASSISTENTE_E_AGENTI	112	112	dominio:2026-12-06	1	0	0	1/1	tenant tramite sys_agent_conversations.agent_activity_conversation_id
+sys	sys_agent_activity_events	ASSISTENTE_E_AGENTI	1467	n/a		1	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_agent_call_log	ASSISTENTE_E_AGENTI	102	102		3	0	1: agent_call_request_id	1/1	
+sys	sys_agent_capabilities	ASSISTENTE_E_AGENTI	0	n/a		1	0	0	1/1	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_agent_capability_activations	ASSISTENTE_E_AGENTI	0	0		4	0	0	2/2	VUOTA
+sys	sys_agent_capability_operations	ASSISTENTE_E_AGENTI	0	n/a		1	0	0	2/2	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_agent_conversations	ASSISTENTE_E_AGENTI	100	100		2	0	0	0/0	
+sys	sys_agent_proposals	ASSISTENTE_E_AGENTI	57	n/a	dominio:2026-11-28	1	0	1: agent_proposal_action_class	3/3	senza tenant (catalogo/piattaforma)
+sys	sys_agent_requests	ASSISTENTE_E_AGENTI	0	0		3	0	0	1/1	VUOTA
+sys	sys_agent_signals	ASSISTENTE_E_AGENTI	40	40	dominio:2026-12-07;inserimento:2026-11-30	3	1: agent_signal_subject_id	3: agent_signal_feedback,agent_signal_feedback_at,agent_signal_notification_id	3/3	
+sys	sys_alignment_decisions	OBIETTIVI_E_KPI	0	0		4	0	0	0/0	VUOTA
+sys	sys_approval_requests	CARICO_E_ATTIVITA	768	741	dominio:2026-09-27;inserimento:2026-08-27	4	1: approval_request_resource_id	1: approval_request_tenant_process_step_id	2/3 (senza CHECK: approval_request_resource_type)	27 righe non RTL (altro tenant o globali)
+sys	sys_approval_steps	CARICO_E_ATTIVITA	880	850	dominio:2026-09-27;inserimento:2026-08-27	5	0	3: approval_step_escalated_at,approval_step_level_policy,approval_step_acting_delegation_id	1/1	30 righe non RTL (altro tenant o globali); testi in serie (distinti/compilati): approval_step_decision_comment(8/817)
+sys	sys_assessment_methods	CATALOGHI_E_TASSONOMIE	5	n/a	inserimento:2026-05-16	0	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_assessment_results	PRESTAZIONE_E_VALUTAZIONI	1560	1560	dominio:2026-05-21;inserimento:2026-05-30	3	0	2: assessment_result_narrative,assessment_result_assessor_user_id	0/0	
+sys	sys_assessments	PRESTAZIONE_E_VALUTAZIONI	615	611	inserimento:2026-05-30	5	0	2: assessment_method_id,assessment_period_start	2/2	4 righe non RTL (altro tenant o globali); legacy nei metadati: 615 righe (ADR-0038)
+sys	sys_assistant_knowledge_chunks	ASSISTENTE_E_AGENTI	4546	3665		5	0	2: knowledge_chunk_page,knowledge_chunk_locator	0/0	881 righe non RTL (altro tenant o globali)
+sys	sys_assistant_knowledge_proposals	ASSISTENTE_E_AGENTI	0	n/a		0	0	0	2/2	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_assistant_knowledge_refresh_queue	ASSISTENTE_E_AGENTI	0	0		1	1: knowledge_refresh_row_id	0	0/0	VUOTA
+sys	sys_assistant_knowledge_sources	ASSISTENTE_E_AGENTI	3878	3663	dominio:2026-12-06	3	1: knowledge_source_row_id	1: knowledge_source_unit_id	2/2	215 righe non RTL (altro tenant o globali)
+sys	sys_assistant_knowledge_texts	ASSISTENTE_E_AGENTI	2174	1293	dominio:2026-12-06	1	0	0	0/0	881 righe non RTL (altro tenant o globali)
+sys	sys_assistant_question_routes	ASSISTENTE_E_AGENTI	4	4	dominio:2026-11-30	1	0	0	0/0	
+sys	sys_assistant_tenant_settings	ASSISTENTE_E_AGENTI	1	1	dominio:2026-12-01	2	0	0	0/0	
+sys	sys_attendance	TEMPO_E_PRESENZE	130860	130860	dominio:2026-12-04;inserimento:2026-12-05	4	0	1: attendance_source_reference	2/2	legacy nei metadati: 3045 righe (ADR-0038)
+sys	sys_attrition_forecasts	SCENARI_E_PREVISIONI	0	0		2	0	0	1/1	VUOTA
+sys	sys_auth_credentials	ACCESSI_E_PERMESSI	997	n/a	dominio:2026-12-01;inserimento:2026-12-01	1	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_auth_identities	ACCESSI_E_PERMESSI	175	167	inserimento:2026-09-26	1	0	0	0/0	tenant tramite sys_users.auth_identity_user_id; 8 righe non RTL (altro tenant o globali)
+sys	sys_auth_login_events	ACCESSI_E_PERMESSI	52376	33244	inserimento:2026-12-07	2	0	0	1/1	19132 righe non RTL (altro tenant o globali)
+sys	sys_auth_mfa_exemption_audit	ACCESSI_E_PERMESSI	98	63	inserimento:2026-11-16	1	0	0	0/0	tenant tramite sys_users.auth_mfa_exemption_audit_user_id; 35 righe non RTL (altro tenant o globali); testi in serie (distinti/compilati): auth_mfa_exemption_audit_reason(1/98)
+sys	sys_auth_mfa_exemption_eligible_users	ACCESSI_E_PERMESSI	14	9	inserimento:2026-09-19	1	0	0	0/0	tenant tramite sys_users.auth_mfa_eligible_user_id; 5 righe non RTL (altro tenant o globali)
+sys	sys_auth_mfa_exemptions	ACCESSI_E_PERMESSI	14	9	inserimento:2026-09-19	1	0	0	0/0	tenant tramite sys_users.auth_mfa_exemption_user_id; 5 righe non RTL (altro tenant o globali)
+sys	sys_auth_mfa_factors	ACCESSI_E_PERMESSI	161	n/a	dominio:2026-12-06;inserimento:2026-11-20	1	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_auth_mfa_otp_challenges	ACCESSI_E_PERMESSI	0	0		2	0	0	0/0	VUOTA; tenant tramite sys_users.auth_mfa_otp_user_id
+sys	sys_auth_mfa_policies	ACCESSI_E_PERMESSI	2	1	inserimento:2026-07-05	1	0	0	0/0	1 righe non RTL (altro tenant o globali)
+sys	sys_auth_mfa_recovery_codes	ACCESSI_E_PERMESSI	30	20	inserimento:2026-11-26	1	0	1: recovery_code_used_at	0/0	tenant tramite sys_users.recovery_code_user_id; 10 righe non RTL (altro tenant o globali)
+sys	sys_auth_mfa_webauthn_credentials	ACCESSI_E_PERMESSI	0	0		2	0	0	0/0	VUOTA; tenant tramite sys_users.auth_webauthn_cred_user_id
+sys	sys_auth_password_reset_tokens	ACCESSI_E_PERMESSI	0	0		1	0	0	0/0	VUOTA; tenant tramite sys_users.auth_password_reset_user_id
+sys	sys_auth_permissions	ACCESSI_E_PERMESSI	259	n/a	inserimento:2026-12-01	0	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_auth_refresh_tokens	ACCESSI_E_PERMESSI	1374	1369	dominio:2026-12-07	3	1: auth_refresh_token_family_id	0	0/0	5 righe non RTL (altro tenant o globali)
+sys	sys_auth_role_permissions	ACCESSI_E_PERMESSI	1363	n/a	dominio:2026-12-01	2	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_auth_roles	ACCESSI_E_PERMESSI	24	n/a	inserimento:2026-09-19	0	0	1: retired_at	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_auth_sessions	ACCESSI_E_PERMESSI	0	0		2	0	0	0/0	VUOTA
+sys	sys_behavioral_assessments	PRESTAZIONE_E_VALUTAZIONI	465	465	dominio:2026-06-03;inserimento:2026-06-03	2	0	0	0/0	legacy nei metadati: 465 righe (ADR-0038)
+sys	sys_benefit_plans	WELFARE_E_BENEFIT	9	9	dominio:2020-09-01;inserimento:2026-12-06	1	0	1: benefit_plan_employer_salary_pct	2/2	
+sys	sys_blueprint_activations	CONSOLIDAMENTO_TENANT	2	1	dominio:2026-09-10;inserimento:2026-09-10	5	0	0	1/1	1 righe non RTL (altro tenant o globali)
+sys	sys_blueprint_content_agent_links	ASSISTENTE_E_AGENTI	0	n/a		1	0	0	1/1	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_agents	ASSISTENTE_E_AGENTI	0	n/a		1	0	0	2/2	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_capabilities	CATALOGHI_E_TASSONOMIE	0	n/a		1	0	0	0/0	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_capability_links	CRUSCOTTI_E_INSIGHT	0	n/a		1	0	0	1/1	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_career_paths	CATALOGHI_E_TASSONOMIE	9	n/a	inserimento:2026-11-14	1	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_career_steps	CATALOGHI_E_TASSONOMIE	35	n/a	inserimento:2026-11-14	1	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_ccnl	CATALOGHI_E_TASSONOMIE	2	n/a	dominio:2026-03-01;inserimento:2026-11-14	1	0	0	0/1 (senza CHECK: blueprint_content_ccnl_scope)	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_ccnl_conditions	CATALOGHI_E_TASSONOMIE	29	n/a	inserimento:2026-11-14	1	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_ccnl_institutes	CATALOGHI_E_TASSONOMIE	12	n/a	dominio:2025-07-15;inserimento:2026-11-14	1	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_ccnl_levels	CATALOGHI_E_TASSONOMIE	10	n/a	inserimento:2026-11-14	1	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_context	CATALOGHI_E_TASSONOMIE	1	n/a	inserimento:2026-11-14	1	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_dashboards	CRUSCOTTI_E_INSIGHT	11	n/a	inserimento:2026-09-10	1	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_decision_rights	CATALOGHI_E_TASSONOMIE	0	n/a		1	0	0	1/1	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_decisions	CATALOGHI_E_TASSONOMIE	0	n/a		1	0	0	2/2	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_derivations	CATALOGHI_E_TASSONOMIE	16	n/a	inserimento:2026-11-14	1	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_design_principles	CATALOGHI_E_TASSONOMIE	0	n/a		1	0	0	1/1	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_engagement_links	CATALOGHI_E_TASSONOMIE	87	n/a	inserimento:2026-11-14	1	0	1: blueprint_content_engagement_link_capacity_share	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_engagements	CATALOGHI_E_TASSONOMIE	4	n/a	inserimento:2026-11-14	1	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_evidence	CATALOGHI_E_TASSONOMIE	384	n/a	dominio:2026-10-10;inserimento:2026-11-14	1	0	0	2/2	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_evidence_gaps	CATALOGHI_E_TASSONOMIE	174	n/a	inserimento:2026-11-14	1	0	0	0/1 (senza CHECK: blueprint_content_evidence_gap_entity_kind)	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_evidence_links	CATALOGHI_E_TASSONOMIE	1247	n/a	inserimento:2026-11-14	1	0	0	0/1 (senza CHECK: blueprint_content_evidence_link_entity_kind)	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_gaps	CATALOGHI_E_TASSONOMIE	23	n/a	inserimento:2026-11-14	1	0	0	0/0	senza tenant (catalogo/piattaforma); testi in serie (distinti/compilati): blueprint_content_gap_reason(3/23)
+sys	sys_blueprint_content_goals	CATALOGHI_E_TASSONOMIE	247	n/a	inserimento:2026-11-14	1	0	1: blueprint_content_goal_capability_code	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_incentive_links	CATALOGHI_E_TASSONOMIE	737	n/a	inserimento:2026-11-14	1	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_incentives	CATALOGHI_E_TASSONOMIE	5	n/a	inserimento:2026-11-14	1	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_job_role_links	CATALOGHI_E_TASSONOMIE	0	n/a		1	0	0	1/1	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_job_roles	CATALOGHI_E_TASSONOMIE	145	n/a	inserimento:2026-09-10	1	0	6: blueprint_content_job_role_mission,blueprint_content_job_role_professional_family,blueprint_content_job_role_esco_uri,blueprint_content_job_role_esco_name,blueprint_content_job_role_cp2021_code,+1	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_kpis	CATALOGHI_E_TASSONOMIE	400	n/a	inserimento:2026-11-14	1	0	8: blueprint_content_kpi_scope,blueprint_content_kpi_baseline_value,blueprint_content_kpi_baseline_date,blueprint_content_kpi_exclusions,blueprint_content_kpi_target_min,+3	2/5 (senza CHECK: blueprint_content_kpi_scope,blueprint_content_kpi_data_source,blueprint_content_kpi_source_direction)	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_legal_entities	CATALOGHI_E_TASSONOMIE	0	n/a		1	0	0	0/0	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_obligation_positions	CATALOGHI_E_TASSONOMIE	770	n/a	inserimento:2026-11-14	1	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_obligations	CATALOGHI_E_TASSONOMIE	20	n/a	inserimento:2026-11-14	1	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_packages	CATALOGHI_E_TASSONOMIE	1	n/a	dominio:2026-10-10;inserimento:2026-11-14	1	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_perimeters	CATALOGHI_E_TASSONOMIE	3588	n/a	inserimento:2026-11-14	1	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_position_occupations	CATALOGHI_E_TASSONOMIE	327	n/a	inserimento:2026-11-14	1	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_position_processes	CATALOGHI_E_TASSONOMIE	150	n/a	inserimento:2026-11-14	1	0	1: blueprint_content_position_process_weekly_hours	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_position_responsibilities	CATALOGHI_E_TASSONOMIE	51	n/a	inserimento:2026-11-14	1	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_position_skill_requirements	CATALOGHI_E_TASSONOMIE	1075	n/a	inserimento:2026-11-14	1	0	0	0/1 (senza CHECK: blueprint_content_psr_source_level)	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_positions	CATALOGHI_E_TASSONOMIE	180	n/a	inserimento:2026-11-14	1	0	3: blueprint_content_position_company_grade,blueprint_content_position_job_role_code,blueprint_content_position_functional_reports_to_code	1/1	senza tenant (catalogo/piattaforma); legacy nei metadati: 1 righe (ADR-0038); testi in serie (distinti/compilati): blueprint_content_position_criticality_note(13/109)
+sys	sys_blueprint_content_process_sites	CATALOGHI_E_TASSONOMIE	60	n/a	inserimento:2026-11-14	1	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_process_steps	CATALOGHI_E_TASSONOMIE	167	n/a	inserimento:2026-11-14	1	0	5: blueprint_content_process_step_input,blueprint_content_process_step_output,blueprint_content_process_step_work_nature,blueprint_content_process_step_delivery_model,blueprint_content_process_step_typical_hours_per_cycle	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_receipts	CATALOGHI_E_TASSONOMIE	1	n/a	dominio:2026-11-14	1	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_sites	CATALOGHI_E_TASSONOMIE	5	n/a	inserimento:2026-11-14	1	0	1: blueprint_content_site_legal_entity_code	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_skills	CATALOGHI_E_TASSONOMIE	575	n/a	inserimento:2026-11-14	1	0	0	1/2 (senza CHECK: blueprint_content_skill_category)	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_strategies	CATALOGHI_E_TASSONOMIE	0	n/a		1	0	0	0/0	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_strategy_items	CATALOGHI_E_TASSONOMIE	0	n/a		1	0	0	3/3	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_training	CATALOGHI_E_TASSONOMIE	30	n/a	inserimento:2026-11-14	1	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_training_positions	CATALOGHI_E_TASSONOMIE	620	n/a	inserimento:2026-11-14	1	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_training_skills	CATALOGHI_E_TASSONOMIE	0	n/a		1	0	0	0/0	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_unit_processes	CATALOGHI_E_TASSONOMIE	63	n/a	inserimento:2026-11-14	1	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_content_units	CATALOGHI_E_TASSONOMIE	64	n/a	inserimento:2026-11-14	1	0	3: blueprint_content_unit_mandate,blueprint_content_unit_budget_centre,blueprint_content_unit_budget_item	0/2 (senza CHECK: blueprint_content_unit_type,blueprint_content_unit_source_kind)	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_families	CATALOGHI_E_TASSONOMIE	3	n/a	inserimento:2026-11-14	0	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_family_activity_classes	CATALOGHI_E_TASSONOMIE	3	n/a	inserimento:2026-09-10	2	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_overrides	CONSOLIDAMENTO_TENANT	7	7	inserimento:2026-07-28	4	0	0	0/0	tenant tramite sys_blueprint_activations.blueprint_override_activation_id
+sys	sys_blueprint_process_registry	CATALOGHI_E_TASSONOMIE	53	n/a	inserimento:2026-11-14	2	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_runs	CONSOLIDAMENTO_TENANT	1	1	dominio:2026-11-14;inserimento:2026-11-14	5	0	0	1/1	
+sys	sys_blueprint_variant_versions	CATALOGHI_E_TASSONOMIE	4	n/a	dominio:2026-11-14;inserimento:2026-11-14	1	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_blueprint_variants	CATALOGHI_E_TASSONOMIE	3	n/a	inserimento:2026-11-14	2	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_bonus_pools	RETRIBUZIONE_E_FASCE	6	6	dominio:2026-01-01;inserimento:2026-06-03	2	0	1: bonus_pool_organization_unit_id	1/1	legacy nei metadati: 6 righe (ADR-0038)
+sys	sys_branches	ORGANIZZAZIONE	13	12	inserimento:2026-12-06	4	0	2: branch_address_line2,branch_regulatory_zone	0/0	1 righe non RTL (altro tenant o globali); legacy nei metadati: 6 righe (ADR-0038)
+sys	sys_calibration_discussions	PRESTAZIONE_E_VALUTAZIONI	40	40	dominio:2025-12-03;inserimento:2026-08-04	4	0	0	0/0	testi in serie (distinti/compilati): calibration_discussion_notes(1/40),calibration_discussion_adjustment_reason(2/21)
+sys	sys_calibration_participants	PRESTAZIONE_E_VALUTAZIONI	20	20	dominio:2025-12-03;inserimento:2026-08-04	3	0	0	0/0	
+sys	sys_calibration_sessions	PRESTAZIONE_E_VALUTAZIONI	35	35	inserimento:2026-08-04	6	0	3: calibration_session_cycle_id,calibration_session_org_unit_id,calibration_session_facilitator_user_id	1/1	
+sys	sys_candidate_applications	SELEZIONE	128	128	dominio:2026-12-02;inserimento:2026-11-16	3	0	0	1/1	testi in serie (distinti/compilati): application_reject_reason(4/85)
+sys	sys_candidates	SELEZIONE	117	117	dominio:2026-11-16;inserimento:2026-11-16	2	0	1: candidate_phone	2/2	
+sys	sys_capability_maturity_scores	CRUSCOTTI_E_INSIGHT	20	20	dominio:2026-07-05;inserimento:2026-07-05	2	0	0	1/1	
+sys	sys_capability_score_lineage	CRUSCOTTI_E_INSIGHT	339	339	dominio:2026-08-02;inserimento:2026-08-02	1	2: capability_score_lineage_child_id,capability_score_lineage_parent_id	0	2/2	
+sys	sys_capability_scores	CRUSCOTTI_E_INSIGHT	340	340	dominio:2026-08-02;inserimento:2026-08-02	1	1: capability_score_subject_id	0	2/2	
+sys	sys_career_path_steps	CARRIERA_E_MOBILITA	59	59	inserimento:2026-11-11	3	0	0	0/0	tenant tramite sys_career_paths.career_path_step_path_id; legacy nei metadati: 35 righe (ADR-0038)
+sys	sys_career_paths	CARRIERA_E_MOBILITA	15	15	inserimento:2026-11-11	3	0	0	1/1	legacy nei metadati: 7 righe (ADR-0038)
+sys	sys_classificazione_direzione_dato	RISERVATEZZA_E_GDPR	361	n/a	dominio:2026-12-06;inserimento:2026-12-06	0	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_cockpit_alert_acks	CRUSCOTTI_E_INSIGHT	0	0		4	0	0	0/0	VUOTA
+sys	sys_cockpit_deployment_events	CRUSCOTTI_E_INSIGHT	1	1	dominio:2026-12-01	3	0	0	0/0	
+sys	sys_cockpit_deployments	CRUSCOTTI_E_INSIGHT	1	1	dominio:2026-12-01;inserimento:2026-12-01	3	0	0	1/1	
+sys	sys_cockpit_indicator_snapshots	CRUSCOTTI_E_INSIGHT	0	0		4	0	0	1/1	VUOTA
+sys	sys_cockpit_indicators	CRUSCOTTI_E_INSIGHT	39	0	inserimento:2026-11-29	3	0	1: cockpit_indicator_kpi_definition_id	0/0	tenant tramite sys_kpi_definitions.cockpit_indicator_kpi_definition_id; 0 righe RTL: solo piattaforma/catalogo comune
+sys	sys_cockpit_interventions	CRUSCOTTI_E_INSIGHT	0	0		5	0	0	2/2	VUOTA
+sys	sys_cockpit_models	CRUSCOTTI_E_INSIGHT	1	n/a	inserimento:2026-12-01	1	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_cockpit_thresholds	CRUSCOTTI_E_INSIGHT	68	34	dominio:2026-11-29;inserimento:2026-11-29	3	0	0	1/1	34 righe non RTL (altro tenant o globali); testi in serie (distinti/compilati): cockpit_threshold_rationale(1/68)
+sys	sys_compensation_bands	RETRIBUZIONE_E_FASCE	41	12	inserimento:2026-05-30	1	0	0	1/1	29 righe non RTL (altro tenant o globali); legacy nei metadati: 12 righe (ADR-0038)
+sys	sys_compensation_recommendations	RETRIBUZIONE_E_FASCE	116	116	dominio:2025-04-16;inserimento:2026-06-03	3	0	2: compensation_recommendation_position_id,compensation_recommendation_narrative	0/0	legacy nei metadati: 116 righe (ADR-0038)
+sys	sys_conflitti_ibridi	CONSOLIDAMENTO_TENANT	0	n/a		0	1: conflitto_ibrido_riga_id	0	0/0	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_content_blueprint_links	CATALOGHI_E_TASSONOMIE	0	0		4	0	0	0/0	VUOTA
+sys	sys_content_categories	CONFORMITA_E_VIGILANZA	6	6	inserimento:2026-07-29	2	0	0	0/0	
+sys	sys_content_document_audiences	CONFORMITA_E_VIGILANZA	1	1		3	0	0	1/1	
+sys	sys_content_documents	CONFORMITA_E_VIGILANZA	153	153	dominio:2026-12-02;inserimento:2026-12-02	5	0	2: document_category_id,document_effective_date	2/2	
+sys	sys_content_media	CONFORMITA_E_VIGILANZA	1	1	inserimento:2026-12-02	3	0	0	0/0	
+sys	sys_content_versions	CONFORMITA_E_VIGILANZA	167	167	inserimento:2026-12-02	3	0	0	0/0	testi in serie (distinti/compilati): version_change_note(10/167)
+sys	sys_continuous_feedback	PRESTAZIONE_E_VALUTAZIONI	473	472	inserimento:2025-12-05	4	0	3: feedback_category,feedback_sentiment_score,feedback_acknowledged_at	1/2 (senza CHECK: feedback_category)	1 righe non RTL (altro tenant o globali); legacy nei metadati: 473 righe (ADR-0038); testi in serie (distinti/compilati): feedback_message(19/473),feedback_type(5/473),feedback_visibility(1/473)
+sys	sys_critical_positions	SUCCESSIONE	11	11	dominio:2026-11-11;inserimento:2026-11-11	3	0	1: critical_position_business_impact_score	0/0	legacy nei metadati: 8 righe (ADR-0038)
+sys	sys_critical_role_coverage_status	SUCCESSIONE	8	8	dominio:2026-06-03;inserimento:2026-06-03	2	0	0	0/0	
+sys	sys_dashboard_block_data_classes	CRUSCOTTI_E_INSIGHT	21	n/a	inserimento:2026-08-15	1	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_dashboard_blocks	CRUSCOTTI_E_INSIGHT	27	n/a	inserimento:2026-08-15	1	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_dashboards	CRUSCOTTI_E_INSIGHT	8	n/a	inserimento:2026-08-15	1	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_employee_position_fit_scores	CARRIERA_E_MOBILITA	146	146	dominio:2026-05-13;inserimento:2026-06-03	3	0	0	0/0	
+sys	sys_employment_exit_assessments	RISCHIO_USCITA_E_ENGAGEMENT	0	0		3	0	0	2/2	VUOTA
+sys	sys_engagement_action_plans	RISCHIO_USCITA_E_ENGAGEMENT	8	8	dominio:2025-09-11;inserimento:2026-06-13	3	1: action_plan_source_id	0	3/3	legacy nei metadati: 6 righe (ADR-0038)
+sys	sys_engagement_feedback	RISCHIO_USCITA_E_ENGAGEMENT	400	400	dominio:2026-02-22;inserimento:2026-06-13	2	0	2: feedback_reviewed_by_user_id,feedback_reviewed_at	2/2	legacy nei metadati: 400 righe (ADR-0038); testi in serie (distinti/compilati): feedback_message(27/400),feedback_category(4/400),feedback_status(4/400)
+sys	sys_engagement_survey_responses	RISCHIO_USCITA_E_ENGAGEMENT	862	862	dominio:2026-02-24;inserimento:2026-06-07	3	0	0	0/0	legacy nei metadati: 862 righe (ADR-0038)
+sys	sys_engagement_survey_templates	RISCHIO_USCITA_E_ENGAGEMENT	5	5	inserimento:2026-06-07	2	0	1: template_created_by_user_id	1/1	legacy nei metadati: 5 righe (ADR-0038)
+sys	sys_engagement_surveys	RISCHIO_USCITA_E_ENGAGEMENT	6	6	dominio:2025-01-10;inserimento:2026-06-07	3	0	1: survey_template_id	2/2	legacy nei metadati: 6 righe (ADR-0038)
+sys	sys_enterprise_size_bands	CATALOGHI_E_TASSONOMIE	5	n/a	inserimento:2026-07-16	0	0	2: enterprise_size_band_min_revenue_eur,enterprise_size_band_max_revenue_eur	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_enterprise_typing_profiles	CONSOLIDAMENTO_TENANT	2	1	dominio:2026-07-05;inserimento:2026-06-15	6	0	0	0/0	1 righe non RTL (altro tenant o globali)
+sys	sys_esco_occupation_embeddings	CATALOGHI_E_TASSONOMIE	3045	n/a	inserimento:2026-06-14	0	0	1: updated_at	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_esco_occupation_mappings	CATALOGHI_E_TASSONOMIE	7826	0	inserimento:2026-09-10	1	0	1: esco_occupation_mapping_job_role_id	0/0	tenant tramite sys_job_roles.esco_occupation_mapping_job_role_id; 0 righe RTL: solo piattaforma/catalogo comune
+sys	sys_feedback_360_responses	PRESTAZIONE_E_VALUTAZIONI	776	776	dominio:2025-12-02;inserimento:2026-07-27	4	0	2: response_sentiment_score,response_submission_time_seconds	2/2	legacy nei metadati: 390 righe (ADR-0038); testi in serie (distinti/compilati): response_strengths(20/776),response_areas_for_improvement(19/776)
+sys	sys_flight_risk_scores	RISCHIO_USCITA_E_ENGAGEMENT	161	158	dominio:2026-12-08;inserimento:2026-12-08	2	0	0	1/1	3 righe non RTL (altro tenant o globali); legacy nei metadati: 161 righe (ADR-0038)
+sys	sys_gap_analysis_results	COMPETENZE	158	158	dominio:2026-07-22;inserimento:2026-07-22	3	0	0	1/1	
+sys	sys_gap_closure_actions	CARRIERA_E_MOBILITA	440	440	inserimento:2026-06-03	3	0	0	2/2	legacy nei metadati: 440 righe (ADR-0038)
+sys	sys_gap_closure_plans	CARRIERA_E_MOBILITA	36	35	inserimento:2026-06-03	6	0	2: gap_closure_plan_position_id,gap_closure_plan_owner_user_id	1/1	1 righe non RTL (altro tenant o globali); legacy nei metadati: 36 righe (ADR-0038)
+sys	sys_gdpr_data_map	RISERVATEZZA_E_GDPR	97	n/a	inserimento:2026-12-06	0	0	2: gdpr_map_retention_days,gdpr_map_age_column	2/2	senza tenant (catalogo/piattaforma)
+sys	sys_gdpr_requests	RISERVATEZZA_E_GDPR	8	7	inserimento:2026-08-12	3	0	0	2/2	1 righe non RTL (altro tenant o globali)
+sys	sys_generated_record_origins	PIATTAFORMA	0	0		3	2: generated_record_origin_superseded_by_run_id,generated_record_origin_target_record_id	0	1/1	VUOTA
+sys	sys_ghost_units	ORGANIZZAZIONE	20	17	dominio:2026-11-30;inserimento:2026-11-30	3	0	0	1/2 (senza CHECK: ghost_unit_source_type)	3 righe non RTL (altro tenant o globali); testi in serie (distinti/compilati): ghost_unit_opened_reason(3/20)
+sys	sys_goal_alignments	OBIETTIVI_E_KPI	100	100	inserimento:2026-02-28	3	0	0	1/1	legacy nei metadati: 100 righe (ADR-0038)
+sys	sys_goal_check_ins	OBIETTIVI_E_KPI	7567	7567	dominio:2026-07-24;inserimento:2026-07-27	3	0	2: check_in_blockers,check_in_next_steps	0/0	legacy nei metadati: 1000 righe (ADR-0038); testi in serie (distinti/compilati): check_in_notes(21/1000)
+sys	sys_goal_comments	OBIETTIVI_E_KPI	500	500	inserimento:2026-03-03	4	0	0	0/0	legacy nei metadati: 500 righe (ADR-0038); testi in serie (distinti/compilati): comment_content(15/500)
+sys	sys_goal_milestones	OBIETTIVI_E_KPI	1000	1000	dominio:2026-02-28;inserimento:2026-02-28	4	0	0	1/1	legacy nei metadati: 1000 righe (ADR-0038); testi in serie (distinti/compilati): milestone_description(3/1000)
+sys	sys_goal_templates	OBIETTIVI_E_KPI	190	190	inserimento:2026-11-11	5	0	1: template_org_unit_id	2/2	legacy nei metadati: 40 righe (ADR-0038)
+sys	sys_goal_updates	OBIETTIVI_E_KPI	1075	1075	inserimento:2026-04-16	3	0	3: update_author_user_id,update_previous_status,update_new_status	1/3 (senza CHECK: update_previous_status,update_new_status)	legacy nei metadati: 1075 righe (ADR-0038)
+sys	sys_goals	OBIETTIVI_E_KPI	2189	2189	dominio:2026-06-30;inserimento:2026-07-27	7	0	2: goal_owner_user_id,goal_template_id	3/3	legacy nei metadati: 626 righe (ADR-0038); testi in serie (distinti/compilati): goal_description(72/2189)
+sys	sys_headcount_plans	SELEZIONE	0	0		4	0	0	1/1	VUOTA
+sys	sys_inbox_notifications	CARICO_E_ATTIVITA	107	77	dominio:2026-11-16;inserimento:2026-12-07	3	1: notification_resource_id	0	4/4	30 righe non RTL (altro tenant o globali)
+sys	sys_industry_codes	CATALOGHI_E_TASSONOMIE	12	n/a	inserimento:2026-08-13	0	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_industry_forbidden_terms	CATALOGHI_E_TASSONOMIE	2	n/a	dominio:2026-09-09;inserimento:2026-09-09	0	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_interview_feedback	SELEZIONE	246	246	dominio:2026-12-03;inserimento:2026-12-03	3	0	0	0/0	testi in serie (distinti/compilati): feedback_notes(5/246),feedback_recommendation(5/246)
+sys	sys_interviews	SELEZIONE	194	194	inserimento:2026-12-01	2	0	0	2/2	
+sys	sys_job_families	CATALOGHI_E_TASSONOMIE	16	n/a	inserimento:2026-03-03	0	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_job_offers	SELEZIONE	27	27	dominio:2026-12-04;inserimento:2026-12-03	2	0	0	1/2 (senza CHECK: offer_contract_type)	
+sys	sys_job_postings	SELEZIONE	24	24	dominio:2026-10-27;inserimento:2026-10-27	2	0	0	1/1	
+sys	sys_job_requisitions	SELEZIONE	24	24	dominio:2026-10-20;inserimento:2026-10-20	2	0	0	1/1	testi in serie (distinti/compilati): requisition_reason(2/24),requisition_notes(2/24)
+sys	sys_job_role_embeddings	CATALOGHI_E_TASSONOMIE	176	0	inserimento:2026-11-15	1	0	0	0/0	tenant tramite sys_job_roles.job_role_id; 0 righe RTL: solo piattaforma/catalogo comune
+sys	sys_job_roles	POSIZIONE_E_RUOLO	176	0	inserimento:2026-08-04	4	0	1: job_role_tenant_id	1/1	0 righe RTL: solo piattaforma/catalogo comune; legacy nei metadati: 25 righe (ADR-0038); testi in serie (distinti/compilati): job_role_description(7/89)
+sys	sys_kpi_assessment_methods	CATALOGHI_E_TASSONOMIE	5	n/a	inserimento:2026-05-16	0	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_kpi_assessment_results	OBIETTIVI_E_KPI	248	248	dominio:2026-01-20;inserimento:2026-06-03	5	0	2: kpi_assessment_result_position_id,kpi_assessment_result_method_id	0/0	legacy nei metadati: 248 righe (ADR-0038)
+sys	sys_kpi_definitions	OBIETTIVI_E_KPI	560	327	inserimento:2026-11-11	3	0	0	0/0	233 righe non RTL (altro tenant o globali); legacy nei metadati: 199 righe (ADR-0038)
+sys	sys_kpi_measurements	OBIETTIVI_E_KPI	248	248	dominio:2026-01-12;inserimento:2026-06-03	4	0	2: kpi_measurement_position_id,kpi_measurement_unit	0/1 (senza CHECK: kpi_measurement_source)	legacy nei metadati: 248 righe (ADR-0038)
+sys	sys_kpi_metric_definitions	CATALOGHI_E_TASSONOMIE	526	327	inserimento:2026-11-11	1	0	0	0/0	tenant tramite sys_kpi_definitions.kpi_metric_definition_kpi_id; 199 righe non RTL (altro tenant o globali)
+sys	sys_kpi_targets	OBIETTIVI_E_KPI	356	356	inserimento:2026-11-11	6	0	1: kpi_target_position_id	0/0	legacy nei metadati: 245 righe (ADR-0038)
+sys	sys_kpi_weighting_rules	CATALOGHI_E_TASSONOMIE	3	n/a	inserimento:2026-05-16	0	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_leads	SELEZIONE	7	n/a	dominio:2026-11-08;inserimento:2026-11-08	0	0	0	2/2	senza tenant (catalogo/piattaforma)
+sys	sys_learning_gaps	COMPETENZE	270	270	dominio:2026-06-01;inserimento:2026-06-03	4	0	4: learning_gap_position_id,learning_gap_skill_id,learning_gap_required_proficiency,learning_gap_current_proficiency	1/1	legacy nei metadati: 270 righe (ADR-0038)
+sys	sys_learning_modules	FORMAZIONE	122	45	inserimento:2026-11-11	3	0	0	1/1	77 righe non RTL (altro tenant o globali); legacy nei metadati: 32 righe (ADR-0038)
+sys	sys_learning_path_steps	FORMAZIONE	31	0	inserimento:2026-06-03	2	0	0	0/0	tenant tramite sys_learning_modules.learning_path_step_module_id; 0 righe RTL: solo piattaforma/catalogo comune; legacy nei metadati: 31 righe (ADR-0038)
+sys	sys_learning_paths	FORMAZIONE	66	50	inserimento:2025-12-19	3	0	1: learning_path_target_outcome	0/1 (senza CHECK: learning_path_target_outcome)	16 righe non RTL (altro tenant o globali)
+sys	sys_leave_accrual_rules	TEMPO_E_PRESENZE	5	5	inserimento:2025-12-12	3	0	0	2/2	legacy nei metadati: 5 righe (ADR-0038)
+sys	sys_leave_balance_transactions	TEMPO_E_PRESENZE	20	20	inserimento:2025-12-12	3	1: transaction_reference_id	2: transaction_reference_id,transaction_performed_by_user_id	1/2 (senza CHECK: transaction_reference_type)	legacy nei metadati: 20 righe (ADR-0038)
+sys	sys_mandate_act_audit	ACCESSI_E_PERMESSI	4	4	inserimento:2026-12-01	0	4: mandate_act_audit_act_id,mandate_act_audit_role_id,mandate_act_audit_tenant_id>sys.sys_tenancies,mandate_act_audit_user_id>sys.sys_users	0	0/2 (senza CHECK: mandate_act_audit_kind,mandate_act_audit_status)	
+sys	sys_mandate_acts	ACCESSI_E_PERMESSI	2	2	dominio:2026-12-01	7	0	0	2/2	
+sys	sys_mentor_match_scores	CARRIERA_E_MOBILITA	30	30	inserimento:2026-06-06	4	0	0	0/0	legacy nei metadati: 30 righe (ADR-0038)
+sys	sys_mentorship_programs	CARRIERA_E_MOBILITA	5	5	dominio:2025-02-01;inserimento:2026-06-06	1	0	0	2/2	legacy nei metadati: 5 righe (ADR-0038)
+sys	sys_mentorship_sessions	CARRIERA_E_MOBILITA	150	150	dominio:2026-03-13;inserimento:2026-06-06	2	0	0	1/1	legacy nei metadati: 150 righe (ADR-0038); testi in serie (distinti/compilati): session_notes(4/97)
+sys	sys_mentorships	CARRIERA_E_MOBILITA	63	63	dominio:2025-12-03;inserimento:2026-06-06	4	0	0	2/2	legacy nei metadati: 63 righe (ADR-0038)
+sys	sys_model_predictions	SCENARI_E_PREVISIONI	468	468	dominio:2025-12-12;inserimento:2026-06-07	3	0	0	1/1	legacy nei metadati: 468 righe (ADR-0038)
+sys	sys_notification_preferences	PERSONA_ANAGRAFICA	0	0		2	0	0	1/1	VUOTA
+sys	sys_objective_reward_rules	OBIETTIVI_E_KPI	6	6	inserimento:2026-06-03	1	0	0	0/0	legacy nei metadati: 6 righe (ADR-0038)
+sys	sys_occupation_classification_mappings	CATALOGHI_E_TASSONOMIE	0	n/a		2	0	0	1/1	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_occupation_classifications	CATALOGHI_E_TASSONOMIE	2121	n/a	inserimento:2026-07-22	0	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_occupation_skill_requirements	CATALOGHI_E_TASSONOMIE	126051	0	inserimento:2026-06-15	1	0	0	0/0	tenant tramite sys_skills.occupation_skill_req_skill_id; 0 righe RTL: solo piattaforma/catalogo comune; legacy nei metadati: 126051 righe (ADR-0038)
+sys	sys_okr_check_ins	OBIETTIVI_E_KPI	25	25	dominio:2026-02-21;inserimento:2026-02-28	4	0	4: check_in_subject_user_id,check_in_previous_progress,check_in_new_progress,check_in_blockers	1/1	legacy nei metadati: 25 righe (ADR-0038)
+sys	sys_okr_key_results	OBIETTIVI_E_KPI	20	20	inserimento:2025-12-02	3	0	1: key_result_owner_user_id	2/2	legacy nei metadati: 20 righe (ADR-0038)
+sys	sys_okrs	OBIETTIVI_E_KPI	15	15	dominio:2024-10-01;inserimento:2025-12-02	4	0	3: okr_owner_user_id,okr_created_by_user_id,okr_fiscal_quarter	3/3	legacy nei metadati: 15 righe (ADR-0038)
+sys	sys_operating_model_catalog	CATALOGHI_E_TASSONOMIE	6	n/a	inserimento:2026-05-16	0	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_organization_unit_history	ORGANIZZAZIONE	46	46	dominio:2026-11-28;inserimento:2026-11-30	3	0	0	1/1	
+sys	sys_organization_unit_kpi_templates	OBIETTIVI_E_KPI	100	0	inserimento:2026-06-04	4	0	2: organization_unit_kpi_template_unit_id,organization_unit_kpi_template_tenant_id	0/0	0 righe RTL: solo piattaforma/catalogo comune; legacy nei metadati: 100 righe (ADR-0038)
+sys	sys_organization_unit_processes	PROCESSI	96	96	inserimento:2026-06-21	4	0	0	0/0	
+sys	sys_organization_unit_templates	CATALOGHI_E_TASSONOMIE	225	n/a	inserimento:2026-06-04	4	1: organization_unit_template_blueprint_id	0	0/0	senza tenant (catalogo/piattaforma); legacy nei metadati: 225 righe (ADR-0038)
+sys	sys_organization_unit_types	CATALOGHI_E_TASSONOMIE	10	n/a	inserimento:2026-08-04	0	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_organization_units	ORGANIZZAZIONE	47	44	dominio:2026-11-29;inserimento:2026-11-30	6	0	1: organization_unit_control_function	2/2	3 righe non RTL (altro tenant o globali); legacy nei metadati: 26 righe (ADR-0038)
+sys	sys_overtime	TEMPO_E_PRESENZE	12788	12788	dominio:2026-12-04;inserimento:2026-12-05	4	0	3: overtime_rate_multiplier,overtime_total_compensation,overtime_exported_at	2/2	legacy nei metadati: 178 righe (ADR-0038); testi in serie (distinti/compilati): overtime_reason(9/12788),overtime_notes(1/178)
+sys	sys_payout_curves	RETRIBUZIONE_E_FASCE	3	3	inserimento:2026-07-28	1	0	0	1/1	
+sys	sys_payroll_handoff_records	RETRIBUZIONE_E_FASCE	40	40	dominio:2026-11-23;inserimento:2026-12-01	1	0	0	1/1	
+sys	sys_performance_review_competency_ratings	PRESTAZIONE_E_VALUTAZIONI	1710	1710	inserimento:2026-08-15	3	0	1: rating_self_evidence	0/0	legacy nei metadati: 465 righe (ADR-0038); testi in serie (distinti/compilati): rating_self_comment(3/465),rating_manager_comment(3/465)
+sys	sys_performance_reviews	PRESTAZIONE_E_VALUTAZIONI	570	570	dominio:2026-07-24;inserimento:2026-08-15	6	0	13: review_cycle_id,review_calibrated_by_user_id,review_finalized_by_user_id,review_self_rating,review_calibrated_rating,+8	3/3	legacy nei metadati: 157 righe (ADR-0038); testi in serie (distinti/compilati): review_strengths(12/568),review_areas_for_improvement(11/568),review_manager_comments(11/568)
+sys	sys_permessi_plenipotenziari_ammessi	ACCESSI_E_PERMESSI	124	n/a	dominio:2026-11-30	0	0	2: data_ritiro,ritirato_da	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_person_evidence_records	PRESTAZIONE_E_VALUTAZIONI	237	237	dominio:2026-05-27;inserimento:2026-06-03	3	1: person_evidence_resource_id	2: person_evidence_resource_type,person_evidence_resource_id	2/3 (senza CHECK: person_evidence_resource_type)	legacy nei metadati: 237 righe (ADR-0038)
+sys	sys_platform_user_tenant_assignments	ACCESSI_E_PERMESSI	0	0		3	0	0	0/0	VUOTA
+sys	sys_platform_vocabulary_equivalences	CATALOGHI_E_TASSONOMIE	0	n/a		1	0	0	1/1	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_position_career_paths	CARRIERA_E_MOBILITA	297	297	inserimento:2026-11-30	5	0	0	0/0	legacy nei metadati: 38 righe (ADR-0038)
+sys	sys_position_compensation_profiles	RETRIBUZIONE_E_FASCE	160	157	inserimento:2026-07-22	5	0	1: economic_weight	0/0	3 righe non RTL (altro tenant o globali); legacy nei metadati: 154 righe (ADR-0038)
+sys	sys_position_economic_weight	RETRIBUZIONE_E_FASCE	24	24	inserimento:2026-06-03	2	0	1: position_economic_weight_period_start	0/0	legacy nei metadati: 24 righe (ADR-0038)
+sys	sys_position_kpi_requirements	OBIETTIVI_E_KPI	176	176	inserimento:2026-08-25	5	0	1: rank	0/0	
+sys	sys_position_learning_requirements	FORMAZIONE	1931	1931	inserimento:2026-09-28	5	0	0	0/0	legacy nei metadati: 1778 righe (ADR-0038)
+sys	sys_position_skill_requirement_history	COMPETENZE	181	181	dominio:2026-05-01;inserimento:2026-07-28	5	0	0	0/0	testi in serie (distinti/compilati): position_skill_requirement_history_change_reason(3/181)
+sys	sys_position_skill_requirements	COMPETENZE	2880	2880	inserimento:2026-11-11	5	0	0	0/0	
+sys	sys_position_succession_relevance	SUCCESSIONE	24	21	inserimento:2026-11-11	4	0	0	0/0	3 righe non RTL (altro tenant o globali); legacy nei metadati: 9 righe (ADR-0038)
+sys	sys_positions	POSIZIONE_E_RUOLO	324	321	dominio:2026-11-29;inserimento:2026-11-30	7	0	3: position_esco_occupation_uri,position_economic_weight,position_title_original	0/0	3 righe non RTL (altro tenant o globali); legacy nei metadati: 161 righe (ADR-0038)
+sys	sys_predictive_models	SCENARI_E_PREVISIONI	4	4	inserimento:2026-06-07	1	0	0	2/2	legacy nei metadati: 4 righe (ADR-0038)
+sys	sys_process_facet_values	CATALOGHI_E_TASSONOMIE	26	n/a	inserimento:2026-11-22	0	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_process_kpi_templates	CATALOGHI_E_TASSONOMIE	73	0	inserimento:2026-09-10	2	0	0	0/0	tenant tramite sys_kpi_definitions.process_kpi_template_kpi_id; 0 righe RTL: solo piattaforma/catalogo comune
+sys	sys_process_participants	PROCESSI	845	845	inserimento:2026-08-04	4	0	0	0/0	
+sys	sys_project_dependencies	PROGETTI	12	12	inserimento:2026-12-06	4	0	0	1/1	
+sys	sys_project_members	PROGETTI	174	172	dominio:2026-08-04;inserimento:2026-08-04	3	0	0	0/0	2 righe non RTL (altro tenant o globali)
+sys	sys_project_phases	PROGETTI	14	14	inserimento:2026-12-06	5	0	3: project_phase_actual_start,project_phase_progress_pct,project_phase_owner_member_id	2/2	
+sys	sys_projects	PROGETTI	26	25	inserimento:2026-08-04	4	0	5: project_tenant_process_id,project_purpose,project_objective,project_starts_on,project_progress_pct	1/1	1 righe non RTL (altro tenant o globali)
+sys	sys_pulse_checks	RISCHIO_USCITA_E_ENGAGEMENT	2834	2833	dominio:2026-03-19;inserimento:2026-07-23	2	0	0	0/0	1 righe non RTL (altro tenant o globali); legacy nei metadati: 733 righe (ADR-0038); testi in serie (distinti/compilati): pulse_check_comment(12/678)
+sys	sys_readiness_scores	SUCCESSIONE	89	88	dominio:2026-06-03;inserimento:2026-06-03	3	0	0	0/0	1 righe non RTL (altro tenant o globali); legacy nei metadati: 89 righe (ADR-0038)
+sys	sys_reconciliation_registry	CATALOGHI_E_TASSONOMIE	263	n/a	dominio:2026-12-06;inserimento:2026-12-06	2	0	3: reconciliation_registry_legacy_source,reconciliation_registry_legacy_source_rows,reconciliation_registry_wall	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_reference_translations	CATALOGHI_E_TASSONOMIE	44222	n/a	inserimento:2026-12-06	0	1: entity_id	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_research_sources	CATALOGHI_E_TASSONOMIE	7	n/a	dominio:2026-09-13;inserimento:2026-09-13	3	0	0	2/2	senza tenant (catalogo/piattaforma)
+sys	sys_review_cycles	PRESTAZIONE_E_VALUTAZIONI	1	1	dominio:2026-10-31;inserimento:2026-08-16	3	0	0	2/2	
+sys	sys_reward_gate_catalog	CATALOGHI_E_TASSONOMIE	11	n/a	inserimento:2026-09-10	1	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_reward_gate_results	OBIETTIVI_E_KPI	3283	3283	dominio:2026-02-06;inserimento:2026-07-28	3	0	0	1/1	
+sys	sys_reward_gates	OBIETTIVI_E_KPI	3283	3283	dominio:2025-01-01;inserimento:2026-07-28	4	0	1: reward_gate_position_id	0/0	
+sys	sys_ritiri_ammessi	ACCESSI_E_PERMESSI	2	n/a		0	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_scenario_assumptions	SCENARI_E_PREVISIONI	8	8	inserimento:2026-11-28	3	0	1: scenario_assumption_option_id	1/1	
+sys	sys_scenario_equity_checks	SCENARI_E_PREVISIONI	12	12	dominio:2026-11-28	2	0	1: scenario_equity_check_ratio	1/1	
+sys	sys_scenario_levers	SCENARI_E_PREVISIONI	16	16	inserimento:2026-11-28	2	1: scenario_lever_target_id	0	2/2	
+sys	sys_scenario_options	SCENARI_E_PREVISIONI	9	9	inserimento:2026-11-28	2	0	0	0/0	
+sys	sys_scenario_results	SCENARI_E_PREVISIONI	139	139	dominio:2026-11-28	2	0	0	0/0	
+sys	sys_scenario_shadow_assignments	SCENARI_E_PREVISIONI	492	492		6	0	1: shadow_assignment_option_id	1/1	
+sys	sys_scenario_shadow_positions	SCENARI_E_PREVISIONI	486	486		7	0	2: shadow_position_option_id,shadow_position_economic_weight	0/0	
+sys	sys_scenario_shadow_units	SCENARI_E_PREVISIONI	114	114		6	0	1: shadow_unit_option_id	0/1 (senza CHECK: shadow_unit_type)	
+sys	sys_scenario_sources	SCENARI_E_PREVISIONI	363	363	inserimento:2026-11-28	4	0	1: scenario_source_assumption_id	1/1	
+sys	sys_scenario_versions	SCENARI_E_PREVISIONI	3	3	dominio:2026-11-28;inserimento:2026-11-28	3	0	0	1/1	
+sys	sys_scenarios	SCENARI_E_PREVISIONI	3	3	inserimento:2026-11-28	4	0	0	1/1	
+sys	sys_schema_migrations	PIATTAFORMA	545	n/a	dominio:2026-12-06	0	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_seed_acquisition_runs	CATALOGHI_E_TASSONOMIE	16	16	dominio:2026-08-31;inserimento:2026-08-31	4	0	0	1/1	legacy nei metadati: 1 righe (ADR-0038)
+sys	sys_seed_approval_decisions	CATALOGHI_E_TASSONOMIE	16	12	dominio:2026-08-25;inserimento:2026-08-25	2	0	0	1/1	tenant tramite sys_users.seed_approval_decision_approver_user_id; 4 righe non RTL (altro tenant o globali)
+sys	sys_seed_candidate_records	CATALOGHI_E_TASSONOMIE	25	25	inserimento:2026-08-31	2	0	0	1/1	
+sys	sys_seed_source_evidence	CATALOGHI_E_TASSONOMIE	28	28	dominio:2026-08-31;inserimento:2026-08-31	1	0	0	0/0	tenant tramite sys_seed_candidate_records.seed_source_evidence_candidate_i
+sys	sys_seed_validation_results	CATALOGHI_E_TASSONOMIE	140	140	inserimento:2026-08-31	1	0	0	1/1	tenant tramite sys_seed_candidate_records.seed_validation_result_candidate; testi in serie (distinti/compilati): seed_validation_result_message(5/50)
+sys	sys_skill_aliases	CATALOGHI_E_TASSONOMIE	80	0	inserimento:2026-03-26	1	0	1: updated_at	0/0	tenant tramite sys_skills.skill_alias_skill_id; 0 righe RTL: solo piattaforma/catalogo comune
+sys	sys_skill_categories	CATALOGHI_E_TASSONOMIE	7	n/a	inserimento:2026-06-06	1	0	1: skill_category_family_id	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_skill_embeddings	CATALOGHI_E_TASSONOMIE	14032	29	inserimento:2026-11-15	1	0	1: updated_at	0/0	tenant tramite sys_skills.skill_id; 14003 righe non RTL (altro tenant o globali)
+sys	sys_skill_families	CATALOGHI_E_TASSONOMIE	77	n/a	inserimento:2026-03-03	0	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_skill_gap_scores	COMPETENZE	156	156	dominio:2026-12-08;inserimento:2026-12-08	3	0	0	0/0	
+sys	sys_skill_groups	CATALOGHI_E_TASSONOMIE	640	n/a	inserimento:2026-07-21	1	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_skill_learning_mappings	COMPETENZE	352	23	inserimento:2026-07-28	2	0	0	0/0	tenant tramite sys_learning_modules.skill_learning_mapping_module_id; 329 righe non RTL (altro tenant o globali); legacy nei metadati: 306 righe (ADR-0038)
+sys	sys_skill_proficiency_levels	CATALOGHI_E_TASSONOMIE	6	n/a	inserimento:2026-05-16	0	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_skill_taxonomy_edges	CATALOGHI_E_TASSONOMIE	18438	18	inserimento:2026-08-30	2	0	1: updated_at	1/1	tenant tramite sys_skills.skill_taxonomy_edge_child_id; 18420 righe non RTL (altro tenant o globali)
+sys	sys_skills	CATALOGHI_E_TASSONOMIE	14032	29	inserimento:2026-11-11	5	0	2: skill_tenant_id,skill_category_id	1/1	14003 righe non RTL (altro tenant o globali); legacy nei metadati: 23 righe (ADR-0038)
+sys	sys_source_lineage_records	CATALOGHI_E_TASSONOMIE	70959	70959	inserimento:2026-08-04	1	3: source_lineage_import_run_id,source_lineage_table_mapping_id,source_lineage_target_record_id	4: source_lineage_sdbi_mapping_card_id,source_lineage_sdbi_confidence,source_lineage_sdbi_ai_model_id,source_lineage_sdbi_human_approver	1/1	legacy nei metadati: 162 righe (ADR-0038)
+sys	sys_succession_pools	SUCCESSIONE	12	11	inserimento:2026-11-11	4	0	0	1/1	1 righe non RTL (altro tenant o globali); legacy nei metadati: 7 righe (ADR-0038)
+sys	sys_succession_readiness_scores	SUCCESSIONE	468	468	dominio:2026-12-08;inserimento:2026-12-08	3	0	0	0/0	
+sys	sys_succession_scores	SUCCESSIONE	89	88	dominio:2026-06-03;inserimento:2026-06-03	3	0	0	0/0	1 righe non RTL (altro tenant o globali); legacy nei metadati: 89 righe (ADR-0038)
+sys	sys_successor_candidates	SUCCESSIONE	22	22	inserimento:2026-11-11	3	0	0	2/2	
+sys	sys_successor_readiness	SUCCESSIONE	53	53	dominio:2026-11-11;inserimento:2026-11-11	2	0	0	0/0	
+sys	sys_survey_assignments	RISCHIO_USCITA_E_ENGAGEMENT	957	957	dominio:2026-09-12;inserimento:2026-09-20	3	0	0	0/0	
+sys	sys_survey_questions	RISCHIO_USCITA_E_ENGAGEMENT	99	99	inserimento:2026-07-29	2	0	0	0/1 (senza CHECK: survey_question_type)	
+sys	sys_survey_responses	RISCHIO_USCITA_E_ENGAGEMENT	12400	12400	inserimento:2026-06-25	4	0	2: survey_response_text_value,survey_response_choice_value	0/0	legacy nei metadati: 7904 righe (ADR-0038)
+sys	sys_survey_templates	RISCHIO_USCITA_E_ENGAGEMENT	7	6	inserimento:2026-06-18	1	0	0	0/1 (senza CHECK: survey_template_type)	1 righe non RTL (altro tenant o globali); legacy nei metadati: 7 righe (ADR-0038)
+sys	sys_surveys	RISCHIO_USCITA_E_ENGAGEMENT	19	19	dominio:2026-11-18;inserimento:2026-07-18	1	0	0	1/2 (senza CHECK: survey_type)	legacy nei metadati: 13 righe (ADR-0038)
+sys	sys_talent_scores	PRESTAZIONE_E_VALUTAZIONI	154	153	dominio:2026-06-03;inserimento:2026-06-03	2	0	0	0/1 (senza CHECK: talent_score_band)	1 righe non RTL (altro tenant o globali); legacy nei metadati: 154 righe (ADR-0038)
+sys	sys_team_members	ORGANIZZAZIONE	174	172	inserimento:2026-08-04	4	0	0	0/0	tenant tramite sys_users.team_member_user_id; 2 righe non RTL (altro tenant o globali)
+sys	sys_teams	ORGANIZZAZIONE	26	25	inserimento:2026-08-04	5	0	0	0/0	1 righe non RTL (altro tenant o globali)
+sys	sys_tenancies	ORGANIZZAZIONE	2	1	inserimento:2026-05-30	1	0	0	2/2	1 righe non RTL (altro tenant o globali); legacy nei metadati: 2 righe (ADR-0038)
+sys	sys_tenant_blueprint_process_decisions	CONSOLIDAMENTO_TENANT	7	n/a	inserimento:2026-08-08	4	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_tenant_blueprint_snapshots	CONSOLIDAMENTO_TENANT	1	n/a	dominio:2026-08-08	2	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_tenant_blueprint_versions	CONSOLIDAMENTO_TENANT	1	1	dominio:2026-08-08;inserimento:2026-08-08	9	0	0	1/1	tenant tramite sys_tenant_blueprints.tenant_blueprint_version_blueprint_id
+sys	sys_tenant_blueprints	CONSOLIDAMENTO_TENANT	1	1	inserimento:2026-08-08	4	0	0	1/1	
+sys	sys_tenant_boundary_author_columns	ACCESSI_E_PERMESSI	13	n/a	inserimento:2026-11-26	0	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_tenant_consolidation_decisions	CONSOLIDAMENTO_TENANT	1329	1329	dominio:2026-11-22	5	0	2: tenant_consolidation_decision_delegation_id,tenant_consolidation_decision_supersedes_id	1/1	
+sys	sys_tenant_consolidation_links	CONSOLIDAMENTO_TENANT	1321	1321	dominio:2026-11-22	3	0	0	1/1	
+sys	sys_tenant_consolidation_proposals	CONSOLIDAMENTO_TENANT	1321	1321		1	0	1: tenant_consolidation_proposal_superseded_at	2/2	tenant tramite sys_tenant_consolidations.tenant_consolidation_proposal_con; testi in serie (distinti/compilati): tenant_consolidation_proposal_reason_en(2/563)
+sys	sys_tenant_consolidation_rounds	CONSOLIDAMENTO_TENANT	23	23	dominio:2026-11-17	1	0	0	0/0	tenant tramite sys_tenant_consolidations.tenant_consolidation_round_consol
+sys	sys_tenant_consolidation_working_items	CONSOLIDAMENTO_TENANT	1187	1187		1	0	0	0/0	tenant tramite sys_tenant_consolidations.tenant_consolidation_working_item
+sys	sys_tenant_consolidations	CONSOLIDAMENTO_TENANT	2	2	dominio:2026-11-15	4	0	0	1/1	
+sys	sys_tenant_process_activity_rules	PROCESSI	3	3	inserimento:2026-10-27	3	0	0	0/1 (senza CHECK: tenant_process_activity_rule_resource_type)	
+sys	sys_tenant_process_facets	PROCESSI	290	290	inserimento:2026-11-22	3	0	0	2/2	
+sys	sys_tenant_process_step_mappings	PROCESSI	1	1	inserimento:2026-11-22	2	0	0	3/3	
+sys	sys_tenant_process_steps	PROCESSI	131	131	inserimento:2026-10-27	5	0	9: tenant_process_step_input,tenant_process_step_output,tenant_process_step_executor_kind,tenant_process_step_executor_position_id,tenant_process_step_executor_job_role_id,+4	1/1	
+sys	sys_tenant_processes	PROCESSI	49	49	inserimento:2026-11-29	4	0	0	0/0	
+sys	sys_time_off_balances	TEMPO_E_PRESENZE	2360	2360	inserimento:2026-11-30	2	0	0	1/1	legacy nei metadati: 494 righe (ADR-0038)
+sys	sys_time_off_requests	TEMPO_E_PRESENZE	2336	2336	dominio:2026-12-04;inserimento:2026-12-04	4	0	0	2/2	legacy nei metadati: 69 righe (ADR-0038); testi in serie (distinti/compilati): request_reason(9/69)
+sys	sys_training_initiatives	FORMAZIONE	62	62	dominio:2026-07-01;inserimento:2026-07-28	5	0	0	1/1	
+sys	sys_translatable_field	CATALOGHI_E_TASSONOMIE	87	n/a		0	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_ui_interface_data_classes	CRUSCOTTI_E_INSIGHT	61	n/a	inserimento:2026-12-06	1	0	0	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_ui_interfaces	CRUSCOTTI_E_INSIGHT	127	n/a	inserimento:2026-12-06	0	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_ui_structure_nodes	CRUSCOTTI_E_INSIGHT	0	n/a		1	0	0	1/1	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_ui_structure_versions	CRUSCOTTI_E_INSIGHT	0	n/a		0	0	0	1/1	VUOTA; senza tenant (catalogo/piattaforma)
+sys	sys_user_addresses	PERSONA_ANAGRAFICA	171	169	inserimento:2026-07-23	4	0	0	1/1	2 righe non RTL (altro tenant o globali)
+sys	sys_user_assessment_evidence	PRESTAZIONE_E_VALUTAZIONI	1560	1560	dominio:2026-05-21;inserimento:2026-06-01	6	0	2: user_assessment_evidence_narrative,user_assessment_evidence_assessor_user_id	0/0	legacy nei metadati: 1560 righe (ADR-0038)
+sys	sys_user_auth_roles	ACCESSI_E_PERMESSI	438	419	dominio:2026-12-01	8	0	2: user_auth_role_act_id,user_auth_role_revoke_act_id	0/0	19 righe non RTL (altro tenant o globali)
+sys	sys_user_bank_details	RISERVATEZZA_E_GDPR	156	156	inserimento:2026-06-28	4	0	0	0/0	
+sys	sys_user_benefit_enrollments	WELFARE_E_BENEFIT	1107	1107	dominio:2025-11-13;inserimento:2026-12-06	4	0	0	1/1	
+sys	sys_user_career_plans	CARRIERA_E_MOBILITA	113	113	inserimento:2026-06-03	6	0	2: user_career_plan_target_position_id,user_career_plan_horizon_months	1/1	legacy nei metadati: 113 righe (ADR-0038)
+sys	sys_user_certifications	FORMAZIONE	1127	1125	dominio:2026-12-03;inserimento:2026-12-06	4	0	1: user_certification_document_uri	0/0	2 righe non RTL (altro tenant o globali); legacy nei metadati: 420 righe (ADR-0038)
+sys	sys_user_consents	RISERVATEZZA_E_GDPR	677	677	dominio:2026-09-19;inserimento:2026-09-24	2	0	0	1/1	testi in serie (distinti/compilati): consent_note(3/677)
+sys	sys_user_contracts	CONTRATTO_E_CCNL	176	174	dominio:2026-08-12;inserimento:2026-11-28	4	0	1: user_contract_part_time_percentage	1/7 (senza CHECK: user_contract_type,user_contract_ccnl_type,user_contract_ccnl_level,user_contract_salary_type,+2)	2 righe non RTL (altro tenant o globali)
+sys	sys_user_delegations	CARICO_E_ATTIVITA	1	1	dominio:2026-11-01;inserimento:2026-11-01	4	0	0	3/3	
+sys	sys_user_demographics	PERSONA_ANAGRAFICA	176	174	dominio:1999-07-03;inserimento:2026-11-28	4	0	1: user_demographics_middle_name	1/1	2 righe non RTL (altro tenant o globali)
+sys	sys_user_documents	PERSONA_ANAGRAFICA	657	657	inserimento:2026-06-03	4	0	0	1/1	legacy nei metadati: 657 righe (ADR-0038)
+sys	sys_user_education_records	CARRIERA_E_MOBILITA	160	158	dominio:2021-10-24;inserimento:2026-07-23	4	0	2: user_education_grade,user_education_esco_qualification_uri	0/0	2 righe non RTL (altro tenant o globali); legacy nei metadati: 157 righe (ADR-0038)
+sys	sys_user_employment	CONTRATTO_E_CCNL	176	174	dominio:2026-08-12;inserimento:2026-11-28	4	0	0	1/3 (senza CHECK: user_employment_pay_scale_type,user_employment_pay_scale_level)	2 righe non RTL (altro tenant o globali)
+sys	sys_user_family_members	PERSONA_ANAGRAFICA	150	150	dominio:2024-10-17;inserimento:2026-06-28	4	0	0	0/0	
+sys	sys_user_identity_documents	RISERVATEZZA_E_GDPR	332	329	dominio:2026-11-19;inserimento:2026-07-23	4	0	0	1/1	3 righe non RTL (altro tenant o globali)
+sys	sys_user_kpi_evidence	OBIETTIVI_E_KPI	248	248	dominio:2026-01-12;inserimento:2026-06-03	5	0	1: user_kpi_evidence_unit	0/0	legacy nei metadati: 248 righe (ADR-0038)
+sys	sys_user_learning_assignments	FORMAZIONE	3061	3061	dominio:2026-07-31;inserimento:2026-07-28	6	0	0	1/1	legacy nei metadati: 1990 righe (ADR-0038)
+sys	sys_user_learning_evidence	FORMAZIONE	3916	3911	dominio:2026-10-22;inserimento:2026-12-02	5	0	1: user_learning_evidence_certificate_uri	0/0	5 righe non RTL (altro tenant o globali); legacy nei metadati: 1434 righe (ADR-0038)
+sys	sys_user_pay_slips	RETRIBUZIONE_E_FASCE	6292	6270	dominio:2026-11-27;inserimento:2026-12-01	4	0	0	1/1	22 righe non RTL (altro tenant o globali)
+sys	sys_user_position_assignments	POSIZIONE_E_RUOLO	347	344	dominio:2026-11-29;inserimento:2026-11-30	5	0	0	2/2	3 righe non RTL (altro tenant o globali); legacy nei metadati: 158 righe (ADR-0038)
+sys	sys_user_preferences	PERSONA_ANAGRAFICA	8	6	inserimento:2026-11-06	4	0	0	0/0	2 righe non RTL (altro tenant o globali)
+sys	sys_user_professional_experiences	CARRIERA_E_MOBILITA	255	255	dominio:2022-08-23;inserimento:2026-07-28	4	0	0	0/0	testi in serie (distinti/compilati): user_prof_exp_description(1/255)
+sys	sys_user_profile_embeddings	PERSONA_ANAGRAFICA	156	156	inserimento:2026-06-06	2	0	0	0/0	
+sys	sys_user_profiles	PERSONA_ANAGRAFICA	157	156	inserimento:2026-06-01	4	0	3: user_profile_bio,user_profile_picture_uri,user_profile_linkedin_uri	0/0	1 righe non RTL (altro tenant o globali); legacy nei metadati: 156 righe (ADR-0038)
+sys	sys_user_skill_evidence	COMPETENZE	848	848	dominio:2026-05-11;inserimento:2026-05-30	6	0	1: user_skill_evidence_assessor_user_id	1/1	legacy nei metadati: 848 righe (ADR-0038)
+sys	sys_user_skills	COMPETENZE	1297	1297	dominio:2026-05-11;inserimento:2026-07-22	4	0	0	0/1 (senza CHECK: user_skill_source)	legacy nei metadati: 718 righe (ADR-0038)
+sys	sys_user_target_positions	CARRIERA_E_MOBILITA	255	255	inserimento:2026-08-15	6	0	0	1/1	testi in serie (distinti/compilati): user_target_position_review_notes(3/172)
+sys	sys_user_timeline_events	CARRIERA_E_MOBILITA	2682	2664	dominio:2026-04-15;inserimento:2026-08-02	2	1: user_timeline_event_source_id	0	1/1	18 righe non RTL (altro tenant o globali); legacy nei metadati: 2682 righe (ADR-0038); testi in serie (distinti/compilati): user_timeline_event_summary(351/2682)
+sys	sys_users	PERSONA_ANAGRAFICA	192	183	inserimento:2026-09-26	1	0	0	2/2	9 righe non RTL (altro tenant o globali); legacy nei metadati: 160 righe (ADR-0038)
+sys	sys_valutazione_condivisione_eccezioni	RISERVATEZZA_E_GDPR	568	568	dominio:2026-09-09;inserimento:2026-09-09	1	0	0	0/0	tenant tramite sys_performance_reviews.review_id
+sys	sys_variable_pay_calculations	RETRIBUZIONE_E_FASCE	182	182	dominio:2026-01-26;inserimento:2026-07-28	3	0	2: variable_pay_calculation_position_id,variable_pay_calculation_signal_score	0/0	legacy nei metadati: 88 righe (ADR-0038)
+sys	sys_visualization_edges	CRUSCOTTI_E_INSIGHT	480	480	inserimento:2026-11-30	3	0	1: edge_weight	1/1	tenant tramite sys_visualization_graphs.edge_graph_id
+sys	sys_visualization_exports	CRUSCOTTI_E_INSIGHT	16	16	dominio:2026-08-27;inserimento:2026-08-27	2	0	0	0/0	tenant tramite sys_visualization_graphs.export_graph_id
+sys	sys_visualization_graphs	CRUSCOTTI_E_INSIGHT	3	3	inserimento:2026-11-10	3	0	0	1/1	
+sys	sys_visualization_layouts	CRUSCOTTI_E_INSIGHT	3	3	inserimento:2026-11-10	1	0	0	0/0	tenant tramite sys_visualization_graphs.layout_graph_id
+sys	sys_visualization_node_layouts	CRUSCOTTI_E_INSIGHT	483	n/a	inserimento:2026-11-30	2	0	0	0/0	senza tenant (catalogo/piattaforma)
+sys	sys_visualization_nodes	CRUSCOTTI_E_INSIGHT	483	483	inserimento:2026-11-30	1	1: node_source_entity_id	0	1/2 (senza CHECK: node_type)	tenant tramite sys_visualization_graphs.node_graph_id
+sys	sys_visualization_styles	CRUSCOTTI_E_INSIGHT	9	9	inserimento:2026-11-10	1	0	0	0/1 (senza CHECK: style_node_type)	tenant tramite sys_visualization_graphs.style_graph_id
+sys	sys_whistleblowing_reports	RISERVATEZZA_E_GDPR	2	2	inserimento:2025-09-23	2	0	0	2/2	
+audit	activity_class_mapping_legacy_archive	CATALOGHI_E_TASSONOMIE	5730	n/a	dominio:2026-07-23;inserimento:2026-06-13	0	3: activity_class_mapping_id,activity_class_mapping_source_id,activity_class_mapping_target_id	0	0/1 (senza CHECK: activity_class_mapping_kind)	senza tenant (catalogo/piattaforma)
+audit	activity_classification_legacy_archive	CATALOGHI_E_TASSONOMIE	3276	n/a	dominio:2026-07-23;inserimento:2026-03-31	0	1: activity_classification_id	0	0/0	senza tenant (catalogo/piattaforma)
+audit	agent_gateway_decisions	ASSISTENTE_E_AGENTI	741	n/a	dominio:2026-12-06	0	1: conversation_id	2: capability_code,capability_version	3/3	senza tenant (catalogo/piattaforma); testi in serie (distinti/compilati): reason(8/741)
+audit	career_paths_junk_archive	CARRIERA_E_MOBILITA	21	21	inserimento:2026-06-03	0	2: career_path_id,career_path_tenant_id>sys.sys_tenancies	0	0/1 (senza CHECK: career_path_kind)	legacy nei metadati: 21 righe (ADR-0038)
+audit	catalog_changes	CATALOGHI_E_TASSONOMIE	39618	n/a	dominio:2026-12-06	0	0	0	0/0	senza tenant (catalogo/piattaforma)
+audit	chiavi_idempotenza	ACCESSI_E_PERMESSI	0	n/a		0	1: chiave_idempotenza_user_id>sys.sys_users	0	0/0	VUOTA; senza tenant (catalogo/piattaforma)
+audit	learning_junk_archive	FORMAZIONE	6454	4395	inserimento:2026-03-22	0	2: learning_module_id>sys.sys_learning_modules,learning_module_tenant_id>sys.sys_tenancies	1: learning_module_duration_minutes	0/1 (senza CHECK: learning_module_kind)	2059 righe non RTL (altro tenant o globali); orfani su id senza FK: 6454
+audit	learning_modules_junk_archive	FORMAZIONE	1	0	inserimento:2026-05-16	0	2: learning_module_id>sys.sys_learning_modules,learning_module_tenant_id>sys.sys_tenancies	0	0/1 (senza CHECK: learning_module_kind)	0 righe RTL: solo piattaforma/catalogo comune; orfani su id senza FK: 1
+audit	overtime_exempt_archive	TEMPO_E_PRESENZE	43	43	dominio:2026-07-23;inserimento:2025-12-12	0	5: overtime_approved_by_user_id>sys.sys_users,overtime_id,overtime_requested_by_user_id>sys.sys_users,overtime_subject_user_id>sys.sys_users,+1	2: overtime_requested_by_user_id,overtime_exported_at	0/2 (senza CHECK: overtime_type,overtime_status)	legacy nei metadati: 43 righe (ADR-0038); testi in serie (distinti/compilati): overtime_reason(5/43),overtime_notes(1/43)
+audit	position_requirements_stale_archive	FORMAZIONE	668	n/a	dominio:2026-09-28	0	1: position_id>sys.sys_positions	0	0/0	senza tenant (catalogo/piattaforma); legacy nei metadati: 67 righe (ADR-0038)
+audit	registro_scritture	PIATTAFORMA	2734	2728	dominio:2026-12-06	0	2: registro_scrittura_persona_user_id>sys.sys_users,registro_scrittura_tenant_id>sys.sys_tenancies	0	0/0	6 righe non RTL (altro tenant o globali)
+audit	skill_dedup_archive	CATALOGHI_E_TASSONOMIE	52	24	inserimento:2026-03-26	0	4: skill_category_id,skill_group_id,skill_id>sys.sys_skills,skill_tenant_id>sys.sys_tenancies	4: skill_group_id,skill_category_id,skill_esco_uri,skill_kind	0/1 (senza CHECK: skill_kind)	28 righe non RTL (altro tenant o globali); orfani su id senza FK: 52
+audit	skills_junk_archive	CATALOGHI_E_TASSONOMIE	7846	5561	inserimento:2026-05-13	0	4: skill_category_id,skill_group_id,skill_id>sys.sys_skills,skill_tenant_id>sys.sys_tenancies	4: skill_group_id,skill_category_id,skill_esco_uri,skill_kind	0/1 (senza CHECK: skill_kind)	2285 righe non RTL (altro tenant o globali); orfani su id senza FK: 7846
+audit	training_initiatives_junk_archive	FORMAZIONE	1	1	dominio:2026-06-01;inserimento:2026-05-16	0	4: training_initiative_facilitator_user_id>sys.sys_users,training_initiative_id,training_initiative_module_id,training_initiative_tenant_id>sys.sys_tenancies	0	0/1 (senza CHECK: training_initiative_status)	
+audit	user_self_service_actions	PERSONA_ANAGRAFICA	0	0		2	1: action_resource_id	0	1/2 (senza CHECK: action_resource_type)	VUOTA
+audit	valore_eventi	CRUSCOTTI_E_INSIGHT	11886	11885	dominio:2026-12-06	3	0	4: valore_evento_decisione_codice,valore_evento_oggetto_tipo,valore_evento_oggetto_id,valore_evento_esito	0/0	1 righe non RTL (altro tenant o globali)
+audit	valore_rotte_decisione	CRUSCOTTI_E_INSIGHT	29	n/a	inserimento:2026-11-05	1	0	0	0/0	senza tenant (catalogo/piattaforma)
+audit	valore_tipi_decisione	CRUSCOTTI_E_INSIGHT	22	n/a	inserimento:2026-11-05	0	0	0	0/0	senza tenant (catalogo/piattaforma)
+reference_sync	import_runs	CATALOGHI_E_TASSONOMIE	1239	n/a	dominio:2026-12-06;inserimento:2026-12-06	2	0	0	1/2 (senza CHECK: import_run_classification_scope)	senza tenant (catalogo/piattaforma); legacy nei metadati: 2 righe (ADR-0038)
+reference_sync	source_exports	CATALOGHI_E_TASSONOMIE	6	n/a	dominio:2026-12-06;inserimento:2026-08-03	0	0	0	1/1	senza tenant (catalogo/piattaforma); legacy nei metadati: 2 righe (ADR-0038)
+reference_sync	source_watermarks	CATALOGHI_E_TASSONOMIE	5	n/a	dominio:2026-12-06;inserimento:2026-07-22	1	0	1: source_watermark_etag	1/1	senza tenant (catalogo/piattaforma)
+sys	sys_esco_isco_resolved	CATALOGHI_E_TASSONOMIE	7826	n/a		n/a	n/a	0	n/a	vista
+sys	sys_nine_box_grid	PRESTAZIONE_E_VALUTAZIONI	570	570		n/a	n/a	1: review_cycle_id	n/a	vista
+sys	sys_position_intelligence_profiles_v	RETRIBUZIONE_E_FASCE	324	321	dominio:2026-11-29	n/a	n/a	2: position_esco_occupation_uri,position_economic_weight	n/a	vista; 3 righe non RTL (altro tenant o globali)
+sys	v_active_primary_assignment_per_user	PERSONA_ANAGRAFICA	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_activity_classification_parent_orphans	CATALOGHI_E_TASSONOMIE	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_agent_capability_activations_current	ASSISTENTE_E_AGENTI	0	0		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_agent_capability_libera_in_vigore	ASSISTENTE_E_AGENTI	0	0		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_agent_signals_fuori_perimetro	ASSISTENTE_E_AGENTI	0	0		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_agente_persone_per_conversazione	ASSISTENTE_E_AGENTI	74	n/a	dominio:2026-12-06	n/a	n/a	0	n/a	vista di guardia
+sys	v_agente_scritture_senza_per_conto_di	ASSISTENTE_E_AGENTI	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_approval_requests_process_cross_tenant	CARICO_E_ATTIVITA	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_banda_dimensionale_con_dato_di_persona	RISERVATEZZA_E_GDPR	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_blueprint_size_band_mismatch	CATALOGHI_E_TASSONOMIE	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_busta_paga_periodo_malformato	RETRIBUZIONE_E_FASCE	0	0		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_canonical_outside_sys	CATALOGHI_E_TASSONOMIE	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_categoria_di_competenza_con_dato_di_persona	RISERVATEZZA_E_GDPR	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_classificazione_di_attivita_con_dato_di_persona	RISERVATEZZA_E_GDPR	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_concessioni_fuori_cliente_senza_motivo	ACCESSI_E_PERMESSI	0	0		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_content_blueprint_link_con_dato_di_persona	RISERVATEZZA_E_GDPR	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_contenuto_fuori_settore	CATALOGHI_E_TASSONOMIE	0	0		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_contratto_a_termine_durata_incoerente	CONTRATTO_E_CCNL	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_contratto_a_termine_fuori_ammissibilita	CONTRATTO_E_CCNL	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_critical_role_coverage_live	SUCCESSIONE	11	11		n/a	n/a	0	n/a	vista di guardia
+sys	v_cruscotti_di_piattaforma_nei_profili	CRUSCOTTI_E_INSIGHT	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_dashboard_class_drift	CRUSCOTTI_E_INSIGHT	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_deactivated_user_active_assignment	PERSONA_ANAGRAFICA	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_decisioni_consolidamento_fuori_cliente_senza_motivo	PIATTAFORMA	0	0		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_direzione_del_dato_violata	RISERVATEZZA_E_GDPR	1	n/a		n/a	n/a	0	n/a	vista di guardia
+sys	v_embedding_impronta_non_combacia	PIATTAFORMA	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_esco_mappature_inaffidabili	CATALOGHI_E_TASSONOMIE	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_esenzione_mfa_scaduta_o_senza_autore	ACCESSI_E_PERMESSI	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_export_di_visualizzazione_con_dato_di_persona	RISERVATEZZA_E_GDPR	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_famiglia_di_fascicoli_con_dato_di_persona	RISERVATEZZA_E_GDPR	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_ghost_filiali_servite	ORGANIZZAZIONE	10	10		n/a	n/a	0	n/a	vista di guardia
+sys	v_ghost_units_derivate	ORGANIZZAZIONE	18	15		n/a	n/a	0	n/a	vista di guardia; 3 righe non RTL (altro tenant o globali)
+sys	v_grafo_con_nodo_di_persona	RISERVATEZZA_E_GDPR	0	0		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_history_cascade_to_users	CARRIERA_E_MOBILITA	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_inbox_resource_consistency	CARICO_E_ATTIVITA	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_incarico_attivo_senza_contratto	CONTRATTO_E_CCNL	0	0		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_learning_paths_senza_titolare	FORMAZIONE	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_mandati_incompatibili	ACCESSI_E_PERMESSI	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_mandato_da_riconfermare	ACCESSI_E_PERMESSI	6	n/a	dominio:2026-11-16	n/a	n/a	0	n/a	vista di guardia
+sys	v_mandato_revisione_scaduta	ACCESSI_E_PERMESSI	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_mfa_secrets_in_cleartext	ACCESSI_E_PERMESSI	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_modello_operativo_con_dato_di_persona	RISERVATEZZA_E_GDPR	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_organization_unit_integrity	ORGANIZZAZIONE	43	n/a		n/a	n/a	0	n/a	vista di guardia
+sys	v_orphan_position_assignments	POSIZIONE_E_RUOLO	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_pavimento_area_personale_mancante	PERSONA_ANAGRAFICA	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_payslip_contract_mismatch	RETRIBUZIONE_E_FASCE	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_permessi_ritirati_a_ruoli_preesistenti	ACCESSI_E_PERMESSI	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_permessi_solo_plenipotenziari	ACCESSI_E_PERMESSI	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_persona_attiva_senza_saldo_dell_anno	TEMPO_E_PRESENZE	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_persona_senza_secondo_fattore	ACCESSI_E_PERMESSI	2	n/a	dominio:2026-06-13	n/a	n/a	0	n/a	vista di guardia
+sys	v_pip_completeness	OBIETTIVI_E_KPI	6	3		n/a	n/a	0	n/a	vista di guardia; 3 righe non RTL (altro tenant o globali)
+sys	v_positions_with_critical_skill_gap	COMPETENZE	161	158		n/a	n/a	0	n/a	vista di guardia; 3 righe non RTL (altro tenant o globali)
+sys	v_positions_without_job_role	POSIZIONE_E_RUOLO	0	0		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_process_participants_active_without_position	PROCESSI	0	0		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_processi_senza_kpi	OBIETTIVI_E_KPI	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_processo_di_modello_con_dato_di_persona	RISERVATEZZA_E_GDPR	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_projects_process_cross_tenant	PROCESSI	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_prova_ripresa_k_ritirata	PIATTAFORMA	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_quota_contratti_a_termine	CONTRATTO_E_CCNL	2	1		n/a	n/a	0	n/a	vista di guardia; 1 righe non RTL (altro tenant o globali)
+sys	v_reconciliation_status	CATALOGHI_E_TASSONOMIE	357	n/a		n/a	n/a	2: legacy_source,wall	n/a	vista di guardia; legacy nei metadati: 3 righe (ADR-0038)
+sys	v_reference_translation_coverage	CATALOGHI_E_TASSONOMIE	87	n/a		n/a	n/a	0	n/a	vista di guardia
+sys	v_reference_translation_orphans	CATALOGHI_E_TASSONOMIE	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_reference_translations_senza_soggetto	CATALOGHI_E_TASSONOMIE	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_registro_provenienza_orfano	CATALOGHI_E_TASSONOMIE	13	n/a		n/a	n/a	0	n/a	vista di guardia
+sys	v_registro_provenienza_prefisso_nuovo	CATALOGHI_E_TASSONOMIE	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_research_evidence_source_not_approved	CATALOGHI_E_TASSONOMIE	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_residui_di_collaudo_in_produzione	CONFORMITA_E_VIGILANZA	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_revoche_fuori_cliente_senza_traccia	ACCESSI_E_PERMESSI	0	0		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_reward_gate_completeness	OBIETTIVI_E_KPI	0	0		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_righe_senza_titolare_e_non_globali	ACCESSI_E_PERMESSI	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_ruoli_di_comando_attesi	POSIZIONE_E_RUOLO	42	39		n/a	n/a	0	n/a	vista di guardia; 3 righe non RTL (altro tenant o globali)
+sys	v_ruoli_fuori_modello	POSIZIONE_E_RUOLO	0	0		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_ruolo_con_dato_di_persona	RISERVATEZZA_E_GDPR	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_skill_isolate_residue	COMPETENZE	0	0		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_source_lineage_normalizzata	CATALOGHI_E_TASSONOMIE	70959	70959	inserimento:2026-08-04	n/a	n/a	4: source_lineage_sdbi_mapping_card_id,source_lineage_sdbi_confidence,source_lineage_sdbi_ai_model_id,source_lineage_sdbi_human_approver	n/a	vista di guardia; legacy nei metadati: 162 righe (ADR-0038)
+sys	v_staging_wave1_residue	PIATTAFORMA	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_straordinari_non_autorizzati	TEMPO_E_PRESENZE	0	0		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_tabelle_non_classificate	CATALOGHI_E_TASSONOMIE	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_tenant_boundary_violations	ACCESSI_E_PERMESSI	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_tenant_boundary_violations_full	ACCESSI_E_PERMESSI	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_tenant_industry_incoerente	CONSOLIDAMENTO_TENANT	0	0		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_tenant_metadata_con_dato_di_persona	RISERVATEZZA_E_GDPR	0	0		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_tenant_process_activity_rules_cross_tenant	PROCESSI	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_tenant_process_facets_defects	PROCESSI	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_tenant_process_step_mappings_defects	PROCESSI	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_tenant_process_steps_cross_tenant	PROCESSI	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_tenant_processes_cross_tenant	PROCESSI	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_tenant_processes_parent_defects	PROCESSI	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_titoli_responsabili_fuori_forma	POSIZIONE_E_RUOLO	2	0		n/a	n/a	0	n/a	vista di guardia; 0 righe RTL: solo piattaforma/catalogo comune
+sys	v_user_census_deviation	PERSONA_ANAGRAFICA	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_valore_decisioni_tracciabili	CRUSCOTTI_E_INSIGHT	352	352	dominio:2026-11-17	n/a	n/a	1: esito	n/a	vista di guardia
+sys	v_valore_settimana	CRUSCOTTI_E_INSIGHT	6	5	dominio:2026-11-30	n/a	n/a	0	n/a	vista di guardia; 1 righe non RTL (altro tenant o globali)
+sys	v_valutazione_completata_non_condivisa	PRESTAZIONE_E_VALUTAZIONI	0	0		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_valutazione_condivisione_eccezioni_coperte	RISERVATEZZA_E_GDPR	1	n/a		n/a	n/a	0	n/a	vista di guardia
+sys	v_variante_di_fascicolo_con_dato_di_persona	RISERVATEZZA_E_GDPR	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_visualization_node_in_canonical_node	CRUSCOTTI_E_INSIGHT	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+sys	v_whistleblowing_fuori_dal_custode	RISERVATEZZA_E_GDPR	0	n/a		n/a	n/a	0	n/a	vista di guardia; VUOTA
+staging	accessi_etichettati_male_undo	PIATTAFORMA	4568	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	approvazioni_b9_undo	PIATTAFORMA	175	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	approvazioni_italiano_undo	PIATTAFORMA	694	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	attivita_processi_dubbi	PROCESSI	0	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging; VUOTA
+staging	attivita_processi_undo	PIATTAFORMA	994	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	attivita_sottoprocessi_undo	PIATTAFORMA	19	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	barra_laterale_000484_undo	PIATTAFORMA	97	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	blueprint_prova_undo	PIATTAFORMA	21	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	blueprint_variant_name_undo	PIATTAFORMA	1	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	collaudo_riallineo_undo	PIATTAFORMA	6	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	collaudo_sospensione_undo	PIATTAFORMA	77	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	compensation_bands_specie_undo	PIATTAFORMA	29	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	competenze_orfane_rimosse_undo	PIATTAFORMA	3	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	contratti_scaduti_undo	PIATTAFORMA	61	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	cruscotti_fuori_profilo_undo	PIATTAFORMA	1	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	e2e_residui_undo_s1068	PIATTAFORMA	2	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	eccezioni_valutazione_testo_undo	PIATTAFORMA	1136	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	esco_etichette_it_undo	PIATTAFORMA	3215	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	esco_mappature_nuove	CATALOGHI_E_TASSONOMIE	160	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging
+staging	esco_mappature_undo	PIATTAFORMA	48	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	kpi_content	CATALOGHI_E_TASSONOMIE	73	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging
+staging	kpi_templates	CATALOGHI_E_TASSONOMIE	73	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging
+staging	learning_paths_undo_s1068	PIATTAFORMA	7	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	mig264_employment_undo	PIATTAFORMA	10	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	mig307_dirigenti_undo	PIATTAFORMA	2	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	mig308_predictions_undo	PIATTAFORMA	312	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	mig344_skill_group_uri_undo	PIATTAFORMA	12887	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	mig346_esco_uri_undo	PIATTAFORMA	70	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	mig347_broader_uri_undo	PIATTAFORMA	5006	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	mig349_chiavi_vuote_undo	PIATTAFORMA	111	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	mig349_esco_consolidamento_undo	PIATTAFORMA	0	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa; VUOTA
+staging	mig357_okr_reparti_undo	PIATTAFORMA	5	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	mig358_requisiti_derivati_undo	PIATTAFORMA	5	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	mig359_ledger_fantasma_undo	PIATTAFORMA	1	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	mig360_residui_collaudo_undo	PIATTAFORMA	3	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	mig361_requisiti_rischio_undo	PIATTAFORMA	433	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	mig362_buste_heuresys_undo	PIATTAFORMA	19	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	mig455_rtl_livelli_undo	PIATTAFORMA	21	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	modello_ruoli_corse	ACCESSI_E_PERMESSI	1	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging
+staging	modello_ruoli_permessi_aggiunti	ACCESSI_E_PERMESSI	16	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging
+staging	modello_ruoli_undo	PIATTAFORMA	203	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	p6_concessioni_undo	PIATTAFORMA	6	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	password_comune_undo	PIATTAFORMA	314	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	pilota_positions	CATALOGHI_E_TASSONOMIE	71	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging
+staging	pilota_skills	CATALOGHI_E_TASSONOMIE	167	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging
+staging	pilota_units	CATALOGHI_E_TASSONOMIE	33	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging
+staging	posti_c13_riapertura_undo	PIATTAFORMA	4	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	process_participants_disattiva_undo	PIATTAFORMA	496	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	process_participants_dubbi	PROCESSI	660	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging
+staging	process_participants_position_undo	PIATTAFORMA	845	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	process_participants_regole_esclusi	PROCESSI	0	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging; VUOTA
+staging	process_participants_regole_undo	PIATTAFORMA	23	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	processi_sottoprocessi_undo	PIATTAFORMA	21	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	qaweb_valore_eventi_undo_20261106	PIATTAFORMA	64	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	rbac_valutazione_undo	PIATTAFORMA	8	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	registro_critiche_undo	PIATTAFORMA	0	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa; VUOTA
+staging	rilevazione_clima_undo	PIATTAFORMA	6	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	rtl_allinea_livelli_undo	PIATTAFORMA	136	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	rtl_allinea_org_undo	PIATTAFORMA	2062	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	rtl_allinea_processi_undo	PIATTAFORMA	21	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	rtl_allinea_regole_undo	PIATTAFORMA	15	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	rtl_allinea_skill_undo	PIATTAFORMA	1391	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	rtl_allinea_testi_undo	PIATTAFORMA	1288	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	rtl_competenze_fuori_industria_undo	PIATTAFORMA	54	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	rtl_corsa_crit	SUCCESSIONE	109	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging
+staging	rtl_corsa_skill	COMPETENZE	1075	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging
+staging	rtl_direzione_organizzazione_undo	PIATTAFORMA	0	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa; VUOTA
+staging	rtl_direzione_risorse_umane_undo	PIATTAFORMA	37	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	rtl_employee_module_completions	PIATTAFORMA	11	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging
+staging	rtl_employees	PERSONA_ANAGRAFICA	162	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging
+staging	rtl_evidenze_fuori_industria_undo	PIATTAFORMA	54	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	rtl_filiali_sedi_undo	PIATTAFORMA	9	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	rtl_mansioni_famiglia_undo	PIATTAFORMA	73	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	rtl_nomenclatura_titoli_undo	PIATTAFORMA	0	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa; VUOTA
+staging	rtl_persona_corsa	PERSONA_ANAGRAFICA	147	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging
+staging	rtl_piano_progetti_undo	PIATTAFORMA	26	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	rtl_residui_prova_undo	PIATTAFORMA	3	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	rtl_rete_commerciale_organico_undo	PIATTAFORMA	6	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	rtl_rete_commerciale_undo	PIATTAFORMA	72	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	rtl_ripristino_date_storico_undo	PIATTAFORMA	9	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	rtl_ruolo_segue_lavoro_undo	PIATTAFORMA	13	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	ruoli_senza_cliente_undo	PIATTAFORMA	11	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	saldi_2026_allinea_undo	PIATTAFORMA	39	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	saldi_ferie_rinnova_undo	PIATTAFORMA	474	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	sanatoria_straordinari_9410_undo	PIATTAFORMA	9410	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	sanatoria_straordinari_undo	PIATTAFORMA	2436	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	skill_archi_undo	PIATTAFORMA	18	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	skill_merge_undo	PIATTAFORMA	181	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	skill_ritirate_undo	PIATTAFORMA	4	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	sondaggi_un_modello_undo	PIATTAFORMA	4153	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	storia36_155_undo	PIATTAFORMA	362	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	storia36_160_undo	PIATTAFORMA	159	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	storia36_167_buste_undo	PIATTAFORMA	71	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	storia36_167_contratti_undo	PIATTAFORMA	23	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	storia36_167_premi_undo	PIATTAFORMA	11	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	storia36_167_undo	PIATTAFORMA	493	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	storia36_c13_assunti_incoerenti	PIATTAFORMA	3	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging
+staging	storia36_c13_riparazione_undo	PIATTAFORMA	5	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	storia36_c2g_fuso_undo	PIATTAFORMA	7	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	storia36_c4_sicurezza_doppioni_undo	PIATTAFORMA	100	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	storia36_c9_documento_undo	PIATTAFORMA	1	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	storia36_calendar	TEMPO_E_PRESENZE	1224	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging
+staging	storia36_runs	PIATTAFORMA	958	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging
+staging	storia36_sede_personale	ORGANIZZAZIONE	158	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging
+staging	t9prova_undo	PIATTAFORMA	184	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	tenant_consolidation_undo	PIATTAFORMA	135	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	tenant_import_people	PIATTAFORMA	0	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging; VUOTA
+staging	testi_italiani_20261121_undo	PIATTAFORMA	903	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	totp_derivato_undo	PIATTAFORMA	159	n/a		n/a	n/a	n/a	n/a	giornale di annullamento (undo) di una scrittura di massa
+staging	undo_20261101_mfa_valentina	ACCESSI_E_PERMESSI	1	n/a		n/a	n/a	n/a	n/a	tabella di appoggio di staging

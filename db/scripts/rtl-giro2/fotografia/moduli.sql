@@ -1,0 +1,1 @@
+select m.learning_module_id, m.learning_module_code, replace(m.learning_module_title,'|','/'), m.learning_module_kind, coalesce(m.learning_module_tenant_id::text,''), coalesce(m.learning_module_duration_minutes::text,'') from sys.sys_learning_modules m where m.learning_module_tenant_id='86ba7a65-217f-48ba-8ce5-5c09b40a66b0' or m.learning_module_is_global order by 2;

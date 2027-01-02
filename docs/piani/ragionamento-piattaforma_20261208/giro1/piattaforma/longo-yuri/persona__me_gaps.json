@@ -1,0 +1,84 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Longo, Yuri",
+ "metodo": "GET",
+ "path": "/v1/me/gaps",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:26:13.775Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "880ffdd8-f654-44ce-b595-87d565e8ceb6",
+    "skillId": null,
+    "positionId": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 2,
+      "gapSeverity": null
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 1,
+      "gapSeverity": null
+     }
+    ],
+    "severity": "HIGH",
+    "score": 54.6,
+    "detectedAt": "2026-02-16T16:43:00.000Z"
+   },
+   {
+    "learningGapId": "2f124b28-9b0f-4ae5-914e-1cfba5fa97fb",
+    "skillId": null,
+    "positionId": null,
+    "skillGaps": [
+     {
+      "skillName": "Data Analysis",
+      "currentLevel": 1,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Customer Insight",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Risk Management",
+      "currentLevel": 3,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Regulatory Knowledge",
+      "currentLevel": 1,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Risk Management",
+      "currentLevel": 3,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "significant"
+     }
+    ],
+    "severity": "MEDIUM",
+    "score": 75.72,
+    "detectedAt": "2025-06-11T14:08:00.000Z"
+   }
+  ],
+  "total": 2
+ }
+}

@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { useFormat } from "@/lib/format";
 import type { MeContract } from "@heuresys/shared";
 import { apiFetch } from "../../../../../lib/api/fetch";
 import { useEnumLabel } from "@/lib/enum-labels";
@@ -10,6 +11,7 @@ import { Field, ProfileSection, fmtDate, fmtMoney } from "./field";
 /** Contratti — employment contract history (mig 000165), fetched lazily on tab open. */
 export function ContractsTab() {
   const { t } = useTranslation("ess");
+  const fmt = useFormat();
   const enumLabel = useEnumLabel();
   const q = useQuery({
     queryKey: ["me", "contracts"],
@@ -47,7 +49,7 @@ export function ContractsTab() {
           />
           <Field label={t("profile.full.contracts.workHours")} value={c.workHoursWeekly != null ? `${c.workHoursWeekly} h` : null} />
           <Field label={t("profile.full.contracts.scheduleType")} value={c.workScheduleType ? enumLabel("workScheduleType", c.workScheduleType) : null} />
-          <Field label={t("profile.full.contracts.partTime")} value={c.partTimePercentage != null ? `${c.partTimePercentage}%` : null} />
+          <Field label={t("profile.full.contracts.partTime")} value={c.partTimePercentage != null ? fmt.percento(c.partTimePercentage, "0-100", 1) : null} />
           <Field label={t("profile.full.contracts.startDate")} value={fmtDate(c.startDate)} />
           <Field label={t("profile.full.contracts.endDate")} value={fmtDate(c.endDate)} />
           <Field label={t("profile.full.contracts.probationEnd")} value={fmtDate(c.probationEndDate)} />

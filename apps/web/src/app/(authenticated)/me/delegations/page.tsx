@@ -27,6 +27,7 @@ import type {
 import { apiFetch } from "@/lib/api/fetch";
 import { ApiError } from "@/lib/api/errors";
 import { useFormat } from "@/lib/format";
+import { oggiARoma } from "@/lib/oggi-a-roma";
 import { StatoCaricamento, StatoErrore, StatoVuoto } from "@/components/stato-pagina";
 
 const SELECT_CLASS =
@@ -35,7 +36,6 @@ const SELECT_CLASS =
 /** Che cosa si delega: un valore della scelta diventa ambito + oggetto del corpo. */
 type Oggetto = "ALL" | "TIME_OFF_REQUEST" | "TRAINING_INITIATIVE" | `STEP:${string}`;
 
-const oggi = () => new Date().toISOString().slice(0, 10);
 
 function messaggioDi(err: unknown, t: (k: string) => string): string {
   if (err instanceof ApiError) {
@@ -73,7 +73,7 @@ export default function MeDelegationsPage() {
   // ── il modulo ───────────────────────────────────────────────────────────────────────
   const [delegato, setDelegato] = useState("");
   const [oggetto, setOggetto] = useState<Oggetto>("ALL");
-  const [dal, setDal] = useState(oggi());
+  const [dal, setDal] = useState(oggiARoma());
   const [al, setAl] = useState("");
   const [motivo, setMotivo] = useState("");
 
@@ -159,7 +159,7 @@ export default function MeDelegationsPage() {
                     onClick={() => {
                       setDelegato(p.suggestedDelegateUserId ?? "");
                       setOggetto("ALL");
-                      setDal(p.startsOn < oggi() ? oggi() : p.startsOn);
+                      setDal(p.startsOn < oggiARoma() ? oggiARoma() : p.startsOn);
                       setAl(p.endsOn);
                       setMotivo(t("delegations.proposals.reason"));
                     }}

@@ -1,0 +1,36 @@
+{
+ "vista": "capo",
+ "profilo": "MANAGER",
+ "chi": "Caputo, Sergio",
+ "metodo": "GET",
+ "path": "/v1/user-career-plans?userId=9b1e08c1-225a-4d4a-945e-90568c15b753",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T06:27:24.981Z",
+ "corpo": {
+  "items": [
+   {
+    "userCareerPlanId": "9895638c-68b1-4dcc-bd09-15962b0a52e2",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "9b1e08c1-225a-4d4a-945e-90568c15b753",
+    "pathId": "0d0bdb44-1f0d-4302-99fe-2abeba8c3b38",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "COMPLETED",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "completed",
+      "source_id": "e5e4e029-a13f-4c51-ba1d-eca256c7366b",
+      "started_at": "2006-08-09T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2009-08-09"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   }
+  ],
+  "total": 1
+ }
+}

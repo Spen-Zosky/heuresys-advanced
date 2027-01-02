@@ -61,7 +61,11 @@ WITH atteso(tenant_code, persone_attese) AS (
 ),
 reale AS (
   SELECT t.tenant_code,
-         count(*) FILTER (WHERE u.user_type IS DISTINCT FROM 'SERVICE') AS persone_reali
+         -- EMENDATO 2026-11-28 (F3c, ADR-0063): chi e' uscito (user_status DEACTIVATED,
+         -- cluster storia36 C15) non e' piu' una persona del censimento. La decisione
+         -- di Enzo del 26/11 aggiunge gli ex dipendenti senza toccare i 158 attivi.
+         count(*) FILTER (WHERE u.user_type IS DISTINCT FROM 'SERVICE'
+                            AND u.user_status IS DISTINCT FROM 'DEACTIVATED') AS persone_reali
     FROM sys.sys_tenancies t
     LEFT JOIN sys.sys_users u ON u.user_tenant_id = t.tenant_id
    GROUP BY t.tenant_code
@@ -81,7 +85,7 @@ SELECT COALESCE(a.tenant_code, r.tenant_code)          AS tenant_code,
 
 COMMENT ON VIEW sys.v_user_census_deviation IS
   '#139 — scostamenti dal censimento dichiarato delle persone (Enzo 2026-08-07: RTL 158 + Heuresys 3). '
-  'Zero righe = censimento rispettato. Le utenze di servizio (user_type=SERVICE) NON contano come persone. '
+  'Zero righe = censimento rispettato. Le utenze di servizio (user_type=SERVICE) e chi e uscito (user_status=DEACTIVATED) NON contano come persone. '
   'Interrogata automaticamente da docs/kb/tools/db_health.py a ogni avvio di sessione.';
 
 -- §3 — post-condizioni.
@@ -106,13 +110,19 @@ BEGIN
 
   SELECT count(*), string_agg(tenant_code||': attese '||persone_attese||', reali '||persone_reali||' ('||motivo||')', ' · ')
     INTO v_dev, v_det FROM sys.v_user_census_deviation;
+  -- Decisione di Enzo del 2026-11-29: il censimento dichiarato resta un ALLARME
+  -- (sys.v_user_census_deviation, letta da db_health.py) e non ferma piu' il deploy.
+  -- La catena rigira a ogni deploy: un'assunzione o un'importazione approvata fermava
+  -- il rilascio successivo di tutto il resto finche' non si cambiava questo file.
   IF v_dev > 0 THEN
-    RAISE EXCEPTION '000287: il censimento non torna — %', v_det;
+    RAISE WARNING '000287: il censimento dichiarato non torna — % (allarme, non blocca)', v_det;
   END IF;
 
-  SELECT count(*) INTO v_pers FROM sys.sys_users WHERE user_type IS DISTINCT FROM 'SERVICE';
+  SELECT count(*) INTO v_pers FROM sys.sys_users
+   WHERE user_type IS DISTINCT FROM 'SERVICE'
+     AND user_status IS DISTINCT FROM 'DEACTIVATED';
   IF v_pers <> 161 THEN
-    RAISE EXCEPTION '000287: le persone sono % invece di 161', v_pers;
+    RAISE WARNING '000287: le persone sono % invece delle 161 dichiarate (allarme, non blocca)', v_pers;
   END IF;
 
   -- Le tre persone di Heuresys si verificano PER NOME, non per numero (Enzo,
@@ -123,11 +133,11 @@ BEGIN
     FROM sys.sys_users u JOIN sys.sys_tenancies t ON t.tenant_id = u.user_tenant_id
    WHERE t.tenant_code = 'HEURESYS' AND u.user_type IS DISTINCT FROM 'SERVICE';
   IF v_det IS DISTINCT FROM 'andrea.spenuso@heuresys.com, chiara.spenuso@heuresys.com, enzo.spenuso@heuresys.com' THEN
-    RAISE EXCEPTION '000287: le persone di Heuresys sono [%] e non le tre dichiarate', COALESCE(v_det,'(nessuna)');
+    RAISE WARNING '000287: le persone di Heuresys sono [%] e non le tre dichiarate (allarme, non blocca)', COALESCE(v_det,'(nessuna)');
   END IF;
 
-  RAISE NOTICE '000287 done: 161 persone (RTL 158 + Heuresys 3); admin@heuresys.com e utenza di servizio e NON e esentabile (elenco eleggibili: % righe)',
-    (SELECT count(*) FROM sys.sys_auth_mfa_exemption_eligible_users);
+  RAISE NOTICE '000287 done: % persone (dichiarate 161: RTL 158 + Heuresys 3); admin@heuresys.com e utenza di servizio e NON e esentabile (elenco eleggibili: % righe)',
+    v_pers, (SELECT count(*) FROM sys.sys_auth_mfa_exemption_eligible_users);
 END $mig$;
 
 COMMIT;

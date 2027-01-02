@@ -116,6 +116,20 @@ const G2_RESIDUAL_TO_SOURCE: Record<string, string> = {
 };
 
 /**
+ * Restrizioni dichiarate sull'audience dei permessi residui G2: ruoli che NON li hanno pur avendo
+ * la sorgente. Decisione di Enzo del 2026-11-29 (000539): TENANT_ADMIN è il responsabile tecnologico
+ * (Divisione IT) e non ha un ruolo sui contenuti, quindi niente Catalogo dei KPI né editor delle
+ * Tassonomie. `operating_model:read` NON è qui: resta per l'onboarding tecnologico.
+ */
+const G2_RESIDUAL_RESTRICTED_AUDIENCE: Record<string, string[]> = {
+  "operating_model:update": ["TENANT_ADMIN"],
+  "operating_model:delete": ["TENANT_ADMIN"],
+  "process_kpi_template:read": ["TENANT_ADMIN"],
+  "process_kpi_template:update": ["TENANT_ADMIN"],
+  "process_kpi_template:delete": ["TENANT_ADMIN"],
+};
+
+/**
  * Root deletes that legitimately do NOT use a `:delete` permission, with why.
  * Anything else must be justified here rather than silently tolerated.
  */
@@ -207,7 +221,9 @@ describe("#61 G2 — DELETE routes carry a dedicated :delete permission", () => 
       const [newRoles, sourceRoles] = await Promise.all([rolesFor(newCode), rolesFor(sourceCode)]);
 
       expect(sourceRoles.length, `${sourceCode} non ha grant — codice rinominato?`).toBeGreaterThan(0);
-      expect(newRoles, `${newCode} deve avere l'audience di ${sourceCode}`).toEqual(sourceRoles);
+      const restricted = G2_RESIDUAL_RESTRICTED_AUDIENCE[newCode] ?? [];
+      const expected = sourceRoles.filter((r) => !restricted.includes(r));
+      expect(newRoles, `${newCode} deve avere l'audience di ${sourceCode} meno le restrizioni dichiarate`).toEqual(expected);
     }
   });
 

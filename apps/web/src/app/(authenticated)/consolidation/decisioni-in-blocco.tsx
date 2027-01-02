@@ -11,6 +11,7 @@ import {
   type ProposalOutcome,
 } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
+import { LavoroInCorso } from "@/components/lavoro-in-corso";
 import { EntityTable, type DataColumn } from "@/components/data-table-panel";
 
 // Le decisioni in blocco (Enzo, 2026-11-15). Si filtra (esito, fiducia, stato), si scelgono le righe
@@ -124,6 +125,11 @@ export function DecisioniInBlocco({
 
       {canDecide ? (
         <div className="space-y-2 rounded-card border border-primary/40 bg-card px-4 py-3 text-sm" data-testid="consolidation-bulk">
+          <LavoroInCorso
+            attivo={blocco.isPending || rimetti.isPending}
+            titolo={t("consolidation.bulk.working", { count: ids.length })}
+            dettaglio={t("common:attesa.giroInSottofondo")}
+          />
           <div className="flex flex-wrap items-center gap-2">
             <Button type="button" size="sm" variant="outline" data-testid="consolidation-bulk-select-all" disabled={fermo || filtrate.length === 0}
               onClick={() => setScelte(new Set(filtrate.map((p) => p.proposalId)))}>

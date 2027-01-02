@@ -33,6 +33,11 @@ export interface UnitaBlocco {
   tipo?: string | null;
   /** L'unità da aprire con il doppio clic, quando il riquadro ne riassume due (il vertice). */
   apri?: string;
+  /**
+   * Unità di staff della Direzione Generale (convenzione line-staff, Enzo 2026-12-02): non sta nella
+   * catena di linea, ma in un cluster a lato del vertice, collegata con un connettore tratteggiato.
+   */
+  staff?: boolean;
 }
 export interface NodoDisposto {
   u: UnitaBlocco;
@@ -41,6 +46,8 @@ export interface NodoDisposto {
   w: number;
   h: number;
   radice: boolean;
+  /** Riquadro del cluster di staff (disegnato a lato del vertice). */
+  staff?: boolean;
   /** Righe del nome (al più due, l'ultima con «…» se tagliata). */
   titolo: string[];
   /** Nomi mostrati; `altri` quelli non mostrati. */
@@ -55,6 +62,10 @@ export interface Disposizione {
   linee: string[];
   /** Il nome della società, scritto come titolo sopra il vertice (non è un riquadro). */
   etichetta: string | null;
+  /** La cornice del cluster di staff, quando il vertice ha unità di staff. */
+  cluster: { x: number; y: number; w: number; h: number } | null;
+  /** Connettori tratteggiati dal vertice allo staff. */
+  lineeStaff: string[];
 }
 
 /**
@@ -84,10 +95,12 @@ export function conVertice<T extends UnitaBlocco>(unita: T[]): { unita: T[]; eti
     ...g, padreId: null, apri: r.id,
     persone: [...r.persone, ...g.persone], addettiTotali: Math.max(r.addettiTotali, g.addettiTotali),
   };
-  const sottoG = unita.filter((u) => u.padreId === g.id);
-  const staff = unita.filter((u) => u.padreId === r.id && u.id !== g.id).map((u) => ({ ...u, padreId: g.id }));
+  const sottoG = unita.filter((u) => u.padreId === g.id).map((u) => (u.tipo === "DEPARTMENT" || u.staff ? { ...u, staff: true } : u));
+  // Staff della Direzione Generale: le unità sotto la società (oltre alla direzione generale) e le
+  // direzioni (DEPARTMENT) appese direttamente alla direzione generale, come Marketing.
+  const staff = unita.filter((u) => u.padreId === r.id && u.id !== g.id).map((u) => ({ ...u, padreId: g.id, staff: true }));
   const resto = unita.filter((u) => u.id !== r.id && u.id !== g.id && u.padreId !== g.id && u.padreId !== r.id);
-  return { unita: [vertice, ...sottoG, ...staff, ...resto], etichetta: r.nome };
+  return { unita: [vertice, ...sottoG.filter((u) => !u.staff), ...sottoG.filter((u) => u.staff), ...staff, ...resto], etichetta: r.nome };
 }
 
 export const NW = 200;
@@ -114,8 +127,23 @@ export function taglia(testo: string, max = 32): string {
   return testo.length > max ? testo.slice(0, max - 1) + "…" : testo;
 }
 
-export function disponi(tutte: UnitaBlocco[], opzioni: { conPersone: boolean }): Disposizione {
-  const { unita, etichetta } = conVertice(tutte);
+/** Quante unità di staff stanno su una riga del cluster. */
+export const STAFF_PER_RIGA = 4;
+const STAFF_TESTA = 20, STAFF_PAD = 8, STAFF_DISTANZA = 44;
+
+export function disponi(tutte: UnitaBlocco[], opzioni: { conPersone: boolean; etichetta?: string | null }): Disposizione {
+  const cv = conVertice(tutte);
+  const etichetta = cv.etichetta ?? opzioni.etichetta ?? null;
+  // Lo staff sta fuori dall'albero di linea, insieme alle unità che gli dipendono (di cui restano i
+  // conteggi nel riquadro e la scheda con il doppio clic): lo staff non ha subordinati di linea nel flusso.
+  const radiceId = cv.unita.find((u) => !u.padreId)?.id;
+  const staffRadici = radiceId ? cv.unita.filter((u) => u.staff && u.padreId === radiceId) : [];
+  const fuori = new Set(staffRadici.map((u) => u.id));
+  for (let cambiato = true; cambiato;) {
+    cambiato = false;
+    for (const u of cv.unita) if (u.padreId && fuori.has(u.padreId) && !fuori.has(u.id)) { fuori.add(u.id); cambiato = true; }
+  }
+  const unita = staffRadici.length ? cv.unita.filter((u) => !fuori.has(u.id)) : cv.unita;
   const Y0 = MARGINE + (etichetta ? ALTEZZA_ETICHETTA : 0);
   const perId = new Map(unita.map((u) => [u.id, u]));
   const figli = new Map<string, UnitaBlocco[]>();
@@ -145,6 +173,13 @@ export function disponi(tutte: UnitaBlocco[], opzioni: { conPersone: boolean }):
     return f;
   };
 
+  // Altezza del cluster di staff (riquadri a righe di STAFF_PER_RIGA sotto un titolo), che decide
+  // dove comincia la linea sotto il vertice.
+  const righeStaff: UnitaBlocco[][] = [];
+  for (let i = 0; i < staffRadici.length; i += STAFF_PER_RIGA) righeStaff.push(staffRadici.slice(i, i + STAFF_PER_RIGA));
+  const altezzeRighe = righeStaff.map((r) => Math.max(...r.map((s) => formaDi(s).h)));
+  const bandaStaff = staffRadici.length ? STAFF_TESTA + STAFF_PAD * 2 + altezzeRighe.reduce((a, b) => a + b, 0) + SP * (righeStaff.length - 1) : 0;
+
   const misura = new Map<string, { w: number; colonna: boolean }>();
   const mis = (u: UnitaBlocco): { w: number; colonna: boolean } => {
     const m0 = misura.get(u.id);
@@ -170,19 +205,43 @@ export function disponi(tutte: UnitaBlocco[], opzioni: { conPersone: boolean }):
     const cx = x + (m.colonna ? 0 : (m.w - NW) / 2);
     metti(u, cx, y, radice);
     const hu = formaDi(u).h;
-    if (!f.length) return hu;
+    const hv = u.id === radiceId ? Math.max(hu, bandaStaff) : hu;
+    if (!f.length) return hv;
     if (m.colonna) {
-      let yy = y + hu + SP;
+      let yy = y + hv + SP;
       for (const k of f) { metti(k, cx + IND, yy, false, true); yy += formaDi(k).h + SP; }
       return yy - y - SP;
     }
-    let xx = x, h = hu;
-    for (const k of f) { h = Math.max(h, hu + GY + piazza(k, xx, y + hu + GY, false)); xx += mis(k).w + GX; }
+    let xx = x, h = hv;
+    for (const k of f) { h = Math.max(h, hv + GY + piazza(k, xx, y + hv + GY, false)); xx += mis(k).w + GX; }
     return h;
   };
 
   let X = MARGINE, H = 0;
   for (const r of radici) { H = Math.max(H, piazza(r, X, Y0, true)); X += mis(r).w + GX * 2; }
+
+  // Cluster di staff: a lato del vertice, all'altezza del vertice, con il connettore tratteggiato.
+  let cluster: Disposizione["cluster"] = null;
+  const lineeStaff: string[] = [];
+  const nodiStaff: NodoDisposto[] = [];
+  const vertice = radiceId ? pos.get(radiceId) : undefined;
+  if (staffRadici.length && vertice) {
+    const cx0 = vertice.x + NW + STAFF_DISTANZA;
+    const colonne = Math.min(STAFF_PER_RIGA, staffRadici.length);
+    const larg = colonne * NW + (colonne - 1) * GX + STAFF_PAD * 2;
+    cluster = { x: cx0, y: vertice.y, w: larg, h: bandaStaff };
+    let yy = vertice.y + STAFF_TESTA + STAFF_PAD;
+    righeStaff.forEach((r, i) => {
+      r.forEach((s, j) => {
+        const f = formaDi(s);
+        nodiStaff.push({ u: s, x: cx0 + STAFF_PAD + j * (NW + GX), y: yy, w: NW, h: f.h, radice: false, staff: true, titolo: f.titolo, nomi: f.nomi, altri: f.altri });
+      });
+      yy += altezzeRighe[i]! + SP;
+    });
+    const ya = vertice.y + Math.min(vertice.h / 2, bandaStaff - 4);
+    lineeStaff.push(`M${vertice.x + NW} ${ya}H${cx0}`);
+    X = Math.max(X, cx0 + larg + GX * 2);
+  }
 
   const linee: string[] = [];
   for (const [id, p] of pos) {
@@ -195,7 +254,7 @@ export function disponi(tutte: UnitaBlocco[], opzioni: { conPersone: boolean }):
       linee.push(`M${vx} ${py}V${ultimo.y + 18}`);
       for (const c of f) linee.push(`M${vx} ${c.y + 18}H${c.x}`);
     } else {
-      const ym = py + GY / 2;
+      const ym = f[0]!.y - GY / 2;
       linee.push(`M${p.x + NW / 2} ${py}V${ym}`);
       const xs = f.map((c) => c.x + NW / 2);
       linee.push(`M${Math.min(...xs)} ${ym}H${Math.max(...xs)}`);
@@ -205,9 +264,11 @@ export function disponi(tutte: UnitaBlocco[], opzioni: { conPersone: boolean }):
   return {
     larghezza: Math.max(X - GX * 2, NW) + MARGINE * 2,
     altezza: H + Y0 + MARGINE,
-    nodi: [...pos.values()].map((n) => ({ u: n.u, x: n.x, y: n.y, w: n.w, h: n.h, radice: n.radice, titolo: n.titolo, nomi: n.nomi, altri: n.altri })),
+    nodi: [...[...pos.values()].map((n) => ({ u: n.u, x: n.x, y: n.y, w: n.w, h: n.h, radice: n.radice, titolo: n.titolo, nomi: n.nomi, altri: n.altri })), ...nodiStaff],
     linee,
     etichetta,
+    cluster,
+    lineeStaff,
   };
 }
 

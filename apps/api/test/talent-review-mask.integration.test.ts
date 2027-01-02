@@ -25,7 +25,7 @@ import { pool, closePool } from "../src/db/client.js";
 import { orgSubtreeUserIds } from "../src/lib/scope/org.js";
 
 const PLATFORM_EMAIL = "platform-test-admin@collaudo.invalid";
-const HR_MANDATE_EMAIL = "federica.marchetti@rtl-bank.org";
+const HR_MANDATE_EMAIL = "responsabile-hr@collaudo.invalid";
 
 interface Session { cookies: Map<string, string> }
 
@@ -120,22 +120,6 @@ describe("#124 D4 — talent-review è mascherato al solo mandato piattaforma", 
       "/v1/talent-review/fit?limit=200",
       ["payload", "score"],
       ["userId", "positionId", "dimension", "computedAt"],
-    );
-  });
-
-  it("readiness: via il valore, resta l'orizzonte", async () => {
-    await provaFamiglia(
-      "/v1/talent-review/readiness?limit=200",
-      ["payload", "value"],
-      ["userId", "positionId", "horizon", "computedAt"],
-    );
-  });
-
-  it("succession: via il valore, resta la posizione a cui si riferisce", async () => {
-    await provaFamiglia(
-      "/v1/talent-review/succession?limit=200",
-      ["payload", "value"],
-      ["userId", "positionId", "computedAt"],
     );
   });
 

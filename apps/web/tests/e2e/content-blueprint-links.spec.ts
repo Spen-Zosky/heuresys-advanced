@@ -14,7 +14,7 @@ import { storageStateFor } from "./fixtures";
 test.describe.configure({ retries: 1 });
 
 test.describe("cap④ CMS P3 content↔blueprint cross-link — live data", () => {
-  test.use({ storageState: storageStateFor("tenantAdmin") });
+  test.use({ storageState: storageStateFor("hrManager") });
 
   test("attach a blueprint to a doc, see it on the blueprint's documentation tab, detach", async ({ page }) => {
     const title = `ZZZ Link E2E ${Date.now()}`;

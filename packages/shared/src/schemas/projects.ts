@@ -74,11 +74,18 @@ export const ProjectMemberSchema = z.object({
   endsOn: z.string().nullable(),
   /** Se l'appartenenza copre oggi: una finestra chiusa ieri e' storia, non partecipazione. */
   isCurrent: z.boolean(),
+  /** Oggi e' l'ultimo giorno di questa appartenenza. */
+  isLastDay: z.boolean(),
+  /** Se chi guarda puo' toglierla adesso. Lo dice il servizio, nel dettaglio del progetto. */
+  canRemove: z.boolean().optional(),
 });
 export type ProjectMember = z.infer<typeof ProjectMemberSchema>;
 
 export const ProjectDetailSchema = ProjectSchema.extend({
   members: z.array(ProjectMemberSchema),
+  // Se chi guarda può toccare QUESTO progetto (mandato, vista piena o capo progetto): i comandi di
+  // gestione si mostrano solo a chi la scrittura la accetta. Lo dice il servizio, non il browser.
+  canManage: z.boolean().optional(),
 });
 export type ProjectDetail = z.infer<typeof ProjectDetailSchema>;
 

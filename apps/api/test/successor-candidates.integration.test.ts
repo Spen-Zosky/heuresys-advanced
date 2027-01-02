@@ -32,7 +32,7 @@ const createdPoolIds: string[] = [];
 describe("/v1/successor-candidates integration", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
-    tenantS = await login(suite, "governo@collaudo.invalid");
+    tenantS = await login(suite, "responsabile-hr@collaudo.invalid") /* HRMS_MANAGER: 000560 toglie i contenuti HR a TENANT_ADMIN */;
     managerS = await login(suite, "paolo.caputo@rtl-bank.org");
     const p = await pool.query<{ position_id: string }>(
       `SELECT position_id FROM sys.sys_positions WHERE position_owner_user_id = (SELECT user_id FROM sys.sys_users WHERE lower(user_email) = 'paolo.caputo@rtl-bank.org') LIMIT 1`,
@@ -108,7 +108,7 @@ describe("/v1/successor-candidates integration", () => {
     expect((r.json() as { error: { code: string } }).error.code).toBe("ROUTE_RETIRED");
   });
 
-  it("GET /readiness-distribution as TENANT_ADMIN → 200 with seeded READY_6_MONTHS bucket", async () => {
+  it("GET /readiness-distribution as HRMS_MANAGER → 200 with seeded READY_6_MONTHS bucket", async () => {
     const r = await suite.app.inject({
       method: "GET", url: `/v1/successor-candidates/readiness-distribution`,
       headers: { cookie: ch(tenantS.cookies) },

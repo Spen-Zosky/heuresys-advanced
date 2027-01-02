@@ -95,36 +95,44 @@ BEGIN
       'eseguibile senza inventare due chiavi esterne. NON e'' un verde: e'' un NON MISURATO, e '
       'la sentinella resta installata. Dove la tabella e'' popolata, la prova gira.';
   ELSE
-    -- ② prima il testo libero, che e' la porta nuova
-    UPDATE sys.sys_content_blueprint_links
-       SET link_note = coalesce(link_note, '') || ' __PROVA_000370__ mario.rossi@example.org'
-     WHERE link_id = (SELECT link_id FROM sys.sys_content_blueprint_links ORDER BY link_id LIMIT 1);
-    SELECT count(*) INTO n_persone
-      FROM sys.v_content_blueprint_link_con_dato_di_persona WHERE porta = 'note';
-    IF n_persone = 0 THEN
-      RAISE EXCEPTION
-        '000370: la sentinella NON vede un indirizzo di posta iniettato in `link_note` — e'' '
-        'cieca sul testo libero, e una guardia cieca e'' peggio di nessuna guardia';
-    END IF;
-    UPDATE sys.sys_content_blueprint_links
-       SET link_note = nullif(replace(link_note, ' __PROVA_000370__ mario.rossi@example.org', ''), '')
-     WHERE link_note LIKE '%__PROVA_000370__%';
+    BEGIN
+      -- ② prima il testo libero, che e' la porta nuova
+      UPDATE sys.sys_content_blueprint_links
+         SET link_note = coalesce(link_note, '') || ' __PROVA_000370__ mario.rossi@example.org'
+       WHERE link_id = (SELECT link_id FROM sys.sys_content_blueprint_links ORDER BY link_id LIMIT 1);
+      SELECT count(*) INTO n_persone
+        FROM sys.v_content_blueprint_link_con_dato_di_persona WHERE porta = 'note';
+      IF n_persone = 0 THEN
+        RAISE EXCEPTION
+          '000370: la sentinella NON vede un indirizzo di posta iniettato in `link_note` — e'' '
+          'cieca sul testo libero, e una guardia cieca e'' peggio di nessuna guardia';
+      END IF;
+      UPDATE sys.sys_content_blueprint_links
+         SET link_note = nullif(replace(link_note, ' __PROVA_000370__ mario.rossi@example.org', ''), '')
+       WHERE link_note LIKE '%__PROVA_000370__%';
 
-    -- ① poi il JSONB
-    UPDATE sys.sys_content_blueprint_links
-       SET link_metadata = coalesce(link_metadata, '{}'::jsonb)
-                        || '{"__prova_000370_referente": "mario.rossi@example.org"}'::jsonb
-     WHERE link_id = (SELECT link_id FROM sys.sys_content_blueprint_links ORDER BY link_id LIMIT 1);
-    SELECT count(*) INTO n_persone
-      FROM sys.v_content_blueprint_link_con_dato_di_persona WHERE porta = 'metadata';
-    IF n_persone = 0 THEN
-      RAISE EXCEPTION
-        '000370: la sentinella NON vede un referente iniettato in `link_metadata` — e'' cieca '
-        'sul JSONB, e una guardia cieca e'' peggio di nessuna guardia';
-    END IF;
-    UPDATE sys.sys_content_blueprint_links
-       SET link_metadata = link_metadata - '__prova_000370_referente'
-     WHERE link_metadata ? '__prova_000370_referente';
+      -- ① poi il JSONB
+      UPDATE sys.sys_content_blueprint_links
+         SET link_metadata = coalesce(link_metadata, '{}'::jsonb)
+                          || '{"__prova_000370_referente": "mario.rossi@example.org"}'::jsonb
+       WHERE link_id = (SELECT link_id FROM sys.sys_content_blueprint_links ORDER BY link_id LIMIT 1);
+      SELECT count(*) INTO n_persone
+        FROM sys.v_content_blueprint_link_con_dato_di_persona WHERE porta = 'metadata';
+      IF n_persone = 0 THEN
+        RAISE EXCEPTION
+          '000370: la sentinella NON vede un referente iniettato in `link_metadata` — e'' cieca '
+          'sul JSONB, e una guardia cieca e'' peggio di nessuna guardia';
+      END IF;
+      UPDATE sys.sys_content_blueprint_links
+         SET link_metadata = link_metadata - '__prova_000370_referente'
+       WHERE link_metadata ? '__prova_000370_referente';
+
+      -- le iniezioni si disfano con il rollback del blocco: le UPDATE di ripristino qui sopra
+      -- riscrivevano la riga vera e muovevano updated_at a ogni rilascio (la catena si riapplica).
+      RAISE EXCEPTION 'rollback-selftest-000370';
+    EXCEPTION WHEN OTHERS THEN
+      IF SQLERRM <> 'rollback-selftest-000370' THEN RAISE; END IF;
+    END;
 
     -- 3. …e dopo le due prove la sentinella e' tornata a zero: le iniezioni sono disfatte.
     SELECT count(*) INTO n_persone FROM sys.v_content_blueprint_link_con_dato_di_persona;

@@ -1,0 +1,955 @@
+{
+  "rotta": "/me/team",
+  "gruppo": "IL MIO SPAZIO",
+  "sottogruppo": "Il mio lavoro",
+  "voce": "Il mio team",
+  "file": "apps/web/src/app/(authenticated)/me/team/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`: «Il mio spazio» (locales/it/shell.json:13) si legge in maiuscolo"
+    },
+    {
+      "criteri": [
+        "NV-05",
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:546 `inizialeMaiuscola` alza la sola prima lettera: voce «Il mio team» (locales/it/shell.json:96) e sottogruppo «Il mio lavoro» (locales/it/shell.json:180) restano con le parole piene in minuscolo",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "Iniziale maiuscola per ogni parola piena della voce e del sottogruppo («Il Mio Team», «Il Mio Lavoro»)"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "lib/agente/pagine-idonee.generated.ts:87 la rotta è fra le pagine idonee all'assistente; quale contesto riceva non si legge dal codice della pagina",
+      "misura": "processo A: domanda all'assistente su un dato della pagina con due persone di RTL (un impiegato di filiale e un capo con persone in catena)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il tempo di risposta delle chiamate non si legge dal codice",
+      "misura": "processo A: tempo alla pagina utilizzabile con una persona di RTL, annotando le chiamate /v1/* lente",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "gli errori di rete e di console si vedono solo dal vivo",
+      "misura": "processo A: aprire e usare la pagina con una persona di RTL e leggere rete e console",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "le uscite dal guscio si vedono solo a video",
+      "misura": "processo A: schermate a 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "contrasto, tastiera e fuoco si misurano solo dal vivo",
+      "misura": "processo A: axe e giro da tastiera sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "page.tsx:22 la pagina legge /v1/me/team, le squadre di chi guarda (teams/service.ts:94-96)"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni carta è una squadra con il suo nome (page.tsx:52)"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "le sorelle di Il mio lavoro hanno forme diverse: qui carte con elenchi (page.tsx:49-86), in Le mie approvazioni carte di conteggio e tabella (me/approvals/page.tsx:43-88), in Le mie richieste una tabella a mano (me/requests/page.tsx:121-151), in Le mie deleghe cinque blocchi (me/delegations/page.tsx:6-11); nessuna apre con una sintesi",
+      "gravita": "media",
+      "classe": "sottogruppo-lavoro-disomogeneo",
+      "proposta": "Ossatura comune del sottogruppo: riga di sintesi, segnali, poi l'elenco nella stessa tabella"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la pagina è solo dettaglio: carte con i membri (page.tsx:47-90), senza sintesi né eccezioni della squadra",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi della squadra (presenti oggi, assenze in arrivo, richieste da decidere) prima dei membri"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il numero accanto al nome conta i soli membri attivi (teams/repository.ts:47-48) mentre l'elenco sotto mostra anche gli inattivi (teams/repository.ts:298-315 senza filtro sullo stato): le righe non tornano al totale",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Elenco e numero sullo stesso insieme; gli inattivi a parte, dichiarati"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "me/routes.ts:609-618 la rotta è self: il servizio cerca le squadre di req.user (teams/repository.ts:147-155)"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la descrizione dice «I team a cui appartieni o che guidi» (locales/it/ess.json:802) ma non che la squadra non è la catena organizzativa (ADR-0051: 0051_attivita_delegate_lungo_la_catena.md:40): un capo di filiale non ci trova le sue persone",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "Dire che cosa si vede (squadre) e rimandare alla catena"
+    },
+    {
+      "criteri": [
+        "PC-08",
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "un contesto, le squadre; nessun catalogo"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "i membri di una squadra sono due numeri diversi nella stessa carta: il conteggio degli attivi (page.tsx:55; teams/repository.ts:47-48) e le righe dell'elenco con gli inattivi (page.tsx:61)",
+      "gravita": "lieve",
+      "classe": "stessa-misura-da-calcolatori-diversi",
+      "proposta": "Un solo insieme"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le squadre e i membri sono letti dal vivo a ogni apertura (page.tsx:20-25)"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuna squadra dà lo stato vuoto con il motivo (page.tsx:44-45; locales/it/ess.json:804-805)"
+    },
+    {
+      "criteri": [
+        "VD-04",
+        "VD-12"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "nomi e squadre di RTL dipendono dal dato",
+      "misura": "query su RTL: membri doppi nella stessa squadra (sys_team_members per squadra e persona)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il numero accanto all'icona (page.tsx:53-55) non dice che cosa conta né che esclude gli inattivi",
+      "gravita": "lieve",
+      "classe": "indicatore-senza-glossario",
+      "proposta": "«5 membri attivi»"
+    },
+    {
+      "criteri": [
+        "VD-06",
+        "VD-07",
+        "VD-11",
+        "VD-13",
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura di flusso, data, previsione o dato d'industria"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'API dice se un membro è attivo (teams/repository.ts:330) ma la riga non lo mostra (page.tsx:61-84)",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Membro inattivo segnato o tolto"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo di prova nella pagina (page.tsx:33-93)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'ordine per cognome lo fa il browser con la rubrica di tutto il tenant (page.tsx:28-31)",
+      "gravita": "lieve",
+      "classe": "misure-calcolate-nel-browser",
+      "proposta": "Ordine per cognome dall'API"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "la domanda di un capo («chi c'è oggi, chi è assente, chi aspetta una mia decisione») non ha risposta: la pagina elenca nomi, posizioni e ruolo nella squadra (page.tsx:72-83); e per ADR-0051 le squadre non sono la catena (0051_attivita_delegate_lungo_la_catena.md:40)",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Per ogni persona della catena: presenza di oggi, prossima assenza, richieste da decidere; le squadre come filtro"
+    },
+    {
+      "criteri": [
+        "VA-02",
+        "VA-03",
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nome, posizione e ruolo nella squadra (page.tsx:72-83): ciò che l'anagrafica già dice, senza confronto né segnali",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Aggiungere lo stato operativo della persona"
+    },
+    {
+      "criteri": [
+        "VA-04",
+        "VA-07",
+        "VA-09",
+        "VA-14",
+        "VA-16",
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "elenco di persone: nessuna misura da far andare nel tempo, scomporre o proiettare"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna anomalia della squadra si segnala (per esempio un membro inattivo ancora in elenco, teams/repository.ts:330)",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnali della squadra con la proposta"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun elenco di segnali"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "elenchi compatti, una riga per persona (page.tsx:62-66)"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "solo nome, posizione e ruolo nella squadra: l'email è stata tolta di proposito (page.tsx:26-27)"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni nome apre la scheda della persona (page.tsx:72)"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lo stato attivo del membro (teams/repository.ts:330) e il responsabile e l'unità della squadra (teams/repository.ts:44-45) arrivano e non si usano (page.tsx:50-56)",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Mostrare l'unità della squadra e lo stato dei membri"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna coda"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un elenco di persone per squadra (page.tsx:60-86)"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-08",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico, organigramma o numero decimale"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "persone per nome e posizione dalla rubrica, non per identificativo (page.tsx:73-76)"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "solo un conteggio intero (page.tsx:55)"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "responsabile con la corona e la pastiglia piena, membro con la pastiglia secondaria (page.tsx:67-83)"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "«Responsabile» e «Membro» (locales/it/ess.json:807-808) si capiscono"
+    },
+    {
+      "criteri": [
+        "ET-02",
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun codice: il nome cade sul testo «Membro» se manca (page.tsx:73)"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "testi tradotti (locales/it/ess.json:800-808)"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«team» nel titolo e nella descrizione (locales/it/ess.json:801-802), «squadra» nell'etichetta d'accesso (locales/it/ess.json:806)",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un termine solo, «squadra»"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "persone «Cognome, Nome» dalla rubrica (rubrica/repository.ts:21-22) in ordine di cognome (page.tsx:30-31)"
+    },
+    {
+      "criteri": [
+        "ET-07",
+        "ET-08",
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titoli e etichette brevi e concordati (locales/it/ess.json:801-808)"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Non fai parte di alcun team al momento» (locales/it/ess.json:805) non dice che cosa fare né rimanda alla propria catena",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Vuoto con il rimando a Le mie deleghe o alla propria unità"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il numero accanto al nome (page.tsx:55) si legge come «membri della squadra» ma conta i soli attivi (teams/repository.ts:47-48)",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "Dirlo nell'etichetta"
+    },
+    {
+      "criteri": [
+        "TB-01",
+        "TB-02",
+        "TB-03",
+        "TB-04",
+        "TB-06",
+        "TB-08",
+        "TB-09",
+        "TB-10",
+        "TB-11",
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna tabella: carte con elenchi (page.tsx:49-86)"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "una carta per squadra con tutti i membri (page.tsx:61), senza pagine; la lunghezza dipende dalle squadre di RTL",
+      "misura": "processo A: numero di membri della squadra più grande di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun elenco più lungo di una pagina finché le squadre sono piccole; misura in TB-05"
+    },
+    {
+      "criteri": [
+        "SP-01",
+        "SP-05",
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "carte della stessa forma, una per squadra, larghe come le sorelle (page.tsx:34, page.tsx:49)"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è l'elenco della prima squadra (page.tsx:47-61)",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi della squadra in testa"
+    },
+    {
+      "criteri": [
+        "SP-03",
+        "SP-08",
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina corta, senza moduli né schede"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "intestazione standard (page.tsx:35-38)"
+    },
+    {
+      "criteri": [
+        "IN-01",
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il nome apre la scheda rapida della persona (page.tsx:72)"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "team:read:self è dato a ogni ruolo (000054_r1b_teams_and_roles.sql:131-137)"
+    },
+    {
+      "criteri": [
+        "IN-04",
+        "IN-05",
+        "IN-06",
+        "IN-08",
+        "IN-10",
+        "IN-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scrittura, attesa lunga, finestra, filtro o stato da ricordare"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i rimandi sono le schede delle persone (page.tsx:72)"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce «Il mio team» (locales/it/shell.json:96), titolo «Il mio team» (locales/it/ess.json:801)"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce non chiede permessi (000055_team_ui_interface.sql:15) e la rotta chiede team:read:self, dato a ogni ruolo (000054_r1b_teams_and_roles.sql:131-137)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "lib/menu-albero.ts:350 la rotta è una voce del sottogruppo"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "squadre di cui la persona fa parte: perimetro personale"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "attesa con il cerchio e il testo (page.tsx:41; components/stato-pagina.tsx:42-43)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro delle carte"
+    },
+    {
+      "criteri": [
+        "ST-02",
+        "ST-03",
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "vuoto, errore e 403 passano da StatoVuoto e StatoErrore (page.tsx:42-45; components/stato-pagina.tsx:130-131)"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "se la rubrica non carica i nomi cadono sul nome registrato o su «Membro» senza dirlo (page.tsx:73)",
+      "gravita": "lieve",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Dire che i nomi completi mancano"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il riquadro degli agenti sta in testa (components/intestazione-pagina.tsx:43)"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il riquadro apre l'area personale (lib/quadro-aree.ts:51): su questa pagina parla di obiettivi e formazione della persona (quadro/lenti.ts:623-661), niente sulla squadra",
+      "gravita": "lieve",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Una lente sulla squadra (assenze sovrapposte, richieste ferme)"
+    },
+    {
+      "criteri": [
+        "AG-03",
+        "AG-04",
+        "AG-08",
+        "AG-09",
+        "AG-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta, azione o verifica dichiarata"
+    },
+    {
+      "criteri": [
+        "AG-06",
+        "AG-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i segnali del riquadro sono frasi (quadro/lenti.ts:657)"
+    },
+    {
+      "criteri": [
+        "AC-02",
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la corona ha il nome d'accesso (page.tsx:68) e il ruolo è anche testo nella pastiglia (page.tsx:82)"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "dati in text-sm e text-xs (page.tsx:76)"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "un titolo di pagina e h2 per squadra (page.tsx:52)"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "la pagina carica la rubrica di tutto il perimetro del tenant (page.tsx:28; rubrica/repository.ts:40) per scrivere i nomi della squadra; se nomi e posizioni di tutti siano ammessi per chi guarda lo dicono le regole della rubrica, non lette",
+      "misura": "leggere il permesso di /v1/me/rubrica (me/routes.ts:496-500) con ADR-0036 e misurare in rete, con un impiegato di RTL, quante persone arrivano",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-05",
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nomi e posizioni dei membri: nessuna classe mascherata né aggregato"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun comando"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "voce personale senza classi, di proposito (000315_classi_di_dato_delle_voci_di_menu.sql:24)"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "in Workday «My Team» dà le informazioni dei diretti e «Team Time Off» le loro assenze con le azioni (scheda di collaudo, B6); qui un elenco di nomi per squadra (page.tsx:61-85)",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Persone della catena con assenze e azioni"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un elenco di nomi senza segnali (page.tsx:61-85)",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Segnali e sintesi in testa"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun segnaposto: vuoto dichiarato (page.tsx:44-45)"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "solo i membri di oggi (teams/repository.ts:147-155)",
+      "gravita": "lieve",
+      "classe": "fotografia-senza-andamento",
+      "proposta": "Ingressi e uscite della squadra nei mesi"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "componenti di stato e d'intestazione comuni (page.tsx:35-45)"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "squadre e membri dal dato vivo (teams/repository.ts:147-169)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento interno"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra stati in vigore (permessi, regole accese, impostazioni): mostra dati della persona"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "la lente degli obiettivi conta solo quelli a rischio, bloccati o scaduti e altrimenti dice «I tuoi N obiettivi aperti sono nei tempi» (quadro/lenti.ts:627, 639): non confronta l'avanzamento con la quota di tempo trascorsa fra inizio e scadenza, che lo schema conserva (db/migrations/000037_sys_goals_okrs_scaffold.sql:129-132), così un obiettivo al 10% a un mese dalla scadenza risulta nei tempi",
+      "gravita": "media",
+      "classe": "calcolo-che-ignora-il-calendario",
+      "proposta": "Confrontare goal_progress_percent con la quota attesa a oggi fra goal_start_date e goal_due_date e dire in ritardo chi sta sotto di una soglia dichiarata"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra punteggi che la piattaforma calcola sulla persona"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non elenca decisioni che la persona deve dare (approvazioni, firme, prese visione)"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è una pagina di controllo degli agenti: è area personale (ADR-0011) e non promette comandi per sospendere, ritirare o approvare agenti"
+    },
+    {
+      "criteri": [
+        "AG-12",
+        "AG-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "il quadro in testa mostra avvisi prodotti da regole SQL a soglia fissa (quadro/lenti.ts:624-663); il percorso di «Risolvi» dice che «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111; components/quadro-insight.tsx:53-64), ma nessun modello ragiona e il nome dell'agente non apre nessuna scheda con mandato, versione e consumo (ADR-0063 D9, D2)",
+      "gravita": "lieve",
+      "classe": "regola-chiamata-agente",
+      "proposta": "Nel percorso chiamare regola ciò che è una regola e dirne la soglia; il nome di un agente compare solo quando un agente vero prepara la proposta, e apre la sua scheda"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "la rotta prende l'area «personale» per prefisso (lib/quadro-aree.ts:51), così la pagina mostra gli avvisi su obiettivi aperti e formazione in scadenza (quadro/lenti.ts:624-663), che con le squadre non c'entrano",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Aree del quadro per pagina e non per prefisso: su questa pagina nessun avviso, o uno del suo argomento"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "Quadro degli agenti",
+      "evidenza": "ogni voce del quadro ha titolo, dettaglio e «Risolvi» o il collegamento all'azione (components/quadro-insight.tsx:41-75), ma nessun comando per dire se l'avviso è stato utile o sbagliato e perché: il giudizio non torna a chi lo produce (ADR-0063 D7)",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Per voce: utile, inutile, sbagliato perché; il giudizio si registra e torna alla regola o all'agente che ha prodotto l'avviso"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "ogni lettura è per l'utente collegato, che appartiene a un solo tenant: le squadre di cui la persona è capo o membro (teams/repository.ts:148-155)"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra dati riservati (valutazioni, rischio di uscita, retribuzione, successione)"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha un modulo in cui la persona scrive qualcosa di sé"
+    }
+  ]
+}

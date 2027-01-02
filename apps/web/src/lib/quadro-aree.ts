@@ -3,6 +3,11 @@
  * Il prefisso più lungo vince. Le dashboard aprono tutto; l'area personale apre le lenti di chi
  * guarda. Le assenze di chi guarda («mie-assenze») si aprono solo sul cruscotto personale e sulla
  * pagina delle assenze: in cima a Deleghe o al Manuale l'avviso delle ferie non c'entra (K09).
+ *
+ * Pertinenza (2026-12-02): un avviso ha un modulo proprietario (la prima area della lente, in
+ * `apps/api/src/modules/quadro/lenti.ts`) e compare solo nelle pagine che aprono quell'area, più le
+ * dashboard che le aprono tutte. Le pagine di catalogo, tassonomia e provenienza dei dati non aprono
+ * avvisi operativi: non sono il posto dove si agisce.
  */
 import type { AreaQuadro } from "@heuresys/shared";
 
@@ -17,7 +22,7 @@ export const AREE_PER_ROTTA: Array<[string, AreaQuadro[]]> = [
   ["/dashboard", TUTTE],
   ["/process-owner", TUTTE],
   ["/org-director", ["organizzazione", "posizioni", "persone"]],
-  ["/organization", ["organizzazione", "posizioni"]],
+  ["/organization", ["organizzazione"]],
   ["/positions", ["posizioni"]],
   ["/job-catalog", ["posizioni"]],
   ["/time-off", ["assenze"]],
@@ -31,10 +36,7 @@ export const AREE_PER_ROTTA: Array<[string, AreaQuadro[]]> = [
   ["/goals", ["obiettivi"]],
   ["/okrs", ["obiettivi"]],
   ["/kpis", ["obiettivi"]],
-  ["/admin/catalogo-kpi", ["obiettivi", "processi"]],
-  ["/admin/tassonomie", ["posizioni"]],
-  ["/admin/dati-di-riferimento", ["posizioni", "formazione"]],
-  ["/performance", ["valutazioni", "obiettivi"]],
+        ["/performance", ["valutazioni", "obiettivi"]],
   ["/talent-review", ["valutazioni"]],
   ["/career-succession", ["posizioni", "valutazioni"]],
   ["/mentorship", ["valutazioni", "formazione"]],
@@ -49,20 +51,20 @@ export const AREE_PER_ROTTA: Array<[string, AreaQuadro[]]> = [
   ["/me", ["personale"]],
   ["/me/time-off", ["personale", "mie-assenze"]],
   ["/admin", ["accessi"]],
-  ["/users", ["persone", "accessi"]],
+  /* catalogo e dati di riferimento: vuoto di proposito, il prefisso più lungo batte /admin */
+  ["/admin/tassonomie", []],
+  ["/admin/dati-di-riferimento", []],
+  ["/admin/catalogo-kpi", []],
+  ["/users", ["accessi"]],
   ["/tenants", GOVERNO],
   ["/system-health", GOVERNO],
   ["/dev", GOVERNO],
-  ["/blueprints", ["processi", "organizzazione"]],
-  ["/tenant-blueprints", ["processi", "organizzazione"]],
+  ["/blueprints", ["processi"]],
+  ["/tenant-blueprints", ["processi"]],
   ["/processes", ["processi"]],
   ["/tenant-processes", ["processi"]],
-  ["/consolidation", ["processi", "organizzazione"]],
-  ["/generated-origins", ["organizzazione", "persone"]],
-  ["/provenance", ["organizzazione", "persone"]],
-  ["/seed-acquisition", ["organizzazione", "persone"]],
-  ["/skill-taxonomy", ["formazione"]],
-  ["/visualizations", ["organizzazione", "posizioni"]],
+  ["/consolidation", ["processi"]],
+          ["/visualizations", ["organizzazione"]],
   ["/content", ["contenuti"]],
   ["/whistleblowing-console", ["segnalazioni"]],
   ["/projects", ["progetti"]],

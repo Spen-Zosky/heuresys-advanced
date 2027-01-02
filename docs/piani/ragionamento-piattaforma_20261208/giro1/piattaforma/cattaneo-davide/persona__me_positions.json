@@ -1,0 +1,35 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Cattaneo, Davide",
+ "metodo": "GET",
+ "path": "/v1/me/positions",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:18:06.237Z",
+ "corpo": {
+  "items": [
+   {
+    "userPositionAssignmentId": "2fef6f70-da89-4947-b6fc-cddd47ff8f97",
+    "positionId": "ecfac3a0-9b9a-4e60-a3cb-6c820ec2dcce",
+    "positionCode": "POS-FIL-BS-CEN-VICE-1",
+    "positionTitle": "Responsabile Ufficio Consulenza Clienti e Fidi",
+    "isPrimary": true,
+    "status": "ACTIVE",
+    "startDate": "2026-08-04",
+    "endDate": null
+   },
+   {
+    "userPositionAssignmentId": "7600f043-85c4-4abb-acc4-549b963aac74",
+    "positionId": "8c8c63e0-8f63-45a6-be87-f9628b5fbf86",
+    "positionCode": "POS-00000318",
+    "positionTitle": "Specialista Compliance",
+    "isPrimary": true,
+    "status": "ENDED",
+    "startDate": "2006-06-11",
+    "endDate": "2026-08-03"
+   }
+  ],
+  "total": 2
+ }
+}

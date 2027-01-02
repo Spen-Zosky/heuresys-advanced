@@ -9,11 +9,15 @@ import type { Skill } from "@heuresys/shared";
 import { usePaginatedList } from "@/lib/hooks/use-paginated-list";
 import { DataTablePanel, type DataColumn } from "@/components/data-table-panel";
 import { SemanticSearchPanel } from "@/components/semantic-search-panel";
+import { useHaMandatoPiattaforma } from "@/lib/scrive-in-piattaforma";
 import { StatusPill } from "@/components/status-pill";
 import { SkillCreator, SkillEditor } from "./_components/skill-forms";
 import { SkillAliasesPanel, SkillEdgesPanel } from "./_components/skill-relations";
+import { LacuneFormative } from "./_components/lacune-formative";
+import { SezioniPagina } from "@/components/sezioni-pagina";
+import { useCurrentUserPermissions } from "@/lib/api/auth";
 
-function buildColumns(t: TFunction, onEdit: (id: string) => void): DataColumn<Skill>[] {
+function buildColumns(t: TFunction, onEdit: (id: string) => void, puoGlobali: boolean): DataColumn<Skill>[] {
   return [
     { header: t("shared.code"), cell: (s) => <Codice value={s.code} /> },
     { header: t("shared.name"), cell: (s) => <span className="font-medium text-foreground" data-nome-proprio="">{s.name}</span> },
@@ -27,16 +31,17 @@ function buildColumns(t: TFunction, onEdit: (id: string) => void): DataColumn<Sk
     },
     {
       header: t("common:table.actions"),
-      cell: (s) => (
+      // Le voci globali le modifica solo il mandato di piattaforma: altrimenti il comando darebbe 403.
+      cell: (s) => (s.isGlobal && !puoGlobali ? null : (
         <Button type="button" variant="outline" data-testid={`skill-edit-${s.code}`} onClick={() => onEdit(s.skillId)}>
           {t("skills.form.edit")}
         </Button>
-      ),
+      )),
     },
   ];
 }
 
-export default function SkillsCataloguePage() {
+function CatalogoCompetenze() {
   const { t } = useTranslation("hr");
   // La competenza in lavorazione: il catalogo (~14k voci) resta l'indice, il
   // pannello di modifica si apre sopra di esso (#43).
@@ -45,7 +50,8 @@ export default function SkillsCataloguePage() {
   // voce appena creata (o una da correggere) e' irraggiungibile per modificarla.
   // Il filtro lo applica il SERVER — l'API lo offre gia' (#43).
   const [cerca, setCerca] = useState("");
-  const columns = useMemo(() => buildColumns(t, setEditingId), [t]);
+  const puoGlobali = useHaMandatoPiattaforma();
+  const columns = useMemo(() => buildColumns(t, setEditingId, puoGlobali), [t, puoGlobali]);
   // C4 (#42): server-side pagination. The catalogue holds ~14k rows — the legacy
   // `?limit=200` silently truncated it to the first page's worth.
   const skills = usePaginatedList<Skill>({
@@ -102,5 +108,23 @@ export default function SkillsCataloguePage() {
         </>
       )}
     </DataTablePanel>
+  );
+}
+
+/**
+ * Due sezioni (navigazione A + C, Enzo 2026-12-07): il catalogo delle competenze e le lacune
+ * formative delle persone con i piani per chiuderle, che erano la pagina /gaps. La seconda c'è solo
+ * per chi legge le lacune (`gap_analysis:read`, come ogni rotta di /v1/learning-gaps).
+ */
+export default function SkillsCataloguePage() {
+  const { t } = useTranslation("hr");
+  const perms = useCurrentUserPermissions().data?.permissions ?? [];
+  return (
+    <SezioniPagina
+      sezioni={[
+        { id: "catalogo", titolo: t("skills.title"), contenuto: <CatalogoCompetenze /> },
+        { id: "lacune", titolo: t("gaps.title"), contenuto: <LacuneFormative />, nascosta: !perms.includes("gap_analysis:read") },
+      ]}
+    />
   );
 }

@@ -1,0 +1,110 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/learning-gaps?userId=69a302ac-46fb-4428-8b1f-b94e80a5e048",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T06:19:51.203Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "4a9446fd-b78d-48b8-9eff-e3bdbe9f27b6",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "69a302ac-46fb-4428-8b1f-b94e80a5e048",
+    "userName": "Gallo, Roberta",
+    "positionId": null,
+    "positionTitle": null,
+    "skillId": null,
+    "skillName": null,
+    "skillGaps": [
+     {
+      "skillName": "Negotiation",
+      "currentLevel": 3,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Stakeholder Communication",
+      "currentLevel": 1,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "moderate"
+     },
+     {
+      "skillName": "Negotiation",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Data Analysis",
+      "currentLevel": 2,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": 1,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "minor"
+     }
+    ],
+    "requiredProficiency": null,
+    "currentProficiency": null,
+    "score": 66.68,
+    "severity": "HIGH",
+    "detectedAt": "2026-02-05T09:11:00.000Z",
+    "metadata": {
+     "legacy": {
+      "source_id": "82f7f1c7-ba3e-4d35-aa43-95b10d146da6",
+      "skill_gaps": [
+       {
+        "skill_name": "Negotiation",
+        "gap_severity": "moderate",
+        "target_level": 5,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Stakeholder Communication",
+        "gap_severity": "moderate",
+        "target_level": 5,
+        "current_level": 1
+       },
+       {
+        "skill_name": "Negotiation",
+        "gap_severity": "significant",
+        "target_level": 3,
+        "current_level": 3
+       },
+       {
+        "skill_name": "Data Analysis",
+        "gap_severity": "significant",
+        "target_level": 3,
+        "current_level": 2
+       },
+       {
+        "skill_name": "Project Management",
+        "gap_severity": "minor",
+        "target_level": 5,
+        "current_level": 1
+       }
+      ],
+      "source_table": "skill_gap_analyses",
+      "analysis_type": "individual_role",
+      "coverage_score": 61.72,
+      "proficiency_score": 60.93
+     }
+    },
+    "createdAt": "2026-06-03T20:50:56.581Z",
+    "updatedAt": "2026-06-03T20:50:56.581Z"
+   }
+  ],
+  "total": 1
+ }
+}

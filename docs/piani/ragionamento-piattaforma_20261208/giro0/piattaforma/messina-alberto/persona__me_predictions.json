@@ -1,0 +1,51 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Messina, Alberto",
+ "metodo": "GET",
+ "path": "/v1/me/predictions",
+ "stato": 200,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T04:09:37.330Z",
+ "corpo": {
+  "items": [
+   {
+    "predictionId": "1ec7f4d3-f072-4408-bf7e-fced0bff0806",
+    "type": "GENERIC",
+    "value": 0.076,
+    "label": "low_risk",
+    "confidence": 0.62,
+    "computedAt": "2025-12-12T04:34:03.615Z",
+    "validUntil": "2026-01-11T04:34:03.615Z",
+    "modelName": null,
+    "modelVersion": null,
+    "modelAlgorithm": null
+   },
+   {
+    "predictionId": "20d9618a-daa6-422b-8c42-d7adc284215c",
+    "type": "PERFORMANCE",
+    "value": 2.36,
+    "label": null,
+    "confidence": null,
+    "computedAt": "2025-12-12T04:30:21.133Z",
+    "validUntil": null,
+    "modelName": "Previsione delle prestazioni",
+    "modelVersion": "1",
+    "modelAlgorithm": "gradient_boosting"
+   },
+   {
+    "predictionId": "dd26eefa-bed0-489d-96b2-f47bc0a6f9d3",
+    "type": "TURNOVER",
+    "value": 0.544,
+    "label": "low",
+    "confidence": 0.544,
+    "computedAt": "2025-12-12T04:30:10.235Z",
+    "validUntil": "2026-01-11T04:30:10.235Z",
+    "modelName": "Modello di rischio di uscita",
+    "modelVersion": "1",
+    "modelAlgorithm": "random_forest"
+   }
+  ],
+  "total": 3
+ }
+}

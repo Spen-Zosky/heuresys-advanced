@@ -1,0 +1,80 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Messina, Alberto",
+ "metodo": "GET",
+ "path": "/v1/me/certifications",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:27:59.632Z",
+ "corpo": {
+  "items": [
+   {
+    "userCertificationId": "1a6ea69a-9b55-4169-8ec0-3d6a4101618f",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2026-01-08",
+    "expiresDate": "2028-06-29",
+    "credentialId": "CRED-6c42d762-273b",
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "60",
+     "verification_status": "verified",
+     "legacy_employee_certification_id": "50a58198-8c28-41be-b6fc-e05139a2f9d0"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "967efab8-ae9a-4766-aab5-9560f2598e51",
+    "name": "Chartered Financial Analyst (CFA)",
+    "issuer": "CFA Institute",
+    "issuedDate": "2025-12-26",
+    "expiresDate": "2027-06-25",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "669afb3a-1a8a-4ae6-a18d-c46d47316552"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "1fe6f2ad-c55e-4967-bacd-4dc70f9d23df",
+    "name": "GDPR Data Protection Officer",
+    "issuer": "TUV",
+    "issuedDate": "2025-12-24",
+    "expiresDate": "2028-03-23",
+    "credentialId": "CRED-6c42d762-b3e2",
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "24",
+     "verification_status": "verified",
+     "legacy_employee_certification_id": "3f68a32e-c2cf-45b1-aebb-0727e4c0d941"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "b6d3b879-f74c-407d-97ce-6fbcd1a37658",
+    "name": "Certificazione EFPA European Financial Advisor (MiFID II)",
+    "issuer": "EFPA Italia",
+    "issuedDate": "2022-12-25",
+    "expiresDate": "2027-12-24",
+    "credentialId": "EFPA-EFA-20B9F687",
+    "documentUri": null,
+    "metadata": {},
+    "createdAt": "2026-07-21T21:21:41.251Z",
+    "updatedAt": "2026-07-21T21:21:41.251Z"
+   }
+  ],
+  "total": 4
+ }
+}

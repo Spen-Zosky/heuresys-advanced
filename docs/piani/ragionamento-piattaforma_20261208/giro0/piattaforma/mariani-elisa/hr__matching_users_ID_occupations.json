@@ -1,0 +1,76 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/matching/users/6b331339-93df-440d-aaf8-9e63ae211a64/occupations",
+ "stato": 200,
+ "ms": 13,
+ "raccolto_il": "2026-12-08T04:01:39.656Z",
+ "corpo": {
+  "items": [
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/5e5b1b61-1351-4d3b-a293-deb3661715dd",
+    "label": "controllore finanziario",
+    "iscoCode": "2411",
+    "score": 0.6857696863271516
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/30f3ea93-882a-4525-841c-1d5b4b64076f",
+    "label": "manager finanziario/manager finanziaria",
+    "iscoCode": "1211",
+    "score": 0.6719189132047798
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/60082a99-d8ef-4e84-9290-78902681b6ed",
+    "label": "analista di business",
+    "iscoCode": "2421",
+    "score": 0.6718036553806106
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/8d586ee9-0ab1-4155-a3b0-2ca786c8e48c",
+    "label": "analista finanziario/analista finanziaria",
+    "iscoCode": "2413",
+    "score": 0.6619879630723244
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/544cd9cf-e2ee-4ac0-8a02-7147af6b97d7",
+    "label": "direttore aziendale/direttrice aziendale",
+    "iscoCode": "1213",
+    "score": 0.6619484585136128
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/6a29d804-f775-446c-bec7-35fc4e28ac97",
+    "label": "consulente di gestione aziendale",
+    "iscoCode": "2421",
+    "score": 0.6589195787279057
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/1ad59946-d13e-441e-9b36-56e1df055e21",
+    "label": "revisore finanziario",
+    "iscoCode": "2411",
+    "score": 0.6550430289338411
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/35fbb8cd-c044-49a1-850c-010481c99b4a",
+    "label": "amministratore back office addetto ai mercati finanziari/ amministratrice back office addetta ai mercati finanziari",
+    "iscoCode": "4312",
+    "score": 0.6547159550219593
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/2eac08c2-a81a-46fc-8d75-eb0e0f3e0f6d",
+    "label": "account manager",
+    "iscoCode": "1420",
+    "score": 0.6524189872091298
+   },
+   {
+    "escoUri": "http://data.europa.eu/esco/occupation/7a6ca615-a2bc-499d-8288-d186ce2594ea",
+    "label": "gestore del rischio finanziario",
+    "iscoCode": "2413.1.1",
+    "score": 0.6495646964032122
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 6
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Serra, Claudia",
+ "metodo": "GET",
+ "path": "/v1/me/timeline/summary",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T06:30:20.557Z",
+ "corpo": {
+  "items": [
+   {
+    "type": "COURSE_COMPLETED",
+    "count": 7
+   },
+   {
+    "type": "SALARY_CHANGE",
+    "count": 2
+   },
+   {
+    "type": "CERTIFICATION_EARNED",
+    "count": 1
+   },
+   {
+    "type": "HIRE",
+    "count": 1
+   },
+   {
+    "type": "LEVEL_CHANGE",
+    "count": 1
+   },
+   {
+    "type": "REVIEW_COMPLETED",
+    "count": 1
+   }
+  ],
+  "total": 13,
+  "firstEventAt": "2014-09-04T00:00:00.000Z",
+  "lastEventAt": "2026-04-15T18:09:07.047Z"
+ }
+}

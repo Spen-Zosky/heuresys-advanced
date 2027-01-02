@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Lombardi, Matteo",
+ "metodo": "GET",
+ "path": "/v1/goals?subjectUserId=ccaf1a08-0766-4735-80fe-9d46b050cd36",
+ "stato": 403,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T14:45:42.906Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: goal:read",
+   "requestId": "bd50b9f2-6727-44e1-85a2-0445e1e3d5ea"
+  }
+ }
+}

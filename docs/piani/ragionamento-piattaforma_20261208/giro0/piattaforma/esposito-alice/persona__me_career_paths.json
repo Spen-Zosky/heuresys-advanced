@@ -1,0 +1,119 @@
+{
+ "vista": "persona",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/me/career-paths",
+ "stato": 200,
+ "ms": 28,
+ "raccolto_il": "2026-12-08T04:03:10.097Z",
+ "corpo": {
+  "fromPositionTitle": "Responsabile della Funzione Risk Management",
+  "paths": [
+   {
+    "careerPathId": "5bbf5edf-1221-4b8f-aa65-cc22df9a41e9",
+    "code": "CAR-TJB-005",
+    "name": "Carriera nella Gestione dei Rischi: da Addetto a Direttore Rischi",
+    "kind": "VERTICAL",
+    "steps": [
+     {
+      "ordinal": 1,
+      "originPositionTitle": null,
+      "targetPositionTitle": "Analista Rischio",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 2,
+      "originPositionTitle": "Analista Rischio",
+      "targetPositionTitle": "Responsabile Gestione Rischi",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 3,
+      "originPositionTitle": "Responsabile Gestione Rischi",
+      "targetPositionTitle": "Responsabile della Funzione Risk Management",
+      "typicalDurationMonths": 24
+     }
+    ]
+   },
+   {
+    "careerPathId": "85d2d43b-d347-47cc-a522-8e8ea432b4cb",
+    "code": "LEGACY_CP::3c0456f4-cc7f-4adb-9bf8-e1026ef08f42",
+    "name": "Percorso Direttivo",
+    "kind": "CROSS_FUNCTIONAL",
+    "steps": [
+     {
+      "ordinal": 1,
+      "originPositionTitle": null,
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 2,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 30
+     },
+     {
+      "ordinal": 3,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 36
+     },
+     {
+      "ordinal": 4,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Direttore Rischi",
+      "typicalDurationMonths": 42
+     },
+     {
+      "ordinal": 5,
+      "originPositionTitle": "Direttore Rischi",
+      "targetPositionTitle": "Direttore Generale",
+      "typicalDurationMonths": 48
+     }
+    ]
+   },
+   {
+    "careerPathId": "740e4352-dc44-4c28-ba7b-af93acf9a4b2",
+    "code": "LEGACY_CP::28ee406d-937d-4170-a3be-ab21b850167c",
+    "name": "Percorso Gestione dei Rischi",
+    "kind": "VERTICAL",
+    "steps": [
+     {
+      "ordinal": 1,
+      "originPositionTitle": null,
+      "targetPositionTitle": "Cassiere",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 2,
+      "originPositionTitle": "Cassiere",
+      "targetPositionTitle": "Analista Rischio",
+      "typicalDurationMonths": 30
+     },
+     {
+      "ordinal": 3,
+      "originPositionTitle": "Analista Rischio",
+      "targetPositionTitle": "Analista Rischio",
+      "typicalDurationMonths": 36
+     },
+     {
+      "ordinal": 4,
+      "originPositionTitle": "Analista Rischio",
+      "targetPositionTitle": "Analista Rischio",
+      "typicalDurationMonths": 42
+     },
+     {
+      "ordinal": 5,
+      "originPositionTitle": "Analista Rischio",
+      "targetPositionTitle": "Direttore Rischi",
+      "typicalDurationMonths": 48
+     }
+    ]
+   }
+  ],
+  "plans": []
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con TEAM_LEADER pi\u00f9 USER"
+}

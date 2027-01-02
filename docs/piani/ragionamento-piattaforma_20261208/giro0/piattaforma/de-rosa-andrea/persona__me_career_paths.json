@@ -1,0 +1,73 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "De Rosa, Andrea",
+ "metodo": "GET",
+ "path": "/v1/me/career-paths",
+ "stato": 200,
+ "ms": 18,
+ "raccolto_il": "2026-12-08T04:02:00.035Z",
+ "corpo": {
+  "fromPositionTitle": "Specialista Pagamenti",
+  "paths": [
+   {
+    "careerPathId": "6eff1ff1-a428-479d-ad12-9333e4cf186c",
+    "code": "LEGACY_CP::32d41abe-6da7-4934-9ae0-a6aec5fca1e2",
+    "name": "Percorso Operations Bancarie",
+    "kind": "VERTICAL",
+    "steps": [
+     {
+      "ordinal": 1,
+      "originPositionTitle": null,
+      "targetPositionTitle": "Addetto Mantenimento Conti",
+      "typicalDurationMonths": 24
+     },
+     {
+      "ordinal": 2,
+      "originPositionTitle": "Addetto Mantenimento Conti",
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 30
+     },
+     {
+      "ordinal": 3,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Cassiere",
+      "typicalDurationMonths": 36
+     },
+     {
+      "ordinal": 4,
+      "originPositionTitle": "Cassiere",
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 42
+     },
+     {
+      "ordinal": 5,
+      "originPositionTitle": "Direttore di Filiale",
+      "targetPositionTitle": "Direttore di Filiale",
+      "typicalDurationMonths": 48
+     }
+    ]
+   }
+  ],
+  "plans": [
+   {
+    "status": "ACTIVE",
+    "pathName": "Percorso Compliance e Legale",
+    "targetPositionTitle": null,
+    "horizonMonths": null
+   },
+   {
+    "status": "COMPLETED",
+    "pathName": "Percorso Gestione dei Rischi",
+    "targetPositionTitle": null,
+    "horizonMonths": null
+   },
+   {
+    "status": "ACTIVE",
+    "pathName": "Percorso Operations Bancarie",
+    "targetPositionTitle": null,
+    "horizonMonths": null
+   }
+  ]
+ }
+}

@@ -31,6 +31,8 @@ export interface Albero {
   linee: string[];
   etichetta: string | null;
   profondita: number;
+  /** Tratti tratteggiati: il gruppo di staff della Direzione Generale e le sue unità. */
+  lineeStaff: string[];
 }
 
 export const COLONNA = 300;
@@ -41,12 +43,26 @@ export function taglia(s: string, max = TESTO_MAX): string {
   return s.length > max ? s.slice(0, max - 1) + "…" : s;
 }
 
-export function disponiAlbero(tutte: UnitaBlocco[], chiusi: ReadonlySet<string> = new Set()): Albero {
-  const { unita, etichetta } = conVertice(tutte);
+export const ID_STAFF = "__staff";
+
+export function disponiAlbero(tutte: UnitaBlocco[], chiusi: ReadonlySet<string> = new Set(), nomeStaff = "Staff"): Albero {
+  const cv = conVertice(tutte);
+  const etichetta = cv.etichetta;
+  // Convenzione line-staff (Enzo, 2026-12-02): lo staff della Direzione Generale è raccolto in un
+  // gruppo a parte, subito sotto il vertice e prima dei rami delle divisioni, distinto dalla linea.
+  const vertice = cv.unita.find((u) => !u.padreId);
+  const staff = vertice ? cv.unita.filter((u) => u.staff && u.padreId === vertice.id) : [];
+  const unita: UnitaBlocco[] = staff.length && vertice
+    ? [
+        ...cv.unita.filter((u) => !(u.staff && u.padreId === vertice.id)),
+        { id: ID_STAFF, nome: nomeStaff, padreId: vertice.id, filiale: false, persone: [], addettiTotali: staff.reduce((t, u) => t + u.addettiTotali, 0), staff: true },
+        ...staff.map((u) => ({ ...u, padreId: ID_STAFF })),
+      ]
+    : cv.unita;
   const ids = new Set(unita.map((u) => u.id));
   const figli = new Map<string, UnitaBlocco[]>();
   const radici: UnitaBlocco[] = [];
-  for (const u of unita) {
+  for (const u of [...unita].sort((a, b) => Number(b.id === ID_STAFF) - Number(a.id === ID_STAFF))) {
     if (u.padreId && ids.has(u.padreId) && u.padreId !== u.id) {
       if (!figli.has(u.padreId)) figli.set(u.padreId, []);
       figli.get(u.padreId)!.push(u);
@@ -55,6 +71,7 @@ export function disponiAlbero(tutte: UnitaBlocco[], chiusi: ReadonlySet<string> 
   const max = Math.max(1, ...unita.map((u) => u.addettiTotali));
   const nodi: NodoAlbero[] = [];
   const linee: string[] = [];
+  const lineeStaff: string[] = [];
   const top = MARGINE + (etichetta ? ETICHETTA : 0);
   let riga = 0, profondita = 0;
   const visti = new Set<string>();
@@ -77,9 +94,10 @@ export function disponiAlbero(tutte: UnitaBlocco[], chiusi: ReadonlySet<string> 
     nodi.push(n);
     if (sotto.length) {
       const mx = x + COLONNA / 2;
+      const inStaff = u.id === ID_STAFF;
       linee.push(`M${x + r} ${y}H${mx}`);
-      linee.push(`M${mx} ${Math.min(y, sotto[0]!.y)}V${Math.max(y, sotto[sotto.length - 1]!.y)}`);
-      for (const c of sotto) linee.push(`M${mx} ${c.y}H${c.x - c.r}`);
+      (inStaff ? lineeStaff : linee).push(`M${mx} ${Math.min(y, sotto[0]!.y)}V${Math.max(y, sotto[sotto.length - 1]!.y)}`);
+      for (const c of sotto) (inStaff || c.u.id === ID_STAFF ? lineeStaff : linee).push(`M${mx} ${c.y}H${c.x - c.r}`);
     }
     return n;
   };
@@ -88,6 +106,6 @@ export function disponiAlbero(tutte: UnitaBlocco[], chiusi: ReadonlySet<string> 
   return {
     larghezza: MARGINE * 2 + 120 + Math.max(0, profondita - 1) * COLONNA + 280,
     altezza: top + 16 + Math.max(1, riga) * RIGA,
-    nodi, linee, etichetta, profondita,
+    nodi, linee, etichetta, profondita, lineeStaff,
   };
 }

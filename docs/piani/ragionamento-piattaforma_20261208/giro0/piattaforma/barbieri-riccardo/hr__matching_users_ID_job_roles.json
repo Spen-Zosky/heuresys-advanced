@@ -1,0 +1,86 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/matching/users/ccaf1a08-0766-4735-80fe-9d46b050cd36/job-roles",
+ "stato": 200,
+ "ms": 14,
+ "raccolto_il": "2026-12-08T04:00:57.637Z",
+ "corpo": {
+  "items": [
+   {
+    "jobRoleId": "f4cd0592-67e0-51b5-b8e8-3e412eb2e526",
+    "jobRoleCode": "RTL-LEGAL",
+    "jobRoleName": "Legal Counsel",
+    "seniorityLevel": "SENIOR",
+    "score": 0.75849553999095
+   },
+   {
+    "jobRoleId": "e1de93a0-c7d9-4dd3-b895-0d85989f99b1",
+    "jobRoleCode": "RTL-HR-MGR",
+    "jobRoleName": "responsabile risorse umane",
+    "seniorityLevel": "LEAD",
+    "score": 0.7462487862432564
+   },
+   {
+    "jobRoleId": "88299e6d-d50b-43ac-ae2d-522728e98cc5",
+    "jobRoleCode": "RTL-ROLE-HEAD-OF-PRODUCT",
+    "jobRoleName": "Responsabile Prodotto",
+    "seniorityLevel": "EXECUTIVE",
+    "score": 0.7406407663333736
+   },
+   {
+    "jobRoleId": "be1c2341-0c84-4552-a327-bc7a5a201717",
+    "jobRoleCode": "RTL-ROLE-LINE-MANAGER-OPERATIONS",
+    "jobRoleName": "Responsabile Operations",
+    "seniorityLevel": "LEAD",
+    "score": 0.7372911282994855
+   },
+   {
+    "jobRoleId": "e25e8391-a72d-4516-918d-0aa2744f173e",
+    "jobRoleCode": "PROTO-2-13",
+    "jobRoleName": "controllore finanziario",
+    "seniorityLevel": "MID",
+    "score": 0.735153236136125
+   },
+   {
+    "jobRoleId": "dcaf40f2-2a57-4ef0-a501-dc89c83b90ab",
+    "jobRoleCode": "RTL-ROLE-SPECIALISTA-COMPLIANCE",
+    "jobRoleName": "Specialista Compliance",
+    "seniorityLevel": "MID",
+    "score": 0.7318828179000523
+   },
+   {
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "jobRoleCode": "RTL-AUDIT",
+    "jobRoleName": "Revisore Interno",
+    "seniorityLevel": "MID",
+    "score": 0.7309843627642252
+   },
+   {
+    "jobRoleId": "163a63a0-e29c-4ad5-8b29-183a5817ace0",
+    "jobRoleCode": "RTL-ROLE-HR-MANAGER",
+    "jobRoleName": "Responsabile Risorse Umane",
+    "seniorityLevel": "LEAD",
+    "score": 0.718686291321969
+   },
+   {
+    "jobRoleId": "81818377-eb33-4b0e-a67d-73797a109cd1",
+    "jobRoleCode": "RTL-ROLE-OPERATIONS-DIRECTOR",
+    "jobRoleName": "Direttore Operations",
+    "seniorityLevel": "EXECUTIVE",
+    "score": 0.7076043611706061
+   },
+   {
+    "jobRoleId": "bf63b944-9911-4967-ac1a-4f1d9ca25dd1",
+    "jobRoleCode": "RTL-ROLE-LEGALE",
+    "jobRoleName": "Legale",
+    "seniorityLevel": "MID",
+    "score": 0.7071887730796289
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 6
+ }
+}

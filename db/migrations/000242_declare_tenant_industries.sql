@@ -57,7 +57,12 @@ BEGIN
            || jsonb_build_object('industry', 'Consulenza Direzionale',
                                  'ateco_code', v_ateco_consulenza),
          updated_at = now()
-   WHERE tenant_code = 'HEURESYS';
+   WHERE tenant_code = 'HEURESYS'
+     -- riga gia' allineata: non si riscrive (altrimenti updated_at si muove a ogni rilascio)
+     AND (tenant_industry_code IS DISTINCT FROM 'MGMT_CONSULTING'
+          OR tenant_metadata IS DISTINCT FROM tenant_metadata
+               || jsonb_build_object('industry', 'Consulenza Direzionale',
+                                     'ateco_code', v_ateco_consulenza));
 
   -- RTL Bank ha gia' il codice industry: qui si aggiunge solo l'ancora ATECO,
   -- cosi' entrambi i tenant sono agganciati alla stessa tassonomia e non a due
@@ -67,7 +72,10 @@ BEGIN
            || jsonb_build_object('industry', 'Banche e Assicurazioni',
                                  'ateco_code', v_ateco_banca),
          updated_at = now()
-   WHERE tenant_code = 'RTL_BANK';
+   WHERE tenant_code = 'RTL_BANK'
+     AND tenant_metadata IS DISTINCT FROM tenant_metadata
+           || jsonb_build_object('industry', 'Banche e Assicurazioni',
+                                 'ateco_code', v_ateco_banca);
 END $$;
 
 COMMIT;

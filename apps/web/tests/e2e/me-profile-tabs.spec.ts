@@ -47,7 +47,7 @@ test.describe("/me/profile navtab — live anagraphic data", () => {
     await expect(page.getByTestId("profile-panel-panoramica")).toBeHidden();
   });
 
-  test("Contratti + Documenti tabs render from their own endpoints (lazy)", async ({ page }) => {
+  test("Contratti + Esperienze tabs render from their own endpoints (lazy); documents stay in their page", async ({ page }) => {
     await page.goto("/me/profile");
 
     await page.getByTestId("profile-tab-contratti").click();
@@ -65,9 +65,9 @@ test.describe("/me/profile navtab — live anagraphic data", () => {
     await expect(page.getByTestId("exp-employer")).not.toBeEmpty();
     await expect(page).toHaveURL(/[?&]tab=esperienze/);
 
-    await page.getByTestId("profile-tab-documenti").click();
-    await expect(page.getByTestId("profile-documents")).toBeVisible();
-    await expect(page.getByTestId("profile-documents-list")).toBeVisible();
+    // Navigazione A + C (7/12, 2C): i documenti sono la voce «I miei documenti», non una scheda qui.
+    await expect(page.getByTestId("profile-tab-documenti")).toHaveCount(0);
+    await expect(page.getByTestId("profile-rimando-documenti")).toBeVisible();
   });
 
   test("the editable Settings section stays available below the tabs", async ({ page }) => {

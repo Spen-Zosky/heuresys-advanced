@@ -1,0 +1,23 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "De Rosa, Andrea",
+ "metodo": "GET",
+ "path": "/v1/me/career",
+ "stato": 200,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T06:20:22.493Z",
+ "corpo": {
+  "items": [
+   {
+    "userTargetPositionId": "4d449847-a6d8-59d3-9b1e-9cc58240a383",
+    "positionId": "61ca9d4d-c275-4896-bf91-5f9ae26b023f",
+    "horizon": "MEDIUM_TERM",
+    "reviewStatus": "PENDING_REVIEW",
+    "reviewNotes": null,
+    "createdAt": "2026-07-28T16:27:02.629Z"
+   }
+  ],
+  "total": 1
+ }
+}

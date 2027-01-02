@@ -1,0 +1,65 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/matching/users/ff58929e-7740-4529-b82d-8f3a36ad95cb/similar",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T06:19:57.798Z",
+ "corpo": {
+  "items": [
+   {
+    "userId": "09eb4579-7ea4-42e4-ac47-62eaadbb3045",
+    "displayName": "Silvia Martelli",
+    "score": 1
+   },
+   {
+    "userId": "0f43cad0-8081-4d8a-af53-0364a86e3b37",
+    "displayName": "Elena Fiore",
+    "score": 1
+   },
+   {
+    "userId": "107a40dd-c2da-4835-a138-670a982c2e95",
+    "displayName": "Michele Monti",
+    "score": 1
+   },
+   {
+    "userId": "1dc4b053-3e89-4542-b05e-06a5f4e956f2",
+    "displayName": "Marco Ferri",
+    "score": 1
+   },
+   {
+    "userId": "35afda4d-e169-48ab-934b-1cebc1990f7c",
+    "displayName": "Simone Russo",
+    "score": 1
+   },
+   {
+    "userId": "434dabf1-8fd1-4625-b926-5bc5b9aa793a",
+    "displayName": "Beatrice Gentile",
+    "score": 1
+   },
+   {
+    "userId": "5de58008-05dd-4f1b-b46b-48f58a3d4f71",
+    "displayName": "Laura Moretti",
+    "score": 1
+   },
+   {
+    "userId": "5ede757f-40cc-4d5c-aa47-0abc29a586e7",
+    "displayName": "Laura Ferrari",
+    "score": 1
+   },
+   {
+    "userId": "69a302ac-46fb-4428-8b1f-b94e80a5e048",
+    "displayName": "Roberta Gallo",
+    "score": 1
+   },
+   {
+    "userId": "7b7370ad-659a-4f26-bec1-48947fba3fab",
+    "displayName": "Silvia Colombo",
+    "score": 1
+   }
+  ],
+  "total": 10
+ }
+}

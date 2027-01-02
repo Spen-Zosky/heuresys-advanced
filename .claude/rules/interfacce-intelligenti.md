@@ -17,3 +17,5 @@ Ogni tabella, elenco e casella di scelta, nuova o toccata, rispetta il repertori
 - R6 caselle di scelta con descrizioni e «Tutti» in testa; R7 un termine per concetto.
 
 Il controllo `apps/web/tests/e2e/interfacce-intelligenti.spec.ts` è un cricchetto sul registro `interfacce-intelligenti.debiti.json`: chi corregge una pagina toglie il suo debito nella stessa PR, chi aggiunge una pagina con tabelle la registra con l'elenco vuoto.
+
+Prima di dire che una pagina nuova o toccata è finita, la si giudica con i criteri di `.claude/skills/collaudo-frontend/CRITERI.md` (perimetro, verità del dato, valore, rappresentazione, etichette, tabelle, spazio, interazione, agenti, mercato): è la lista viva della skill `collaudo-frontend`, e ogni rilievo nuovo di Enzo ci entra come criterio.

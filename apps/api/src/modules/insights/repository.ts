@@ -19,13 +19,17 @@
 import type { Pool, PoolClient } from "pg";
 import { cognomeNomeSql } from "../../lib/nome-persona-sql.js";
 import { ANALYTICS_ROW_CAP, guardResultCap } from "../../lib/result-cap.js";
-import { soloPersone } from "../../lib/scope/persone.js";
+import { personaInForza } from "../../lib/scope/persone.js";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
 export type DbConnector = Pool | PoolClient;
 
 export interface ScopeFilter {
   tenantId: string | null;
   teamPositionIds: string[];
+  /** [collaudo B, P1.5] TEAM: il filtro per posizioni vale anche con l'elenco vuoto (perimetro
+   *  vuoto = niente, non l'intero tenant). Assente = comportamento di prima (TENANT o piattaforma). */
+  teamOnly?: boolean;
   isPlatformScope: boolean;
   /** ADR-0027 F3 organizational allow-list (subject user ids). undefined = no id restriction
    *  (PLATFORM → all; HR-mandated → whole tenant); an empty array yields no rows. */
@@ -79,10 +83,10 @@ function num(x: unknown): number | null {
  * primary active assignment (LEFT JOINed by the caller).
  */
 function userScopeClause(scope: ScopeFilter): { sql: string; params: unknown[] } {
-  if (scope.isPlatformScope) return { sql: soloPersone("u"), params: [] };
+  if (scope.isPlatformScope) return { sql: personaInForza("u"), params: [] };
   const params: unknown[] = [scope.tenantId];
-  const clauses = ["u.user_tenant_id = $1", soloPersone("u")];
-  if (scope.teamPositionIds.length > 0) {
+  const clauses = ["u.user_tenant_id = $1", personaInForza("u")];
+  if (scope.teamOnly || scope.teamPositionIds.length > 0) {
     params.push(scope.teamPositionIds);
     clauses.push(`a.user_position_assignment_position_id = ANY($${params.length}::uuid[])`);
   }
@@ -182,7 +186,7 @@ export async function extractFlightRiskFeatures(
              percent_rank() OVER (PARTITION BY es.src, u.user_tenant_id ORDER BY es.v) AS pct
       FROM eng_src es
       JOIN sys.sys_users u ON u.user_id = es.user_id
-      WHERE es.v IS NOT NULL AND ${soloPersone("u")}
+      WHERE es.v IS NOT NULL AND ${personaInForza("u")}
     ),
     eng AS (
       -- average the available sources' percentiles, map back to the [1,5] the scorer expects
@@ -204,11 +208,11 @@ export async function extractFlightRiskFeatures(
         ON pcp.position_id = a.user_position_assignment_position_id
       JOIN sys.sys_compensation_bands cb
         ON cb.compensation_band_id = pcp.compensation_band_id
-      WHERE cb.compensation_band_mid_eur IS NOT NULL AND ${soloPersone("u")}
+      WHERE cb.compensation_band_mid_eur IS NOT NULL AND ${personaInForza("u")}
     )
     SELECT s.user_id, s.user_tenant_id AS tenant_id, s.user_display_name AS display_name,
            CASE WHEN asg.first_start IS NOT NULL
-                THEN (CURRENT_DATE - asg.first_start)::numeric / 365.25 END AS tenure_years,
+                THEN (${OGGI_A_ROMA_SQL} - asg.first_start)::numeric / 365.25 END AS tenure_years,
            CASE WHEN att.worked IS NOT NULL AND att.worked > 0
                 THEN att.ot / att.worked END AS ot_ratio,
            att.absence_ratio,
@@ -216,7 +220,7 @@ export async function extractFlightRiskFeatures(
            eng.engagement_avg,
            comp.band_pct AS comp_band_pct,
            CASE WHEN asg.last_start IS NOT NULL
-                THEN (CURRENT_DATE - asg.last_start) END AS days_since_last_move
+                THEN (${OGGI_A_ROMA_SQL} - asg.last_start) END AS days_since_last_move
     FROM scoped s
     LEFT JOIN asg  ON asg.user_id  = s.user_id
     LEFT JOIN att  ON att.user_id  = s.user_id
@@ -337,10 +341,10 @@ function mapStored(r: Record<string, unknown>): StoredScoreRow {
 
 /** Scope WHERE for reads against the flight-risk rows (fr alias + a alias for TEAM). */
 function readScopeClause(scope: ScopeFilter): { sql: string; params: unknown[] } {
-  if (scope.isPlatformScope) return { sql: soloPersone("u"), params: [] };
+  if (scope.isPlatformScope) return { sql: personaInForza("u"), params: [] };
   const params: unknown[] = [scope.tenantId];
-  const clauses = ["fr.flight_risk_score_tenant_id = $1", soloPersone("u")];
-  if (scope.teamPositionIds.length > 0) {
+  const clauses = ["fr.flight_risk_score_tenant_id = $1", personaInForza("u")];
+  if (scope.teamOnly || scope.teamPositionIds.length > 0) {
     params.push(scope.teamPositionIds);
     clauses.push(`a.user_position_assignment_position_id = ANY($${params.length}::uuid[])`);
   }
@@ -409,6 +413,11 @@ export interface StoredSubjectPositionRow {
   positionId: string;
   positionCode: string | null;
   positionTitle: string | null;
+  /** Unità organizzativa della posizione (letta solo dalla successione). */
+  positionOrgUnitName?: string | null;
+  /** Ordinale e numero delle posizioni con lo stesso titolo nella stessa unità (solo successione). */
+  positionSeatNumber?: number | null;
+  positionSeatCount?: number | null;
   value: number;
   category: string;
   modelVersion: string;
@@ -430,6 +439,10 @@ export interface SubjectPositionScoreToStore {
  * Slice B feature extraction: each scoped user's top-N best-fit CANDIDATE target
  * positions (cosine profile ↔ position's job_role embedding, in-tenant, excluding the
  * user's current position) + KPI achievement + tenure. The service normalizes + weights.
+ *
+ * Una destinazione è (ruolo, titolo, unità organizzativa): i posti uguali della stessa unità
+ * hanno lo stesso punteggio e nell'elenco sembravano righe doppie, occupando tutti i top-N.
+ * Ne resta uno solo (il codice più basso), e i top-N sono N destinazioni diverse.
  */
 export async function extractReadinessFeatures(
   q: DbConnector,
@@ -450,17 +463,26 @@ export async function extractReadinessFeatures(
       FROM sys.sys_user_position_assignments
       WHERE user_position_assignment_kind = 'PRIMARY' AND user_position_assignment_status = 'ACTIVE'
     ),
-    cand AS (
+    dest AS (
       SELECT s.user_id, s.user_tenant_id AS tenant_id, s.user_display_name AS display_name,
              p.position_id, p.position_code, p.position_title,
-             (1 - (jre.embedding <=> pe.embedding)) AS cosine,
-             row_number() OVER (PARTITION BY s.user_id ORDER BY (jre.embedding <=> pe.embedding), p.position_code) AS rn
+             (jre.embedding <=> pe.embedding) AS distance,
+             row_number() OVER (
+               PARTITION BY s.user_id, p.position_job_role_id, p.position_title, p.position_organization_unit_id
+               ORDER BY p.position_code
+             ) AS seat
       FROM scoped s
       JOIN sys.sys_user_profile_embeddings pe ON pe.user_id = s.user_id
       JOIN sys.sys_positions p ON p.position_is_active = true AND p.position_tenant_id = s.user_tenant_id
       JOIN sys.sys_job_role_embeddings jre ON jre.job_role_id = p.position_job_role_id
       LEFT JOIN cur ON cur.user_id = s.user_id
       WHERE p.position_id IS DISTINCT FROM cur.position_id
+    ),
+    cand AS (
+      SELECT d.*, (1 - d.distance) AS cosine,
+             row_number() OVER (PARTITION BY d.user_id ORDER BY d.distance, d.position_code) AS rn
+      FROM dest d
+      WHERE d.seat = 1
     ),
     kpi AS (
       SELECT user_kpi_evidence_user_id AS user_id,
@@ -477,7 +499,7 @@ export async function extractReadinessFeatures(
     )
     SELECT c.user_id, c.tenant_id, c.display_name, c.position_id, c.position_code, c.position_title,
            c.cosine AS position_fit, kpi.achievement AS kpi_achievement,
-           CASE WHEN ten.first_start IS NOT NULL THEN (CURRENT_DATE - ten.first_start)::numeric / 365.25 END AS tenure_years
+           CASE WHEN ten.first_start IS NOT NULL THEN (${OGGI_A_ROMA_SQL} - ten.first_start)::numeric / 365.25 END AS tenure_years
     FROM cand c
     LEFT JOIN kpi ON kpi.user_id = c.user_id
     LEFT JOIN ten ON ten.user_id = c.user_id
@@ -608,6 +630,9 @@ function mapSubjectPosition(r: Record<string, unknown>): StoredSubjectPositionRo
     positionId: r.position_id as string,
     positionCode: (r.position_code as string | null) ?? null,
     positionTitle: (r.position_title as string | null) ?? null,
+    positionOrgUnitName: (r.position_org_unit_name as string | null) ?? null,
+    positionSeatNumber: (r.position_seat_number as number | null) ?? null,
+    positionSeatCount: (r.position_seat_count as number | null) ?? null,
     value: Number(r.value),
     category: r.category as string,
     modelVersion: r.model_version as string,
@@ -618,11 +643,11 @@ function mapSubjectPosition(r: Record<string, unknown>): StoredSubjectPositionRo
 
 export async function readReadinessScores(q: DbConnector, scope: ScopeFilter): Promise<StoredSubjectPositionRow[]> {
   const params: unknown[] = [];
-  let where = soloPersone("u");
+  let where = personaInForza("u");
   if (!scope.isPlatformScope) {
     params.push(scope.tenantId);
-    const clauses = ["sr.succession_readiness_score_tenant_id = $1", soloPersone("u")];
-    if (scope.teamPositionIds.length > 0) {
+    const clauses = ["sr.succession_readiness_score_tenant_id = $1", personaInForza("u")];
+    if (scope.teamOnly || scope.teamPositionIds.length > 0) {
       params.push(scope.teamPositionIds);
       clauses.push(`a.user_position_assignment_position_id = ANY($${params.length}::uuid[])`);
     }
@@ -639,6 +664,9 @@ export async function readReadinessScores(q: DbConnector, scope: ScopeFilter): P
             ${cognomeNomeSql('u')} AS display_name,
             sr.succession_readiness_score_position_id AS position_id,
             p.position_code, p.position_title,
+            ou.organization_unit_name AS position_org_unit_name,
+            seats.seat_number AS position_seat_number,
+            seats.seat_count  AS position_seat_count,
             sr.succession_readiness_score_value         AS value,
             sr.succession_readiness_score_horizon       AS category,
             sr.succession_readiness_score_model_version AS model_version,
@@ -647,6 +675,16 @@ export async function readReadinessScores(q: DbConnector, scope: ScopeFilter): P
      FROM sys.sys_succession_readiness_scores sr
      JOIN sys.sys_users u ON u.user_id = sr.succession_readiness_score_user_id
      LEFT JOIN sys.sys_positions p ON p.position_id = sr.succession_readiness_score_position_id
+     LEFT JOIN sys.sys_organization_units ou ON ou.organization_unit_id = p.position_organization_unit_id
+     LEFT JOIN (
+       SELECT position_id,
+              row_number() OVER (omonime ORDER BY position_code)::int AS seat_number,
+              count(*) OVER (omonime)::int AS seat_count
+       FROM sys.sys_positions
+       -- le ritirate si contano a parte; senza titolo la pagina scrive il codice, quindi vale il codice
+       WINDOW omonime AS (PARTITION BY position_tenant_id, COALESCE(position_title, position_code),
+                                       position_organization_unit_id, position_is_active)
+     ) seats ON seats.position_id = sr.succession_readiness_score_position_id
      LEFT JOIN sys.sys_user_position_assignments a
        ON a.user_position_assignment_user_id = sr.succession_readiness_score_user_id
       AND a.user_position_assignment_kind = 'PRIMARY' AND a.user_position_assignment_status = 'ACTIVE'
@@ -660,11 +698,11 @@ export async function readReadinessScores(q: DbConnector, scope: ScopeFilter): P
 
 export async function readSkillGapScores(q: DbConnector, scope: ScopeFilter): Promise<StoredSubjectPositionRow[]> {
   const params: unknown[] = [];
-  let where = soloPersone("u");
+  let where = personaInForza("u");
   if (!scope.isPlatformScope) {
     params.push(scope.tenantId);
-    const clauses = ["sg.skill_gap_score_tenant_id = $1", soloPersone("u")];
-    if (scope.teamPositionIds.length > 0) {
+    const clauses = ["sg.skill_gap_score_tenant_id = $1", personaInForza("u")];
+    if (scope.teamOnly || scope.teamPositionIds.length > 0) {
       params.push(scope.teamPositionIds);
       clauses.push(`a.user_position_assignment_position_id = ANY($${params.length}::uuid[])`);
     }

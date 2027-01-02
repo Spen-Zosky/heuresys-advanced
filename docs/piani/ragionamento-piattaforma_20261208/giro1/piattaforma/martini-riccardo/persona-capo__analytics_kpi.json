@@ -1,0 +1,204 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/analytics/kpi",
+ "stato": 200,
+ "ms": 17,
+ "raccolto_il": "2026-12-08T06:23:28.479Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "totalTargets": 139,
+  "distinctKpis": 26,
+  "datoAl": "2025-12-31",
+  "byKpi": [
+   {
+    "kpiCode": "REPORT-ACCURACY",
+    "kpiName": "Accuratezza della reportistica",
+    "targetsCount": 8,
+    "measuredCount": 8,
+    "avgAchievementPct": 98.4375
+   },
+   {
+    "kpiCode": "BP-010-KPI-03",
+    "kpiName": "Scostamento del conto economico della negoziazione in cambi",
+    "targetsCount": 6,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "AML-ALERTS",
+    "kpiName": "Tasso di risoluzione alert AML",
+    "targetsCount": 3,
+    "measuredCount": 3,
+    "avgAchievementPct": 99.68707482993197
+   },
+   {
+    "kpiCode": "TXN-ACCURACY",
+    "kpiName": "Tasso di accuratezza delle transazioni",
+    "targetsCount": 22,
+    "measuredCount": 22,
+    "avgAchievementPct": 99.14618547281864
+   },
+   {
+    "kpiCode": "KPI2",
+    "kpiName": "Qualità",
+    "targetsCount": 16,
+    "measuredCount": 16,
+    "avgAchievementPct": 83.04705882352941
+   },
+   {
+    "kpiCode": "AUM-GROWTH",
+    "kpiName": "Tasso di crescita AUM",
+    "targetsCount": 14,
+    "measuredCount": 14,
+    "avgAchievementPct": 100.57142857142857
+   },
+   {
+    "kpiCode": "KPI3",
+    "kpiName": "Scadenze",
+    "targetsCount": 12,
+    "measuredCount": 12,
+    "avgAchievementPct": 82.99411764705883
+   },
+   {
+    "kpiCode": "KPI-008",
+    "kpiName": "Cross-Selling Ratio",
+    "targetsCount": 11,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "KPI4",
+    "kpiName": "Clienti",
+    "targetsCount": 11,
+    "measuredCount": 11,
+    "avgAchievementPct": 82.78609625668449
+   },
+   {
+    "kpiCode": "KPI1",
+    "kpiName": "Produttività",
+    "targetsCount": 11,
+    "measuredCount": 11,
+    "avgAchievementPct": 82.78930481283423
+   },
+   {
+    "kpiCode": "RISK-ACCURACY",
+    "kpiName": "Accuratezza della valutazione del rischio",
+    "targetsCount": 10,
+    "measuredCount": 10,
+    "avgAchievementPct": 98.79052631578948
+   },
+   {
+    "kpiCode": "TJB-M310",
+    "kpiName": "Indice di rischio rapina (numero di rapine per 100 filiali)",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M115",
+    "kpiName": "Tempo medio di apertura di un nuovo conto deposito retail a sportello",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M209",
+    "kpiName": "NPS medio a 12 mesi del servizio clienti (filiale)",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M197",
+    "kpiName": "Tasso di risoluzione al primo contatto (First Contact Resolution)",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M110",
+    "kpiName": "Percentuale della rete commerciale che raggiunge la quota di vendita assegnata",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M111",
+    "kpiName": "Percentuale di operazioni e richieste commerciali gestite tramite canali digitali",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M311",
+    "kpiName": "Percentuale di personale di filiale che ha completato la formazione antirapina annuale",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M207",
+    "kpiName": "Percentuale di reclami di primo livello gestiti in filiale entro 60 giorni",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M318",
+    "kpiName": "Indice di rischio rapina (numero di rapine per 100 filiali)",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M315",
+    "kpiName": "Percentuale di personale di filiale che ha completato la formazione antirapina annuale",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M094",
+    "kpiName": "Cross-selling ratio (prodotti per cliente)",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M314",
+    "kpiName": "Indice di rischio rapina (numero di rapine per 100 filiali)",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M114",
+    "kpiName": "Punteggio di soddisfazione dei clienti e indice di raccomandazione (Net Promoter Score) sulla relazione commerciale",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M206",
+    "kpiName": "Percentuale di clienti che si dichiarano soddisfatti",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M095",
+    "kpiName": "Numero di proposte operative presentate a trimestre alla Direzione Vendite e Canali",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   }
+  ],
+  "generatedAt": "2026-12-08T06:23:28.475Z"
+ }
+}

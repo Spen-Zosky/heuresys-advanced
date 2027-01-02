@@ -20,6 +20,9 @@ import { AlertTriangle, ArrowRight, CheckCircle2, Eye, Info, TrendingDown, Trend
 import type { Insight, QuadroResponse } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
 import { areeDellaRotta } from "@/lib/quadro-aree";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@heuresys/ui";
+import { MODALE } from "@/lib/modale";
+import { PercorsoAvviso } from "@/components/percorso-risoluzione";
 
 const STILE: Record<Insight["tono"], { icona: typeof Info; classe: string }> = {
   rischio: { icona: AlertTriangle, classe: "border-danger/40 bg-danger/5 text-danger" },
@@ -29,7 +32,9 @@ const STILE: Record<Insight["tono"], { icona: typeof Info; classe: string }> = {
 };
 
 function Voce({ i }: { i: Insight }) {
+  const [aperta, setAperta] = useState(false);
   const fmt = useFormat();
+  const { t } = useTranslation("common");
   const s = STILE[i.tono];
   const Icona = s.icona;
   return (
@@ -45,7 +50,23 @@ function Voce({ i }: { i: Insight }) {
         ) : null}
       </div>
       <p className="pl-6 text-xs leading-snug text-muted-foreground">{i.dettaglio}</p>
-      {i.azione ? (
+      {i.tono !== "positivo" ? (
+        <>
+          <button type="button" onClick={() => setAperta(true)} data-testid="insight-risolvi" className="ml-6 inline-flex w-fit items-center gap-1 text-xs font-medium text-primary hover:underline">
+            {t("risoluzione.risolvi")}
+            <ArrowRight className="h-3 w-3" aria-hidden />
+          </button>
+          <Dialog open={aperta} onOpenChange={setAperta}>
+            <DialogContent className={MODALE.media} data-testid="insight-risoluzione">
+              <DialogTitle>{i.titolo}</DialogTitle>
+              <DialogDescription>{i.dettaglio}</DialogDescription>
+              <div className="mt-3">
+                <PercorsoAvviso chiave={i.chiave} hrefAzione={i.azione?.href ?? null} etichettaAzione={i.azione?.etichetta ?? null} />
+              </div>
+            </DialogContent>
+          </Dialog>
+        </>
+      ) : i.azione ? (
         <Link href={i.azione.href} className="ml-6 inline-flex w-fit items-center gap-1 text-xs font-medium text-primary hover:underline">
           {i.azione.etichetta}
           <ArrowRight className="h-3 w-3" aria-hidden />

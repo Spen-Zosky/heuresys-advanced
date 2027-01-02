@@ -44,6 +44,9 @@ export async function buildTestApp(options: TestAppOptions = {}): Promise<TestAp
     // identical regardless of a dev .env MFA_ENFORCEMENT_ENABLED=false (S989);
     // the dedicated bypass test opts out with { mfaEnforcement: false }.
     mfaEnforcement: true,
+    // ADR-0050 D9: le suite non leggono l'interruttore per tenant (RTL può averlo spento sulla
+    // copia su cui girano); la prova dedicata passa { interruttoreTenant: true }.
+    interruttoreTenant: false,
     // F0-3: le scritture tardive del registro del valore non devono intrecciarsi con la
     // transazione di file (D-52): ogni richiesta aspetta quelle ancora in volo.
     valoreSerializzato: true,

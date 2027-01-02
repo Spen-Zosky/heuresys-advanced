@@ -1,13 +1,13 @@
 {
   "list": {
-    "title": "Blueprint",
-    "description": "Varianti di blueprint con famiglia e industry.",
+    "title": "Modelli di impianto",
+    "description": "Varianti dei modelli di impianto, con famiglia e settore.",
     "count": "{{count}} varianti",
     "count_one": "{{count}} variante",
-    "error": "Impossibile caricare i blueprint.",
+    "error": "Impossibile caricare i modelli di impianto.",
     "emptyTitle": "Nessuna variante",
-    "emptyDescription": "Non ci sono varianti di blueprint.",
-    "caption": "Varianti di blueprint",
+    "emptyDescription": "Non ci sono varianti dei modelli di impianto.",
+    "caption": "Varianti dei modelli di impianto",
     "columns": {
       "name": "Nome",
       "family": "Famiglia",
@@ -17,7 +17,7 @@
   "detail": {
     "notFound": "Variante non trovata.",
     "error": "Errore.",
-    "back": "← Blueprint",
+    "back": "← Modelli di impianto",
     "tabs": {
       "processes": "Processi",
       "activations": "Attivazioni",
@@ -26,7 +26,7 @@
     "processesTitle": "Processi",
     "activationsTitle": "Attivazioni per tenant",
     "processesEmpty": "Nessun processo.",
-    "processesCaption": "Processi della variante blueprint",
+    "processesCaption": "Processi della variante di modello",
     "activationsEmpty": "Nessuna attivazione.",
     "activationsCaption": "Attivazioni della variante per tenant",
     "yes": "sì",
@@ -54,7 +54,7 @@
   },
   "processes": {
     "title": "Catalogo dei processi",
-    "description": "Il catalogo dei processi del modello (blueprint) di settore del tenant, nell'ordine della catena del valore: sono le definizioni riutilizzabili. I processi con cui lavora l'azienda stanno in «Processi».",
+    "description": "Il catalogo dei processi del modello di settore del tenant, nell'ordine della catena del valore: sono le definizioni riutilizzabili. I processi con cui lavora l'azienda stanno in «Processi».",
     "count": "{{count}} processi del modello",
     "count_one": "{{count}} processo del modello",
     "error": "Impossibile caricare i processi.",
@@ -462,7 +462,7 @@
       "sottoprocessoDi": "Sottoprocesso di «{{nome}}»",
       "modello": "Processo del modello: {{nome}}",
       "tabs": {
-        "descrizione": "Descrizione",
+        "descrizione": "Scheda",
         "attivita": "Attività",
         "unita": "Unità e ruoli",
         "fasi": "Fasi",
@@ -470,7 +470,9 @@
         "grafo": "Grafo",
         "indicatori": "Indicatori e competenze",
         "collegati": "Approvazioni e progetti",
-        "classificazione": "Classificazione"
+        "classificazione": "Classificazione",
+        "tempi": "Tempi",
+        "blocchi": "Blocchi"
       },
       "scopo": "Scopo",
       "senzaScopo": "Lo scopo del processo non è descritto.",
@@ -528,14 +530,21 @@
       "ariaGrafo": "Grafo del processo {{nome}}",
       "attivita": "Attività",
       "chiudi": "Chiudi",
-      "nessuno": "—"
+      "nessuno": "—",
+      "tempiNota": "Le attività nella loro sequenza, ognuna lunga quanto le ore tipiche per ciclo dichiarate dal modello. Il processo non ha date: è un lavoro per ciclo, non un calendario.",
+      "tempiAsse": "Ore tipiche per ciclo, in sequenza",
+      "tempiSenzaOre_one": "{{count}} attività senza ore dichiarate (segno vuoto)",
+      "tempiSenzaOre_other": "{{count}} attività senza ore dichiarate (segno vuoto)",
+      "tempiNonDichiarate": "ore non dichiarate",
+      "tempiOre": "Ore: {{ore}}",
+      "ariaTempi": "Distribuzione nel tempo del processo «{{nome}}»"
     },
     "tutti": "Tutti",
     "matrice": {
       "titolo": "Matrice processi × unità",
       "scheda": "Matrice processi × unità",
       "elenco": "Elenco",
-      "spiega": "R = responsabile (pieno), E = esecutrice (grigio), C = consultata (tratteggio), I = informata (chiaro). La colonna E/C conta le unità esecutrici e consultate. Il nome intero di un'unità compare passando sopra l'intestazione; un clic sul codice di un processo ne apre la scheda.",
+      "spiega": "R = responsabile (pieno), il numero = quante attività l'unità esegue (grigio), C = consultata (tratteggio), I = informata (chiaro). La colonna E/C conta le unità esecutrici e consultate. Il nome intero di un'unità compare passando sopra l'intestazione; un clic sul codice di un processo ne apre la scheda.",
       "numeri": "{{processi}} processi e {{sottoprocessi}} sottoprocessi · {{unita}} unità coinvolte · {{celle}} partecipazioni",
       "processo": "Processo",
       "eC": "E/C",
@@ -568,7 +577,7 @@
       },
       "nessunValore": "Non ancora classificato",
       "stato": {
-        "proposta": "Proposta dall'agente, da approvare",
+        "proposta": "Proposta da una regola automatica, da approvare",
         "approvata": "Decisa da una persona"
       },
       "modifica": "Modifica",
@@ -579,7 +588,7 @@
       "salvataggio": "Salvataggio in corso…",
       "criterio": "Criterio",
       "criterioAiuto": "Perché questi valori: la regola o il fatto che li giustifica. Obbligatorio se scegli almeno un valore.",
-      "propostaAgente": "Questi valori sono una proposta dell'agente: controllali, correggili se serve e approvali. Diventano una decisione tua.",
+      "propostaAgente": "Questi valori li propone una regola automatica sul catalogo dei processi: controllali, correggili se serve e approvali. Diventano una decisione tua.",
       "errore": "Impossibile salvare la classificazione.",
       "faccette": {
         "FINALITA": {
@@ -617,13 +626,13 @@
     "apqc": {
       "voce": "voce {{codice}}",
       "daDichiarare": "tipo da dichiarare",
-      "proposta": "proposta dell'agente",
+      "proposta": "proposta da una regola automatica",
       "dichiara": "Dichiara",
       "modifica": "Modifica",
       "esamina": "Esamina",
       "titolo": "Corrispondenza con la voce APQC",
       "domanda": "Quanto l'attività «{{attivita}}» coincide con la voce APQC {{codice}} da cui viene?",
-      "propostaAgente": "Il tipo è una proposta dell'agente: confermalo o correggilo e salva per approvarlo.",
+      "propostaAgente": "Il tipo lo propone una regola automatica: confermalo o correggilo e salva per approvarlo.",
       "criterio": "Criterio",
       "criterioAiuto": "Perché la corrispondenza è di questo tipo: che cosa l'attività fa in più o in meno rispetto alla voce.",
       "errore": "Salvataggio non riuscito. Riprova.",
@@ -649,6 +658,94 @@
           "descrizione": "L'attività e la voce si sovrappongono solo in parte: ognuna fa qualcosa che l'altra non fa."
         }
       }
+    },
+    "viste": {
+      "mappa": "Mappa d'insieme",
+      "grafo": "Grafo delle relazioni",
+      "mappaNota": "I processi per area. Ogni riquadro dice chi ne risponde e quanto lavoro contiene; la barra in fondo mostra i sottoprocessi, larghi quanto le loro attività. Doppio clic su un riquadro apre il processo.",
+      "grafoNota": "Come i processi si passano il lavoro: una freccia piena dice che un processo ne alimenta un altro, una tratteggiata che lo controlla. Un clic sceglie un processo e ne mette in evidenza i legami; il doppio clic lo apre.",
+      "ariaMappa": "Mappa d'insieme dei processi",
+      "ariaGrafo": "Grafo delle relazioni fra i processi",
+      "errore": "Impossibile caricare la mappa dei processi.",
+      "vuota": "Il tenant non ha ancora processi da disegnare.",
+      "conteggi": "{{sotto}} sottoprocessi · {{attivita}} attività · {{indicatori}} indicatori",
+      "legendaAlimenta": "alimenta",
+      "legendaControlla": "controlla",
+      "legendaScelto": "legami del processo scelto",
+      "senzaArea": "Senza area",
+      "relazione": "{{da}} {{tipo}} {{a}}",
+      "sottoprocessoBarra_one": "{{nome}}: 1 attività",
+      "sottoprocessoBarra_other": "{{nome}}: {{count}} attività"
+    },
+    "corsie": {
+      "legendaAgente": "un agente prepara il lavoro",
+      "esito": "esito",
+      "fine": "fine del processo",
+      "versoProcesso": "verso {{nome}}",
+      "ritorno": "un ritorno indietro è tratteggiato",
+      "siglaAgente": "IA"
+    },
+    "blocchi": {
+      "nota": "Il processo per sottoprocessi: una colonna ciascuno, con le sue attività dall'alto in basso. Il colore del bordo dice la natura dell'attività. Doppio clic su un blocco lo apre.",
+      "aria": "Blocchi del processo {{nome}}",
+      "responsabile": "Responsabile: {{chi}}",
+      "uscita": "produce: {{cosa}}"
+    },
+    "card": {
+      "finalita": "Finalità",
+      "areaTipo": "Area e tipo",
+      "inizio": "Inizio",
+      "fine": "Fine",
+      "nonComprende": "Non comprende",
+      "attivatori": "Lo attivano",
+      "beneficiari": "Beneficiari",
+      "ingressi": "Ingressi",
+      "uscite": "Uscite",
+      "decisioni": "Decisioni",
+      "chiDecide": "Chi decide",
+      "inBaseA": "In base a",
+      "rischi": "Rischi e controlli",
+      "rischio": "Rischio",
+      "controllo": "Controllo",
+      "livello": "Livello",
+      "chi": "Chi",
+      "indicatori": "Indicatori del processo",
+      "indicatore": "Indicatore",
+      "formula": "Formula",
+      "misura": "Misura",
+      "frequenza": "Frequenza",
+      "direzione": "Direzione",
+      "norme": "Norme",
+      "riferimento": "Riferimento",
+      "cheCosaImpone": "Che cosa impone",
+      "relazioni": "Relazioni con gli altri processi",
+      "eccezioni": "Eccezioni",
+      "competenze": "Competenze che servono",
+      "fonti": "Fonti",
+      "numeri": {
+        "sottoprocessi": "sottoprocessi",
+        "attivita": "attività",
+        "decisioni": "decisioni",
+        "controlli": "controlli",
+        "indicatori": "indicatori",
+        "agente": "attività con agente"
+      },
+      "nessuna": "Nessuna",
+      "filiali": "Filiali (tutte)"
+    },
+    "attivitaDettaglio": {
+      "descrizione": "Che cosa si fa",
+      "natura": "Natura",
+      "ingressi": "Ingressi",
+      "uscite": "Uscite",
+      "sistemi": "Sistemi",
+      "consultate": "Unità consultate",
+      "informate": "Unità informate",
+      "decisione": "Decisione",
+      "esiti": "Esiti",
+      "prosegueCon": "prosegue con {{dove}}",
+      "agente": "Che cosa prepara l'agente",
+      "agenteNota": "L'agente prepara e segnala; decide e scrive la persona."
     }
   }
 }

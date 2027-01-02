@@ -1,0 +1,61 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Cattaneo, Davide",
+ "metodo": "GET",
+ "path": "/v1/me/kpis",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T06:18:06.556Z",
+ "corpo": {
+  "items": [
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "033a9432-3069-4830-8d2d-2486ee1c9898",
+    "kpiCode": "KPI4",
+    "kpiName": "Clienti",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": "70.9400",
+    "latestTargetValue": "85.0000",
+    "latestRecordedAt": "2025-01-07T10:31:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "2f3e9852-5ca6-4d7c-bab1-e004f4b6bf29",
+     "periodStart": "2024-01-01",
+     "periodEnd": "2024-12-31",
+     "targetValue": "85.0000",
+     "minimumValue": "70.0000",
+     "stretchValue": "100.0000",
+     "unit": null
+    }
+   },
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "7789dc5b-e271-4728-9279-3ee97425b54d",
+    "kpiCode": "AML-ALERTS",
+    "kpiName": "Tasso di risoluzione alert AML",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": "97.9900",
+    "latestTargetValue": "98.0000",
+    "latestRecordedAt": "2026-01-12T10:39:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "ddabc312-31c3-42e1-a83e-d1540b659b1e",
+     "periodStart": "2025-01-01",
+     "periodEnd": "2025-12-31",
+     "targetValue": "98.0000",
+     "minimumValue": null,
+     "stretchValue": null,
+     "unit": null
+    }
+   }
+  ],
+  "total": 2
+ }
+}

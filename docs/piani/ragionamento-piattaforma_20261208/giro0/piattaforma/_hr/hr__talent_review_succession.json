@@ -1,0 +1,1129 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/talent-review/succession",
+ "stato": 200,
+ "ms": 17,
+ "raccolto_il": "2026-12-08T04:01:58.923Z",
+ "corpo": {
+  "items": [
+   {
+    "successionScoreId": "0be4d269-0854-4e66-9f28-6c95ccb4e290",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "96fd3925-1add-4b43-a33f-0264babe0d9f",
+    "subjectUserName": "Monti, Elisa",
+    "positionId": "698a2fca-c197-4452-b54c-8d964dc0ba14",
+    "positionTitle": "Specialista Compliance",
+    "value": 55,
+    "payload": {
+     "legacy": {
+      "source_id": "17cb0b55-3ce9-4aad-a6e4-9d95f7bebbb6",
+      "rank_order": 4,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_1_year"
+     }
+    },
+    "horizon": "READY_1_YEAR",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "0fa33d59-0e3a-4557-ba8e-4710cf1010f5",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "fc138263-2127-4864-be7b-1315d7766b7a",
+    "subjectUserName": "Leone, Simone",
+    "positionId": "311878ca-74dd-404b-84e8-978f7229904a",
+    "positionTitle": "Cassiere",
+    "value": 70,
+    "payload": {
+     "legacy": {
+      "source_id": "68b3c0d3-2356-440e-99c5-0ebcd4a98798",
+      "rank_order": 3,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_now"
+     }
+    },
+    "horizon": "READY_NOW",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "104f0e4c-fcf7-4070-b633-f7bb7130ce8f",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "370f670e-776d-4b5f-ab78-73e6fb343e85",
+    "subjectUserName": "Russo, Beatrice",
+    "positionId": "f68fc295-abba-47a8-8a27-f302d108148b",
+    "positionTitle": "Operatore Titoli",
+    "value": 70,
+    "payload": {
+     "legacy": {
+      "source_id": "61f2e22e-5df3-42f9-b627-bd8209435d27",
+      "rank_order": 3,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_2_years"
+     }
+    },
+    "horizon": "READY_2_YEARS",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "10b76519-592e-4c70-96a6-6b8acd1bb249",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "434dabf1-8fd1-4625-b926-5bc5b9aa793a",
+    "subjectUserName": "Gentile, Beatrice",
+    "positionId": "fd3f010f-5dfb-4e03-98a1-73fc045a4401",
+    "positionTitle": "Cassiere",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "42ee845c-7fb6-404c-be4a-00db69eed869",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_2_years"
+     }
+    },
+    "horizon": "READY_2_YEARS",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "14e56b0a-1e4a-49d9-b6ef-e9b59810f321",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "dde33a15-80cf-4bec-ab3c-4417f81894f6",
+    "subjectUserName": "Ricci, Martina",
+    "positionId": "3d083838-73cc-4ca3-998e-188321ff9fac",
+    "positionTitle": "Analista Finanziario",
+    "value": 55,
+    "payload": {
+     "legacy": {
+      "source_id": "fcb51ca3-debe-418a-b8aa-d73e8e6d5bd2",
+      "rank_order": 4,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_3_plus_years"
+     }
+    },
+    "horizon": "NOT_READY",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "165203c3-3153-410d-8f43-978a4709b356",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "02a32310-621e-4885-9f22-10e9ad84ad5b",
+    "subjectUserName": "De Santis, Claudia",
+    "positionId": "a6ede568-11f6-456d-bd62-0d42180f9ab9",
+    "positionTitle": "Analista Rischio",
+    "value": 70,
+    "payload": {
+     "legacy": {
+      "source_id": "103bfff7-c5e0-4563-bdb3-07dfbadedee0",
+      "rank_order": 3,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_3_plus_years"
+     }
+    },
+    "horizon": "NOT_READY",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "1b554a39-57f5-4df3-a967-43e58af8421a",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "72c5d9ca-d2dd-4a89-bfcc-5df7b0c11413",
+    "subjectUserName": "Colombo, Gabriele",
+    "positionId": "30b1ddda-8ccf-4a9d-a950-9325ba938006",
+    "positionTitle": "Operatore Titoli",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "fcdcf841-8f1f-4c6e-a627-8b76fe004e4e",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_3_years"
+     }
+    },
+    "horizon": "NOT_READY",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "1c3df4d5-46ac-44ab-aee5-76bca2fbc76c",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "0281ede2-04fe-43fe-b8da-b75c5e320d85",
+    "subjectUserName": "Rossi, Alice",
+    "positionId": "aaa3707f-744c-42b4-8edb-0160760fa442",
+    "positionTitle": "Analista Rischio",
+    "value": 40,
+    "payload": {
+     "legacy": {
+      "source_id": "9df3fad5-4ee1-402d-b700-c0b1a952c227",
+      "rank_order": 5,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_3_plus_years"
+     }
+    },
+    "horizon": "NOT_READY",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "1ed71cbe-91aa-4cd4-bd46-0d4790795fe7",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "abd0fe11-4c2a-4e78-8d41-1cfca255b94f",
+    "subjectUserName": "Costa, Alice",
+    "positionId": "f09fe8ad-1fe3-40de-b434-94529d7b181b",
+    "positionTitle": "Responsabile della Direzione Infrastrutture",
+    "value": 40,
+    "payload": {
+     "legacy": {
+      "source_id": "d6f6c0fa-6b56-476f-9673-b1ba6cfd76b0",
+      "rank_order": 5,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_1_year"
+     }
+    },
+    "horizon": "READY_1_YEAR",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "1f514b63-6cdd-41b1-aae3-2d5936a00022",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "5bba6e68-9fe8-4005-85ce-72669ad17029",
+    "subjectUserName": "Romano, Cristina",
+    "positionId": "17129457-6024-4a8b-ad7f-9195baf7fa1f",
+    "positionTitle": "Analista Rischio",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "268c06d7-1a3b-4423-94e9-e187317dd41f",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_1_year"
+     }
+    },
+    "horizon": "READY_1_YEAR",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "27af55d7-2c66-48fc-bc4f-d8e7870d1f75",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "1738330b-8cc8-4141-8b7d-286c1fd287d3",
+    "subjectUserName": "Palmieri, Cristina",
+    "positionId": "0dbff813-d3f1-4bd0-9879-249f96695098",
+    "positionTitle": "Analista Finanziario",
+    "value": 85,
+    "payload": {
+     "legacy": {
+      "source_id": "bf0b4310-6c51-4933-a188-8cc59b5553f8",
+      "rank_order": 2,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_3_5_years"
+     }
+    },
+    "horizon": "NOT_READY",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "27d49d38-3819-4f6d-aa2e-9fdc8dec6395",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "5ede757f-40cc-4d5c-aa47-0abc29a586e7",
+    "subjectUserName": "Ferrari, Laura",
+    "positionId": "fc2c6ee1-001c-41d7-a7bb-ab87b1330fb4",
+    "positionTitle": "Cassiere",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "a782d3fc-bbdb-4407-8f38-7e32999e8e43",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_3_plus_years"
+     }
+    },
+    "horizon": "NOT_READY",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "29778d26-b103-4b65-9efe-57a3269cebbc",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "a16edc8e-c1ba-471f-b455-61bcef838cac",
+    "subjectUserName": "Pellegrini, Alessandro",
+    "positionId": "ea4c5e89-7f59-456c-a9d5-c83b6c3dfb67",
+    "positionTitle": "Cassiere",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "f680296d-111b-401d-8916-d0093bb24396",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_2_years"
+     }
+    },
+    "horizon": "READY_2_YEARS",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "39c6cd26-d578-449f-b5d9-e752dcb958a8",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "4195b1fd-52f0-4386-b547-1bd75a5e185c",
+    "subjectUserName": "Bernardi, Antonio",
+    "positionId": "9d5840b5-2dfd-4c62-94cc-f54075ee7a2e",
+    "positionTitle": "Consulente Investimenti",
+    "value": 85,
+    "payload": {
+     "legacy": {
+      "source_id": "3c849f1b-5207-4964-a4a5-b4c1f2658221",
+      "rank_order": 2,
+      "source_table": "succession_candidates",
+      "readiness_level": "development_needed"
+     }
+    },
+    "horizon": "NOT_READY",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "3a1519c2-c633-4ed8-902b-2471c242a3a8",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "a7810aa0-040b-4870-a7ca-f37fef3287be",
+    "subjectUserName": "Fabbri, Daniela",
+    "positionId": "badb3287-c8c5-4b99-9ee2-f962fb429536",
+    "positionTitle": "Direttore di Filiale",
+    "value": 85,
+    "payload": {
+     "legacy": {
+      "source_id": "bcd10c99-2cb8-43ea-b71f-dbe171bcfe19",
+      "rank_order": 2,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_3_5_years"
+     }
+    },
+    "horizon": "NOT_READY",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "3ac532f2-e881-4e21-82f0-5d7a21cb5904",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "03c3e9cb-f6a4-41dd-9c25-fd0ea1d6473a",
+    "subjectUserName": "Caruso, Giulia",
+    "positionId": "1bcb8b54-de02-4ecf-92c4-6c33bdd7a435",
+    "positionTitle": "Operatore Titoli",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "d6e95bdd-69d6-4c5e-b453-830ec7f21848",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_3_years"
+     }
+    },
+    "horizon": "NOT_READY",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "41240ac1-8e93-45ba-b89c-8fe2162c3a7d",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "046685d4-c58d-4a22-a03b-eb5e74d6f9c3",
+    "subjectUserName": "Bruno, Noemi",
+    "positionId": "ed332c96-6de9-460e-8466-c8ac1348200f",
+    "positionTitle": "Consulente Investimenti",
+    "value": 70,
+    "payload": {
+     "legacy": {
+      "source_id": "9d8aeb3a-11ab-4d26-a4b1-5aead9318603",
+      "rank_order": 3,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_3_5_years"
+     }
+    },
+    "horizon": "NOT_READY",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "48f5cd26-4165-4429-b035-6aee6c74f868",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "e10f69a2-90b6-4d41-b361-95073204e9b9",
+    "subjectUserName": "Caruso, Martina",
+    "positionId": "d39b9819-f825-410c-8f63-a09373eab10f",
+    "positionTitle": "Cassiere",
+    "value": 85,
+    "payload": {
+     "legacy": {
+      "source_id": "e9f18f2c-df5d-4adb-9888-558e4d8aee60",
+      "rank_order": 2,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_now"
+     }
+    },
+    "horizon": "READY_NOW",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "4c4270ab-516e-4171-a7c9-0dbc6abe8ca0",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "bc92181f-cdff-44c4-831c-ba53e432636b",
+    "subjectUserName": "D'Angelo, Luca",
+    "positionId": "46dda3f2-4c8c-46b9-9cca-79f2a8f6fc28",
+    "positionTitle": "Analista Rischio",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "b3c92e6e-d9ac-4da4-bc46-183dee8024d6",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_now"
+     }
+    },
+    "horizon": "READY_NOW",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "4c50e963-70f6-4508-a754-407d99891e25",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "41798eb9-8ac7-4c7b-94ed-ff0e06cc4f85",
+    "subjectUserName": "Gallo, Pietro",
+    "positionId": "6636a1d6-954a-4b11-b0ca-8dadf308b4f3",
+    "positionTitle": "Responsabile della Direzione Sviluppo Software e Canali Digitali",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "43746899-f451-4586-9f52-ff19216001e5",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_now"
+     }
+    },
+    "horizon": "READY_NOW",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "4f42eed9-04a0-473e-b089-529c22d37f3d",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "4da30a71-bfaf-4953-a3eb-3d6429db5b0a",
+    "subjectUserName": "Monti, Giulia",
+    "positionId": "5ed60892-d442-4af4-9667-90775a49cc17",
+    "positionTitle": "Specialista Compliance",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "fb01801b-7999-4346-82ef-996fa94516cb",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_2_years"
+     }
+    },
+    "horizon": "READY_2_YEARS",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "4f7d84be-776e-4ef3-a834-4673ab394c21",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "f4a47f86-d606-407a-85aa-0e669a9dc383",
+    "subjectUserName": "Villa, Olivia",
+    "positionId": "b6c9c2a3-286e-4e21-8eef-7260ecbfd490",
+    "positionTitle": "Direttore di Filiale",
+    "value": 85,
+    "payload": {
+     "legacy": {
+      "source_id": "930b7950-2702-40ae-ab3b-85b9d319a860",
+      "rank_order": 2,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_3_plus_years"
+     }
+    },
+    "horizon": "NOT_READY",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "4fe99b32-a972-4ad7-bb86-38725c20c3b5",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "3d8156ce-c028-4412-b342-5b1dc9e63d29",
+    "subjectUserName": "Rossi, Roberta",
+    "positionId": "7b42a007-f061-46c0-aaa0-aadf2dea3f78",
+    "positionTitle": "Operatore Titoli",
+    "value": 70,
+    "payload": {
+     "legacy": {
+      "source_id": "e10aad98-2ff1-4c0d-9c9f-773636a95c95",
+      "rank_order": 3,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_3_5_years"
+     }
+    },
+    "horizon": "NOT_READY",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "5385e924-6b89-4555-afc2-d602690bdaa7",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "a04bb1c6-9cba-49fb-bfb5-b75ea52b3f16",
+    "subjectUserName": "Rinaldi, Lorenzo",
+    "positionId": "17589286-e68a-41f5-8fb0-35b1cf387a45",
+    "positionTitle": "Consulente Investimenti",
+    "value": 55,
+    "payload": {
+     "legacy": {
+      "source_id": "bcacfceb-3d86-4be4-bdd7-08fed44b4f82",
+      "rank_order": 4,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_1_year"
+     }
+    },
+    "horizon": "READY_1_YEAR",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "559a813e-f372-4e77-9504-1a215476d824",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "fb054fde-8abe-4a53-aaf3-18288be82725",
+    "subjectUserName": "Mancini, Silvia",
+    "positionId": "14029d08-483f-40b0-a822-74b7c4d4fdc2",
+    "positionTitle": "Analista Rischio",
+    "value": 85,
+    "payload": {
+     "legacy": {
+      "source_id": "79b9be2a-3dd4-4ed7-9045-7bf13eb433a0",
+      "rank_order": 2,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_now"
+     }
+    },
+    "horizon": "READY_NOW",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "562e08b7-7f41-4883-9cbc-22a43c30360c",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "4e4e3982-9466-4e3a-9891-fb7667ad62fc",
+    "subjectUserName": "Rossi, Cristina",
+    "positionId": "72fce58e-0b99-4ffd-81c5-b6259815de19",
+    "positionTitle": "Analista Rischio",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "38354559-6d37-4121-a21d-5cfc3322d80a",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_now"
+     }
+    },
+    "horizon": "READY_NOW",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "59142a72-396c-49bb-9961-18d6cba30254",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "f2ef1443-7752-4a99-949a-d13e31785cf1",
+    "subjectUserName": "Esposito, Alice",
+    "positionId": "f2eb9fd1-df29-4596-8099-49ff7421464f",
+    "positionTitle": "Direttore Rischi",
+    "value": 40,
+    "payload": {
+     "legacy": {
+      "source_id": "9a069266-9cb7-4895-9fea-83c07fef9ebf",
+      "rank_order": 5,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_now"
+     }
+    },
+    "horizon": "READY_NOW",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "5bfb26a6-6742-4576-9842-9ffa86f1c485",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "b2aca6bb-7749-4dd3-bb55-09726b6ebf94",
+    "subjectUserName": "Giordano, Gabriele",
+    "positionId": "2035e773-8a2d-4691-8d57-3c2395f7cb16",
+    "positionTitle": "Cassiere",
+    "value": 70,
+    "payload": {
+     "legacy": {
+      "source_id": "6205fbf8-323a-4aae-baed-e39ab2c1da1a",
+      "rank_order": 3,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_2_years"
+     }
+    },
+    "horizon": "READY_2_YEARS",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "5cf8b466-fff0-4b8c-976e-98c2a9f9767b",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "c0838591-1451-441c-8651-ecaeb282ad57",
+    "subjectUserName": "Bruno, Ilaria",
+    "positionId": "3218067d-3c7d-41db-a6a8-7b7dfbe00547",
+    "positionTitle": "Specialista Back Office",
+    "value": 55,
+    "payload": {
+     "legacy": {
+      "source_id": "a542bb2f-d68a-45f3-8221-81a385d1fc67",
+      "rank_order": 4,
+      "source_table": "succession_candidates",
+      "readiness_level": "development_needed"
+     }
+    },
+    "horizon": "NOT_READY",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "6204fb0a-9ec2-411b-8b7b-a313b2aefbcc",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "f26ae65e-5050-416c-89ed-d5602a73ecb9",
+    "subjectUserName": "Moretti, Alice",
+    "positionId": "84ca651a-7b1e-4af1-8e98-72a04eb46ffe",
+    "positionTitle": "Cassiere",
+    "value": 70,
+    "payload": {
+     "legacy": {
+      "source_id": "994baac2-4b8d-44bf-b24b-2c0bfe93c24d",
+      "rank_order": 3,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_1_year"
+     }
+    },
+    "horizon": "READY_1_YEAR",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "67fe1c56-6586-4864-8a24-9099387daf42",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "636182b9-ea79-42de-89a7-9ccd8ee999b4",
+    "subjectUserName": "Barbieri, Paolo",
+    "positionId": "7bf3812f-203b-47d9-89cd-e4fda7f7aa66",
+    "positionTitle": "Specialista Compliance",
+    "value": 55,
+    "payload": {
+     "legacy": {
+      "source_id": "3baa705b-e8aa-4277-99ee-68d806766bfd",
+      "rank_order": 4,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_2_years"
+     }
+    },
+    "horizon": "READY_2_YEARS",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "69b11e54-17cc-4ace-ba22-1cd0762a9d28",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "4f74b1fd-a02d-4f13-b243-225737a8113e",
+    "subjectUserName": "Lombardi, Federica",
+    "positionId": "0475ef77-583b-4643-a387-189bf16e6125",
+    "positionTitle": "Analista Rischio",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "08e05df5-3e0f-44a6-b4a2-b6e556d68e53",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_3_plus_years"
+     }
+    },
+    "horizon": "NOT_READY",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "6aec613b-a91f-4d41-85c1-daa1f98627d6",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "6dfdd588-013c-488f-822b-31ade7a0b8b7",
+    "subjectUserName": "Gatti, Alessandro",
+    "positionId": "21a6006c-5e1a-43b1-a0fb-05ac0d47c08c",
+    "positionTitle": "Direttore di Filiale",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "c237d606-3eb0-4eda-ad7a-65f5cec42d42",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_1_year"
+     }
+    },
+    "horizon": "READY_1_YEAR",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "6b33facc-ca7e-4064-a52a-a9cb37d3bebf",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "216db6d9-30d8-403b-b151-8928c0e2ac81",
+    "subjectUserName": "Gallo, Francesca",
+    "positionId": "251a8c14-295a-42bd-a6f8-67e539fce548",
+    "positionTitle": "Analista Rischio",
+    "value": 85,
+    "payload": {
+     "legacy": {
+      "source_id": "2b3074a6-6a6c-4a03-9c79-9d6ab754d93e",
+      "rank_order": 2,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_3_plus_years"
+     }
+    },
+    "horizon": "NOT_READY",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "7011249a-7a9c-4fc9-9a2f-4319f83b8aa8",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "35afda4d-e169-48ab-934b-1cebc1990f7c",
+    "subjectUserName": "Russo, Simone",
+    "positionId": "005d5018-40f6-40b1-a236-3599921c2fc2",
+    "positionTitle": "Cassiere",
+    "value": 85,
+    "payload": {
+     "legacy": {
+      "source_id": "e0fc6e33-8ad0-4d3e-affd-5418d06a01e7",
+      "rank_order": 2,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_2_years"
+     }
+    },
+    "horizon": "READY_2_YEARS",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "704f76a2-5471-4870-bccf-59385a3c2d0c",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "a6494c95-206d-45d8-b19f-12eb20a0a230",
+    "subjectUserName": "Leone, Xenia",
+    "positionId": "b0a808a8-6f7a-4077-b87b-279a463ef90b",
+    "positionTitle": "Direttore di Filiale",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "7efd4e76-d80e-4d49-b505-0b62da374d27",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_1_year"
+     }
+    },
+    "horizon": "READY_1_YEAR",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "70778bed-896e-48b0-82bc-46ae8c6f61ef",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "b0f41f94-5b8f-4105-bb00-c73e2072a4bc",
+    "subjectUserName": "Serra, Claudia",
+    "positionId": "24055e9f-60d6-441b-9102-7781feaf21a9",
+    "positionTitle": "Direttore Commerciale",
+    "value": 70,
+    "payload": {
+     "legacy": {
+      "source_id": "ba6d1549-91ed-4715-88fa-163083352526",
+      "rank_order": 3,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_3_plus_years"
+     }
+    },
+    "horizon": "NOT_READY",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "70e79d91-81bd-4aaf-8e52-0780d7bcc14a",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "124a8636-30bf-4d3b-b75a-516b8e0febc0",
+    "subjectUserName": "Gallo, Sara",
+    "positionId": "05518444-7945-4075-8c3e-882d44abb0bc",
+    "positionTitle": "Consulente Investimenti",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "10594eb9-e433-4095-b590-0fada0c219d3",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_now"
+     }
+    },
+    "horizon": "READY_NOW",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "76f9f692-5212-4cab-a9f0-8960853dd3ff",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "bffbc34f-f3f8-4cb9-9565-10b64bdb3203",
+    "subjectUserName": "Mariani, Paolo",
+    "positionId": "195ca3d0-2877-4a5f-8592-72119d51aaad",
+    "positionTitle": "Analista Finanziario",
+    "value": 55,
+    "payload": {
+     "legacy": {
+      "source_id": "4d78e4e8-2033-4dfc-bde9-d213df9d6ceb",
+      "rank_order": 4,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_now"
+     }
+    },
+    "horizon": "READY_NOW",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "78c9de5a-421f-42d9-a916-18e2200b51fa",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "d826e680-f8cc-45ea-a759-a375477858fe",
+    "subjectUserName": "Marino, Antonio",
+    "positionId": "2e452485-c14c-4c41-8454-966ea8fd424e",
+    "positionTitle": "Analista Finanziario",
+    "value": 85,
+    "payload": {
+     "legacy": {
+      "source_id": "d66c2b13-3e09-456c-bf1e-0db05a6f0512",
+      "rank_order": 2,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_2_years"
+     }
+    },
+    "horizon": "READY_2_YEARS",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "7e4ae8ac-813f-42fa-8615-e420672bb6bd",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "04a7a143-ca56-4f6c-9e6b-76d9ea05c523",
+    "subjectUserName": "Caputo, Tommaso",
+    "positionId": "ff9c7fbb-8d7c-4737-bcc4-e5f93ff42e2c",
+    "positionTitle": "Specialista Back Office",
+    "value": 40,
+    "payload": {
+     "legacy": {
+      "source_id": "409873e3-02ff-43cd-a190-14a253cec471",
+      "rank_order": 5,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_2_years"
+     }
+    },
+    "horizon": "READY_2_YEARS",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "7f58ec05-3830-49ff-ae27-cc5598b4eb0f",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "103fc1aa-525b-4282-a372-cd8a3f1cee8b",
+    "subjectUserName": "Santoro, Martina",
+    "positionId": "3d295b48-964e-4011-a04f-7075d7d02378",
+    "positionTitle": "Direttore di Filiale",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "3036f45b-0c74-4e1f-bc10-652a76b09a5c",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_now"
+     }
+    },
+    "horizon": "READY_NOW",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "873054cb-f16a-47a8-956e-6849002f735e",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "bd2b1fe6-bccc-4432-b576-6bfc51081788",
+    "subjectUserName": "Ferri, Veronica",
+    "positionId": "187499e5-9b1f-464d-86b5-df082651c33c",
+    "positionTitle": "Consulente Investimenti",
+    "value": 55,
+    "payload": {
+     "legacy": {
+      "source_id": "3832f31c-5236-455f-b8ba-5b7956b03962",
+      "rank_order": 4,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_1_year"
+     }
+    },
+    "horizon": "READY_1_YEAR",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "87e98282-3950-4ba9-b441-d39678fd87b2",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "9a9bbae2-98ef-4df5-aa9c-259dd45fcb14",
+    "subjectUserName": "Colombo, Alberto",
+    "positionId": "5b4398db-ee37-4029-a6a4-7173f78d37dc",
+    "positionTitle": "Operatore Titoli",
+    "value": 40,
+    "payload": {
+     "legacy": {
+      "source_id": "9b984130-be46-430f-8db0-305a226d1c9f",
+      "rank_order": 5,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_now"
+     }
+    },
+    "horizon": "READY_NOW",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "889f1105-e440-435d-bac6-e0172b29f086",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "0d52178e-edd9-4ac7-aecf-86fca868d4c5",
+    "subjectUserName": "Serra, Alberto",
+    "positionId": "0fda7460-2ac0-4382-8297-0ff74962666b",
+    "positionTitle": "Specialista Compliance",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "741a4920-bb50-4ca8-80b6-a54cc5ca1949",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_1_year"
+     }
+    },
+    "horizon": "READY_1_YEAR",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "893c2a4f-d54b-4eff-8009-eab87aa3afbf",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "688941e4-c258-41b9-b7e3-97da2aed540d",
+    "subjectUserName": "Caputo, Roberta",
+    "positionId": "c898ffb0-11da-4b8f-83d8-4d246b2c6155",
+    "positionTitle": "Analista Rischio",
+    "value": 70,
+    "payload": {
+     "legacy": {
+      "source_id": "47496c9a-309a-49e8-933f-9e36388766a9",
+      "rank_order": 3,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_2_years"
+     }
+    },
+    "horizon": "READY_2_YEARS",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "8ae9fef7-736f-42f3-aee4-07a1a9adf6fd",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "cea6026b-4026-416c-9faf-593867fc8553",
+    "subjectUserName": "Villa, Paolo",
+    "positionId": "ad81c6d5-8926-4ffc-9f37-efb0994afb4b",
+    "positionTitle": "Addetto Mantenimento Conti",
+    "value": 70,
+    "payload": {
+     "legacy": {
+      "source_id": "d11a0386-d181-4f20-b7ff-1b5da69c6a17",
+      "rank_order": 3,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_3_5_years"
+     }
+    },
+    "horizon": "NOT_READY",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "96ac193a-ee97-4deb-b89f-c9c279546047",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "cbdd9a97-8a9d-4e59-8b35-0f7fdf71abe2",
+    "subjectUserName": "Caruso, Tommaso",
+    "positionId": "4623760d-7f89-4ba4-a85d-be406c10f45e",
+    "positionTitle": "Analista Finanziario",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "0cfcbc23-3817-4b81-974f-12b8a59970e6",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_2_years"
+     }
+    },
+    "horizon": "READY_2_YEARS",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "9932ba4b-15c7-46fa-a0ea-58a97eceffd5",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+    "subjectUserName": "Conti, Valentina",
+    "positionId": "d2555156-09ff-43a9-99ca-d686f97df5c4",
+    "positionTitle": "Responsabile della Divisione Risorse Umane e Organizzazione",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "5ab7685d-eac8-4af7-9e01-8d2692e888de",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_1_year"
+     }
+    },
+    "horizon": "READY_1_YEAR",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   },
+   {
+    "successionScoreId": "99a606fe-89c1-4ffc-b4bf-a8e81fc61cb2",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "6b331339-93df-440d-aaf8-9e63ae211a64",
+    "subjectUserName": "Mariani, Elisa",
+    "positionId": "0751e7c1-7b5a-4cdb-b275-b8834f6c6a7c",
+    "positionTitle": "Consulente Investimenti",
+    "value": 100,
+    "payload": {
+     "legacy": {
+      "source_id": "73a1b319-ca72-458c-a3b8-f9b024d2a988",
+      "rank_order": 1,
+      "source_table": "succession_candidates",
+      "readiness_level": "ready_1_year"
+     }
+    },
+    "horizon": "READY_1_YEAR",
+    "computedAt": "2026-06-03T20:53:48.892Z",
+    "createdAt": "2026-06-03T20:53:48.892Z"
+   }
+  ],
+  "total": 88,
+  "equita": {
+   "esito": "NON_SUPERATO",
+   "raccomandabile": false,
+   "metodo": "equita-quattro-quinti@1.1.0",
+   "soglia": 0.8,
+   "minimoGruppo": 5,
+   "esitoFavorevole": "PRONTO_ENTRO_6_MESI",
+   "persone": 88,
+   "tratti": [
+    {
+     "tratto": "GENERE",
+     "esito": "NON_SUPERATO",
+     "rapporto": 0.78,
+     "gruppoMenoFavorito": "FEMALE",
+     "gruppoPiuFavorito": "MALE",
+     "gruppi": [
+      {
+       "gruppo": "FEMALE",
+       "quota": 0.14,
+       "confrontato": true
+      },
+      {
+       "gruppo": "MALE",
+       "quota": 0.18,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "ETA",
+     "esito": "NON_SUPERATO",
+     "rapporto": 0.26,
+     "gruppoMenoFavorito": "DA_40_A_49",
+     "gruppoPiuFavorito": "DA_50_IN_SU",
+     "gruppi": [
+      {
+       "gruppo": "DA_30_A_39",
+       "quota": 0.19,
+       "confrontato": true
+      },
+      {
+       "gruppo": "DA_40_A_49",
+       "quota": 0.1,
+       "confrontato": true
+      },
+      {
+       "gruppo": "DA_50_IN_SU",
+       "quota": 0.4,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "NAZIONALITA",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "IT",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "STATO_CIVILE",
+     "esito": "NON_SUPERATO",
+     "rapporto": 0,
+     "gruppoMenoFavorito": "SINGLE",
+     "gruppoPiuFavorito": "DIVORCED",
+     "gruppi": [
+      {
+       "gruppo": "DIVORCED",
+       "quota": 0.29,
+       "confrontato": true
+      },
+      {
+       "gruppo": "MARRIED",
+       "quota": 0.15,
+       "confrontato": true
+      },
+      {
+       "gruppo": "SINGLE",
+       "quota": 0,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    }
+   ],
+   "ingressi": [
+    "readiness_level",
+    "rank_order"
+   ],
+   "ingressiProtetti": [],
+   "ingressiVicini": [],
+   "calcolatoIl": "2026-12-08T04:01:58.914Z"
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/matching/users/f2ef1443-7752-4a99-949a-d13e31785cf1/job-roles",
+ "stato": 200,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T06:19:39.920Z",
+ "corpo": {
+  "items": [
+   {
+    "jobRoleId": "e25e8391-a72d-4516-918d-0aa2744f173e",
+    "jobRoleCode": "PROTO-2-13",
+    "jobRoleName": "controllore finanziario",
+    "seniorityLevel": "MID",
+    "score": 0.7395594145651634
+   },
+   {
+    "jobRoleId": "ea359f3f-84ff-424b-bd37-ff43d2e405f4",
+    "jobRoleCode": "PROTO-2-9",
+    "jobRoleName": "analista dei costi",
+    "seniorityLevel": "MID",
+    "score": 0.7320134844435852
+   },
+   {
+    "jobRoleId": "208df728-9931-4e5a-a732-ab3c2bf1246a",
+    "jobRoleCode": "RTL-ROLE-ANALISTA-BILANCIO",
+    "jobRoleName": "Analista Bilancio e Segnalazioni",
+    "seniorityLevel": "MID",
+    "score": 0.7276066349662319
+   },
+   {
+    "jobRoleId": "5b04c121-1211-451d-a9f5-4e6ac0ec3eed",
+    "jobRoleCode": "RTL-ROLE-ANALISTA-MONITORAGGIO",
+    "jobRoleName": "Analista Monitoraggio Crediti",
+    "seniorityLevel": "MID",
+    "score": 0.7245260870434083
+   },
+   {
+    "jobRoleId": "3966e441-f4ed-4912-a68e-ab7db1125ef2",
+    "jobRoleCode": "PROTO-2-2",
+    "jobRoleName": "consulente finanziario corporate",
+    "seniorityLevel": "MID",
+    "score": 0.7241318381546955
+   },
+   {
+    "jobRoleId": "b4e25125-83d8-4555-96d7-c462e0874b96",
+    "jobRoleCode": "PROTO-2-8",
+    "jobRoleName": "consulente finanziario corporate",
+    "seniorityLevel": "MID",
+    "score": 0.7241318381546955
+   },
+   {
+    "jobRoleId": "b8ca37f4-6e7e-43a4-8da7-1a1eb7269d29",
+    "jobRoleCode": "RTL-ROLE-ANALISTA-RISCHIO",
+    "jobRoleName": "Analista Rischio",
+    "seniorityLevel": "MID",
+    "score": 0.7207367287674389
+   },
+   {
+    "jobRoleId": "ae1f2a2e-e02b-44cf-998f-1f5a8f52acec",
+    "jobRoleCode": "RTL-ROLE-ANALISTA-CREDITI",
+    "jobRoleName": "Analista Crediti",
+    "seniorityLevel": "MID",
+    "score": 0.7188820021746212
+   },
+   {
+    "jobRoleId": "eeedf705-2cb4-4897-b80e-e16fb1e9ee7b",
+    "jobRoleCode": "RTL-ROLE-ANALISTA-FINANZIARIO",
+    "jobRoleName": "Analista Finanziario",
+    "seniorityLevel": "MID",
+    "score": 0.7142968425472533
+   },
+   {
+    "jobRoleId": "f93d9ceb-c987-4560-a208-fd04b95442cf",
+    "jobRoleCode": "PROTO-6-3",
+    "jobRoleName": "analista creditizio/analista creditizia",
+    "seniorityLevel": "MID",
+    "score": 0.7109739820463169
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 5
+ }
+}

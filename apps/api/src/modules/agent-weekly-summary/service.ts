@@ -38,7 +38,7 @@ function radice(): string {
 let catalogo: Map<string, OperazioneAtlante> | undefined;
 
 /** concetto/operazione → metodo e permesso. Senza file: mappa vuota, le operazioni restano senza nome. */
-function operazioni(): Map<string, OperazioneAtlante> {
+export function operazioni(): Map<string, OperazioneAtlante> {
   if (catalogo) return catalogo;
   const m = new Map<string, OperazioneAtlante>();
   try {

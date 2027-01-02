@@ -111,6 +111,10 @@ export const UserListQuerySchema = z.object({
    *  un mandato di piattaforma filtra per tenant; per chi ha un tenant e' ignorato,
    *  perche' il perimetro lo decide il servizio, non la richiesta. */
   tenantId: z.uuid().optional(),
+  /** F3c: «IN_FORZA» = le persone che oggi lavorano nell'organizzazione (non disattivate, cessazione
+   *  non ancora arrivata); «USCITI» = gli ex dipendenti, che restano nel tenant con la loro storia.
+   *  Assente = tutte le utenze, come prima. */
+  presenza: z.enum(["IN_FORZA", "USCITI"]).optional(),
   ...paginationFields(200, 50),
 });
 export type UserListQuery = z.infer<typeof UserListQuerySchema>;
@@ -180,3 +184,23 @@ export const GrantIdParamSchema = z.object({
   grantId: z.uuid(),
 });
 export type GrantIdParam = z.infer<typeof GrantIdParamSchema>;
+
+/* --- POST /v1/users/:id/access/remove · restore ------------------------ */
+
+/** Togliere subito gli accessi, o ridarli: sempre con un motivo, che resta nella traccia. */
+export const AccessChangeBodySchema = z.object({ reason: z.string().trim().min(3).max(500) });
+export type AccessChangeBody = z.infer<typeof AccessChangeBodySchema>;
+
+export const UserAccessSchema = z.object({
+  status: UserStatusSchema,
+  /** Se chi guarda può togliere o ridare gli accessi a questa persona: la pagina offre il comando solo allora. */
+  canChange: z.boolean(),
+  /** Dal più recente; vuoto per chi non amministra le utenze. */
+  items: z.array(z.object({
+    action: z.enum(["REMOVED", "RESTORED"]),
+    reason: z.string(),
+    at: z.iso.datetime(),
+    byName: z.string().nullable(),
+  })),
+});
+export type UserAccess = z.infer<typeof UserAccessSchema>;

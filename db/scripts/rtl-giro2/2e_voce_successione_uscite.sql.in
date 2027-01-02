@@ -1,0 +1,154 @@
+-- Giro 2, onda 2e (Enzo 13/12/2026): la voce della persona, la successione, la carriera e le uscite di RTL Bank coerenti coi fatti.
+-- GENERATO da genera_2e.py a partire da questo modello (2e_voce_successione_uscite.sql.in) e dalla fotografia dati/*.psv: non si modifica a mano.
+-- Regole E1-E5 in testa a genera_2e.py. Giornale: staging.rtl_giro2_undo (onda '2e'); ritorno: 2e_ritorno.sql.
+-- Non cambia: voti, caselle, date e stati delle valutazioni; esiti e importi dei compensi; persone, posizioni, pool e candidati (salvo la prontezza).
+\set ON_ERROR_STOP on
+\set rtl '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+BEGIN;
+SET LOCAL TimeZone = 'Europe/Rome';
+
+CREATE TABLE IF NOT EXISTS staging.rtl_giro2_undo (
+  salvato_il timestamptz NOT NULL DEFAULT now(),
+  onda       text NOT NULL,
+  tabella    text NOT NULL,
+  chiave     uuid NOT NULL,
+  campo      text NOT NULL,
+  prima      jsonb,
+  dopo       jsonb,
+  PRIMARY KEY (onda, tabella, chiave, campo)
+);
+
+CREATE TEMP TABLE g2e_rev(id uuid PRIMARY KEY, forza text, migliorare text, commento text, piano text, aspirazioni text) ON COMMIT DROP;
+INSERT INTO g2e_rev VALUES
+@@TESTI@@;
+CREATE TEMP TABLE g2e_racc(id uuid PRIMARY KEY, testo text) ON COMMIT DROP;
+INSERT INTO g2e_racc VALUES
+@@RACCOMANDAZIONI@@;
+CREATE TEMP TABLE g2e_tgt(id uuid, stato text, nota text) ON COMMIT DROP;
+INSERT INTO g2e_tgt VALUES
+@@OBIETTIVI@@;
+DELETE FROM g2e_tgt WHERE id IS NULL;
+CREATE TEMP TABLE g2e_cand(id uuid, livello text, punteggio numeric, motivo text) ON COMMIT DROP;
+INSERT INTO g2e_cand VALUES
+@@CANDIDATI@@;
+DELETE FROM g2e_cand WHERE id IS NULL;
+CREATE TEMP TABLE g2e_usc(utente uuid PRIMARY KEY, data date, categoria text, rimpianta boolean, ragione text) ON COMMIT DROP;
+INSERT INTO g2e_usc VALUES
+@@USCITE@@;
+
+CREATE TEMP TABLE g2e_intatto ON COMMIT DROP AS
+SELECT (SELECT md5(string_agg(concat_ws(',', r.review_id, r.review_overall_rating, r.review_goal_achievement_rating, r.review_competency_rating,
+                                        r.review_performance_box, r.review_potential_box, r.review_status, r.review_period_end), ';' ORDER BY r.review_id))
+          FROM sys.sys_performance_reviews r WHERE r.review_tenant_id = :'rtl') AS voti,
+       (SELECT md5(string_agg(concat_ws(',', c.compensation_recommendation_id, c.compensation_recommendation_signal, c.compensation_recommendation_amount_eur), ';'
+                              ORDER BY c.compensation_recommendation_id))
+          FROM sys.sys_compensation_recommendations c WHERE c.compensation_recommendation_tenant_id = :'rtl') AS compensi,
+       (SELECT count(*) FROM sys.sys_successor_candidates c WHERE c.successor_candidate_tenant_id = :'rtl') AS candidati,
+       (SELECT count(*) FROM sys.sys_users WHERE user_tenant_id = :'rtl') AS persone;
+
+DO $g$ DECLARE n int; BEGIN
+  SELECT count(*) INTO n FROM g2e_rev g JOIN sys.sys_performance_reviews r ON r.review_id = g.id AND r.review_status = 'COMPLETED';
+  IF n <> @@N_TESTI@@ THEN RAISE EXCEPTION '2e: valutazioni chiuse del modello presenti % su @@N_TESTI@@: prima l''onda 2b, o rifare la fotografia', n; END IF;
+  SELECT count(*) INTO n FROM g2e_racc g JOIN sys.sys_compensation_recommendations c ON c.compensation_recommendation_id = g.id;
+  IF n <> @@N_RACC@@ THEN RAISE EXCEPTION '2e: raccomandazioni presenti % su @@N_RACC@@: rifare la fotografia', n; END IF;
+  SELECT count(*) INTO n FROM g2e_usc g JOIN sys.sys_users u ON u.user_id = g.utente AND u.user_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+   WHERE u.user_status = 'DEACTIVATED';
+  IF n <> @@N_USCITE@@ THEN RAISE EXCEPTION '2e: persone uscite presenti % su @@N_USCITE@@: rifare la fotografia', n; END IF;
+  SELECT count(*) INTO n FROM g2e_tgt g WHERE NOT EXISTS (SELECT 1 FROM sys.sys_user_target_positions t WHERE t.user_target_position_id = g.id);
+  IF n > 0 THEN RAISE EXCEPTION '2e: % obiettivi di carriera del modello non ci sono più: rifare la fotografia', n; END IF;
+  SELECT count(*) INTO n FROM g2e_cand g WHERE NOT EXISTS (SELECT 1 FROM sys.sys_successor_candidates c WHERE c.successor_candidate_id = g.id);
+  IF n > 0 THEN RAISE EXCEPTION '2e: % candidati del modello non ci sono più: rifare la fotografia', n; END IF;
+END $g$;
+
+-- E1. I testi delle valutazioni.
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2e', 'sys_performance_reviews', r.review_id, 'testi',
+       jsonb_build_object('forza', r.review_strengths, 'migliorare', r.review_areas_for_improvement, 'commento', r.review_manager_comments,
+                          'piano', r.review_development_plan, 'aspirazioni', r.review_career_aspirations),
+       jsonb_build_object('forza', g.forza, 'migliorare', g.migliorare, 'commento', g.commento, 'piano', g.piano, 'aspirazioni', g.aspirazioni)
+  FROM g2e_rev g JOIN sys.sys_performance_reviews r ON r.review_id = g.id
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_performance_reviews r
+   SET review_strengths = g.forza, review_areas_for_improvement = g.migliorare, review_manager_comments = g.commento,
+       review_development_plan = g.piano, review_career_aspirations = g.aspirazioni
+  FROM g2e_rev g
+ WHERE r.review_id = g.id
+   AND (r.review_strengths, r.review_areas_for_improvement, r.review_manager_comments, r.review_development_plan, r.review_career_aspirations)
+       IS DISTINCT FROM (g.forza, g.migliorare, g.commento, g.piano, g.aspirazioni);
+
+-- E2. Il perché delle raccomandazioni di compenso.
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2e', 'sys_compensation_recommendations', c.compensation_recommendation_id, 'narrative',
+       to_jsonb(c.compensation_recommendation_narrative), to_jsonb(g.testo)
+  FROM g2e_racc g JOIN sys.sys_compensation_recommendations c ON c.compensation_recommendation_id = g.id
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_compensation_recommendations c SET compensation_recommendation_narrative = g.testo
+  FROM g2e_racc g WHERE c.compensation_recommendation_id = g.id AND c.compensation_recommendation_narrative IS DISTINCT FROM g.testo;
+
+-- E3. Obiettivi di carriera che non sono una crescita.
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2e', 'sys_user_target_positions', t.user_target_position_id, 'revisione',
+       jsonb_build_object('stato', t.user_target_position_review_status, 'nota', t.user_target_position_review_notes),
+       jsonb_build_object('stato', g.stato, 'nota', g.nota)
+  FROM g2e_tgt g JOIN sys.sys_user_target_positions t ON t.user_target_position_id = g.id
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_user_target_positions t SET user_target_position_review_status = g.stato, user_target_position_review_notes = g.nota
+  FROM g2e_tgt g
+ WHERE t.user_target_position_id = g.id
+   AND (t.user_target_position_review_status, t.user_target_position_review_notes) IS DISTINCT FROM (g.stato, g.nota);
+
+-- E4. La prontezza dei candidati alla successione, con la sua valutazione nuova.
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo, prima, dopo)
+SELECT '2e', 'sys_successor_candidates', c.successor_candidate_id, 'successor_candidate_readiness_level',
+       to_jsonb(c.successor_candidate_readiness_level), to_jsonb(g.livello)
+  FROM g2e_cand g JOIN sys.sys_successor_candidates c ON c.successor_candidate_id = g.id
+ON CONFLICT DO NOTHING;
+UPDATE sys.sys_successor_candidates c SET successor_candidate_readiness_level = g.livello
+  FROM g2e_cand g WHERE c.successor_candidate_id = g.id AND c.successor_candidate_readiness_level IS DISTINCT FROM g.livello;
+WITH nuove AS (
+  INSERT INTO sys.sys_successor_readiness(successor_readiness_id, successor_readiness_candidate_id, successor_readiness_tenant_id,
+         successor_readiness_score, successor_readiness_horizon, successor_readiness_payload, successor_readiness_assessed_at)
+  SELECT uuid_generate_v5('6f1d2c3a-9b0e-4c55-8a51-2a7e3f0c1d20'::uuid, 'giro2:2e:prontezza:' || g.id), g.id, :'rtl', g.punteggio, g.livello,
+         jsonb_build_object('giro2', jsonb_build_object('onda', '2e', 'motivo', g.motivo)),
+         (DATE '@@DATA_PRONTEZZA@@' + time '15:00') AT TIME ZONE 'Europe/Rome'
+    FROM g2e_cand g
+   WHERE NOT EXISTS (SELECT 1 FROM sys.sys_successor_readiness x
+                      WHERE x.successor_readiness_id = uuid_generate_v5('6f1d2c3a-9b0e-4c55-8a51-2a7e3f0c1d20'::uuid, 'giro2:2e:prontezza:' || g.id))
+  RETURNING successor_readiness_id)
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo) SELECT '2e', 'sys_successor_readiness', successor_readiness_id, 'ins' FROM nuove
+ON CONFLICT DO NOTHING;
+
+-- E5. Il giudizio proposto su ogni uscita (lo conferma una persona dalla piattaforma).
+WITH nuove AS (
+  INSERT INTO sys.sys_employment_exit_assessments(exit_assessment_id, exit_assessment_tenant_id, exit_assessment_user_id, exit_assessment_exit_date,
+         exit_assessment_category, exit_assessment_regretted, exit_assessment_status, exit_assessment_origin, exit_assessment_rationale)
+  SELECT uuid_generate_v5('6f1d2c3a-9b0e-4c55-8a51-2a7e3f0c1d20'::uuid, 'giro2:2e:uscita:' || g.utente || ':' || g.data), :'rtl', g.utente, g.data,
+         g.categoria, g.rimpianta, 'PROPOSTA', 'PROPOSTA_AGENTE', g.ragione
+    FROM g2e_usc g
+   WHERE NOT EXISTS (SELECT 1 FROM sys.sys_employment_exit_assessments x WHERE x.exit_assessment_user_id = g.utente AND x.exit_assessment_exit_date = g.data)
+  RETURNING exit_assessment_id)
+INSERT INTO staging.rtl_giro2_undo(onda, tabella, chiave, campo) SELECT '2e', 'sys_employment_exit_assessments', exit_assessment_id, 'ins' FROM nuove
+ON CONFLICT DO NOTHING;
+
+DO $g$ DECLARE d record; BEGIN
+  SELECT i.voti = (SELECT md5(string_agg(concat_ws(',', r.review_id, r.review_overall_rating, r.review_goal_achievement_rating, r.review_competency_rating,
+                                         r.review_performance_box, r.review_potential_box, r.review_status, r.review_period_end), ';' ORDER BY r.review_id))
+                     FROM sys.sys_performance_reviews r WHERE r.review_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0') AS v,
+         i.compensi = (SELECT md5(string_agg(concat_ws(',', c.compensation_recommendation_id, c.compensation_recommendation_signal, c.compensation_recommendation_amount_eur), ';'
+                               ORDER BY c.compensation_recommendation_id))
+                         FROM sys.sys_compensation_recommendations c WHERE c.compensation_recommendation_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0') AS c,
+         i.candidati = (SELECT count(*) FROM sys.sys_successor_candidates c WHERE c.successor_candidate_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0') AS k,
+         i.persone = (SELECT count(*) FROM sys.sys_users WHERE user_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0') AS p
+    INTO d FROM g2e_intatto i;
+  IF NOT (d.v AND d.c AND d.k AND d.p) THEN
+    RAISE EXCEPTION '2e: è cambiato ciò che non doveva (voti %, compensi %, candidati %, persone %)', d.v, d.c, d.k, d.p;
+  END IF;
+END $g$;
+
+SELECT '2e ok' AS esito,
+       (SELECT count(*) FROM staging.rtl_giro2_undo WHERE onda = '2e') AS righe_giornale,
+       (SELECT count(*) FROM g2e_rev) AS valutazioni,
+       (SELECT count(*) FROM g2e_tgt) AS obiettivi_respinti,
+       (SELECT count(*) FROM g2e_cand) AS prontezze,
+       (SELECT count(*) FROM g2e_usc) AS uscite;
+COMMIT;

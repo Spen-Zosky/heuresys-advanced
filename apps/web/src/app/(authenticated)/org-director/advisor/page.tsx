@@ -173,6 +173,8 @@ export default function AdvisorPage() {
               rules: data.rulesEvaluated.length,
               discarded: data.discarded,
               model: data.modelVersion,
+              // G1-14: le regole leggono i dati di quel momento; la lettura non scrive più niente.
+              quando: fmt.dataOra(data.generatedAt),
             })
           : t("advisor.methodIdle")}
       </p>

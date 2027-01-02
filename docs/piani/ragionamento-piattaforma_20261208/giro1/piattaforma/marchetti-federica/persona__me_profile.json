@@ -1,0 +1,40 @@
+{
+ "vista": "persona",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/me/profile",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T06:16:20.658Z",
+ "corpo": {
+  "userId": "9f018d3b-438c-490f-85d3-dfb0723b6426",
+  "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+  "email": "federica.marchetti@rtl-bank.org",
+  "displayName": "Federica Marchetti",
+  "locale": "it-IT",
+  "timezone": "Europe/Rome",
+  "roles": [
+   "CEO",
+   "USER"
+  ],
+  "bio": null,
+  "pictureUri": null,
+  "phone": "+39 338 842 3486",
+  "linkedinUri": null,
+  "contactPrefs": {},
+  "metadata": {
+   "source": "ws1-rederive",
+   "phone_work": "+39 02 5788",
+   "address_city": "Monza",
+   "phone_mobile": "+39 338 842 3486",
+   "address_country": "IT",
+   "legacy_employee_id": "5c50a8cc-da3c-4a4e-a8f9-96f221f299fe",
+   "emergency_contact_name": "Giuseppe Marchetti",
+   "emergency_contact_phone": "+39 348 453 7781",
+   "emergency_contact_relationship": "parent"
+  },
+  "createdAt": "2026-06-01T19:50:37.084Z",
+  "updatedAt": "2026-06-01T19:50:37.084Z"
+ }
+}

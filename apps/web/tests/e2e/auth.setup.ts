@@ -12,7 +12,7 @@
  */
 
 import { test as setup } from "@playwright/test";
-import { API_BASE, completeMfaIfChallenged, fillLoginForm, PERSONAS, passwordFor } from "./fixtures";
+import { API_BASE, chooseProfileIfAsked, completeMfaIfChallenged, fillLoginForm, PERSONAS, passwordFor } from "./fixtures";
 
 const TARGET_PERSONAS = [
   "platformAdmin",
@@ -39,6 +39,7 @@ for (const key of TARGET_PERSONAS) {
     // S983 WS-E: under the live mandatory policy the submit lands on the TOTP
     // step — complete it with the fixture secret; pre-flip this is a no-op.
     await completeMfaIfChallenged(page, persona.email);
+    await chooseProfileIfAsked(page, key);
     await page.waitForURL(`**${persona.expectedLandingPath}`, { timeout: 45_000 });
     // D-25 pre-run baseline restore: a previous run that crashed mid-suite can
     // leave a stale server-side locale='en' (i18n-en / me-preferences restore

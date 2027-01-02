@@ -112,3 +112,50 @@ export function concettiPer(
     return daSinonimi.has(id) || testo.includes(q) || parole.some((p) => testo.includes(p));
   });
 }
+
+/**
+ * R3 del piano RAG (ADR-0065 D4): il punteggio con cui `concettiPer` ordina ciò che trova. Due punti
+ * per ogni radice di `SINONIMI` che porta al concetto, uno se la domanda o una sua parola lunga
+ * compare nell'identificativo o nelle operazioni. Prima i concetti uscivano in ordine alfabetico, e
+ * i primi tre non dicevano niente.
+ */
+export function punteggiConcetti(
+  domanda: string,
+  candidati: readonly string[],
+  testoDi: (id: string) => string = () => "",
+): Map<string, number> {
+  const q = domanda.trim().toLowerCase();
+  const out = new Map<string, number>();
+  if (!q) return out;
+  const parole = q.split(/[\s,;:/]+/).filter((p) => p.length >= 5);
+  const ammessi = new Set(candidati);
+  for (const [radice, concetti] of SINONIMI) {
+    if (!q.includes(radice)) continue;
+    for (const c of concetti) if (ammessi.has(c)) out.set(c, (out.get(c) ?? 0) + 2);
+  }
+  for (const id of candidati) {
+    const testo = `${id} ${testoDi(id)}`.toLowerCase();
+    if (testo.includes(q) || parole.some((p) => testo.includes(p))) out.set(id, (out.get(id) ?? 0) + 1);
+  }
+  return out;
+}
+
+/**
+ * La fusione per rango reciproco (RRF, k = 60) di due elenchi: i concetti trovati da
+ * `punteggiConcetti` (ordinati per punteggio) e quelli che la biblioteca dell'assistente trova per
+ * parole e per significato (`GET /v1/assistant-knowledge/concepts`, già in ordine). Restano solo i
+ * candidati della mappa: un concetto che la biblioteca conosce e la mappa no non è invocabile.
+ */
+export function ordinaConcetti(
+  punteggi: ReadonlyMap<string, number>,
+  daBiblioteca: readonly string[],
+  candidati: readonly string[],
+): string[] {
+  const ammessi = new Set(candidati);
+  const primo = [...punteggi.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([id]) => id);
+  const secondo = daBiblioteca.filter((id, i) => ammessi.has(id) && daBiblioteca.indexOf(id) === i);
+  const somma = new Map<string, number>();
+  primo.forEach((id, i) => somma.set(id, (somma.get(id) ?? 0) + 1 / (60 + i + 1)));
+  secondo.forEach((id, i) => somma.set(id, (somma.get(id) ?? 0) + 1 / (60 + i + 1)));
+  return [...somma.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([id]) => id);
+}

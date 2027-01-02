@@ -29,6 +29,22 @@ module.exports = {
   experimental: {
     optimizePackageImports: ["lucide-react", "@heuresys/ui"],
   },
+  // `@aws-sdk/client-s3` e' un require opzionale di unzipper >= 0.12 (exceljs, via @heuresys/ui),
+  // usato solo da `Open.s3_v3`, che il web non chiama: senza questo alias webpack e Turbopack
+  // falliscono la build con «Module not found» (PR #787, alert Dependabot 298). Le due voci vanno
+  // tenute insieme: con un `webpack` senza `turbopack`, `next build` (Turbopack) si rifiuta di partire.
+  turbopack: {
+    resolveAlias: {
+      "@aws-sdk/client-s3": "./stubs/aws-sdk-client-s3.js",
+    },
+  },
+  webpack(config) {
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      "@aws-sdk/client-s3": path.join(__dirname, "stubs", "aws-sdk-client-s3.js"),
+    };
+    return config;
+  },
   // Proxy /api/* to the Fastify API so cookies (HttpOnly, SameSite=Lax) remain
   // same-origin and CSRF double-submit works without CORS preflights.
   //

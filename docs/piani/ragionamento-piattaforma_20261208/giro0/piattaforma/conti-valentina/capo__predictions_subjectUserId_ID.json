@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/predictions?subjectUserId=15c601d0-c78e-4b86-8eb6-5f664c7046d1",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T03:58:09.953Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: predictions:read",
+   "requestId": "26470a9e-8d09-4038-8357-a6e5a7735753"
+  }
+ }
+}

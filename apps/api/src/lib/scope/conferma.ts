@@ -19,6 +19,9 @@
  *      nell'access token (claim `sua`): la decisione non va al database. Il login con il
  *      secondo fattore la mette, `/v1/auth/mfa/step-up/verify` la rinnova e riemette il token,
  *      il rinnovo del token la porta avanti senza rinnovarla (colonna della mig. 000476).
+ *      Per un gettone d'agente l'ora non viene dal gettone ma dalla sessione della persona
+ *      (`middleware/auth.ts`, stessa lettura che controlla la sessione viva): l'assistente legge
+ *      con la conferma che la persona ha dato in quella sessione, e non può darla da sé (A-3).
  *   3. LA DECISIONE. `serveConferma` dice se QUESTA lettura chiede una conferma che la
  *      sessione non ha. Il risolutore la chiama sulle rotte marcate e risponde 403
  *      `STEP_UP_REQUIRED`; la pagina chiede il codice e ripete la richiesta.
@@ -38,6 +41,7 @@ import { dataClassOf, type DataClass } from "./data-classes.js";
 import { permissionCodesOf } from "./gate.js";
 import { isInOrgSubtree, isOrgUnitManager, type DbConnector } from "./org.js";
 import { HR_MANDATED_ROLES, MANAGERIAL_ROLES } from "./resolver.js";
+import { tenantRichiedeSecondoFattore } from "../secondo-fattore-tenant.js";
 
 /** Le due classi che D5 protegge. */
 export const CLASSI_CON_CONFERMA: ReadonlySet<DataClass> = new Set<DataClass>(["COMPENSATION", "EVALUATION"]);
@@ -96,6 +100,8 @@ export async function serveConferma(
   soggetto: string | null,
 ): Promise<boolean> {
   if (!classe || !CLASSI_CON_CONFERMA.has(classe)) return false;
+  // ADR-0050 D9: un tenant che non richiede il secondo fattore non ha niente da confermare.
+  if (!(await tenantRichiedeSecondoFattore(actor.tenantId))) return false;
   const sessione = actor.sessioneD5;
   if (!sessione) {
     // Un attore costruito fuori da una richiesta (lavoro pianificato, script, prova che chiama

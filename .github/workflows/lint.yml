@@ -96,6 +96,14 @@ jobs:
       - name: Lint — @heuresys/web
         run: pnpm --filter @heuresys/web run lint
 
+      # Le prove unitarie del web (src/**/*.test.ts: dizionari, plurali, ortografia, testi troncati,
+      # etichette della scheda di conferma) non giravano in nessun workflow, e al 12/12/2026 otto
+      # erano rosse su main senza che nessuno se ne accorgesse. Nessun database: ~10 s.
+      - name: Test — @heuresys/web (vitest, nessun DB)
+        env:
+          POSTGRES_HOST: ""
+        run: pnpm --filter @heuresys/web run test
+
       # apps/showcase NON ha uno script `lint`: fino a S1029 questo step invocava uno
       # script inesistente e passava sempre verde — un gate che non gatea nulla è
       # peggio di nessun gate, perché produce fiducia infondata. Reso esplicito con

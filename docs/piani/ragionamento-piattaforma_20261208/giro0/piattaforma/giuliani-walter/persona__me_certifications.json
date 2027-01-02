@@ -1,0 +1,122 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Giuliani, Walter",
+ "metodo": "GET",
+ "path": "/v1/me/certifications",
+ "stato": 200,
+ "ms": 15,
+ "raccolto_il": "2026-12-08T04:07:16.707Z",
+ "corpo": {
+  "items": [
+   {
+    "userCertificationId": "02fef9c8-1c46-4d70-9cee-c5850f9ce084",
+    "name": "GDPR Data Protection Officer",
+    "issuer": "TUV",
+    "issuedDate": "2025-09-27",
+    "expiresDate": "2027-05-05",
+    "credentialId": "CRED-0c055a67-b3e2",
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "24",
+     "verification_status": "verified",
+     "legacy_employee_certification_id": "f890f042-0082-438c-a4b1-8daf9144b95a"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "4ff85f3a-b8bc-489f-8892-a574f1843776",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2024-12-08",
+    "expiresDate": "2028-03-10",
+    "credentialId": "CRED-0c055a67-273b",
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "60",
+     "verification_status": "verified",
+     "legacy_employee_certification_id": "8c242f4b-e3a8-4876-b94b-5936fcbf3921"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "526fdcf7-59d3-4320-851d-67ab6bb6a0c5",
+    "name": "Certificazione Interna Leadership",
+    "issuer": "Internal",
+    "issuedDate": "2024-11-03",
+    "expiresDate": "2027-05-23",
+    "credentialId": "CRED-0c055a67-7603",
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "t",
+     "verification_status": "verified",
+     "legacy_employee_certification_id": "3fd8bbbb-1525-471a-8dc3-e089e86715de"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "a5445df1-8e26-4f4d-ac5a-819b5bc08b3a",
+    "name": "Financial Risk Manager (FRM)",
+    "issuer": "GARP",
+    "issuedDate": "2024-10-21",
+    "expiresDate": "2028-09-12",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "24",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "dff3347b-8e76-4cb1-ae12-32d24b7e74c0"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "c887bfe4-9b4c-45ae-9375-5be3efd6a16d",
+    "name": "Financial Risk Manager (FRM)",
+    "issuer": "GARP",
+    "issuedDate": "2024-06-06",
+    "expiresDate": "2028-08-27",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "24",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "2918debc-1c04-4c8b-8c9a-a7c68fad259f"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "d97d7bed-9687-4f4c-979d-e01e1af5d25c",
+    "name": "Certified Anti-Money Laundering Specialist (CAMS)",
+    "issuer": "ACAMS",
+    "issuedDate": "2024-04-18",
+    "expiresDate": "2027-01-03",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "36",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "de539aef-59f8-4ddc-a98e-2fad4642bcb7"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   }
+  ],
+  "total": 6
+ }
+}

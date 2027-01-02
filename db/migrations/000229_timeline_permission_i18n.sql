@@ -19,11 +19,13 @@
 -- 1) Nome base in italiano, come tutti gli altri permessi.
 UPDATE sys.sys_auth_permissions
    SET auth_permission_name = 'Lettura della storia di una persona'
- WHERE auth_permission_code = 'timeline:read';
+ WHERE auth_permission_code = 'timeline:read'
+   AND auth_permission_name IS DISTINCT FROM 'Lettura della storia di una persona';
 
 UPDATE sys.sys_auth_permissions
    SET auth_permission_name = 'Lettura della propria storia (ESS)'
- WHERE auth_permission_code = 'timeline:read:self';
+ WHERE auth_permission_code = 'timeline:read:self'
+   AND auth_permission_name IS DISTINCT FROM 'Lettura della propria storia (ESS)';
 
 -- 2) Traduzione EN a fianco, con la stessa formulazione che il nome base aveva prima.
 INSERT INTO sys.sys_reference_translations (entity_table, entity_id, field, locale, text, source)

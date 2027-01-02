@@ -602,6 +602,104 @@ export const MeCareerResponseSchema = z.object({
   items: z.array(MeCareerTargetSchema), total: z.number().int().min(0),
 });
 
+/* --- Il mio spazio: gli elenchi da cui si sceglie (Enzo, 7/12/2026, scelta 2B) ----------
+ * In IL MIO SPAZIO si mostra solo ciò che riguarda la persona collegata: gli elenchi da cui
+ * sceglie un obiettivo, un percorso o una competenza da valutare non sono più i cataloghi
+ * dell'azienda (o di tutti i clienti), ma ciò che discende dalla sua posizione e dal suo
+ * profilo. Nessuna ricerca nel resto. */
+
+/** Perché una posizione è proposta come obiettivo: il ruolo a cui riporto, un piano di
+ *  successione in cui sono candidato, un passo successivo di un percorso della mia posizione,
+ *  oppure una posizione compatibile con il mio profilo. */
+export const CAREER_CANDIDATE_REASON = ["SUPERIORE", "SUCCESSIONE", "PASSO", "COMPATIBILE"] as const;
+export const CareerCandidateReasonSchema = z.enum(CAREER_CANDIDATE_REASON);
+export type CareerCandidateReason = z.infer<typeof CareerCandidateReasonSchema>;
+
+/** Una posizione proponibile come obiettivo: solo se per me è una crescita, professionale e
+ *  retributiva (criterio PC-12, regola di Enzo del 7/12/2026). */
+export const MeCareerCandidateSchema = z.object({
+  positionId: z.uuid(),
+  positionTitle: z.string(),
+  unitName: z.string().nullable(),
+  reason: CareerCandidateReasonSchema,
+  /** Il passo (1, 2, ...) nel percorso della mia posizione; null se non viene da un percorso. */
+  pathStep: z.number().int().nullable(),
+  pathName: z.string().nullable(),
+  /** Prontezza dichiarata nel piano di successione (READY_NOW...); null fuori dai piani. */
+  readiness: z.string().nullable(),
+  /** Compatibilità 0..1 fra il mio profilo e il ruolo della posizione; null se non misurabile. */
+  score: z.number().nullable(),
+  /** Nome della fascia retributiva di arrivo (mai gli importi). */
+  toBandName: z.string().nullable(),
+  /** Aumento percentuale del punto medio della fascia di arrivo su quello della mia. */
+  payIncreasePct: z.number().int().nullable(),
+  /** Livello di ruolo di arrivo (ENTRY...EXECUTIVE) e se è più alto del mio. */
+  toSeniority: z.string().nullable(),
+  seniorityUp: z.boolean(),
+  /** Competenze della posizione che ho già al livello richiesto, sul totale richiesto. */
+  skillsCovered: z.number().int().min(0),
+  skillsRequired: z.number().int().min(0),
+  /** Giro 3: competenze richieste che su di me non sono mai state rilevate. Non sono un divario
+   *  («non si sa») e non entrano né in skillsCovered né nel primo passo. */
+  skillsNotAssessed: z.number().int().min(0),
+  /** La prima competenza da sviluppare: la più critica fra quelle rilevate sotto il livello richiesto. */
+  firstStepSkill: z.string().nullable(),
+  firstStepProficiency: z.string().nullable(),
+});
+export type MeCareerCandidate = z.infer<typeof MeCareerCandidateSchema>;
+export const MeCareerCandidatesResponseSchema = z.object({
+  fromPositionTitle: z.string().nullable(),
+  /** Nome della mia fascia retributiva. */
+  fromBandName: z.string().nullable(),
+  /** true se guido una divisione, una direzione o sto nello staff della Direzione Generale:
+   *  allora si propongono solo il ruolo superiore, la successione e i passi verso l'alto. */
+  leadership: z.boolean(),
+  /** Giro 3, G3-11 (ADR-0069 D6): la funzione di controllo della mia posizione
+   *  (COMPLIANCE, RISK_MANAGEMENT, INTERNAL_AUDIT, ANTIRICICLAGGIO), oppure null. Se c'è, le
+   *  crescite proposte restano dentro le funzioni di controllo, e la pagina dice perché. */
+  controlFunction: z.string().nullable(),
+  items: z.array(MeCareerCandidateSchema),
+  total: z.number().int().min(0),
+});
+export type MeCareerCandidatesResponse = z.infer<typeof MeCareerCandidatesResponseSchema>;
+
+/** Un percorso formativo che mi riguarda: richiesto dalla mia posizione, oppure che sviluppa
+ *  competenze che la mia posizione chiede. */
+export const MeLearningCandidateSchema = z.object({
+  learningPathId: z.uuid(),
+  code: z.string(),
+  name: z.string(),
+  description: z.string().nullable(),
+  /** true obbligatorio per la posizione, false consigliato, null se non è un requisito. */
+  mandatory: z.boolean().nullable(),
+  /** Le competenze della mia posizione che il percorso sviluppa, già in elenco. */
+  skills: z.string().nullable(),
+});
+export type MeLearningCandidate = z.infer<typeof MeLearningCandidateSchema>;
+export const MeLearningCandidatesResponseSchema = z.object({
+  fromPositionTitle: z.string().nullable(),
+  items: z.array(MeLearningCandidateSchema),
+  total: z.number().int().min(0),
+});
+export type MeLearningCandidatesResponse = z.infer<typeof MeLearningCandidatesResponseSchema>;
+
+/** Una competenza che posso autovalutare: richiesta dalla mia posizione o già mia. */
+export const MeSkillCandidateSchema = z.object({
+  skillId: z.uuid(),
+  skillCode: z.string(),
+  skillName: z.string(),
+  requiredProficiency: z.string().nullable(),
+  criticality: z.string().nullable(),
+  currentProficiency: z.string().nullable(),
+});
+export type MeSkillCandidate = z.infer<typeof MeSkillCandidateSchema>;
+export const MeSkillCandidatesResponseSchema = z.object({
+  fromPositionTitle: z.string().nullable(),
+  items: z.array(MeSkillCandidateSchema),
+  total: z.number().int().min(0),
+});
+export type MeSkillCandidatesResponse = z.infer<typeof MeSkillCandidatesResponseSchema>;
+
 /** Gli orizzonti ammessi: il CHECK di `sys_user_target_positions.user_target_position_horizon`
  *  (RD-08: varchar + CHECK nel DB, discriminatore TS qui). Il form del portale li offre in una select. */
 export const CAREER_TARGET_HORIZON_VALUES = ["SHORT_TERM", "MEDIUM_TERM", "LONG_TERM"] as const;
@@ -741,6 +839,43 @@ export type MeApprovalsResponse = z.infer<typeof MeApprovalsResponseSchema>;
 
 /* --- inbox ----------------------------------------------------------- */
 
+/** Il significato di un avviso scritto dall'API: un codice e i parametri, che il web compone in lingua. */
+export const StructuredMessageSchema = z
+  .object({
+    code: z.enum([
+      "APPROVAL_REMINDER",
+      "APPROVAL_OVERDUE",
+      "GAP_CLOSURE_DUE",
+      "AGENT_WEEKLY_SUMMARY",
+      "AGENT_SIGNAL_POSIZIONE_CRITICA_SENZA_SUCCESSORE",
+      "AGENT_SIGNAL_AMPIEZZA_DI_CONTROLLO",
+      "AGENT_SIGNAL_POSIZIONE_SCOPERTA",
+      "AGENT_SIGNAL_COMPETENZE_NON_RILEVATE",
+      "AGENT_SIGNAL_OBIETTIVO_DI_CARRIERA_IN_ATTESA",
+      "AGENT_SIGNAL_BUCO_A_CATENA",
+      "TRANSFER_CANCELLED_PERSONA",
+      "TRANSFER_CANCELLED_POSIZIONE",
+      "TRANSFER_CANCELLED_CHIUSURA",
+      "ASSIGNMENT_CANCELLED_PERSONA",
+      "ASSIGNMENT_CANCELLED_POSIZIONE",
+      "ASSIGNMENT_CANCELLED_INCARICO",
+      "TRANSFER_CANCELLED_FINITO",
+      "TRANSFER_CANCELLED_DATA",
+      "TRANSFER_CANCELLED_ANNULLATA",
+      "ASSIGNMENT_CANCELLED_SOVRAPPOSTO",
+      "ASSIGNMENT_CANCELLED_ANNULLATA",
+      "TERMINATION_CANCELLED_FINITO",
+      "TERMINATION_CANCELLED_SUPERATA",
+      "TERMINATION_CANCELLED_DATA",
+      "TERMINATION_CANCELLED_ANNULLATA",
+      "CANCELLATION_TOO_LATE",
+      "CANCELLATION_PERSON_LEFT",
+      "REQUEST_SUBJECT_GONE",
+    ]),
+    params: z.record(z.string(), z.union([z.string(), z.number()])),
+  });
+export type StructuredMessage = z.infer<typeof StructuredMessageSchema>;
+
 export const MeInboxNotificationSchema = z.object({
   notificationId: z.uuid(),
   type: z.string(),
@@ -751,12 +886,7 @@ export const MeInboxNotificationSchema = z.object({
    * e i parametri, con cui il web compone la frase nella lingua di chi guarda. Null per gli avvisi che l'API
    * non scrive da se' (restano col testo salvato).
    */
-  message: z
-    .object({
-      code: z.enum(["APPROVAL_REMINDER", "APPROVAL_OVERDUE", "GAP_CLOSURE_DUE", "AGENT_WEEKLY_SUMMARY"]),
-      params: z.record(z.string(), z.union([z.string(), z.number()])),
-    })
-    .nullable(),
+  message: StructuredMessageSchema.nullable(),
   actionUrl: z.string().nullable(),
   resourceType: z.string().nullable(),
   resourceId: z.uuid().nullable(),
@@ -1130,7 +1260,8 @@ export const MeMentorMatchSchema = z.object({
   matchId: z.uuid(),
   skillName: z.string().nullable(),
   myLevel: z.number().nullable(),
-  mentorLevel: z.number().nullable(),
+  // mentorLevel tolto (giro 1 del ragionamento, G1-11): il livello di competenza di un'altra
+  // persona è un suo dato di valutazione, non si mostra a chi cerca un mentore.
   score: z.number().nullable(),
   isRecommended: z.boolean(),
   mentorName: z.string().nullable(),

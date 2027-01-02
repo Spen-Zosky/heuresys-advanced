@@ -85,7 +85,7 @@ describe("lacune formative — la competenza si legge dal dato, non dalla FK vuo
     // toglierlo comunque in uscita se lo schema di risposta non lo dichiara: `z.object()`
     // scarta le chiavi che non conosce, in silenzio e senza errori. Un test che si ferma
     // al repository sarebbe verde con la superficie ancora vuota.
-    const login = await loginRaw(t.app, "federica.marchetti@rtl-bank.org");
+    const login = await loginRaw(t.app, "responsabile-hr@collaudo.invalid");
     const cookies = (login.cookies as { name: string; value: string }[])
       .map((c) => `${c.name}=${c.value}`)
       .join("; ");

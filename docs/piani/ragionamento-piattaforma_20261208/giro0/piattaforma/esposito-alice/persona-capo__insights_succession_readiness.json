@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/insights/succession-readiness",
+ "stato": 403,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T04:03:15.027Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: insights:view",
+   "requestId": "2b0486c6-aafc-4cca-a746-4ac69a2a2474"
+  }
+ }
+}

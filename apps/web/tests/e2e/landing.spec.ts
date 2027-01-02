@@ -9,13 +9,26 @@ const STAMP = process.env.E2E_RUN_ID ?? "run";
 const email = `e2e+${STAMP}@leads-e2e.test`;
 
 test.describe("GTM front-door landing (anonymous)", () => {
-  test("renders the positioning + 3 wedges", async ({ page }) => {
+  test("renders the hero with the logo, the agents schema and the sections", async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded", timeout: 60_000 });
     await expect(page.getByTestId("landing-hero")).toBeVisible({ timeout: 45_000 });
-    await expect(page.getByTestId("wedge-esco")).toBeVisible();
-    await expect(page.getByTestId("wedge-explain")).toBeVisible();
-    await expect(page.getByTestId("wedge-position")).toBeVisible();
+    await expect(page.getByTestId("landing-hero").getByRole("img", { name: "heuresys" })).toBeVisible();
+    await expect(page.getByTestId("landing-schema")).toBeVisible();
+    for (const id of ["claim", "steps", "agents", "trust", "model", "audience", "alongside", "demo"]) {
+      await expect(page.getByTestId(`landing-${id}`)).toBeAttached();
+    }
     await expect(page.getByTestId("landing-login")).toBeVisible();
+  });
+
+  test("the language switch turns the whole page to English", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle", timeout: 60_000 });
+    await expect(page.locator("html")).toHaveAttribute("lang", "it");
+    await page.getByRole("button", { name: /^IT/ }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.getByTestId("landing-hero").locator("h1")).toHaveText("The agentic platform for governing organizational change");
+    await expect(page.getByTestId("landing-demo").locator("h2")).toHaveText("See it at work");
+    await page.getByRole("button", { name: /^EN/ }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "it");
   });
 
   test("submitting the lead form stores a real lead", async ({ page }) => {

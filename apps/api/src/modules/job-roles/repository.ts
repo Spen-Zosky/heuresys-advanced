@@ -31,13 +31,14 @@ interface Row {
   job_role_description: string | null;
   job_role_seniority_level: string | null;
   job_role_metadata: Record<string, unknown>;
+  job_role_tenant_id: string | null;
   created_at: Date;
   updated_at: Date;
 }
 
 const COLS = `job_role_id, job_role_family_id, job_role_code, job_role_name,
   job_role_description, job_role_seniority_level, job_role_metadata,
-  created_at, updated_at`;
+  job_role_tenant_id, created_at, updated_at`;
 
 function toJr(r: Row): JobRole {
   return {
@@ -48,6 +49,7 @@ function toJr(r: Row): JobRole {
     description: r.job_role_description,
     seniorityLevel: r.job_role_seniority_level as JobRole["seniorityLevel"],
     metadata: r.job_role_metadata,
+    isGlobal: r.job_role_tenant_id === null,
     createdAt: r.created_at.toISOString(),
     updatedAt: r.updated_at.toISOString(),
   };
@@ -66,11 +68,11 @@ export async function listJobRoles(
     params.push(perimetro.codici);
     const codici = params.length;
     if (perimetro.tenantId === null) {
-      where.push(`job_role_code = ANY($${codici}::text[])`);
+      where.push(`(job_role_tenant_id IS NULL AND job_role_code = ANY($${codici}::text[]))`);
     } else {
       params.push(perimetro.tenantId);
       const tenant = params.length;
-      where.push(`(job_role_code = ANY($${codici}::text[]) OR job_role_tenant_id = $${tenant})`);
+      where.push(`((job_role_tenant_id IS NULL AND job_role_code = ANY($${codici}::text[])) OR job_role_tenant_id = $${tenant})`);
     }
   }
   if (query.jobFamilyId) {
@@ -122,7 +124,7 @@ export async function findJobRoleInPerimeter(
 ): Promise<JobRole | null> {
   if (perimetro.tipo === "tutto") return findJobRoleById(q, id);
   const params: unknown[] = [id, perimetro.codici];
-  let clausola = `job_role_code = ANY($2::text[])`;
+  let clausola = `(job_role_tenant_id IS NULL AND job_role_code = ANY($2::text[]))`;
   if (perimetro.tenantId !== null) {
     params.push(perimetro.tenantId);
     clausola = `(${clausola} OR job_role_tenant_id = $3)`;
@@ -223,4 +225,13 @@ export async function updateJobRolePartial(
     params,
   );
   return res.rows[0] ? toJr(res.rows[0]) : null;
+}
+
+/** Proprietario della riga: NULL = voce del catalogo comune, altrimenti il tenant che l'ha creata. */
+export async function proprietarioDelRuolo(q: DbConnector, id: string): Promise<string | null | undefined> {
+  const res = await q.query<{ t: string | null }>(
+    `SELECT job_role_tenant_id AS t FROM sys.sys_job_roles WHERE job_role_id = $1`,
+    [id],
+  );
+  return res.rows[0] ? res.rows[0].t : undefined;
 }

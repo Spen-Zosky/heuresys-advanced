@@ -1,0 +1,32 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Serra, Claudia",
+ "metodo": "GET",
+ "path": "/v1/me/career",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:11:55.322Z",
+ "corpo": {
+  "items": [
+   {
+    "userTargetPositionId": "b0823381-6b72-5234-ad12-291563eec521",
+    "positionId": "ee1cbdc5-3c02-4fdd-bf9d-4c0858704e4c",
+    "horizon": "MEDIUM_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "createdAt": "2026-08-07T10:54:55.320Z"
+   },
+   {
+    "userTargetPositionId": "1a8cbf10-5422-557d-8e57-7fed1c47e7c9",
+    "positionId": "9b1779f0-570c-46ce-a4fd-7ee1a213c794",
+    "horizon": "MEDIUM_TERM",
+    "reviewStatus": "APPROVED",
+    "reviewNotes": "Obiettivo condiviso in sede di colloquio di sviluppo.",
+    "createdAt": "2026-07-28T20:01:07.036Z"
+   }
+  ],
+  "total": 2
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con MANAGER pi\u00f9 USER"
+}

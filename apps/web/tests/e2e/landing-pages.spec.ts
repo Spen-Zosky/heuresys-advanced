@@ -24,12 +24,13 @@ test.describe("MVP-2a landing pages — live data", () => {
 
       await expect(page.getByTestId("me-page")).toBeVisible();
       await expect(page.getByTestId("me-email")).toContainText("tommaso.fiore@rtl-bank.org");
-      await expect(page.getByTestId("me-roles")).toContainText("USER");
+      // I ruoli si leggono nella lingua della pagina (#714): il pavimento USER è «Dipendente».
+      await expect(page.getByTestId("me-roles")).toContainText("Dipendente");
       await expect(page.getByTestId("me-card-primary-position")).toBeVisible();
       await expect(page.getByTestId("me-card-learning")).toBeVisible();
       await expect(page.getByTestId("me-card-gaps")).toBeVisible();
-      await expect(page.getByTestId("me-learning-count")).toContainText(/\d+\s+assegnati/);
-      await expect(page.getByTestId("me-gaps-count")).toContainText(/\d+\s+aperti/);
+      await expect(page.getByTestId("me-learning-count")).toContainText(/\d+\s+assegnat[oi]/);
+      await expect(page.getByTestId("me-gaps-count")).toContainText(/\d+\s+apert[oi]/);
 
       // ⚠ RIFORMULATO IL 2026-08-19 (#211 F3, famiglia ④ del triage), e la ragione e' piu'
       // interessante di una riga da aggiornare: **la premessa del caso era superata**.
@@ -87,7 +88,7 @@ test.describe("MVP-2a landing pages — live data", () => {
   test.describe("as tenantAdmin", () => {
     test.use({ storageState: storageStateFor("tenantAdmin") });
 
-    test("/dashboard shows TENANT scope, counters, and admin nav", async ({ page }) => {
+    test("/dashboard shows the company only (no personal scope) and admin nav", async ({ page }) => {
       await page.goto("/dashboard");
 
       await expect(page.getByTestId("nav-dashboard")).toBeVisible({ timeout: 15_000 });
@@ -97,20 +98,18 @@ test.describe("MVP-2a landing pages — live data", () => {
 
       await expect(page.getByTestId("dashboard-page")).toBeVisible();
       await expect(page.getByTestId("dashboard-title")).toBeVisible();
-      await expect(page.getByTestId("dashboard-scope")).toContainText("TENANT");
-      await expect(page.getByTestId("counter-users")).toBeVisible();
-      await expect(page.getByTestId("counter-positions")).toBeVisible();
-      await expect(page.getByTestId("counter-tenants")).toHaveCount(0);
+      // 7/12/2026 (Enzo): la Panoramica mostra solo contesti generali; «Il tuo ambito in cifre» è uscito.
+      await expect(page.getByTestId("dashboard-ambito")).toHaveCount(0);
     });
   });
 
   test.describe("as platformAdmin", () => {
     test.use({ storageState: storageStateFor("platformAdmin") });
 
-    test("/dashboard shows PLATFORM scope + tenants counter", async ({ page }) => {
+    test("/dashboard shows the company only, without the personal scope", async ({ page }) => {
       await page.goto("/dashboard");
-      await expect(page.getByTestId("dashboard-scope")).toContainText("PLATFORM");
-      await expect(page.getByTestId("counter-tenants")).toBeVisible();
+      await expect(page.getByTestId("dashboard-page")).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByTestId("dashboard-ambito")).toHaveCount(0);
     });
   });
 });

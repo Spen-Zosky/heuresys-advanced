@@ -1,0 +1,181 @@
+{
+ "vista": "persona",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/me/quadro",
+ "stato": 200,
+ "ms": 93,
+ "raccolto_il": "2026-12-08T04:03:12.712Z",
+ "corpo": {
+  "insight": [
+   {
+    "chiave": "obiettivi-a-rischio",
+    "area": "obiettivi",
+    "tono": "rischio",
+    "titolo": "7 obiettivi sono a rischio o bloccati",
+    "valore": 7,
+    "dettaglio": "21 obiettivi aperti hanno gi\u00e0 superato la scadenza.",
+    "andamento": null,
+    "azione": {
+     "etichetta": "Vedi gli obiettivi",
+     "href": "/goals"
+    }
+   },
+   {
+    "chiave": "formazione-in-ritardo",
+    "area": "formazione",
+    "tono": "rischio",
+    "titolo": "1 percorso di formazione \u00e8 oltre la scadenza",
+    "valore": 1,
+    "dettaglio": "1 \u00e8 obbligatorio: un obbligo formativo scaduto \u00e8 un rilievo in caso di verifica.",
+    "andamento": null,
+    "azione": {
+     "etichetta": "Formazione",
+     "href": "/learning"
+    }
+   },
+   {
+    "chiave": "certificazioni-in-scadenza",
+    "area": "formazione",
+    "tono": "attenzione",
+    "titolo": "1 certificazione scade entro 60 giorni",
+    "valore": 1,
+    "dettaglio": "Una certificazione scaduta pu\u00f2 impedire di svolgere un'attivit\u00e0 regolamentata.",
+    "andamento": null,
+    "azione": {
+     "etichetta": "Formazione",
+     "href": "/learning"
+    }
+   },
+   {
+    "chiave": "ferie-accumulate",
+    "area": "assenze",
+    "tono": "attenzione",
+    "titolo": "1 persona ha pi\u00f9 di 20 giorni di ferie da godere",
+    "valore": 1,
+    "dettaglio": "Ferie accumulate sono un debito per l'azienda e un segnale di carico di lavoro: vanno pianificate.",
+    "andamento": null,
+    "azione": {
+     "etichetta": "Vedi i saldi",
+     "href": "/time-off"
+    }
+   },
+   {
+    "chiave": "mie-ferie",
+    "area": "mie-assenze",
+    "tono": "attenzione",
+    "titolo": "Hai 25 giorni di ferie e permessi da godere quest'anno",
+    "valore": 25,
+    "dettaglio": "Sono tanti: pianificali con il tuo responsabile prima della fine dell'anno.",
+    "andamento": null,
+    "azione": {
+     "etichetta": "Le mie assenze",
+     "href": "/me/time-off"
+    }
+   },
+   {
+    "chiave": "miei-obiettivi",
+    "area": "personale",
+    "tono": "attenzione",
+    "titolo": "6 dei tuoi 8 obiettivi aperti chiedono attenzione",
+    "valore": 6,
+    "dettaglio": "Sono a rischio, bloccati o oltre la scadenza.",
+    "andamento": null,
+    "azione": {
+     "etichetta": "I miei obiettivi",
+     "href": "/me/performance"
+    }
+   },
+   {
+    "chiave": "giorni-di-assenza-30",
+    "area": "assenze",
+    "tono": "informazione",
+    "titolo": "0 giorni di assenza negli ultimi 30 giorni",
+    "valore": 0,
+    "dettaglio": "Erano 7 nei 30 giorni prima.",
+    "andamento": -100,
+    "azione": {
+     "etichetta": "Presenze",
+     "href": "/analytics/attendance"
+    }
+   },
+   {
+    "chiave": "mia-formazione",
+    "area": "personale",
+    "tono": "informazione",
+    "titolo": "Hai 4 percorsi di formazione da completare",
+    "valore": 0,
+    "dettaglio": "Nessuno scade entro 30 giorni.",
+    "andamento": null,
+    "azione": {
+     "etichetta": "La mia formazione",
+     "href": "/me/learning"
+    }
+   },
+   {
+    "chiave": "posizioni-critiche-scoperte",
+    "area": "posizioni",
+    "tono": "positivo",
+    "titolo": "Tutte le posizioni critiche hanno un titolare",
+    "valore": 0,
+    "dettaglio": "Nessun processo importante \u00e8 senza una persona che lo presidia.",
+    "andamento": null,
+    "azione": null
+   },
+   {
+    "chiave": "richieste-assenza-in-attesa",
+    "area": "assenze",
+    "tono": "positivo",
+    "titolo": "Nessuna richiesta di assenza in attesa",
+    "valore": 0,
+    "dettaglio": "Tutte le richieste hanno avuto una risposta.",
+    "andamento": null,
+    "azione": null
+   },
+   {
+    "chiave": "utenze-senza-ruolo",
+    "area": "accessi",
+    "tono": "positivo",
+    "titolo": "Ogni utenza attiva ha un ruolo",
+    "valore": 0,
+    "dettaglio": "Nessuno entra senza sapere che cosa pu\u00f2 fare.",
+    "andamento": null,
+    "azione": null
+   },
+   {
+    "chiave": "utenze-senza-secondo-fattore",
+    "area": "accessi",
+    "tono": "positivo",
+    "titolo": "Tutte le utenze hanno il secondo fattore",
+    "valore": 0,
+    "dettaglio": "Ogni accesso chiede pi\u00f9 della sola password.",
+    "andamento": null,
+    "azione": null
+   },
+   {
+    "chiave": "documenti-da-rivedere",
+    "area": "contenuti",
+    "tono": "positivo",
+    "titolo": "Nessun documento fermo in revisione n\u00e9 scaduto",
+    "valore": 0,
+    "dettaglio": "Il regolamento pubblicato \u00e8 quello in vigore.",
+    "andamento": null,
+    "azione": null
+   },
+   {
+    "chiave": "contatti-da-richiamare",
+    "area": "contatti",
+    "tono": "positivo",
+    "titolo": "Nessun contatto nuovo in attesa",
+    "valore": 0,
+    "dettaglio": "Ogni richiesta arrivata dal sito \u00e8 stata presa in carico.",
+    "andamento": null,
+    "azione": null
+   }
+  ],
+  "nonCalcolate": [],
+  "verifiche": 28
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con TEAM_LEADER pi\u00f9 USER"
+}

@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/insights/flight-risk",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:21:37.064Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: insights:view",
+   "requestId": "7a65c2ce-97d7-43f5-9f0d-95c5a662d927"
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/me/profile",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:23:17.438Z",
+ "corpo": {
+  "userId": "9b1e08c1-225a-4d4a-945e-90568c15b753",
+  "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+  "email": "riccardo.martini@rtl-bank.org",
+  "displayName": "Riccardo Martini",
+  "locale": "it-IT",
+  "timezone": "Europe/Rome",
+  "roles": [
+   "MANAGER",
+   "USER"
+  ],
+  "bio": null,
+  "pictureUri": null,
+  "phone": "+39 313 593 4217",
+  "linkedinUri": null,
+  "contactPrefs": {},
+  "metadata": {
+   "source": "ws1-rederive",
+   "phone_work": "+39 02 5791",
+   "address_city": "Milano",
+   "phone_mobile": "+39 313 593 4217",
+   "address_country": "IT",
+   "legacy_employee_id": "493c20ad-2130-47ba-b285-003bf180b9b6",
+   "emergency_contact_name": "Giuseppe Martini",
+   "emergency_contact_phone": "+39 366 455 2065",
+   "emergency_contact_relationship": "parent"
+  },
+  "createdAt": "2026-06-01T19:50:37.084Z",
+  "updatedAt": "2026-06-01T19:50:37.084Z"
+ }
+}

@@ -25,7 +25,7 @@ const createdGoalIds: string[] = [];
 beforeAll(async () => {
   suite = await buildTestApp();
   admin = await login(suite, "platform-test-admin@collaudo.invalid");
-  tenantAdmin = await login(suite, "governo@collaudo.invalid");
+  tenantAdmin = await login(suite, "responsabile-hr@collaudo.invalid");
   plainUser = await login(suite, "tommaso.fiore@rtl-bank.org");
   const t = await pool.query<{ id: string }>("SELECT tenant_id AS id FROM sys.sys_tenancies WHERE tenant_code = 'RTL_BANK'");
   rtlTenantId = t.rows[0]!.id;
@@ -41,7 +41,7 @@ afterAll(async () => {
 });
 
 describe("goals API", () => {
-  it("GET / — TENANT_ADMIN lists the RTL goals (live total)", async () => {
+  it("GET / — HRMS_MANAGER lists the RTL goals (live total)", async () => {
     const r = await suite.app.inject({ method: "GET", url: "/v1/goals?limit=1", headers: { cookie: ch(tenantAdmin.cookies) } });
     expect(r.statusCode).toBe(200);
     expect((r.json() as { total: number }).total).toBe(rtlGoalTotal);
@@ -80,6 +80,23 @@ describe("goals API", () => {
     expect(del.statusCode).toBe(410);
     const gone = await suite.app.inject({ method: "GET", url: `/v1/goals/${created.goalId}`, headers: { cookie: ch(tenantAdmin.cookies) } });
     expect(gone.statusCode).toBe(200);
+  });
+
+  it("G3-6 — chiudere un obiettivo senza la data di chiusura la mette adesso, e non sposta una data già scritta", async () => {
+    const hdrW = { cookie: ch(tenantAdmin.cookies), "x-csrf-token": tenantAdmin.csrfToken, "content-type": "application/json" };
+    const c = await suite.app.inject({ method: "POST", url: "/v1/goals", headers: hdrW,
+      payload: { title: "IT_GOAL_Chiusura", type: "OBJECTIVE", dueDate: "2026-12-31" } });
+    expect(c.statusCode).toBe(201);
+    const id = (c.json() as { goalId: string }).goalId;
+    createdGoalIds.push(id);
+    const prima = await suite.app.inject({ method: "PATCH", url: `/v1/goals/${id}`, headers: hdrW, payload: { status: "IN_PROGRESS" } });
+    expect((prima.json() as { completedAt: string | null }).completedAt).toBeNull();
+    const chiuso = await suite.app.inject({ method: "PATCH", url: `/v1/goals/${id}`, headers: hdrW, payload: { status: "COMPLETED", progressPercent: 70 } });
+    expect(chiuso.statusCode).toBe(200);
+    const data = (chiuso.json() as { completedAt: string | null }).completedAt;
+    expect(data).not.toBeNull();
+    const ancora = await suite.app.inject({ method: "PATCH", url: `/v1/goals/${id}`, headers: hdrW, payload: { status: "COMPLETED" } });
+    expect((ancora.json() as { completedAt: string | null }).completedAt).toBe(data);
   });
 
   it("POST / without CSRF -> rejected", async () => {

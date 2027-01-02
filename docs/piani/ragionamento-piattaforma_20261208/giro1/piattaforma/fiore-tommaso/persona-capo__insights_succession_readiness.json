@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fiore, Tommaso",
+ "metodo": "GET",
+ "path": "/v1/insights/succession-readiness",
+ "stato": 403,
+ "ms": 5,
+ "raccolto_il": "2026-12-08T06:22:47.399Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: insights:view",
+   "requestId": "7e878b8e-13ac-42e4-ad5a-83c355584773"
+  }
+ }
+}

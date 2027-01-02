@@ -130,7 +130,7 @@ export default function ContentEditPage() {
   const perms = useCurrentUserPermissions();
   const can = useMemo(() => {
     const set = new Set(perms.data?.permissions ?? []);
-    return { update: set.has("content:update"), publish: set.has("content:publish") };
+    return { update: set.has("content:update"), delete: set.has("content:delete"), publish: set.has("content:publish"), readUnits: set.has("organization_unit:read") };
   }, [perms.data]);
 
   const invalidateDoc = () => {
@@ -203,7 +203,7 @@ export default function ContentEditPage() {
         header: t("content.detail.vCols.actions"),
         align: "right",
         cell: (v) =>
-          v.versionId === currentVersionId ? (
+          v.versionId === currentVersionId || !can.update ? (
             <span className="text-xs text-muted-foreground">—</span>
           ) : (
             <Button
@@ -219,7 +219,7 @@ export default function ContentEditPage() {
           ),
       },
     ],
-    [t, currentVersionId, restore, fmt],
+    [t, currentVersionId, restore, fmt, can.update],
   );
 
   if (detail.isError) {
@@ -276,9 +276,14 @@ export default function ContentEditPage() {
             )}
             {doc.status === "in_review" && can.publish && (
               <>
-                <Button type="button" data-testid="content-publish" disabled={transition.isPending} onClick={() => transition.mutate("publish")}>
+                <Button type="button" data-testid="content-publish" disabled={transition.isPending || !doc.categoryId} onClick={() => transition.mutate("publish")}>
                   {t("content.detail.publish")}
                 </Button>
+                {!doc.categoryId && (
+                  <span className="text-sm text-muted-foreground" data-testid="content-publish-needs-category">
+                    {t("content.detail.publishNeedsCategory")}
+                  </span>
+                )}
                 <Button type="button" variant="outline" data-testid="content-return-draft" disabled={transition.isPending} onClick={() => transition.mutate("return-to-draft")}>
                   {t("content.detail.returnToDraft")}
                 </Button>
@@ -306,6 +311,8 @@ export default function ContentEditPage() {
             className="grid grid-cols-1 gap-3 md:grid-cols-2"
             noValidate
           >
+            {/* Senza content:update i campi si leggono soltanto: il salvataggio darebbe 403. */}
+            <fieldset disabled={!can.update} className="contents">
             <div className="md:col-span-2">
               <label htmlFor="edit-title-input" className="mb-1 block text-sm font-medium text-foreground">
                 {t("content.create.titleLabel")} <span aria-hidden="true">*</span>
@@ -330,7 +337,8 @@ export default function ContentEditPage() {
                 {t("content.create.categoryLabel")}
               </label>
               <select id="edit-category-input" data-testid="content-edit-category" className={SELECT_CLASS} {...register("categoryId")}>
-                <option value="">{t("content.detail.noCategory")}</option>
+                {/* un documento pubblicato resta in una categoria: «nessuna» non si offre */}
+                {doc?.status !== "published" && <option value="">{t("content.detail.noCategory")}</option>}
                 {(cats.data?.items ?? []).map((c) => (
                   <option key={c.categoryId} value={c.categoryId}>
                     {c.name}
@@ -362,19 +370,24 @@ export default function ContentEditPage() {
               </label>
               <Input id="edit-changenote-input" data-testid="content-edit-changenote" {...register("changeNote")} />
             </div>
+            </fieldset>
             <div className="flex flex-wrap items-center gap-3 md:col-span-2">
-              <Button type="submit" data-testid="content-edit-submit" disabled={isSubmitting || save.isPending || !doc}>
-                {isSubmitting || save.isPending ? t("content.detail.saving") : t("content.detail.save")}
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                data-testid="content-delete"
-                disabled={remove.isPending || !doc}
-                onClick={() => remove.mutate()}
-              >
-                {remove.isPending ? t("content.detail.deleting") : t("content.detail.delete")}
-              </Button>
+              {can.update && (
+                <Button type="submit" data-testid="content-edit-submit" disabled={isSubmitting || save.isPending || !doc}>
+                  {isSubmitting || save.isPending ? t("content.detail.saving") : t("content.detail.save")}
+                </Button>
+              )}
+              {can.delete && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  data-testid="content-delete"
+                  disabled={remove.isPending || !doc}
+                  onClick={() => remove.mutate()}
+                >
+                  {remove.isPending ? t("content.detail.deleting") : t("content.detail.delete")}
+                </Button>
+              )}
               {feedback && (
                 <p
                   data-testid={feedback.kind === "ok" ? "content-edit-success" : "content-edit-error"}
@@ -390,6 +403,7 @@ export default function ContentEditPage() {
       </Card>
 
       <ContentMediaPanel documentId={id} canEdit={can.update} />
+      {can.update && <PubblicoDocumentoPanel documentId={id} canReadUnits={can.readUnits} />}
 
       <Card data-testid="content-links">
         <CardHeader>
@@ -479,5 +493,6 @@ export default function ContentEditPage() {
   );
 }
 import { ContentMediaPanel } from "../../../../components/ContentMediaPanel";
+import { PubblicoDocumentoPanel } from "@/components/PubblicoDocumentoPanel";
 import { useFormat } from "@/lib/format";
 import { NomePersona } from "@/components/nome-persona";

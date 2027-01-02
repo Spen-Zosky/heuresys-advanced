@@ -1,5 +1,6 @@
 "use client";
 
+import { LISTA_SCHEDE_INTERNE, schedaInterna } from "@/lib/stile-schede-interne";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -115,18 +116,15 @@ export default function BlueprintVariantDetailPage() {
 
       <DatiVariante key={v.updatedAt} v={v} />
 
-      <nav className="flex gap-1 border-b border-border" data-testid="blueprint-tabs">
+      <nav className={LISTA_SCHEDE_INTERNE} data-testid="blueprint-tabs">
         {TAB_KEYS.map((key) => (
           <button
             key={key}
             type="button"
             onClick={() => setTab(key)}
             data-testid={`blueprint-tab-${key}`}
-            className={`px-3 py-2 text-sm transition-colors ${
-              tab === key
-                ? "border-b-2 border-primary font-medium text-foreground"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
+            aria-pressed={tab === key}
+            className={schedaInterna(tab === key)}
           >
             {t(`detail.tabs.${key}`)}
           </button>

@@ -1,0 +1,140 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/talent-review/nine-box?userId=6dfdd588-013c-488f-822b-31ade7a0b8b7",
+ "stato": 200,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T04:01:28.885Z",
+ "corpo": {
+  "items": [
+   {
+    "talentScoreId": "ff5029e6-0d02-4222-802c-cd5884d57321",
+    "userId": "6dfdd588-013c-488f-822b-31ade7a0b8b7",
+    "subjectUserName": "Gatti, Alessandro",
+    "potential": 90,
+    "performance": 100,
+    "band": "STAR",
+    "potentialBand": "HIGH",
+    "performanceBand": "HIGH",
+    "computedAt": "2026-06-03T21:02:33.192Z"
+   }
+  ],
+  "total": 1,
+  "equita": {
+   "esito": "NON_SUPERATO",
+   "raccomandabile": false,
+   "metodo": "equita-quattro-quinti@1.1.0",
+   "soglia": 0.8,
+   "minimoGruppo": 5,
+   "esitoFavorevole": "POTENZIALE_ALTO",
+   "persone": 153,
+   "tratti": [
+    {
+     "tratto": "GENERE",
+     "esito": "SUPERATO",
+     "rapporto": 0.88,
+     "gruppoMenoFavorito": "FEMALE",
+     "gruppoPiuFavorito": "MALE",
+     "gruppi": [
+      {
+       "gruppo": "FEMALE",
+       "quota": 0.24,
+       "confrontato": true
+      },
+      {
+       "gruppo": "MALE",
+       "quota": 0.27,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "ETA",
+     "esito": "NON_SUPERATO",
+     "rapporto": 0.33,
+     "gruppoMenoFavorito": "DA_50_IN_SU",
+     "gruppoPiuFavorito": "MENO_DI_30",
+     "gruppi": [
+      {
+       "gruppo": "DA_30_A_39",
+       "quota": 0.25,
+       "confrontato": true
+      },
+      {
+       "gruppo": "DA_40_A_49",
+       "quota": 0.25,
+       "confrontato": true
+      },
+      {
+       "gruppo": "DA_50_IN_SU",
+       "quota": 0.22,
+       "confrontato": true
+      },
+      {
+       "gruppo": "MENO_DI_30",
+       "quota": 0.67,
+       "confrontato": true
+      }
+     ]
+    },
+    {
+     "tratto": "NAZIONALITA",
+     "esito": "DATI_INSUFFICIENTI",
+     "rapporto": null,
+     "gruppoMenoFavorito": null,
+     "gruppoPiuFavorito": null,
+     "gruppi": [
+      {
+       "gruppo": "IT",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    },
+    {
+     "tratto": "STATO_CIVILE",
+     "esito": "NON_SUPERATO",
+     "rapporto": 0.26,
+     "gruppoMenoFavorito": "DIVORCED",
+     "gruppoPiuFavorito": "SINGLE",
+     "gruppi": [
+      {
+       "gruppo": "DIVORCED",
+       "quota": 0.1,
+       "confrontato": true
+      },
+      {
+       "gruppo": "MARRIED",
+       "quota": 0.27,
+       "confrontato": true
+      },
+      {
+       "gruppo": "SINGLE",
+       "quota": 0.38,
+       "confrontato": true
+      },
+      {
+       "gruppo": "GRUPPI_PICCOLI",
+       "quota": null,
+       "confrontato": false
+      }
+     ]
+    }
+   ],
+   "ingressi": [
+    "latest_overall_rating",
+    "latest_potential_rating"
+   ],
+   "ingressiProtetti": [],
+   "ingressiVicini": [],
+   "calcolatoIl": "2026-12-08T04:01:28.880Z"
+  }
+ }
+}

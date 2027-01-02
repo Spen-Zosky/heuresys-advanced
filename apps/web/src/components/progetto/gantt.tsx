@@ -50,7 +50,7 @@ export function haDate(fasi: Fase[]): boolean {
   return fasi.some((f) => f.plannedStart || f.plannedEnd || f.actualStart || f.actualEnd);
 }
 
-function useEsporta(nomeFile: string) {
+export function useEsporta(nomeFile: string) {
   const ref = useRef<SVGSVGElement>(null);
   const esporta = () => {
     if (!ref.current) return;
@@ -64,7 +64,7 @@ function useEsporta(nomeFile: string) {
   return { ref, esporta };
 }
 
-function Esporta({ onClick }: { onClick: () => void }) {
+export function Esporta({ onClick }: { onClick: () => void }) {
   const { t } = useTranslation("common");
   return (
     <button type="button" onClick={onClick} className="ml-1 inline-flex items-center gap-1 rounded border border-border px-2 py-0.5 text-xs hover:bg-muted">

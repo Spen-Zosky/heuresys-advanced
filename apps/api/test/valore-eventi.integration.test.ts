@@ -18,7 +18,7 @@ import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 
-const FEDERICA = "federica.marchetti@rtl-bank.org"; // TENANT_ADMIN di RTL
+const FEDERICA = "responsabile-hr@collaudo.invalid"; // HRMS_MANAGER di RTL: assegna obiettivi (000560 toglie goal:* a TENANT_ADMIN)
 const PFX = `IT_VAL_${randomUUID().slice(0, 8).toUpperCase()}`;
 
 interface S { cookies: Map<string, string>; csrfToken: string }

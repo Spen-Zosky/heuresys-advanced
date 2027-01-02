@@ -22,6 +22,7 @@ import { MODALE } from "@/lib/modale";
 import { SchedePagina } from "@/components/schede-pagina";
 import { StatoCaricamento, StatoErrore } from "@/components/stato-pagina";
 import { GanttProgetto, GrafoDipendenze, haDate, profondita } from "@/components/progetto/gantt";
+import { BlocchiProgetto, CorsieProgetto, Vuoto } from "@/components/progetto/viste";
 
 type Fase = ProjectScheda["phases"][number];
 
@@ -173,6 +174,14 @@ export function PianoProgetto({ projectId }: { projectId: string }) {
     <p className="text-sm text-muted-foreground" data-testid="project-gantt-empty">{t("projects.piano.ganttVuoto")}</p>
   );
 
+  const pianoVuoto = s.phases.every((f) => f.kind === "PHASE");
+  const blocchi = pianoVuoto ? <Vuoto testo={t("projects.piano.pianoVuoto")} testId="project-blocchi-empty" /> : (
+    <BlocchiProgetto scheda={s} onApri={setAperta} nomeFile={`blocchi-${s.project.code}`} ariaLabel={t("projects.piano.blocchi")} testId="project-blocchi" />
+  );
+  const corsie = pianoVuoto ? <Vuoto testo={t("projects.piano.pianoVuoto")} testId="project-corsie-empty" /> : (
+    <CorsieProgetto scheda={s} onApri={setAperta} nomeFile={`corsie-${s.project.code}`} ariaLabel={t("projects.piano.corsie")} testId="project-corsie" />
+  );
+
   const dipendenze = (
     <div className="space-y-4">
       {s.dependencies.length > 0 ? (
@@ -212,6 +221,8 @@ export function PianoProgetto({ projectId }: { projectId: string }) {
         chiave="piano"
         schede={[
           { id: "piano", titolo: t("projects.piano.scheda"), conteggio: s.phases.length, contenuto: tabella },
+          { id: "blocchi", titolo: t("projects.piano.blocchi"), contenuto: blocchi },
+          { id: "corsie", titolo: t("projects.piano.corsie"), contenuto: corsie },
           { id: "gantt", titolo: t("projects.piano.gantt"), contenuto: gantt },
           { id: "dipendenze", titolo: t("projects.piano.dipendenze"), conteggio: s.dependencies.length, contenuto: dipendenze },
         ]}

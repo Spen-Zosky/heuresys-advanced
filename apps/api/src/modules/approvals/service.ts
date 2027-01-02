@@ -14,6 +14,7 @@
  *   ANY_OF AND ≥1 step APPROVED             → APPROVED (terminal; PENDING siblings → SKIPPED)
  *   otherwise                               → stays PENDING
  *   APPROVED → APPLIED (explicit apply call only)
+ *   APPROVED → REJECTED when the effect says it can never take place (the reason is written on the request)
  */
 import { pool, withTransaction } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
@@ -37,7 +38,11 @@ import type {
 } from "@heuresys/shared";
 import * as repo from "./repository.js";
 import { getApplyEffect } from "./effects/index.js";
+import { decisioneSenzaEffetto } from "./effects/position-assignment.js";
+import { messaggioDellAvviso } from "../../lib/notifications/messaggi.js";
+import { regolaDi, personeCoinvolte } from "./regole.js";
 import { resolveActivityScope } from "../../lib/scope/resolver.js";
+import { haMandatoPiattaforma } from "../../lib/scope/mandati.js";
 import { isInFunctionalScope } from "../../lib/scope/functional.js";
 
 export type { ActorContext };
@@ -150,7 +155,19 @@ function deriveChain(requestPolicy: string, steps: repo.ApprovalStepRow[]): Chai
 }
 
 export const approvalService = {
-  async createRequest(a: ActorContext, body: CreateApprovalRequestBody): Promise<ApprovalRequest> {
+  async createRequest(
+    a: ActorContext,
+    body: CreateApprovalRequestBody,
+    /** Solo per i moduli che possiedono un tipo con una regola (`regole.ts`): mai dalla rotta generica. */
+    interno: { tipoRiservato?: true } = {},
+  ): Promise<ApprovalRequest> {
+    // Una richiesta di un tipo con una regola (tutti quelli con un effetto) nasce solo dal modulo che ne controlla
+    // la forma, sceglie gli approvatori e verifica chi chiede. Dalla rotta generica passano i tipi liberi e, per la
+    // sola piattaforma, quelli che lo dichiarano.
+    const regola = regolaDi(body.resourceType);
+    if (regola && !interno.tipoRiservato && !(regola.creazione === "PIATTAFORMA" && haMandatoPiattaforma(a))) {
+      throw new ForbiddenError(`resourceType ${body.resourceType} si crea solo dalla sua rotta dedicata`, "RESOURCE_TYPE_RESERVED");
+    }
     // Normalize to canonical ordered levels (slice-1 flat approverUserIds = a single level).
     const rawLevels = body.levels ?? [{ approverUserIds: body.approverUserIds!, policy: undefined }];
     const levels = rawLevels.map((l) => ({ approverUserIds: [...new Set(l.approverUserIds)], policy: l.policy }));
@@ -175,6 +192,14 @@ export const approvalService = {
     // Non-platform actors may only target their own tenant (I5).
     if (!isPlatform(a) && a.tenantId !== requestTenant) {
       throw new ForbiddenError("Approvers must be in your tenant", "CROSS_TENANT_APPROVER");
+    }
+
+    // Un passo che il suo approvatore non potrebbe decidere non deve nascere: resterebbe fermo.
+    const coinvolte = await personeCoinvolte(pool, regola, {
+      createdBy: a.userId, resourceId: body.resourceId ?? null, metadata: body.metadata ?? {},
+    });
+    if (approvers.some((u) => coinvolte.has(u.userId))) {
+      throw new ConflictError("Chi chiede o è il destinatario della richiesta non può esserne l'approvatore", "APPROVER_IS_INVOLVED");
     }
 
     const requestPolicy = body.decisionPolicy ?? "ALL_OF";
@@ -271,10 +296,15 @@ export const approvalService = {
       if (!nelMioAmbito && !decidoIo) throw new NotFoundError("Approval request");
     }
 
+    const senzaEffetto = decisioneSenzaEffetto(detail.request.metadata);
     return {
       ...toRequest(detail.request),
       createdByEmail: detail.createdByEmail,
       steps: detail.steps.map(toStepDetail),
+      notApplied: senzaEffetto && {
+        text: senzaEffetto.motivo,
+        message: messaggioDellAvviso("SYSTEM", senzaEffetto.oggetto, senzaEffetto.motivo),
+      },
     };
   },
 
@@ -309,6 +339,13 @@ export const approvalService = {
       }
       if (found.requestStatus !== "PENDING") {
         throw new ConflictError("Request already resolved", "REQUEST_RESOLVED");
+      }
+      // Nessuno decide una richiesta che ha fatto o che lo riguarda, né da sé né attraverso un delegato.
+      const richiesta = await repo.findRequestScoped(client, scope, requestId);
+      if (!richiesta) throw new NotFoundError("Approval request");
+      const coinvolte = await personeCoinvolte(client, regolaDi(richiesta.resourceType), richiesta);
+      if (coinvolte.has(a.userId) || coinvolte.has(titolare)) {
+        throw new ForbiddenError("Una richiesta che ti riguarda la decide un'altra persona", "OWN_REQUEST_DECISION");
       }
       // slice-2: the step's level must be ACTIVE (the MIN pending ordinal). A higher-level
       // approver cannot pre-decide before the prior levels resolve.
@@ -370,16 +407,31 @@ export const approvalService = {
     if (current.status !== "APPROVED") {
       throw new ConflictError("Request is not in APPROVED state", "NOT_APPROVED");
     }
+    // Ciò che solo la piattaforma può chiedere, solo la piattaforma lo porta a effetto, anche se la richiesta c'era già.
+    const regola = regolaDi(current.resourceType);
+    if (regola?.creazione === "PIATTAFORMA" && !haMandatoPiattaforma(a)) {
+      throw new ForbiddenError(`resourceType ${current.resourceType} lo applica solo la piattaforma`, "PERMISSION_DENIED");
+    }
     // slice-3a: markApplied + the dispatched apply-effect run in ONE transaction — a
     // handler throw rolls back the APPLIED flip (atomic). An unknown/null resource_type
     // has no handler → the apply stays a pure marker (backward-compatible).
     const applied = await withTransaction(async (client) => {
       const row = await repo.markApplied(client, id);
       if (!row) return null;
-      const handler = getApplyEffect(current.resourceType);
+      // La stessa regola della decisione, ricontrollata prima dell'effetto: vale anche per ciò che è stato
+      // approvato prima che la regola esistesse o per una strada diversa da `decideStep`.
+      const coinvolte = await personeCoinvolte(client, regola, row);
+      if (coinvolte.size > 0) {
+        const decisi = (await repo.loadSteps(client, id)).filter((s) => s.status === "APPROVED");
+        const daSolo = decisi.some((s) => [s.decidedBy, s.approverUserId].some((u) => u !== null && coinvolte.has(u)));
+        if (daSolo || decisi.length === 0) {
+          throw new ConflictError("La richiesta non è stata approvata da un'altra persona", "DECISION_NOT_INDEPENDENT");
+        }
+      }
+      const handler = getApplyEffect(row.resourceType);
       if (handler) {
         try {
-          await handler(client, row);
+          if ((await handler(client, row)) === "CHIUSA") return repo.chiudiSenzaEffetto(client, id);
         } catch (err) {
           // Typed errors (e.g. APPLY_EFFECT_FAILED) propagate as-is; any other throw is
           // wrapped so the client gets a stable 409 instead of a leaked 500.

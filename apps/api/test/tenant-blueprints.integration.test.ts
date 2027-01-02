@@ -18,7 +18,13 @@ import { randomUUID } from "node:crypto";
 import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { platformAdmin, tenantAdmin } from "./helpers/actors.js";
 import { loginRaw } from "./helpers/login.js";
+import { senzaCacheDiSessione } from "./helpers/session-cache.js";
 import { pool, closePool } from "../src/db/client.js";
+import { approvalService } from "../src/modules/approvals/service.js";
+import type { ActorContext } from "../src/lib/actor.js";
+
+// Il file assegna ruoli: la guardia sulle sessioni condivise lo chiede.
+senzaCacheDiSessione();
 
 interface S {
   cookies: Map<string, string>;
@@ -401,6 +407,95 @@ describe("fascicoli di configurazione", () => {
         WHERE tenant_blueprint_code = 'NON_DEVE_NASCERE'`,
     );
     expect(rows[0]?.n).toBe("0");
+  });
+
+  /**
+   * Chi firma il fascicolo di un'azienda: i suoi amministratori (R-5, mig 000430, «il cliente approva
+   * e possiede»); la piattaforma solo finche' l'azienda non ne ha nessuno. Una richiesta vive in un
+   * tenant solo (I5), quindi le due firme non si mescolano: metterle insieme rendeva ogni invio un 400.
+   */
+  describe("chi firma il fascicolo di un'azienda", () => {
+    /** Un fascicolo pronto alla firma, legato a un'azienda nuova con tanti amministratori quanti chiesti. */
+    async function fascicoloDiAzienda(code: string, amministratori: number) {
+      const { blueprintId } = await fascicoloAncorato(code);
+      const {
+        rows: [az],
+      } = await pool.query<{ id: string }>(
+        `INSERT INTO sys.sys_tenancies (tenant_code, tenant_name, tenant_status, tenant_industry_code)
+         VALUES ($1, $1, 'ACTIVE', 'FIN_BANKING') RETURNING tenant_id AS id`,
+        [`${PREFIX}_${code}`],
+      );
+      const tenantId = az!.id;
+      const firmatari: string[] = [];
+      for (let i = 0; i < amministratori; i++) {
+        const {
+          rows: [u],
+        } = await pool.query<{ id: string }>(
+          `INSERT INTO sys.sys_users (user_tenant_id, user_email, user_display_name, user_first_name, user_last_name, user_status)
+           VALUES ($1, $2, 'Prova Firma', 'Prova', 'Firma', 'ACTIVE') RETURNING user_id AS id`,
+          [tenantId, `${PREFIX}.${code}.${i}@prova.invalid`.toLowerCase()],
+        );
+        await pool.query(
+          `INSERT INTO sys.sys_user_auth_roles (user_auth_role_user_id, user_auth_role_role_id, user_auth_role_tenant_id)
+           SELECT $1, auth_role_id, $2 FROM sys.sys_auth_roles WHERE auth_role_code = 'TENANT_ADMIN'`,
+          [u!.id, tenantId],
+        );
+        firmatari.push(u!.id);
+      }
+      const legame = await t.app.inject({
+        method: "POST",
+        url: `/v1/tenant-blueprints/${blueprintId}/link-tenant`,
+        headers: hdr(admin),
+        payload: { tenantId },
+      });
+      if (legame.statusCode !== 200) throw new Error(`legame ${code}: ${legame.statusCode} ${legame.body}`);
+      return { base: `/v1/tenant-blueprints/${blueprintId}/versions/1`, tenantId, firmatari };
+    }
+    const invia = (url: string) => t.app.inject({ method: "POST", url, headers: hdr(admin) });
+    async function passi(richiesta: string) {
+      const { rows } = await pool.query<{ passo: string; chi: string; tenant: string }>(
+        `SELECT approval_step_id AS passo, approval_step_approver_user_id AS chi, approval_step_tenant_id AS tenant
+           FROM sys.sys_approval_steps WHERE approval_step_request_id = $1`,
+        [richiesta],
+      );
+      return rows;
+    }
+
+    it("con un amministratore proprio: si invia, firma lui, e anche la costruzione arriva a lui", async () => {
+      const { base, tenantId, firmatari } = await fascicoloDiAzienda("FIRMA_CLIENTE", 1);
+      const r = await invia(`${base}/submit`);
+      expect(`${r.statusCode} ${codiceDi(r.json()) ?? ""}`).toBe("200 ");
+      const richiesta = (r.json() as { approvalRequestId: string }).approvalRequestId;
+      const p = await passi(richiesta);
+      expect(p.map((x) => [x.chi, x.tenant])).toEqual([[firmatari[0], tenantId]]);
+
+      const chiFirma: ActorContext = { userId: firmatari[0]!, tenantId, roles: ["TENANT_ADMIN"] };
+      await approvalService.decideStep(chiFirma, richiesta, p[0]!.passo, { decision: "APPROVE" });
+      await approvalService.applyRequest(chiFirma, richiesta);
+      const v = await t.app.inject({ method: "GET", url: base, headers: hdr(admin) });
+      expect((v.json() as { status: string }).status).toBe("APPROVED");
+
+      const costruzione = await invia(`${base}/apply`);
+      expect(`${costruzione.statusCode} ${codiceDi(costruzione.json()) ?? ""}`).toBe("200 ");
+      const q = await passi((costruzione.json() as { approvalRequestId: string }).approvalRequestId);
+      expect(q.map((x) => x.chi)).toEqual(firmatari);
+    });
+
+    it("senza amministratori: firma la piattaforma, come prima", async () => {
+      const { base, tenantId } = await fascicoloDiAzienda("FIRMA_PIATTAFORMA", 0);
+      const r = await invia(`${base}/submit`);
+      expect(`${r.statusCode} ${codiceDi(r.json()) ?? ""}`).toBe("200 ");
+      const p = await passi((r.json() as { approvalRequestId: string }).approvalRequestId);
+      const { rows: piattaforma } = await pool.query<{ id: string }>(
+        `SELECT DISTINCT u.user_id AS id
+           FROM sys.sys_users u
+           JOIN sys.sys_user_auth_roles ur ON ur.user_auth_role_user_id = u.user_id AND ur.user_auth_role_revoked_at IS NULL
+           JOIN sys.sys_auth_roles r ON r.auth_role_id = ur.user_auth_role_role_id
+          WHERE r.auth_role_code = 'PLATFORM_ADMIN' AND u.user_status = 'ACTIVE'`,
+      );
+      expect(p.map((x) => x.chi).sort()).toEqual(piattaforma.map((x) => x.id).sort());
+      expect(p.every((x) => x.tenant !== tenantId)).toBe(true);
+    });
   });
 
   /**

@@ -1,0 +1,86 @@
+{
+ "vista": "capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Costa, Cristina",
+ "metodo": "GET",
+ "path": "/v1/matching/users/b4499c61-10d5-4a91-b81f-cc4205376d2e/positions",
+ "stato": 200,
+ "ms": 13,
+ "raccolto_il": "2026-12-08T06:18:43.596Z",
+ "corpo": {
+  "items": [
+   {
+    "positionId": "ac64f13a-8709-4764-a867-3ba95d6ddcd3",
+    "positionCode": "POS-DIR-BILAN-ANBI-1",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "jobRoleId": "208df728-9931-4e5a-a732-ab3c2bf1246a",
+    "score": 0.7047245707987329
+   },
+   {
+    "positionId": "2208f6e5-3d60-47cc-9664-42e45c196bae",
+    "positionCode": "POS-DIR-BILAN-ANBI-2",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "jobRoleId": "208df728-9931-4e5a-a732-ab3c2bf1246a",
+    "score": 0.7047245707987329
+   },
+   {
+    "positionId": "f1cffdcd-c4cd-4b4b-b370-c55016ef1661",
+    "positionCode": "POS-DIR-BILAN-ANBI-3",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "jobRoleId": "208df728-9931-4e5a-a732-ab3c2bf1246a",
+    "score": 0.7047245707987329
+   },
+   {
+    "positionId": "0fd4ab05-02b6-41d8-9292-491f144f5442",
+    "positionCode": "POS-DIR-BILAN-ANBI-91",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "jobRoleId": "208df728-9931-4e5a-a732-ab3c2bf1246a",
+    "score": 0.7047245707987329
+   },
+   {
+    "positionId": "b6d23c7d-79c2-4ac4-a103-bef441528885",
+    "positionCode": "POS-DIR-TREAS-ANFI-91",
+    "positionTitle": "Analista Finanziario",
+    "jobRoleId": "eeedf705-2cb4-4897-b80e-e16fb1e9ee7b",
+    "score": 0.6710292294739055
+   },
+   {
+    "positionId": "3bcd2589-eb2a-49ba-845c-073b4b331f93",
+    "positionCode": "POS-DIR-MONIT-ANMO-1",
+    "positionTitle": "Analista Monitoraggio Crediti",
+    "jobRoleId": "5b04c121-1211-451d-a9f5-4e6ac0ec3eed",
+    "score": 0.6706485626608437
+   },
+   {
+    "positionId": "73e55119-eabb-4827-b95a-45b326533c3b",
+    "positionCode": "POS-DIR-MONIT-ANMO-2",
+    "positionTitle": "Analista Monitoraggio Crediti",
+    "jobRoleId": "5b04c121-1211-451d-a9f5-4e6ac0ec3eed",
+    "score": 0.6706485626608437
+   },
+   {
+    "positionId": "eef013f8-aa95-4a4b-b82f-7fbe0a14d9f4",
+    "positionCode": "POS-DIR-MONIT-ANMO-91",
+    "positionTitle": "Analista Monitoraggio Crediti",
+    "jobRoleId": "5b04c121-1211-451d-a9f5-4e6ac0ec3eed",
+    "score": 0.6706485626608437
+   },
+   {
+    "positionId": "5388a32f-f008-4f25-a639-49296596852c",
+    "positionCode": "POS-CMD-DIR-BILAN",
+    "positionTitle": "Responsabile della Direzione Bilancio e Segnalazioni",
+    "jobRoleId": "ac80c5fd-8bc9-44f7-8d3b-a44e7026d976",
+    "score": 0.6647386668805393
+   },
+   {
+    "positionId": "2d77b9bc-1668-4b7f-855c-4873bab7942f",
+    "positionCode": "POS-UFF-CRED-PMI-ANCR-1",
+    "positionTitle": "Analista Crediti",
+    "jobRoleId": "ae1f2a2e-e02b-44cf-998f-1f5a8f52acec",
+    "score": 0.6610629364694007
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 5
+ }
+}

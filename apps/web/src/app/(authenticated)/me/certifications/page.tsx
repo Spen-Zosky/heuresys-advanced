@@ -14,6 +14,7 @@ import { apiFetch } from "@/lib/api/fetch";
 import { EntityTable, type DataColumn } from "@/components/data-table-panel";
 import { useFormat, type Formati } from "@/lib/format";
 import { StatusPill } from "@/components/status-pill";
+import { oggiARoma } from "@/lib/oggi-a-roma";
 
 interface MeCertification {
   userCertificationId: string;
@@ -74,7 +75,7 @@ function cleanPayload(v: CertificationFormValues): Record<string, unknown> {
 
 /** Stato di validita' di un attestato (D2-23): scaduto, in scadenza entro 60 giorni, valido, senza scadenza. */
 type StatoAttestato = "expired" | "expiring" | "valid" | "noExpiry";
-function statoAttestato(expiresDate: string | null, oggi: string = new Date().toISOString().slice(0, 10)): StatoAttestato {
+function statoAttestato(expiresDate: string | null, oggi: string = oggiARoma()): StatoAttestato {
   if (!expiresDate) return "noExpiry";
   if (expiresDate < oggi) return "expired";
   const limite = new Date(oggi);

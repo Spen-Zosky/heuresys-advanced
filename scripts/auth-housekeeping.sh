@@ -9,7 +9,8 @@
 #   refresh_tokens: delete only revoked OR already-expired tokens (a token that
 #     can no longer mint a session). Still-active, not-yet-expired tokens are
 #     kept; the leak rows age out and are collected here once they expire.
-#   login_events: retention window (default 180d) for the append-only audit.
+#   login_events: retention window (default 180d) for the append-only audit. Chi ha tolto o ridato
+#     gli accessi a una persona, e perche' (ACCOUNT_LOCKED con `action`), resta: la pagina lo mostra.
 #
 # Runs ON the VM as the service user; reads DB coords from .env. Idempotent and
 # safe to re-run (a 2nd immediate run deletes ~0).
@@ -35,7 +36,7 @@ PSQL=(psql -h "${POSTGRES_HOST:-localhost}" -p "${POSTGRES_PORT:-5432}" \
 echo "[auth-housekeeping] pruning revoked/expired refresh-tokens + login-events older than ${RETENTION_DAYS}d"
 
 rt="$("${PSQL[@]}" -c "WITH d AS (DELETE FROM sys.sys_auth_refresh_tokens WHERE auth_refresh_token_revoked_at IS NOT NULL OR auth_refresh_token_expires_at < now() RETURNING 1) SELECT count(*) FROM d;")"
-le="$("${PSQL[@]}" -c "WITH d AS (DELETE FROM sys.sys_auth_login_events WHERE created_at < now() - make_interval(days => ${RETENTION_DAYS}) RETURNING 1) SELECT count(*) FROM d;")"
+le="$("${PSQL[@]}" -c "WITH d AS (DELETE FROM sys.sys_auth_login_events WHERE created_at < now() - make_interval(days => ${RETENTION_DAYS}) AND NOT (auth_login_event_type = 'ACCOUNT_LOCKED' AND auth_login_event_details ? 'action') RETURNING 1) SELECT count(*) FROM d;")"
 
 echo "[auth-housekeeping] deleted refresh_tokens=${rt} login_events=${le}"
 echo "[auth-housekeeping] done"

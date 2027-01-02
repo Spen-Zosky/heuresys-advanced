@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from "@heuresys/ui";
@@ -17,6 +17,7 @@ import { MaskedCell, isMasked } from "@/components/masked-cell";
 import { useFormat } from "@/lib/format";
 import { LavoroInCorso } from "@/components/lavoro-in-corso";
 import { NomePersona } from "@/components/nome-persona";
+import { DichiarazioneEquita } from "@/components/dichiarazione-equita";
 
 // Higher readiness = better: READY_NOW → success, NOT_READY → destructive.
 // Only confirmed @heuresys/ui Badge variants + registered text tokens.
@@ -36,6 +37,10 @@ const HORIZON_TEXT: Record<SuccessionReadinessHorizon, string> = {
 };
 
 const positionLabel = (r: SuccessionReadinessScore, senzaNome: string) => r.positionTitle ?? r.positionCode ?? senzaNome;
+const positionWithUnit = (r: SuccessionReadinessScore, senzaNome: string, posto: string | null) => {
+  const dettagli = [r.positionOrgUnitName, posto].filter(Boolean).join(", ");
+  return dettagli ? `${positionLabel(r, senzaNome)} (${dettagli})` : positionLabel(r, senzaNome);
+};
 
 export default function SuccessionReadinessPage() {
   const { t } = useTranslation("admin");
@@ -62,6 +67,15 @@ export default function SuccessionReadinessPage() {
     onError: (err) => setFeedback({ kind: "err", msg: err instanceof Error ? err.message : t("insightsReadiness.recomputeError") }),
   });
 
+  // Più posizioni con lo stesso titolo nella stessa unità: l'ordinale dice quale è.
+  const posto = useCallback(
+    (r: SuccessionReadinessScore) =>
+      r.positionSeatNumber && r.positionSeatCount && r.positionSeatCount > 1
+        ? t("insightsReadiness.seat", { numero: r.positionSeatNumber, totale: r.positionSeatCount })
+        : null,
+    [t],
+  );
+
   const columns: DataColumn<SuccessionReadinessScore>[] = useMemo(
     () => [
       {
@@ -72,7 +86,13 @@ export default function SuccessionReadinessPage() {
           </button>
         ),
       },
-      { header: t("insightsReadiness.colPosition"), cell: (r) => <span className="text-foreground">{positionLabel(r, t("common:unnamed"))}</span> },
+      { header: t("insightsReadiness.colPosition"), cell: (r) => (
+        <span className="block">
+          <span className="block text-foreground">{positionLabel(r, t("common:unnamed"))}</span>
+          {posto(r) && <span className="block text-xs text-muted-foreground" data-testid="readiness-seat">{posto(r)}</span>}
+        </span>
+      ) },
+      { header: t("insightsReadiness.colUnit"), cell: (r) => <span className="text-muted-foreground">{r.positionOrgUnitName ?? t("common:unnamed")}</span> },
       { header: t("insightsReadiness.colValue"), align: "right", cell: (r) => (
         // #124 D6: assente e dichiarato, non «—».
         isMasked(r, "value") || r.value === undefined
@@ -85,7 +105,7 @@ export default function SuccessionReadinessPage() {
           : <Badge variant={HORIZON_BADGE[r.horizon]}>{t(`insightsReadiness.horizon.${r.horizon}`)}</Badge>
       ) },
     ],
-    [t, fmt],
+    [t, fmt, posto],
   );
 
   return (
@@ -118,6 +138,13 @@ export default function SuccessionReadinessPage() {
         caption={t("insightsReadiness.caption")}
       />
 
+      {/* E12 (F6b): ogni proposta sulle persone dichiara il suo controllo di equità. */}
+      {data.data?.equita && (
+        <div className="mx-auto max-w-7xl px-6">
+          <DichiarazioneEquita equita={data.data.equita} />
+        </div>
+      )}
+
       <LavoroInCorso attivo={recompute.isPending} titolo={t("insightsReadiness.recomputing")} dettaglio={t("common:attesa.siSbloccaAllaFine")} />
 
       {feedback && (
@@ -134,7 +161,7 @@ export default function SuccessionReadinessPage() {
         <div className="mx-auto max-w-7xl px-6">
           <Card data-testid="readiness-explain">
             <CardHeader>
-              <CardTitle as="h2">{t("insightsReadiness.explainTitle", { name: selected.displayName ?? t("common:unnamed"), position: positionLabel(selected, t("common:unnamed")) })}</CardTitle>
+              <CardTitle as="h2">{t("insightsReadiness.explainTitle", { name: selected.displayName ?? t("common:unnamed"), position: positionWithUnit(selected, t("common:unnamed"), posto(selected)) })}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               {/* #219 F2/B — il gemello del guasto su `/insights/skill-gap`: `selected.value!`

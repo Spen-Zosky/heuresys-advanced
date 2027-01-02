@@ -1,0 +1,14 @@
+{
+ "vista": "persona",
+ "profilo": "PROCESS_OWNER",
+ "chi": "Bianchi, Luca",
+ "metodo": "GET",
+ "path": "/v1/me/mentor-matches",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T04:13:20.097Z",
+ "corpo": {
+  "items": [],
+  "total": 0
+ }
+}

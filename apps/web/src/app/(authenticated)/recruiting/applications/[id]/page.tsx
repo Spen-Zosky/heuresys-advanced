@@ -13,7 +13,7 @@ import type {
   JobOffer, JobOfferListResponse, JobOfferStatus, UserListResponse,
 } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
-import { useCan } from "@/lib/api/auth";
+import { useCan, useCurrentUser } from "@/lib/api/auth";
 import {
   APPLICATION_STAGES, FEEDBACK_RECOMMENDATIONS, INTERVIEW_KINDS, INTERVIEW_STATUSES,
   KEY, OFFER_STATUSES, candidateName, useCandidates, usePostings,
@@ -24,6 +24,7 @@ import { cognomeNome, etichettaPersona } from "@/lib/person-label";
 import { NomeOppure } from "@/components/senza-nome";
 import { StatoCaricamento, StatoErrore, StatoVuoto } from "@/components/stato-pagina";
 import { CorreggiValutazione, DatiCandidato } from "./correzioni";
+import { oggiARoma } from "@/lib/oggi-a-roma";
 
 const SELECT_CLASS =
   "w-full rounded-control border border-border bg-card px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -79,8 +80,12 @@ export default function ApplicationDetailPage() {
   // `candidate:write`, colloqui e valutazioni `interview:feedback`, offerte `offer:manage`.
   // Senza permesso la sezione si legge e non offre comandi che finirebbero in 403.
   const canMoveStage = useCan("candidate:write");
-  const canInterview = useCan("interview:feedback");
-  const canOffer = useCan("offer:manage");
+  // Colloqui e offerte si creano solo dentro il tenant della candidatura: da un altro tenant
+  // (il mandato di piattaforma su RTL) il servizio risponde 403, quindi il comando non si offre.
+  const mioTenant = useCurrentUser().data?.tenantId;
+  const stessoTenant = (app.data?.tenantId ?? null) === (mioTenant ?? null);
+  const canInterview = useCan("interview:feedback") && stessoTenant;
+  const canOffer = useCan("offer:manage") && stessoTenant;
   const setStage = useMutation({
     mutationFn: (stage: ApplicationStage) =>
       apiFetch<CandidateApplication>(`/v1/candidate-applications/${id}`, {
@@ -337,7 +342,7 @@ function FeedbackBlock({
           recommendation: fb.recommendation,
           score: fb.score ? Number(fb.score) : null,
           notes: fb.notes.trim() || null,
-          submittedOn: new Date().toISOString().slice(0, 10),
+          submittedOn: oggiARoma(),
         },
       }),
     onSuccess: () => {

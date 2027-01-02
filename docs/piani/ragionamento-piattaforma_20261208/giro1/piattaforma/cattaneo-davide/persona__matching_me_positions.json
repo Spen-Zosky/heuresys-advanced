@@ -1,0 +1,86 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Cattaneo, Davide",
+ "metodo": "GET",
+ "path": "/v1/matching/me/positions",
+ "stato": 200,
+ "ms": 23,
+ "raccolto_il": "2026-12-08T06:18:08.964Z",
+ "corpo": {
+  "items": [
+   {
+    "positionId": "0088c2f9-2c13-5a7a-af68-9a2d062c2c9d",
+    "positionCode": "POS-AUDIT-HEAD",
+    "positionTitle": "Responsabile della Funzione Internal Audit",
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "score": 0.7309843627642252
+   },
+   {
+    "positionId": "36cc5150-0c6d-4b46-a891-5256c3151416",
+    "positionCode": "POS-CMD-DIR-HR",
+    "positionTitle": "Responsabile della Direzione Risorse Umane",
+    "jobRoleId": "163a63a0-e29c-4ad5-8b29-183a5817ace0",
+    "score": 0.718686291321969
+   },
+   {
+    "positionId": "f6400576-b355-5801-8953-5da0cbb6dadc",
+    "positionCode": "POS-LEGAL-HEAD",
+    "positionTitle": "Responsabile della Funzione Compliance",
+    "jobRoleId": "bf63b944-9911-4967-ac1a-4f1d9ca25dd1",
+    "score": 0.7071887730796289
+   },
+   {
+    "positionId": "f1ddb5eb-8cad-4737-8639-d6c8a5400c8a",
+    "positionCode": "POS-DIR-RISKM-RSKM-1",
+    "positionTitle": "Responsabile Gestione Rischi",
+    "jobRoleId": "2b6a94e8-4934-4093-b0a1-221a19204185",
+    "score": 0.706482738459043
+   },
+   {
+    "positionId": "61ca9d4d-c275-4896-bf91-5f9ae26b023f",
+    "positionCode": "POS-CMD-UFF-PERS",
+    "positionTitle": "Responsabile dell'Ufficio Amministrazione del Personale",
+    "jobRoleId": "064a525b-a89a-421d-87f1-b26f4f21cfc3",
+    "score": 0.6881072228928086
+   },
+   {
+    "positionId": "17793ba7-2ec3-412c-ae9e-ad1425bc04b5",
+    "positionCode": "POS-CMD-AREA-BSBG",
+    "positionTitle": "Coordinatore territoriale Brescia-Bergamo",
+    "jobRoleId": "ec2a580f-872f-4011-8807-6f5295aa7179",
+    "score": 0.6821698637159603
+   },
+   {
+    "positionId": "f23cde0c-1a8e-4655-ac9c-c79ea2681706",
+    "positionCode": "POS-CMD-AREA-MI",
+    "positionTitle": "Coordinatore territoriale Milano e Provincia",
+    "jobRoleId": "ec2a580f-872f-4011-8807-6f5295aa7179",
+    "score": 0.6821698637159603
+   },
+   {
+    "positionId": "52370c5f-ae34-4bbb-a647-cd2f73672523",
+    "positionCode": "POS-CMD-UFF-ORG",
+    "positionTitle": "Responsabile della Direzione Organizzazione e Processi",
+    "jobRoleId": "b37c1b8b-2457-47f1-b3de-71e4b39333af",
+    "score": 0.6739195663705952
+   },
+   {
+    "positionId": "4398cbca-c783-4e66-9786-c2d3b4e15803",
+    "positionCode": "POS-CMD-DIR-BACKOFF",
+    "positionTitle": "Responsabile della Direzione Back Office",
+    "jobRoleId": "dbaf1e6d-8e20-4022-aa5b-ef26dec6e42a",
+    "score": 0.671840737947728
+   },
+   {
+    "positionId": "30d7df46-0f44-4da6-83e6-96358f1bf475",
+    "positionCode": "POS-CMD-DIR-CREDITI",
+    "positionTitle": "Responsabile della Direzione Istruttoria ed Erogazione",
+    "jobRoleId": "2bb81b9a-abbe-43a3-b717-f789fcf283fa",
+    "score": 0.6698393793372116
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 6
+ }
+}

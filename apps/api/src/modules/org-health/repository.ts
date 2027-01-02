@@ -134,13 +134,12 @@ export async function loadOrgHealthInputs(
         GROUP BY op.ou_id
      ),
      retention AS (
-       -- flight-risk is 0..100 where high = likely to leave; health is its complement
-       SELECT op.ou_id,
-              1.0 - (avg(f.flight_risk_score_value) / 100.0) AS score,
-              count(*) AS sample
+       -- SPENTA (giro 1 del ragionamento, decisione di Enzo dell'8/12/2026): era il complemento
+       -- del rischio di uscita calcolato, che è spento per tutti. Nessuna riga: la dimensione
+       -- resta nel contratto senza punteggio, e il servizio la toglie anche dal peso totale.
+       SELECT op.ou_id, NULL::numeric AS score, 0::bigint AS sample
          FROM ou_people op
-         JOIN sys.sys_flight_risk_scores f ON f.flight_risk_score_user_id = op.user_id
-        GROUP BY op.ou_id
+        WHERE false
      ),
      stability AS (
        -- share of recorded days actually worked (on site, remote or in training)

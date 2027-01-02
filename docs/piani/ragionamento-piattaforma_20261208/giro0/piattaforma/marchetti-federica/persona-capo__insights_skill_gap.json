@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/insights/skill-gap",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T03:58:14.939Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: insights:view",
+   "requestId": "73893d40-139c-45e5-b847-ed9aacb8d40c"
+  }
+ }
+}

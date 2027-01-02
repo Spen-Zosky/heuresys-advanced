@@ -22,9 +22,11 @@ import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { pool, closePool } from "../src/db/client.js";
 import { passwordFor } from "./helpers/personas.js";
+import { chainLevelOf } from "../src/lib/scope/org.js";
+import { LIVELLO_VERTICE } from "../src/lib/scope/mask.js";
 
 const PLATFORM_EMAIL = "platform-test-admin@collaudo.invalid";
-const HR_MANDATE_EMAIL = "federica.marchetti@rtl-bank.org"; // TENANT_ADMIN — keeps access by I20
+const HR_MANDATE_EMAIL = "responsabile-hr@collaudo.invalid"; // HRMS_MANAGER di RTL: il mandato HR (ADR-0067; 000560 toglie i contenuti HR a TENANT_ADMIN)
 
 interface Session {
   cookies: Map<string, string>;
@@ -128,10 +130,23 @@ describe("#124 — compensation is masked under the platform mandate", () => {
   it("does not mask for an actor holding the HR mandate", async () => {
     const { raw, items } = await listAs(hrMandate);
     expect(items.length).toBeGreaterThan(0);
+    // ADR-0036 §5: la paga dei vertici della catena resta mascherata anche al mandato HR, se non
+    // gli sta pari o sopra. Il mandato HR delle prove (HRMS_MANAGER di collaudo, dal 2026-12-07)
+    // non ha posizione: le righe dei vertici arrivano mascherate, le altre in chiaro.
+    let inChiaro = 0;
     for (const row of items) {
-      expect(row["masked"], "an HR-mandated read must not be masked").toBeUndefined();
-      expect(Object.hasOwn(row, "amountEur")).toBe(true);
+      if (row["masked"] === undefined) {
+        expect(Object.hasOwn(row, "amountEur")).toBe(true);
+        inChiaro++;
+        continue;
+      }
+      const soggetto = row["userId"];
+      expect(typeof soggetto, `riga mascherata all'HR senza soggetto: ${JSON.stringify(row["masked"])}`).toBe("string");
+      const livello = await chainLevelOf(pool, soggetto as string);
+      expect(livello !== null && livello <= LIVELLO_VERTICE,
+        `an HR-mandated read must not be masked outside the top of the chain (livello ${String(livello)})`).toBe(true);
     }
+    expect(inChiaro, "the HR mandate saw no row in clear").toBeGreaterThan(0);
     expect(
       trueAmounts.some((a) => raw.includes(a)),
       "the HR mandate saw no real amount — the comparison with the masked read is meaningless",

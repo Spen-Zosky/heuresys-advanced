@@ -1,0 +1,86 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Giuliani, Walter",
+ "metodo": "GET",
+ "path": "/v1/matching/me/positions",
+ "stato": 200,
+ "ms": 17,
+ "raccolto_il": "2026-12-08T04:07:18.218Z",
+ "corpo": {
+  "items": [
+   {
+    "positionId": "ac64f13a-8709-4764-a867-3ba95d6ddcd3",
+    "positionCode": "POS-DIR-BILAN-ANBI-1",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "jobRoleId": "208df728-9931-4e5a-a732-ab3c2bf1246a",
+    "score": 0.7276066349662319
+   },
+   {
+    "positionId": "2208f6e5-3d60-47cc-9664-42e45c196bae",
+    "positionCode": "POS-DIR-BILAN-ANBI-2",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "jobRoleId": "208df728-9931-4e5a-a732-ab3c2bf1246a",
+    "score": 0.7276066349662319
+   },
+   {
+    "positionId": "f1cffdcd-c4cd-4b4b-b370-c55016ef1661",
+    "positionCode": "POS-DIR-BILAN-ANBI-3",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "jobRoleId": "208df728-9931-4e5a-a732-ab3c2bf1246a",
+    "score": 0.7276066349662319
+   },
+   {
+    "positionId": "0fd4ab05-02b6-41d8-9292-491f144f5442",
+    "positionCode": "POS-DIR-BILAN-ANBI-91",
+    "positionTitle": "Analista Bilancio e Segnalazioni",
+    "jobRoleId": "208df728-9931-4e5a-a732-ab3c2bf1246a",
+    "score": 0.7276066349662319
+   },
+   {
+    "positionId": "3bcd2589-eb2a-49ba-845c-073b4b331f93",
+    "positionCode": "POS-DIR-MONIT-ANMO-1",
+    "positionTitle": "Analista Monitoraggio Crediti",
+    "jobRoleId": "5b04c121-1211-451d-a9f5-4e6ac0ec3eed",
+    "score": 0.7245260870434083
+   },
+   {
+    "positionId": "73e55119-eabb-4827-b95a-45b326533c3b",
+    "positionCode": "POS-DIR-MONIT-ANMO-2",
+    "positionTitle": "Analista Monitoraggio Crediti",
+    "jobRoleId": "5b04c121-1211-451d-a9f5-4e6ac0ec3eed",
+    "score": 0.7245260870434083
+   },
+   {
+    "positionId": "eef013f8-aa95-4a4b-b82f-7fbe0a14d9f4",
+    "positionCode": "POS-DIR-MONIT-ANMO-91",
+    "positionTitle": "Analista Monitoraggio Crediti",
+    "jobRoleId": "5b04c121-1211-451d-a9f5-4e6ac0ec3eed",
+    "score": 0.7245260870434083
+   },
+   {
+    "positionId": "ef0ab971-b7fc-4573-bc1d-4ec9f5cfd4e2",
+    "positionCode": "POS-DIR-RISKM-ANRI-1",
+    "positionTitle": "Analista Rischio",
+    "jobRoleId": "b8ca37f4-6e7e-43a4-8da7-1a1eb7269d29",
+    "score": 0.7207367287674389
+   },
+   {
+    "positionId": "6f73394c-f45f-4f34-ae79-ff4d9ddd5fc7",
+    "positionCode": "POS-DIR-RISKM-ANRI-2",
+    "positionTitle": "Analista Rischio",
+    "jobRoleId": "b8ca37f4-6e7e-43a4-8da7-1a1eb7269d29",
+    "score": 0.7207367287674389
+   },
+   {
+    "positionId": "2d77b9bc-1668-4b7f-855c-4873bab7942f",
+    "positionCode": "POS-UFF-CRED-PMI-ANCR-1",
+    "positionTitle": "Analista Crediti",
+    "jobRoleId": "ae1f2a2e-e02b-44cf-998f-1f5a8f52acec",
+    "score": 0.7188820021746212
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 5
+ }
+}

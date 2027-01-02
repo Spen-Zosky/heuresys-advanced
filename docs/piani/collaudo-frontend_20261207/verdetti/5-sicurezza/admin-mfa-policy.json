@@ -1,0 +1,1110 @@
+{
+  "rotta": "/admin/mfa-policy",
+  "gruppo": "SICUREZZA E CONFORMITÀ",
+  "sottogruppo": "Accessi",
+  "voce": "Autenticazione a più fattori",
+  "file": "apps/web/src/app/(authenticated)/admin/mfa-policy/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 il nome del gruppo SICUREZZA E CONFORMITÀ è in maiuscolo"
+    },
+    {
+      "criteri": [
+        "NV-05",
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "la divisione dello spazio fra le colonne si vede solo a schermo",
+      "misura": "processo A: schermata a 1440 px della tabella",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento si vede solo a schermo",
+      "misura": "processo A: schermata a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a schermo",
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il tempo si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "gli errori di rete e di console si leggono dal vivo",
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "la conformità WCAG si misura dal vivo",
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il contesto dell'assistente si prova dal vivo",
+      "misura": "processo A: domanda all'assistente «chi entra in RTL con la sola password e perché?» con il SECURITY_ADMIN di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:310-353 regole per azienda ed esenzioni: perimetro di Accessi"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:312 e mfa-policy/page.tsx:351 due schede, ciascuna col suo titolo e il suo oggetto"
+    },
+    {
+      "criteri": [
+        "PC-03",
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:298 max-w-4xl ed elenchi a righe (mfa-policy/page.tsx:216, mfa-policy/page.tsx:336) mentre la sorella Ruoli e permessi è max-w-7xl con tabelle (admin/roles/page.tsx:69, admin/roles/page.tsx:107); tavola B5 nella scheda",
+      "gravita": "media",
+      "classe": "sottogruppo-accessi-disomogeneo",
+      "proposta": "Un'ossatura sola per Accessi: larghezza, intestazione, sintesi, schede, tabelle comuni"
+    },
+    {
+      "criteri": [
+        "PC-04",
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:298-353 il primo schermo è la lista delle regole per azienda: nessuna sintesi di quante persone entrano senza secondo fattore, quante esenzioni scadono, quale regola vale davvero",
+      "gravita": "media",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Testa con lo stato effettivo per azienda, le persone senza secondo fattore e le esenzioni in scadenza"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione da ricomporre"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/mfa-policy/service.ts:94-99 per la piattaforma le esenzioni sono di tutte le aziende (modules/mfa-policy/repository.ts:167-171) e la lista non ha una colonna Azienda (mfa-policy/page.tsx:218-233)",
+      "gravita": "media",
+      "classe": "mandato-piattaforma-senza-tenant",
+      "proposta": "Colonna o filtro Azienda per chi guarda più aziende"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:304 il distintivo conta le regole attive per azienda, non dice quante persone sono in ambito né a che data",
+      "gravita": "lieve",
+      "classe": "perimetro-non-dichiarato",
+      "proposta": "«RTL Bank: secondo fattore non richiesto, deciso il … · N persone in ambito»"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una pagina per il secondo fattore"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è un catalogo comune"
+    },
+    {
+      "criteri": [
+        "VD-01",
+        "VD-04",
+        "ET-10",
+        "IN-11",
+        "VD-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:88-93 la pastiglia «Attiva»/«Disattiva» legge solo la regola per azienda; al login vale invece l'intersezione di tre interruttori (modules/auth/service.ts:474): quello globale, spento in produzione (config/env.ts:230-236), quello per azienda di ADR-0050 D9 (lib/secondo-fattore-tenant.ts:32-50) e la regola; la descrizione promette che gli utenti «dovranno configurarne uno al prossimo accesso» (admin.json:1788). La scelta di Enzo di tenere spento il secondo fattore di RTL non è il difetto: il difetto è che la pagina non la dice",
+      "gravita": "grave",
+      "classe": "configurato-mostrato-come-vigente",
+      "proposta": "Una riga per azienda con lo stato effettivo e la sua ragione: «Non richiesto: interruttore dell'azienda spento, decisione del 1/12/2026 di …»; la regola resta sotto come configurazione"
+    },
+    {
+      "criteri": [
+        "VD-02",
+        "AG-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/mfa-policy.ts:15-23 la regola porta updatedAt ma non chi l'ha cambiata; modules/mfa-policy/repository.ts:31-36 non legge updated_by, che pure scrive (modules/mfa-policy/repository.ts:80-86); a video né data né autore",
+      "gravita": "media",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "«Decisa da Cognome, Nome il …» accanto a ogni regola, e la storia delle decisioni"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:213-214 lista vuota con il suo stato; mfa-policy/page.tsx:322-330 errore con il suo stato"
+    },
+    {
+      "criteri": [
+        "VD-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:1789 regole attive su aziende: base dichiarata"
+    },
+    {
+      "criteri": [
+        "VD-06",
+        "VD-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura nel tempo né dato d'industria"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:221-233 nome, motivo, scadenza e autore delle esenzioni",
+      "misura": "processo A: esenzioni di RTL senza motivo o senza scadenza",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "esenzioni di prova non si vedono dal codice",
+      "misura": "processo A: esenzioni e regole di prova con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:295 le regole attive si contano nel browser, e mfa-policy/page.tsx:281 le aziende si leggono fino a 200",
+      "gravita": "lieve",
+      "classe": "totale-calcolato-sulle-righe-lette",
+      "proposta": "Conteggio dal server"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:228 scadenza con data e ora nel formato comune"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "una riga per azienda e una per esenzione"
+    },
+    {
+      "criteri": [
+        "VD-13",
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun raggiungimento né previsione"
+    },
+    {
+      "criteri": [
+        "VA-01",
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:336-346 la pagina elenca regole; la domanda di lavoro «chi entra con la sola password, e perché» resta senza risposta: la lente che conta le persone senza secondo fattore (modules/quadro/lenti.ts:463-481) non arriva qui",
+      "gravita": "grave",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Persone in ambito, con e senza secondo fattore, per azienda e ruolo"
+    },
+    {
+      "criteri": [
+        "VA-03",
+        "VA-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "una regola per azienda: nessuna misura da confrontare o scomporre"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura nel tempo: la storia delle decisioni è in AG-04"
+    },
+    {
+      "criteri": [
+        "VA-05",
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:298-353 nessun segnale sulla pagina; il segnale che rimanda qui sta nell'area accessi del quadro (lib/quadro-aree.ts:53)",
+      "gravita": "media",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Il segnale delle persone senza secondo fattore in testa alla pagina, col suo elenco"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/secondo-fattore-tenant.ts:32-50 l'interruttore per azienda e config/env.ts:254-257 quello globale esistono e la pagina non li legge; nessuna API li espone",
+      "gravita": "media",
+      "classe": "dato-disponibile-non-usato",
+      "proposta": "Esporre i due interruttori in lettura e mostrarli"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/mfa-policy/repository.ts:171 esenzioni attive prima, poi per scadenza"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proiezione"
+    },
+    {
+      "criteri": [
+        "VA-10",
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pagina corta, niente di superfluo"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:49-63 Salva e mfa-policy/page.tsx:235-246 Spegni accanto al dato"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/mfa-policy.ts:22 updatedAt arriva e non si mostra",
+      "gravita": "lieve",
+      "classe": "dato-calcolato-e-scartato",
+      "proposta": "Mostrarlo con l'autore"
+    },
+    {
+      "criteri": [
+        "VA-14",
+        "VA-15",
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano, coda o scenario"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "regola interna di sicurezza, non un adempimento con scadenza"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "elenco per azienda ed elenco delle esenzioni"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-09",
+        "RA-10",
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico, organigramma o grafo"
+    },
+    {
+      "criteri": [
+        "RA-05",
+        "ET-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:137-148 i ruoli in ambito sono pulsanti con il codice grezzo in font-mono (mfa-policy/page.tsx:146), mfa-policy/page.tsx:153-157 in sola lettura i codici uniti da virgole; mfa-policy/page.tsx:288-293 se l'elenco delle aziende non si legge, l'etichetta è l'identificativo dell'azienda",
+      "gravita": "media",
+      "classe": "codice-tecnico-a-video",
+      "proposta": "Nomi dei ruoli dal dizionario (shell:roles); nome dell'azienda dalla regola"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:228 data e ora nel formato comune"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:191-192 un'esenzione scaduta è rossa (destructive) come un pericolo, mentre è l'esito sicuro: non apre più niente",
+      "gravita": "lieve",
+      "classe": "stato-senza-colore-di-significato",
+      "proposta": "Grigio per scaduta e spenta, colore d'attenzione per l'attiva"
+    },
+    {
+      "criteri": [
+        "RA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun numero con decimali"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json:1792 lo stato «Disattiva» si legge come un comando («disattiva!»), accanto ai pulsanti Abilita/Disabilita (admin.json:1793-1794)",
+      "gravita": "lieve",
+      "classe": "etichetta-che-inganna",
+      "proposta": "«Non richiesta» / «Richiesta»"
+    },
+    {
+      "criteri": [
+        "ET-02",
+        "ET-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun indicatore da spiegare"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json:1789-1790 «tenant», «Policy per tenant»; admin.json:1797 «Policy salvata»",
+      "gravita": "lieve",
+      "classe": "termine-inglese-nel-testo-italiano",
+      "proposta": "«azienda», «regola»"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json:1787 «Autenticazione a più fattori», admin.json:1788 «Verifica in due passaggi», admin.json:1805 «secondo fattore»: tre nomi per una cosa",
+      "gravita": "lieve",
+      "classe": "un-concetto-molti-nomi",
+      "proposta": "Un nome solo, «secondo fattore», in titolo, testi e voce"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/mfa-policy/repository.ts:123 e modules/mfa-policy/repository.ts:127 persona e autore in «Cognome, Nome»"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json:1789 «{{enabled}} attive su {{total}} tenant» senza la forma singolare: «1 attive»",
+      "gravita": "lieve",
+      "classe": "plurale-senza-singolare",
+      "proposta": "Forme _one e concordanza"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:1787 il titolo dice l'oggetto"
+    },
+    {
+      "criteri": [
+        "ET-09",
+        "ST-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:259 l'errore dello spegnimento mostra il messaggio grezzo dell'API; admin.json:1798 il salvataggio fallito dice solo «Riprova» anche quando un ruolo è rifiutato (modules/mfa-policy/service.ts:79-82)",
+      "gravita": "lieve",
+      "classe": "errore-dell-api-grezzo",
+      "proposta": "Testi umani per i casi noti, con la ragione"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun nome per due concetti"
+    },
+    {
+      "criteri": [
+        "TB-01",
+        "TB-02",
+        "TB-04",
+        "TB-08",
+        "TB-09",
+        "TB-10",
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha tabelle: due elenchi a righe (mfa-policy/page.tsx:216, mfa-policy/page.tsx:336)"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:216-249 l'elenco delle esenzioni non ha pagine né numero di righe prefissato",
+      "gravita": "lieve",
+      "classe": "tabella-senza-pagine",
+      "proposta": "Pagine di 25 righe"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "modules/mfa-policy/repository.ts:171 ordine per stato e scadenza"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:251-256 filtro attive / tutte, col numero delle nascoste"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna sezione affiancata"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:310-353 due schede orizzontali"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:299-307 PageHeader con titolo, descrizione e distintivo"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:298 max-w-4xl, contro max-w-7xl delle pagine comuni",
+      "gravita": "lieve",
+      "classe": "larghezze-di-pagina-diverse",
+      "proposta": "max-w-7xl"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "gerarchia di titolo, schede, schede di dettaglio"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i comandi di modifica stanno nella riga dell'azienda, dopo titolo e stato"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:312-351 ogni scheda contiene la sua lista"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun clic vuoto"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun comando finto"
+    },
+    {
+      "criteri": [
+        "IN-03",
+        "NV-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il SECURITY_ADMIN apre la pagina (000425_r7_security_admin.sql:41-52) ma non ha tenant:read: mfa-policy/page.tsx:278-283 l'elenco delle aziende risponde 403 e le righe ripiegano sull'identificativo (mfa-policy/page.tsx:288-293) o restano vuote se l'azienda non ha ancora una regola",
+      "misura": "processo A: /admin/mfa-policy con un SECURITY_ADMIN di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:58-61 dopo il salvataggio la lista si rinfresca e compare «Policy salvata»"
+    },
+    {
+      "criteri": [
+        "IN-05",
+        "IN-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna attesa lunga né finestra"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "l'aspetto dei comandi dice il loro comportamento"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:49-63 Salva cambia l'obbligo del secondo fattore di un'intera azienda senza conferma; mfa-policy/page.tsx:235-246 Spegni chiude un'esenzione con un clic",
+      "gravita": "media",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Conferma con l'effetto: «Da domani N persone dovranno configurare il secondo fattore»"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "components/schede-pagina.tsx:42 la scheda aperta resta nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/quadro/lenti.ts:476-480 il segnale «N persone entrano con la sola password» rimanda a questa pagina, che non mostra quelle persone",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "Rimandare all'elenco delle persone senza secondo fattore, o mostrarlo qui"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "shell.json:76 «Autenticazione a più fattori» con «fattori» minuscolo; app/(authenticated)/layout.tsx:546 inizialeMaiuscola alza solo la prima lettera",
+      "gravita": "lieve",
+      "classe": "voci-senza-iniziali-maiuscole",
+      "proposta": "«Autenticazione a Più Fattori», o una voce più corta: «Secondo Fattore»"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:1787 il titolo è il nome della voce (shell.json:76)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "shell.json:76 la voce è nella barra laterale"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il percorso visibile si vede dal vivo",
+      "misura": "processo A: percorso visibile e ritorno a Sicurezza e conformità",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "il secondo fattore è del perimetro Accessi"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:320 e mfa-policy/page.tsx:208 rotella (StatoCaricamento)",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro con la forma delle righe"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "admin.json:1801 «Nessun tenant disponibile.» senza dire perché (per esempio il permesso di leggere le aziende) né che cosa fare",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Motivo e passo dopo"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "admin.json:1803 il diniego dice quale permesso serve"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:281 aziende lette fino a 200 senza dirlo",
+      "gravita": "lieve",
+      "classe": "elenco-troncato-in-silenzio",
+      "proposta": "Pagine o «200 di N»"
+    },
+    {
+      "criteri": [
+        "AG-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "modules/quadro/lenti.ts:476-479 il segnale dice che il secondo fattore «va attivato» senza citare la regola vigente né la decisione di tenerlo spento, e senza data",
+      "gravita": "media",
+      "classe": "segnale-che-ignora-la-decisione",
+      "proposta": "Il segnale legge lo stato effettivo e la decisione: «Secondo fattore non richiesto per scelta del …: N persone entrano con la sola password»"
+    },
+    {
+      "criteri": [
+        "AG-03",
+        "AG-06",
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna proposta né testo d'agente sulla pagina"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:304 il distintivo è l'unica sintesi",
+      "gravita": "lieve",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Una frase: «RTL: secondo fattore non richiesto; N esenzioni attive, M scadono questa settimana»"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "parità fra assistente e pagina",
+      "misura": "python docs/kb/tools/check_concetti_agente.py e una domanda all'assistente sulle regole del secondo fattore con il SECURITY_ADMIN di RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non dichiara verifiche fatte"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:88-93 stato scritto nella pastiglia, non solo colore"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pulsanti con testo, schede con titolo"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:142 codici in font-mono text-xs",
+      "misura": "processo A: misura del testo",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "ordine dei titoli",
+      "misura": "processo A: axe heading-order",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato sensibile né aggregato"
+    },
+    {
+      "criteri": [
+        "RS-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:221-226 nomi e motivi delle esenzioni solo per chi governa il secondo fattore"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:269 i comandi compaiono solo con mfa_policy:manage"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra classi di dato HR"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "000104_mfa_policy_permissions_seed.sql:22 il secondo fattore all'Amministratore tenant è un mandato tecnico, non un contenuto HR"
+    },
+    {
+      "criteri": [
+        "MK-01",
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "mfa-policy/page.tsx:298-353 regole senza effetto visibile; SAP SuccessFactors tiene il registro degli accessi (General Audit, login) e la storia di chi ha cambiato le regole di sicurezza",
+      "gravita": "media",
+      "classe": "configurazione-come-elenco-di-righe",
+      "proposta": "Stato effettivo, persone in ambito, storia delle decisioni e accessi senza secondo fattore"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "segnaposto si vedono dal vivo",
+      "misura": "processo A: pagina del secondo fattore con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "schemas/mfa-policy.ts:15-23 la regola tiene solo l'ultimo stato",
+      "gravita": "lieve",
+      "classe": "nessun-registro-delle-modifiche",
+      "proposta": "Storia delle decisioni sul secondo fattore"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "regole ed esenzioni vengono da scritture vere (modules/mfa-policy/repository.ts:80-86)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessuno strumento di lavorazione a video"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna soglia o confronto su una grandezza che matura nell'anno (ferie, budget, ore, obiettivi): la pagina mostra configurazioni ed eventi datati"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non mostra a una persona un punteggio calcolato su di lei (rischio, capacità, potenziale): ADR-0031 non ha qui un oggetto"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non tiene decisioni in attesa"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è una pagina di controllo degli agenti e non mostra agenti da governare"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non chiama agente o assistente niente di ciò che mostra"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non nomina nessun agente, Capo o segnalatore"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "/admin apre la sola area «accessi» (lib/quadro-aree.ts:53), quindi in testa alla pagina compaiono «utenze senza ruolo» (modules/quadro/lenti.ts:446-461) e «persone con la sola password» (modules/quadro/lenti.ts:464-481): la seconda è l'argomento della pagina, la prima («utenze senza ruolo») no",
+      "gravita": "lieve",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "Aree per pagina dentro /admin: qui il solo secondo fattore"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro montato dall'intestazione (components/intestazione-pagina.tsx:43) mostra la voce con «Risolvi» e il rimando (components/quadro-insight.tsx:55-70), e lo schema dell'insight non ha un campo di giudizio (packages/shared/src/schemas/quadro.ts:39-50): chi legge un segnale non può dire se è utile o sbagliato, e niente torna alla lente",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "Aggiungere a ogni voce del quadro «utile / inutile / sbagliata perché…», con una rotta che registri il giudizio per lente e per persona, e usarlo per tarare o spegnere la lente"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la regola e l'esenzione portano il tenant (packages/shared/src/schemas/mfa-policy.ts:17, packages/shared/src/schemas/mfa-policy.ts:60) e fuori dal mandato di piattaforma le letture lo filtrano (modules/mfa-policy/repository.ts:62, modules/mfa-policy/repository.ts:170)"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato riservato HR: regole, ruoli ed esenzioni"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non ha un modulo in cui la persona scriva qualcosa di sé"
+    }
+  ]
+}

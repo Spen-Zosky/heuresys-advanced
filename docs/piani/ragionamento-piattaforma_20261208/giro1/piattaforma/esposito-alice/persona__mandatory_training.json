@@ -1,0 +1,230 @@
+{
+ "vista": "persona",
+ "profilo": "TEAM_LEADER",
+ "chi": "Esposito, Alice",
+ "metodo": "GET",
+ "path": "/v1/mandatory-training",
+ "stato": 200,
+ "ms": 14,
+ "raccolto_il": "2026-12-08T06:21:36.120Z",
+ "corpo": {
+  "totals": {
+   "all": 77,
+   "people": 4,
+   "byState": {
+    "COMPLETATA": 60,
+    "ESONERATA": 0,
+    "SCADUTA": 1,
+    "IN_SCADENZA": 0,
+    "IN_CORSO": 10,
+    "DA_INIZIARE": 6
+   }
+  },
+  "items": [
+   {
+    "assignmentId": "beba4f1f-f06f-5023-aec4-30b07167acde",
+    "userId": "4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+    "userName": "Giuliani, Walter",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "Il processo del credito: istruttoria, erogazione e monitoraggio — edizione in aula",
+    "kind": "MODULO",
+    "deadline": "2026-07-31",
+    "daysLeft": -130,
+    "state": "SCADUTA"
+   },
+   {
+    "assignmentId": "c101b17b-b5e0-4038-8b6d-45042e8c8f54",
+    "userId": "f2ef1443-7752-4a99-949a-d13e31785cf1",
+    "userName": "Esposito, Alice",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "Basilea IV - Le novità della regolamentazione bancaria",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "f239f22b-ef36-4a6f-9c8d-f79e4aed839a",
+    "userId": "f2ef1443-7752-4a99-949a-d13e31785cf1",
+    "userName": "Esposito, Alice",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "Da principiante ad esperto di analisi dati",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "a66022d5-63c7-4a5c-b374-02c2e30ac9a8",
+    "userId": "f2ef1443-7752-4a99-949a-d13e31785cf1",
+    "userName": "Esposito, Alice",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "FRM Parte II - Gestione avanzata del rischio",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "9a4a7578-299c-485e-abc8-1ac6de6937fa",
+    "userId": "f2ef1443-7752-4a99-949a-d13e31785cf1",
+    "userName": "Esposito, Alice",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "Onboarding completo per nuovi assunti",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   },
+   {
+    "assignmentId": "5be62eac-ff4a-465c-892b-deb29cbe8a08",
+    "userId": "a3d7be7d-f178-4f42-82a2-662982bf7e1e",
+    "userName": "Gentile, Martina",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "Basilea III - Requisiti patrimoniali",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "463e1e04-a43a-4a2a-bf32-18609827b39f",
+    "userId": "a3d7be7d-f178-4f42-82a2-662982bf7e1e",
+    "userName": "Gentile, Martina",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "FRM Parte I - Fondamenti del Financial Risk Manager",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   },
+   {
+    "assignmentId": "9f123114-2c01-4272-ba0d-92c929de5761",
+    "userId": "a3d7be7d-f178-4f42-82a2-662982bf7e1e",
+    "userName": "Gentile, Martina",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "Gestione del rischio di liquidità",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "83121dc6-e8bb-4d7d-9c45-c824f11d8ea1",
+    "userId": "a3d7be7d-f178-4f42-82a2-662982bf7e1e",
+    "userName": "Gentile, Martina",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "Gestione del rischio di mercato",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "3d3b30be-0e12-40f8-929a-ea699c89d48b",
+    "userId": "a3d7be7d-f178-4f42-82a2-662982bf7e1e",
+    "userName": "Gentile, Martina",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "Sviluppo competenze di leadership per team leader",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   },
+   {
+    "assignmentId": "43d4e5f9-c9a5-4382-8682-b7bc264756c2",
+    "userId": "4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+    "userName": "Giuliani, Walter",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "Basilea III - Requisiti patrimoniali",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "74f427aa-5f3f-466d-856d-80bfdfcaaf30",
+    "userId": "4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+    "userName": "Giuliani, Walter",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "Gestione del rischio di liquidità",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "6542b1a2-71c6-426e-a1de-0148e5c0398a",
+    "userId": "4f22996f-7a39-4a08-88d3-dc4cd5645f35",
+    "userName": "Giuliani, Walter",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "Gestione del rischio di mercato",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   },
+   {
+    "assignmentId": "49de8f59-78ca-4e39-a277-116074d32062",
+    "userId": "0281ede2-04fe-43fe-b8da-b75c5e320d85",
+    "userName": "Rossi, Alice",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "Basilea IV - Le novità della regolamentazione bancaria",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   },
+   {
+    "assignmentId": "c776bb55-2641-4945-a62f-cdef8f0421d7",
+    "userId": "0281ede2-04fe-43fe-b8da-b75c5e320d85",
+    "userName": "Rossi, Alice",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "Gestione del rischio di liquidità",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "a78fee70-0cec-44b9-bb85-5e2c1ea78022",
+    "userId": "0281ede2-04fe-43fe-b8da-b75c5e320d85",
+    "userName": "Rossi, Alice",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "Gestione del rischio operativo",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "IN_CORSO"
+   },
+   {
+    "assignmentId": "3c60ff16-4453-4ef5-b8ac-c923ac235d28",
+    "userId": "0281ede2-04fe-43fe-b8da-b75c5e320d85",
+    "userName": "Rossi, Alice",
+    "unitId": "20799db5-d69e-4d07-965a-1a2037621a16",
+    "unitName": "Direzione Gestione dei Rischi",
+    "title": "Sviluppo competenze di leadership per team leader",
+    "kind": "PERCORSO",
+    "deadline": null,
+    "daysLeft": null,
+    "state": "DA_INIZIARE"
+   }
+  ]
+ }
+}

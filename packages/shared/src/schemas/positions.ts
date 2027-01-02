@@ -64,6 +64,8 @@ export const PositionListQuerySchema = z.object({
   organizationUnitId: z.uuid().optional(),
   jobRoleId: z.uuid().optional(),
   ownerUserId: z.uuid().optional(),
+  /** Le posizioni che riportano a questa (la linea di riporto): i collaboratori diretti di chi la ricopre. */
+  reportsToPositionId: z.uuid().optional(),
   /** C4 (#42): ILIKE on title OR code — lets pickers search server-side instead
    *  of filtering a `?limit=200` bulk fetch in the browser. */
   search: z.string().min(1).max(255).optional(),
@@ -104,6 +106,9 @@ export const CreatePositionBodySchema = z.object({
   ownerUserId: z.uuid().nullable().optional(),
   escoOccupationUri: z.string().max(1024).nullable().optional(),
   criticality: PositionCriticalitySchema.nullable().optional(),
+  /** Perché la posizione è critica: richiesta quando diventa `CRITICAL` (si scrive nel registro). */
+  criticalityRationale: z.string().trim().min(3).max(2000).optional()
+    .describe("Perché la posizione è critica: obbligatoria quando criticality diventa CRITICAL."),
   economicWeight: z.number().min(0).max(1).nullable().optional(),
   isActive: z.boolean().optional().default(true),
   effectiveFrom: z.string().optional(),
@@ -121,6 +126,9 @@ export const UpdatePositionBodySchema = z.object({
   ownerUserId: z.uuid().nullable().optional(),
   escoOccupationUri: z.string().max(1024).nullable().optional(),
   criticality: PositionCriticalitySchema.nullable().optional(),
+  /** Perché la posizione è critica: richiesta quando diventa `CRITICAL` (si scrive nel registro). */
+  criticalityRationale: z.string().trim().min(3).max(2000).optional()
+    .describe("Perché la posizione è critica: obbligatoria quando criticality diventa CRITICAL."),
   economicWeight: z.number().min(0).max(1).nullable().optional(),
   isActive: z.boolean().optional(),
   effectiveFrom: z.string().optional(),

@@ -1,0 +1,17 @@
+{
+ "vista": "capo",
+ "profilo": "TEAM_LEADER",
+ "chi": "Ferri, Giuseppe",
+ "metodo": "GET",
+ "path": "/v1/user-timeline/summary?userId=ee67d9da-ef77-4405-918e-5ba3bc0864c6",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T04:02:36.962Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: timeline:read",
+   "requestId": "008da125-b9d3-4d8c-ae7d-77c24497aea4"
+  }
+ }
+}

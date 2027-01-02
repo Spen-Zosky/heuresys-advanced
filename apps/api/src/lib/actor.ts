@@ -25,6 +25,8 @@ export interface ActorContext {
   userId: string;
   tenantId: string | null;
   roles: RoleCode[];
+  /** ADR-0066 D3: il profilo della sessione, quando la persona ne ha più d'uno o ne ha uno solo. */
+  activeRole?: RoleCode;
   /**
    * Mandato K, R-0 (D9=B). Presente SOLO quando `middleware/tenantContext.ts` ha trovato
    * assegnazioni attive in `sys.sys_platform_user_tenant_assignments` per un ruolo in
@@ -86,6 +88,7 @@ export function actorFromRequest(req: FastifyRequest): ActorContext {
     userId: req.user.userId,
     tenantId: req.user.tenantId,
     roles: req.user.roles,
+    ...(req.user.activeRole ? { activeRole: req.user.activeRole } : {}),
     ...(req.assignedTenantIds !== undefined ? { assignedTenantIds: req.assignedTenantIds } : {}),
     ...(req.user.agente ? { agente: req.user.agente } : {}),
     ...d5(req),

@@ -1,0 +1,63 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/insights/users/9b1e08c1-225a-4d4a-945e-90568c15b753/flight-risk",
+ "stato": 200,
+ "ms": 13,
+ "raccolto_il": "2026-12-08T04:01:43.024Z",
+ "corpo": {
+  "userId": "9b1e08c1-225a-4d4a-945e-90568c15b753",
+  "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+  "displayName": "Martini, Riccardo",
+  "score": 32.53,
+  "band": "LOW",
+  "features": [
+   {
+    "feature": "tenure",
+    "raw": 16.005475701574266,
+    "normalized": 50,
+    "weight": 0.15,
+    "contribution": 7.5
+   },
+   {
+    "feature": "attendance",
+    "raw": 0,
+    "normalized": 0,
+    "weight": 0.2,
+    "contribution": 0
+   },
+   {
+    "feature": "kpi",
+    "raw": 0.8331764705882353,
+    "normalized": 33.36,
+    "weight": 0.25,
+    "contribution": 8.34
+   },
+   {
+    "feature": "engagement",
+    "raw": 2.721251969043216,
+    "normalized": 56.97,
+    "weight": 0.25,
+    "contribution": 14.24
+   },
+   {
+    "feature": "comp",
+    "raw": 0.7548387096774194,
+    "normalized": 24.52,
+    "weight": 0.1,
+    "contribution": 2.45
+   },
+   {
+    "feature": "promotion",
+    "raw": 126,
+    "normalized": 0,
+    "weight": 0.05,
+    "contribution": 0
+   }
+  ],
+  "modelVersion": "flight-risk-v1",
+  "computedAt": "2026-12-08T02:17:05.758Z"
+ }
+}

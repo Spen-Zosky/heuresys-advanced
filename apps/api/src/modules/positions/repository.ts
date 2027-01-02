@@ -45,7 +45,7 @@ interface RawPositionRow {
   updated_at: Date;
 }
 
-import { toDateOnly } from "../../lib/date-only.js";
+import { OGGI_A_ROMA_SQL, toDateOnly } from "../../lib/date-only.js";
 
 function dateOnly(d: Date | null): string | null {
   return toDateOnly(d);
@@ -112,6 +112,7 @@ export async function listPositions(
   if (filter.query.organizationUnitId) add("position_organization_unit_id", filter.query.organizationUnitId);
   if (filter.query.jobRoleId) add("position_job_role_id", filter.query.jobRoleId);
   if (filter.query.ownerUserId) add("position_owner_user_id", filter.query.ownerUserId);
+  if (filter.query.reportsToPositionId) add("position_reports_to_position_id", filter.query.reportsToPositionId);
   if (filter.query.search) {
     params.push(`%${filter.query.search}%`);
     where.push(`(position_title ILIKE $${params.length} OR position_code ILIKE $${params.length})`);
@@ -229,7 +230,7 @@ export async function insertPosition(
         position_effective_from, position_effective_to,
         position_metadata, position_ai_hints, created_by
       ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11,
-                COALESCE($12::date, CURRENT_DATE), $13, $14::jsonb, $15::jsonb, $16)
+                COALESCE($12::date, ${OGGI_A_ROMA_SQL}), $13, $14::jsonb, $15::jsonb, $16)
       RETURNING ${POSITION_COLS}`,
     [
       tenantId,
@@ -251,6 +252,34 @@ export async function insertPosition(
     ],
   );
   return rowToPosition(res.rows[0]!);
+}
+
+/* === Registro delle posizioni critiche ================================== */
+
+/** La criticità di adesso, con la riga bloccata fino alla fine della transazione. */
+export async function criticitaBloccata(q: DbConnector, positionId: string): Promise<string | null> {
+  const r = await q.query<{ c: string | null }>(
+    `SELECT position_criticality AS c FROM sys.sys_positions WHERE position_id = $1 FOR UPDATE`,
+    [positionId],
+  );
+  return r.rows[0]?.c ?? null;
+}
+
+/** La riga la crea il database (000533) quando la posizione diventa critica: qui si scrive il perché. */
+export async function motivaPosizioneCritica(
+  q: DbConnector,
+  positionId: string,
+  motivazione: string,
+  scrittaDa: { userId: string; agente: boolean },
+): Promise<void> {
+  await q.query(
+    `UPDATE sys.sys_critical_positions
+        SET critical_position_rationale = $2,
+            critical_position_metadata = critical_position_metadata
+              || jsonb_build_object('motivataDa', $4::text, 'motivataDaUtente', $3::text)
+      WHERE critical_position_position_id = $1`,
+    [positionId, motivazione, scrittaDa.userId, scrittaDa.agente ? "agente" : "persona"],
+  );
 }
 
 /* === Update (partial) ================================================== */

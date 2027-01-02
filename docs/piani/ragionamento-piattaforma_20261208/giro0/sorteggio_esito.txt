@@ -1,0 +1,11 @@
+Esito del sorteggio eseguito l'8/12/2026 alle 03:33 UTC in sola lettura sulla produzione (seme di GIRO0.md, commit 2271278).
+tipo|strato|n|k
+STRATO|AP-RETE-NO|37|3
+STRATO|AP-SEDE-CAPO|2|0
+STRATO|AP-SEDE-NO|50|3
+STRATO|DIR-SEDE-CAPO|7|0
+STRATO|QD-RETE-CAPO|9|1
+STRATO|QD-RETE-NO|18|1
+STRATO|QD-SEDE-CAPO|12|1
+STRATO|QD-SEDE-NO|10|1
+Popolazione 145 (158 attivi meno 13 del dossier HR).

@@ -22,7 +22,7 @@ interface Row {
   tenant_name: string | null;
 }
 
-import { toDateOnly } from "../../lib/date-only.js";
+import { OGGI_A_ROMA_SQL, toDateOnly } from "../../lib/date-only.js";
 
 const COLS = `blueprint_activation_id, blueprint_activation_tenant_id,
   blueprint_activation_variant_id, blueprint_activation_variant_version_id, blueprint_activation_status,
@@ -115,7 +115,7 @@ export async function insertActivation(
         blueprint_activation_status, blueprint_activation_effective_from,
         blueprint_activation_effective_to, blueprint_activation_metadata, created_by,
         blueprint_activation_variant_version_id
-      ) VALUES ($1, $2, $3, COALESCE($4::date, current_date), $5::date, $6::jsonb, $7, $8)
+      ) VALUES ($1, $2, $3, COALESCE($4::date, ${OGGI_A_ROMA_SQL}), $5::date, $6::jsonb, $7, $8)
       RETURNING ${COLS}`,
     [tenantId, body.variantId, body.status ?? "PROPOSED",
      body.effectiveFrom ?? null, body.effectiveTo ?? null,

@@ -1,0 +1,62 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/analytics/workforce",
+ "stato": 200,
+ "ms": 15,
+ "raccolto_il": "2026-12-08T04:00:56.592Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "totalHeadcount": 5,
+  "byOrgUnit": [
+   {
+    "dimension": "Direzione Organizzazione e Processi",
+    "headcount": 1
+   },
+   {
+    "dimension": "Direzione Risorse Umane",
+    "headcount": 1
+   },
+   {
+    "dimension": "Divisione Risorse Umane e Organizzazione",
+    "headcount": 1
+   },
+   {
+    "dimension": "Ufficio Amministrazione del Personale",
+    "headcount": 1
+   },
+   {
+    "dimension": "Ufficio Sviluppo e Formazione",
+    "headcount": 1
+   }
+  ],
+  "byJobRole": [
+   {
+    "dimension": "Responsabile dell'Ufficio Amministrazione del Personale",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile dell'Ufficio Sviluppo e Formazione",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Direzione Organizzazione e Processi",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Direzione Risorse Umane",
+    "headcount": 1
+   },
+   {
+    "dimension": "Responsabile della Divisione Risorse Umane e Organizzazione",
+    "headcount": 1
+   }
+  ],
+  "generatedAt": "2026-12-08T04:00:56.590Z"
+ }
+}

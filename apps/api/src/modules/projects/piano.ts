@@ -28,11 +28,14 @@ const FASE = `
          ${D("f.project_phase_actual_start")} AS "actualStart", ${D("f.project_phase_actual_end")} AS "actualEnd",
          f.project_phase_progress_pct::float8 AS "progressPct", f.project_phase_status AS status,
          f.project_phase_owner_member_id AS "ownerMemberId", ${NOME} AS "ownerName",
-         f.project_phase_process_step_id AS "processStepId", st.tenant_process_step_name AS "processStepName"
+         f.project_phase_process_step_id AS "processStepId", st.tenant_process_step_name AS "processStepName",
+         st.tenant_process_step_org_unit_id AS "unitId", ou.organization_unit_name AS "unitName",
+         ou.organization_unit_relation AS "unitRelation"
     FROM sys.sys_project_phases f
     LEFT JOIN sys.sys_project_members m ON m.project_member_id = f.project_phase_owner_member_id
     LEFT JOIN sys.sys_users u ON u.user_id = m.project_member_user_id
-    LEFT JOIN sys.sys_tenant_process_steps st ON st.tenant_process_step_id = f.project_phase_process_step_id`;
+    LEFT JOIN sys.sys_tenant_process_steps st ON st.tenant_process_step_id = f.project_phase_process_step_id
+    LEFT JOIN sys.sys_organization_units ou ON ou.organization_unit_id = st.tenant_process_step_org_unit_id`;
 
 /** Le fasi in ordine di albero: genitore prima dei figli, fratelli per ordine e data. */
 export async function loadPhases(db: Eseguibile, projectId: string): Promise<ProjectPhase[]> {

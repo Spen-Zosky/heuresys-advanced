@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -8,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { Card, CardHeader, CardTitle, CardContent, Badge, Button, Input } from "@heuresys/ui";
 import { PageHeader } from "@/components/intestazione-pagina";
 import type { JobPosting, JobPostingStatus } from "@heuresys/shared";
+import { Riferimento } from "@/components/scheda-rapida";
 import { apiFetch } from "@/lib/api/fetch";
 import { StatoCaricamento, StatoErrore, StatoVuoto } from "@/components/stato-pagina";
 import { useCan } from "@/lib/api/auth";
@@ -16,6 +16,7 @@ import {
   usePostings, useRequisitions,
 } from "@/lib/recruiting";
 import { Leggibile } from "@/lib/leggibile";
+import { oggiARoma } from "@/lib/oggi-a-roma";
 
 const SELECT_CLASS =
   "w-full rounded-control border border-border bg-card px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -80,7 +81,7 @@ export default function PostingsPage() {
         method: "PATCH",
         // pubblicare senza una data di pubblicazione e' un annuncio senza «da quando»
         body: v.status === "PUBLISHED"
-          ? { status: v.status, publishedOn: new Date().toISOString().slice(0, 10) }
+          ? { status: v.status, publishedOn: oggiARoma() }
           : { status: v.status },
       }),
     onSuccess: (p) => {
@@ -177,9 +178,9 @@ export default function PostingsPage() {
                     <div className="text-xs text-muted-foreground" data-testid="posting-row-code" data-grezzo>{p.code}</div>
                   </td>
                   <td className="px-4 py-2">
-                    {/* C12: la posizione dell'annuncio apre la sua pagina */}
+                    {/* Navigazione A + C (7/12): la posizione dell'annuncio si ispeziona qui, nella scheda rapida. */}
                     {idPosizioneDellaRichiesta.get(p.requisitionId) ? (
-                      <Link href={`/positions/${idPosizioneDellaRichiesta.get(p.requisitionId)}`} className="hover:underline">{posizioneDellaRichiesta.get(p.requisitionId)}</Link>
+                      <Riferimento tipo="posizione" id={idPosizioneDellaRichiesta.get(p.requisitionId)!}>{posizioneDellaRichiesta.get(p.requisitionId)}</Riferimento>
                     ) : (posizioneDellaRichiesta.get(p.requisitionId) ?? p.requisitionCode ?? "—")}
                   </td>
                   <td className="px-4 py-2"><Badge variant="outline" data-testid="posting-row-visibility">{t(`recruiting.visibility.${p.visibility}`)}</Badge></td>

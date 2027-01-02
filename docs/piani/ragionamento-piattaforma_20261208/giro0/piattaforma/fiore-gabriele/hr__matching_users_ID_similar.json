@@ -1,0 +1,65 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/matching/users/b4499c61-10d5-4a91-b81f-cc4205376d2e/similar",
+ "stato": 200,
+ "ms": 13,
+ "raccolto_il": "2026-12-08T04:01:18.862Z",
+ "corpo": {
+  "items": [
+   {
+    "userId": "1738330b-8cc8-4141-8b7d-286c1fd287d3",
+    "displayName": "Cristina Palmieri",
+    "score": 1
+   },
+   {
+    "userId": "23158267-d9fb-4dee-9dc3-10e34e6b1ece",
+    "displayName": "Claudia Romano",
+    "score": 1
+   },
+   {
+    "userId": "2a2c368f-a1de-45e6-bee8-8acababbc513",
+    "displayName": "Ilaria Marchetti",
+    "score": 1
+   },
+   {
+    "userId": "349c8315-037a-45c5-9a29-f6acff42883a",
+    "displayName": "Jessica Pagano",
+    "score": 1
+   },
+   {
+    "userId": "4dd8cca7-6488-42bd-8806-7de55c428fd8",
+    "displayName": "Giulia Fontana",
+    "score": 1
+   },
+   {
+    "userId": "6d8cde7b-6e8e-4cd4-a196-d940685ee53a",
+    "displayName": "Laura Esposito",
+    "score": 1
+   },
+   {
+    "userId": "6e815bb9-81f3-46b5-b234-0d807fdbe518",
+    "displayName": "Antonio Parisi",
+    "score": 1
+   },
+   {
+    "userId": "7202f53e-d7bb-41c4-ba80-094cb65559e3",
+    "displayName": "Marco Bruno",
+    "score": 1
+   },
+   {
+    "userId": "76102e7d-e47e-4e24-8323-ac8afb86541f",
+    "displayName": "Tommaso Conti",
+    "score": 1
+   },
+   {
+    "userId": "7cfe0e64-18b6-4939-a690-afea3a3ff249",
+    "displayName": "Marco Rinaldi",
+    "score": 1
+   }
+  ],
+  "total": 10
+ }
+}

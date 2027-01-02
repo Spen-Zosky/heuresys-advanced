@@ -80,7 +80,9 @@ FROM (VALUES
   ('sys_user_target_positions',
    '[B-50 TERMINAL S972] -> NO_SOURCE 0-overlap: legacy career_goals(60)/career_path_recommendations(85) exist but resolve 0/60 to active RTL users (re-verified) -> no usable populated 1:1 (user,position) target source. Derived/aspirational. NEEDS_DECISION closed terminal.')
 ) AS d(tbl, note)
-WHERE r.reconciliation_registry_table_name = d.tbl;
+WHERE r.reconciliation_registry_table_name = d.tbl
+  AND (r.reconciliation_registry_declared_status IS DISTINCT FROM 'NO_SOURCE'
+       OR r.reconciliation_registry_rationale NOT LIKE '%[B-50 TERMINAL S972]%');
 
 -- ---------------------------------------------------------------------------
 -- 2) DEFER (3 tables): keep NEEDS_DECISION, set an explicit DEFER rationale that
@@ -104,7 +106,9 @@ FROM (VALUES
   ('sys_successor_candidates',
    '[B-50 DEFER S972] keep NEEDS_DECISION (needs PM semantic authority / Wave-2): legacy succession_candidates=206 (+talent_pool_members=40) EXIST and person FK resolves via legacy employees (I14), BUT successor_candidate_pool_id NOT NULL is cascade-blocked on empty sys_succession_pools (legacy succession_candidates has no pool_id column). Coupled to sys_succession_pools — same PM/Wave-2 bridge.')
 ) AS d(tbl, note)
-WHERE r.reconciliation_registry_table_name = d.tbl;
+WHERE r.reconciliation_registry_table_name = d.tbl
+  -- gia' annotata: non si riscrive (decided_at si muoveva a ogni rilascio)
+  AND r.reconciliation_registry_rationale NOT LIKE '%[B-50 DEFER S972]%';
 
 -- ---------------------------------------------------------------------------
 -- 3) Post-condition assert — measured against the VIEW (resolved_status), which

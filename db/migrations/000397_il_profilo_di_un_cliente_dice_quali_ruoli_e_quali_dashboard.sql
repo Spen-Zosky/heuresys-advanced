@@ -174,16 +174,22 @@ DECLARE
   n_non_catalogo bigint;
   n_indice       bigint;
 BEGIN
-  SELECT count(*) INTO n_ruoli FROM sys.sys_job_roles;
+  -- ⚠ EMENDATO il 2026-12-14 (giro 2 del ragionamento, onda 2c). La prima stesura pretendeva
+  -- ZERO righe con il cliente: era vero il giorno in cui la colonna e' nata, ma questo stesso
+  -- file la apre per le voci PROPRIE del cliente (regola 3 dell'ADR-0039), e la catena si
+  -- riapplica a ogni deploy: il giorno in cui un cliente se ne da' una, la post-condizione
+  -- fermava tutta la catena (copia fresca della produzione del 14/12: 10 mansioni di
+  -- responsabilita' di RTL_BANK). La forma di una voce propria la garantiscono gia' lo schema
+  -- e l'indice che questo file crea: la FK verso sys_tenancies (un cliente che esiste) e
+  -- l'unicita' per-cliente del codice (che ammette, per scelta, lo stesso codice del catalogo:
+  -- repository.ts e service.ts del modulo job-roles lo permettono). Qui resta da proteggere il
+  -- CATALOGO: si conta solo cio' che e' di tutti, e il catalogo non si svuota mai.
+  SELECT count(*) INTO n_ruoli FROM sys.sys_job_roles WHERE job_role_tenant_id IS NULL;
   SELECT count(*) INTO n_non_catalogo FROM sys.sys_job_roles WHERE job_role_tenant_id IS NOT NULL;
-
-  IF n_non_catalogo <> 0 THEN
-    RAISE EXCEPTION '000397: % righe di sys_job_roles hanno un cliente: la migrazione non '
-      'doveva toccarne nessuna', n_non_catalogo;
-  END IF;
+  RAISE NOTICE '000397: % voci di catalogo, % voci proprie dei clienti', n_ruoli, n_non_catalogo;
 
   IF n_ruoli = 0 THEN
-    RAISE EXCEPTION '000397: sys_job_roles e'' vuota — il catalogo non si svuota mai (ADR-0039)';
+    RAISE EXCEPTION '000397: il catalogo di sys_job_roles e'' vuoto — non si svuota mai (ADR-0039)';
   END IF;
 
   SELECT count(*) INTO n_indice FROM pg_indexes
@@ -216,8 +222,8 @@ BEGIN
     RAISE EXCEPTION '000397: % tabelle nuove non sono nel registro di riconciliazione', n_indice;
   END IF;
 
-  RAISE NOTICE '000397 post-condizioni: % ruoli in catalogo, 0 con cliente, unicita'' '
-    'per-cliente in piedi, 2 tabelle nuove classificate.', n_ruoli;
+  RAISE NOTICE '000397 post-condizioni: % ruoli in catalogo, % voci proprie dei clienti, '
+    'unicita'' per-cliente in piedi, 2 tabelle nuove classificate.', n_ruoli, n_non_catalogo;
 END
 $post$;
 

@@ -20,6 +20,7 @@
  * la lezione di `#99` F3 e di S1091 su `teams` — due assi decisi in due posti che non si
  * parlano finiscono per divergere.
  */
+import type { PoolClient } from "pg";
 import { pool, withTransaction } from "../../db/client.js";
 import { isPlatform, type ActorContext } from "../../lib/actor.js";
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from "../../errors/index.js";
@@ -78,6 +79,23 @@ async function puoGestire(a: ActorContext, id: string): Promise<void> {
   throw new ForbiddenError("Non guidi questo progetto", "PERMISSION_DENIED");
 }
 
+/** Chi decide i membri. Chi lo fa solo perché guida il progetto non decide di sé stesso: rimettersi
+ *  annullerebbe la decisione di chi l'ha tolto, e togliersi lascerebbe il progetto senza nessuno che
+ *  possa nominare un altro. In minuscolo: lo stesso UUID si può scrivere anche in maiuscolo.
+ *  Torna il controllo da rifare sotto lock: fra qui e la scrittura può essere stato tolto. */
+async function puoGestireMembro(a: ActorContext, id: string, userId: string): Promise<(db: PoolClient) => Promise<void>> {
+  await puoGestire(a, id);
+  if (await haVistaPiena(a)) return async () => undefined;
+  if (userId.toLowerCase() === a.userId.toLowerCase()) {
+    throw new ForbiddenError("La propria appartenenza la cambia chi ha il mandato", "PROJECT_SELF_MEMBERSHIP");
+  }
+  return async (db) => {
+    if (!(await repo.userLeadsProject(db, id, a.userId))) throw new ForbiddenError("Non guidi questo progetto", "PERMISSION_DENIED");
+  };
+}
+
+const rifiuto = (motivo: string) => new ValidationError(motivo, motivo);
+
 export const projectsService = {
   async list(a: ActorContext, q: ProjectListQuery): Promise<{ items: Project[]; total: number }> {
     const tenantId = isPlatform(a) ? undefined : requireOwnTenant(a);
@@ -96,7 +114,15 @@ export const projectsService = {
    *  finestra: e' deliberatamente tutto cio' che l'asse funzionale concede (I18). */
   async getById(a: ActorContext, id: string): Promise<ProjectDetail> {
     const p = await progettoVisibile(a, id);
-    return { ...p, members: await repo.loadProjectMembers(pool, id) };
+    const [members, canManage, mandato] = await Promise.all([
+      repo.loadProjectMembers(pool, id),
+      puoGestire(a, id).then(() => true, () => false),
+      haVistaPiena(a),
+    ]);
+    // Le stesse condizioni di `removeMember`: il comando non si offre a chi riceverebbe un rifiuto.
+    const togli = (m: ProjectDetail["members"][number]) =>
+      canManage && m.isCurrent && !m.isLastDay && (mandato || m.userId !== a.userId);
+    return { ...p, members: members.map((m) => ({ ...m, canRemove: togli(m) })), canManage };
   },
 
   async create(a: ActorContext, body: ProjectCreateBody): Promise<ProjectDetail> {
@@ -107,7 +133,20 @@ export const projectsService = {
     if (body.startsOn && body.endsOn && body.endsOn < body.startsOn) {
       throw new ValidationError("La data di fine precede quella di inizio");
     }
-    const id = await repo.insertProject(pool, tenantId, body, a.userId);
+    // Chi non vede tutti i progetti vede solo quelli a cui partecipa: senza guidarlo, chi crea un progetto
+    // non lo vedrebbe, e riceverebbe un errore per qualcosa che è stato creato.
+    const loGuida = !(await haVistaPiena(a));
+    const id = await withTransaction(async (client) => {
+      if (loGuida && !(await repo.personaDelCliente(client, a.userId, tenantId, true))) {
+        throw new ForbiddenError("Un progetto lo guida una persona in forza", "PERMISSION_DENIED");
+      }
+      const nuovo = await repo.insertProject(client, tenantId, body, a.userId);
+      if (loGuida) {
+        const startsOn = await repo.bloccaMembri(client, nuovo);
+        await repo.scriviMembro(client, nuovo, a.userId, tenantId, { memberId: null, role: "LEAD", startsOn, endsOn: null }, a.userId);
+      }
+      return nuovo;
+    });
     return this.getById(a, id);
   },
 
@@ -130,23 +169,49 @@ export const projectsService = {
     a: ActorContext, id: string, userId: string, body: ProjectMemberUpsertBody,
   ): Promise<ProjectDetail> {
     const p = await progettoVisibile(a, id);
-    await puoGestire(a, id);
+    const ricontrolla = await puoGestireMembro(a, id, userId);
 
-    // Un solo LEAD aperto per progetto: lo impone l'indice unico parziale del database
-    // (`sys_project_members_one_open_lead_idx`). Meglio dirlo qui con un errore che si
-    // legge, che lasciare arrivare al chiamante un vincolo violato dal driver. E non
-    // chiudo io il capo precedente d'iniziativa: cambiare chi guida un progetto e' una
-    // decisione, non un effetto collaterale di una PUT.
-    if (body.role === "LEAD" && !body.endsOn) {
-      const attuale = await repo.currentLead(pool, id);
-      if (attuale && attuale !== userId) {
+    await withTransaction(async (client) => {
+      const oggi = await repo.bloccaMembri(client, id);
+      await ricontrolla(client);
+      // 404 e non 403: una persona di un altro cliente non si conferma che esista (I5).
+      if (!(await repo.personaDelCliente(client, userId, p.tenantId, body.role === "LEAD"))) {
+        throw new NotFoundError("User", "PROJECT_PERSON_NOT_AVAILABLE");
+      }
+      // Una persona ha una sola appartenenza aperta, e il ruolo e' quello di adesso: cambiarlo riscrive
+      // la riga, anche per chi e' stato tolto oggi. Dei ruoli passati non si tiene la storia.
+      const ora = await repo.appartenenzaAperta(client, id, userId);
+      const startsOn = body.startsOn ?? ora?.startsOn ?? oggi;
+      // Una fine non nominata resta com'è, anche nell'ultimo giorno previsto: cambiare ruolo non prolunga
+      // nessuno. Quella di chi è stato tolto oggi no: rimetterlo vuol dire che resta.
+      // Chi diventa capo perde la scadenza che aveva: un progetto non resta senza guida da solo.
+      const conserva = body.role !== "LEAD" && ora?.endsOn && !ora.toltaOggi;
+      const endsOn = body.endsOn !== undefined ? body.endsOn : conserva ? ora.endsOn : null;
+
+      if (endsOn && endsOn < startsOn) throw rifiuto("La data di fine precede quella di inizio");
+      if (endsOn && endsOn < oggi) throw rifiuto("La data di fine è già passata");
+      // Spostare avanti un inizio già avvenuto cancellerebbe chi c'era quando.
+      if (ora && ora.startsOn <= oggi && startsOn > ora.startsOn) throw rifiuto("La persona ha già cominciato: l'inizio non si sposta in avanti");
+
+      // Un capo con la scadenza lascerebbe il progetto senza guida, e la 000363 pretende che ce ne sia
+      // sempre uno senza fine.
+      if (body.role === "LEAD" && body.endsOn) throw rifiuto("Chi guida il progetto non ha una data di fine");
+
+      // Un solo capo per volta. Non si chiude il precedente d'iniziativa, e non si toglie il ruolo a
+      // chi guida per averlo rimesso nell'elenco: cambiare chi guida un progetto e' una decisione,
+      // non un effetto collaterale di una PUT.
+      if (body.role === "LEAD" && (await repo.altroCapo(client, id, userId, startsOn > oggi ? startsOn : oggi, endsOn))) {
         throw new ConflictError(
           "Il progetto ha gia' un capo in carica: chiudi la sua appartenenza prima di nominarne un altro",
           "PROJECT_LEAD_ALREADY_SET");
       }
-    }
-    await withTransaction(async (client) => {
-      await repo.upsertMember(client, id, userId, p.tenantId, body, a.userId);
+      if (body.role !== "LEAD" && ora?.role === "LEAD" && ora.startsOn <= oggi && (ora.endsOn === null || ora.endsOn > oggi)) {
+        throw new ConflictError(
+          "Questa persona guida il progetto: chiudi la sua appartenenza prima di darle un altro ruolo",
+          "PROJECT_LEAD_DEMOTION");
+      }
+      await repo.scriviMembro(client, id, userId, p.tenantId,
+        { memberId: ora?.memberId ?? null, role: body.role, startsOn, endsOn }, a.userId);
     });
     return this.getById(a, id);
   },
@@ -154,9 +219,17 @@ export const projectsService = {
   /** Chiude l'appartenenza, non la cancella: la finestra serve a sapere chi c'era quando. */
   async removeMember(a: ActorContext, id: string, userId: string): Promise<ProjectDetail> {
     await progettoVisibile(a, id);
-    await puoGestire(a, id);
-    const chiusa = await repo.closeMember(pool, id, userId, a.userId);
-    if (!chiusa) throw new NotFoundError("Project member");
+    const ricontrolla = await puoGestireMembro(a, id, userId);
+    await withTransaction(async (client) => {
+      const oggi = await repo.bloccaMembri(client, id);
+      await ricontrolla(client);
+      if (await repo.closeMember(client, id, userId, a.userId)) return;
+      const ora = await repo.appartenenzaAperta(client, id, userId);
+      if (ora?.endsOn === oggi) return; // gia' tolta oggi: chiederlo due volte non e' un errore
+      if (!ora || ora.startsOn <= oggi) throw new NotFoundError("Project member");
+      // Non ha una finestra da chiudere: finirebbe prima di cominciare.
+      throw new ConflictError(`La persona comincia il ${ora.startsOn}: non c'e' ancora niente da chiudere`, "PROJECT_MEMBER_NOT_STARTED");
+    });
     return this.getById(a, id);
   },
 

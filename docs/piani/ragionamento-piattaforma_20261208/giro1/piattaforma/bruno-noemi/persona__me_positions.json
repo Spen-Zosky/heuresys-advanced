@@ -1,0 +1,35 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Bruno, Noemi",
+ "metodo": "GET",
+ "path": "/v1/me/positions",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:16:56.142Z",
+ "corpo": {
+  "items": [
+   {
+    "userPositionAssignmentId": "52dd86de-74fb-4671-97b8-3c1a5d7b83c5",
+    "positionId": "cd9f1ca2-786f-4523-a90a-99306eb59a62",
+    "positionCode": "POS-FIL-MI-CEN-GEST-1",
+    "positionTitle": "Gestore Piccole Imprese",
+    "isPrimary": true,
+    "status": "ACTIVE",
+    "startDate": "2026-08-04",
+    "endDate": null
+   },
+   {
+    "userPositionAssignmentId": "f26c50bc-9e98-4381-a724-13b332e23354",
+    "positionId": "ed332c96-6de9-460e-8466-c8ac1348200f",
+    "positionCode": "POS-00000306",
+    "positionTitle": "Consulente Investimenti",
+    "isPrimary": true,
+    "status": "ENDED",
+    "startDate": "2006-07-22",
+    "endDate": "2026-08-03"
+   }
+  ],
+  "total": 2
+ }
+}

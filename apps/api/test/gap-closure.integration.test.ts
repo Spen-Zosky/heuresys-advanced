@@ -34,7 +34,7 @@ let gapTommaso: string; let gapAntonio: string;
 describe("#30 gap-closure read layer", () => {
   beforeAll(async () => {
     suite = await buildTestApp();
-    federica = await login(suite, "federica.marchetti@rtl-bank.org");
+    federica = await login(suite, "responsabile-hr@collaudo.invalid");
     paolo = await login(suite, "paolo.caputo@rtl-bank.org");
     // [S1043] Sottoposto ed estraneo derivati dall'organigramma: la ricostruzione ha
     // invertito i ruoli delle due persone che erano scritte qui. Vedi org-actors.ts.

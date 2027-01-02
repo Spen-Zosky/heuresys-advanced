@@ -490,14 +490,8 @@ BEGIN
     AND b.balance_leave_type IN ('VACATION','SICK','PERSONAL')
     AND b.balance_year BETWEEN extract(year FROM p_start)::int
                            AND extract(year FROM (SELECT max(attendance_date) FROM sys.sys_attendance))::int
-    AND b.balance_used_days IS DISTINCT FROM (
-      SELECT count(*)::numeric FROM sys.sys_attendance a
-      WHERE a.attendance_subject_user_id = b.balance_subject_user_id
-        AND extract(year FROM a.attendance_date)::int = b.balance_year
-        AND a.attendance_status = CASE b.balance_leave_type
-              WHEN 'VACATION' THEN 'VACATION'
-              WHEN 'SICK' THEN 'SICK'
-              ELSE 'PAID_LEAVE' END);
+    AND b.balance_used_days IS DISTINCT FROM
+        staging.saldo_goduto(b.balance_subject_user_id, b.balance_leave_type, b.balance_year);
   IF v_ii > 0 THEN
     BEGIN
       RAISE EXCEPTION 'C1c(ii): % balance con used_days diverso dal derivato attendance (es. %)', v_ii, v_sample;
@@ -529,6 +523,10 @@ BEGIN
   FROM sys.sys_time_off_requests r
   WHERE r.request_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
     AND r.request_status = 'APPROVED'
+    -- le richieste che finiscono oltre il calendario (ferie future chieste dall'API,
+    -- 000536) non hanno ancora giorni lavorativi da confrontare: si guardano quando il
+    -- calendario le raggiunge, invece di dare rosso a ogni richiesta di gennaio
+    AND r.request_end_date <= (SELECT max(cal_date) FROM staging.storia36_calendar)
     AND r.request_days_requested IS DISTINCT FROM (
       SELECT count(*)::numeric FROM staging.storia36_calendar c
       WHERE c.cal_date BETWEEN r.request_start_date AND r.request_end_date
@@ -752,7 +750,26 @@ BEGIN
     AND r.review_subject_user_id IS NOT NULL
     AND r.review_reviewer_user_id IS DISTINCT FROM COALESCE(
           NULLIF(m.mgr, r.review_subject_user_id),
-          (SELECT user_id FROM sys.sys_users WHERE user_email = 'enzo.spenuso@heuresys.com'));
+          (SELECT user_id FROM sys.sys_users WHERE user_email = 'enzo.spenuso@heuresys.com'))
+    -- Un riordino sposta i capi dopo la storia: il valore «alla data» di un posto (giornale dell'allineamento) puo' dire un capo
+    -- che oggi non lo e' piu'. Si accetta anche chi e' oggi il manager del soggetto sulla struttura attuale (2026-11-29, la
+    -- promozione di chi guida l'ufficio del personale: le sue review del 2023 le firmo' chi oggi guida la direzione).
+    AND NOT EXISTS (
+      SELECT 1
+        FROM sys.sys_user_position_assignments ac
+        JOIN sys.sys_positions pc ON pc.position_id = ac.user_position_assignment_position_id
+        JOIN sys.sys_user_position_assignments mc
+          ON mc.user_position_assignment_position_id = pc.position_reports_to_position_id
+         AND mc.user_position_assignment_kind = 'PRIMARY'
+         AND mc.user_position_assignment_status = 'ACTIVE'
+       WHERE ac.user_position_assignment_user_id = r.review_subject_user_id
+         AND ac.user_position_assignment_kind = 'PRIMARY'
+         AND ac.user_position_assignment_status = 'ACTIVE'
+         AND mc.user_position_assignment_user_id = r.review_reviewer_user_id
+         -- Solo per chi ha cambiato posto in un riordino autorizzato: la sua assegnazione attuale parte in una data di
+         -- storia36_riordini() e la review e' anteriore a quel passaggio. Mai in generale (revisione Fable, 2026-11-29).
+         AND ac.user_position_assignment_start_date = ANY (staging.storia36_riordini())
+         AND r.review_period_end < ac.user_position_assignment_start_date);
   IF v_cnt > 0 THEN
     RAISE EXCEPTION 'C2c: % review con reviewer diverso dal manager gerarchico (es. %)', v_cnt, v_sample;
   END IF;
@@ -779,8 +796,11 @@ END $fn$;
 
 -- ----------------------------------------------------------------------------
 -- C2e — coerenza goal↔check-in↔stato: (i) goal non terminale con check-in ha
--- progress = new_progress dell'ultimo check-in; (ii) goal COMPLETED ha
--- progress = 100 (invariante legacy); (iii) riconciliazione d'aggregato: la
+-- progress = new_progress dell'ultimo check-in; (ii) goal COMPLETED ha la
+-- data di chiusura e, se ha check-in, il progress del suo ultimo check-in: il
+-- progress di un obiettivo chiuso è il raggiungimento misurato, coerente con il
+-- voto «obiettivi» della valutazione (giro 2 del ragionamento, regola B5; fino
+-- al 13/12/2026 si pretendeva 100, invariante legacy); (iii) riconciliazione d'aggregato: la
 -- quota di performance_box=1 sulle review COMPLETED non supera il 25%
 -- (la curva dichiarata è ~10/70/20).
 -- ----------------------------------------------------------------------------
@@ -798,7 +818,7 @@ BEGIN
     SELECT c.check_in_new_progress AS np
     FROM sys.sys_goal_check_ins c
     WHERE c.check_in_goal_id = g.goal_id
-    ORDER BY c.check_in_date DESC, c.created_at DESC LIMIT 1
+    ORDER BY c.check_in_date DESC, c.created_at DESC, c.check_in_id DESC LIMIT 1
   ) lc ON true
   WHERE g.goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
     AND g.goal_status NOT IN ('COMPLETED','CANCELLED')
@@ -813,12 +833,93 @@ BEGIN
   END IF;
 
   SELECT count(*) INTO v_cnt
-  FROM sys.sys_goals
-  WHERE goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
-    AND goal_status = 'COMPLETED' AND goal_progress_percent <> 100;
+  FROM sys.sys_goals g
+  LEFT JOIN LATERAL (
+    SELECT c.check_in_new_progress AS np
+    FROM sys.sys_goal_check_ins c
+    WHERE c.check_in_goal_id = g.goal_id
+    ORDER BY c.check_in_date DESC, c.created_at DESC, c.check_in_id DESC LIMIT 1
+  ) lc ON true
+  WHERE g.goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+    AND g.goal_status = 'COMPLETED'
+    AND (g.goal_completed_at IS NULL
+         OR (lc.np IS NOT NULL AND g.goal_progress_percent IS DISTINCT FROM lc.np));
   IF v_cnt > 0 THEN
     BEGIN
-      RAISE EXCEPTION 'C2e: % goal COMPLETED con progress diverso da 100', v_cnt;
+      RAISE EXCEPTION 'C2e: % goal COMPLETED senza data di chiusura o con progress diverso dall''ultimo check-in', v_cnt;
+    EXCEPTION WHEN OTHERS THEN
+      GET STACKED DIAGNOSTICS v_g = MESSAGE_TEXT;
+      v_guasti := array_append(v_guasti, v_g);
+    END;
+  END IF;
+
+  -- (ii) seconda parte, giro 3 del ragionamento (voce G3-7, 14/12/2026): l'ultimo
+  -- check-in di un obiettivo chiuso dice COMPLETED. Senza, un obiettivo può
+  -- risultare chiuso mentre il suo ultimo check-in lo dice ancora in corso.
+  SELECT count(*) INTO v_cnt
+  FROM sys.sys_goals g
+  JOIN LATERAL (
+    SELECT c.check_in_status_update AS st
+    FROM sys.sys_goal_check_ins c
+    WHERE c.check_in_goal_id = g.goal_id
+    ORDER BY c.check_in_date DESC, c.created_at DESC, c.check_in_id DESC LIMIT 1
+  ) lc ON true
+  WHERE g.goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+    AND g.goal_status = 'COMPLETED'
+    AND lc.st IS DISTINCT FROM 'COMPLETED';
+  IF v_cnt > 0 THEN
+    BEGIN
+      RAISE EXCEPTION 'C2e: % goal COMPLETED con l''ultimo check-in in uno stato diverso da COMPLETED', v_cnt;
+    EXCEPTION WHEN OTHERS THEN
+      GET STACKED DIAGNOSTICS v_g = MESSAGE_TEXT;
+      v_guasti := array_append(v_guasti, v_g);
+    END;
+  END IF;
+
+  -- (iv) regola B5 del giro 2 (guardia W9 di rtl-giro2/verifica_2b.sql, portata
+  -- qui dalla voce G3-7 del giro 3): nelle annuali 2023-2025 il voto «obiettivi»
+  -- sta entro 0,25 dal raggiungimento pesato degli obiettivi dell'anno, letto
+  -- sulla scala 1-5 (1 + 4 x raggiungimento). Il ramo (ii) pretende che il
+  -- raggiungimento sia quello dell'ultimo check-in; questo ramo pretende che
+  -- sia anche quello che la valutazione ha giudicato.
+  SELECT count(*) INTO v_cnt
+  FROM sys.sys_performance_reviews r
+  JOIN LATERAL (
+    SELECT sum(g.goal_weight * g.goal_progress_percent) / nullif(sum(g.goal_weight), 0) AS p
+    FROM sys.sys_goals g
+    WHERE g.goal_tenant_id = r.review_tenant_id
+      AND g.goal_subject_user_id = r.review_subject_user_id
+      AND g.goal_status <> 'CANCELLED'
+      AND extract(year FROM g.goal_due_date) = extract(year FROM r.review_period_start)
+  ) x ON x.p IS NOT NULL
+  WHERE r.review_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+    AND r.review_type = 'ANNUAL'
+    AND r.review_period_start >= DATE '2023-01-01' AND r.review_period_start < DATE '2026-01-01'
+    AND r.review_goal_achievement_rating IS NOT NULL
+    AND abs(r.review_goal_achievement_rating - (1 + 4 * x.p / 100)) > 0.25;
+  IF v_cnt > 0 THEN
+    BEGIN
+      RAISE EXCEPTION 'C2e: % annuali 2023-2025 con il voto «obiettivi» oltre 0,25 dal raggiungimento pesato', v_cnt;
+    EXCEPTION WHEN OTHERS THEN
+      GET STACKED DIAGNOSTICS v_g = MESSAGE_TEXT;
+      v_guasti := array_append(v_guasti, v_g);
+    END;
+  END IF;
+
+  -- (v) giro 3 del ragionamento, onda 3d (14/12/2026): un obiettivo chiuso non ha
+  -- check-in con una data dopo la sua chiusura. Il seed 02_performance datava
+  -- l'ultimo check-in sulla scadenza e non sulla chiusura: 378 obiettivi in
+  -- produzione lo avevano, da 1 a 30 giorni dopo. Il giorno è quello di Roma.
+  SELECT count(*) INTO v_cnt
+  FROM sys.sys_goals g
+  WHERE g.goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+    AND g.goal_status = 'COMPLETED' AND g.goal_completed_at IS NOT NULL
+    AND EXISTS (SELECT 1 FROM sys.sys_goal_check_ins c
+                 WHERE c.check_in_goal_id = g.goal_id
+                   AND c.check_in_date > (g.goal_completed_at AT TIME ZONE 'Europe/Rome')::date);
+  IF v_cnt > 0 THEN
+    BEGIN
+      RAISE EXCEPTION 'C2e: % goal COMPLETED con un check-in dopo la data di chiusura', v_cnt;
     EXCEPTION WHEN OTHERS THEN
       GET STACKED DIAGNOSTICS v_g = MESSAGE_TEXT;
       v_guasti := array_append(v_guasti, v_g);
@@ -1025,11 +1126,14 @@ BEGIN
     -- pieno non si applica alla prima busta parziale
     AND date_trunc('month', e.user_employment_hire_date) <> date_trunc('month', p.user_pay_slip_period_start)
     AND c.user_contract_ccnl_level IS NOT NULL
-    AND staging.storia36_livello_at(u.user_id, p.user_pay_slip_period_start, c.user_contract_ccnl_level) <> 'Dirigente'
+    -- il livello «alla data» di una busta e' quello in vigore a fine periodo: la busta si emette a mese chiuso,
+    -- col contratto di quel momento. Col periodo d'inizio, il mese a cavallo dell'allineamento (2026-11, allineamento
+    -- dell'11/11) confrontava la retribuzione nuova col livello di prima: 31 falsi rossi il 01/12/2026.
+    AND staging.storia36_livello_at(u.user_id, p.user_pay_slip_period_end, c.user_contract_ccnl_level) <> 'Dirigente'
     -- dicembre = 13a mensilita' (gross doppio): si confronta la mensilita' base
     AND (p.user_pay_slip_gross_pay
          / CASE WHEN extract(month FROM p.user_pay_slip_period_start) = 12 THEN 2 ELSE 1 END) * 13
-        < staging.storia36_floor_at(staging.storia36_livello_at(u.user_id, p.user_pay_slip_period_start, c.user_contract_ccnl_level), p.user_pay_slip_period_start) - 1;
+        < staging.storia36_floor_at(staging.storia36_livello_at(u.user_id, p.user_pay_slip_period_end, c.user_contract_ccnl_level), p.user_pay_slip_period_start) - 1;
   IF v_cnt > 0 THEN
     RAISE EXCEPTION 'C3c: % buste sotto il floor CCNL alla data (es. %)', v_cnt, v_sample;
   END IF;
@@ -1163,8 +1267,9 @@ BEGIN
         -- il VAP deve stare SOPRA la mensilita' base del mese (non basta
         -- gross >= amount: sarebbe vacuo quando base > amount)
         AND p.user_pay_slip_gross_pay >=
-            round(staging.storia36_ral_at(staging.storia36_ral_corrente_at(p.user_pay_slip_user_id, p.user_pay_slip_period_start, c2.user_contract_gross_annual_salary),
-                                          staging.storia36_livello_at(p.user_pay_slip_user_id, p.user_pay_slip_period_start, c2.user_contract_ccnl_level),
+            -- livello e RAL alla fine del periodo della busta, come in C3c
+            round(staging.storia36_ral_at(staging.storia36_ral_corrente_at(p.user_pay_slip_user_id, p.user_pay_slip_period_end, c2.user_contract_gross_annual_salary),
+                                          staging.storia36_livello_at(p.user_pay_slip_user_id, p.user_pay_slip_period_end, c2.user_contract_ccnl_level),
                                           p.user_pay_slip_period_start) / 13.0, 2)
             + v.variable_pay_calculation_amount_eur - 1);
   IF v_cnt > 0 THEN
@@ -2132,7 +2237,12 @@ BEGIN
   WHERE u.user_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
     AND u.user_status = 'ACTIVE'
     AND EXISTS (SELECT 1 FROM sys.sys_positions p
-                 WHERE p.position_reports_to_position_id = a.user_position_assignment_position_id)
+                 WHERE p.position_reports_to_position_id = a.user_position_assignment_position_id
+                   -- un preposto ha persone da sorvegliare: un posto vacante non ne dà (2026-11-29)
+                   AND EXISTS (SELECT 1 FROM sys.sys_user_position_assignments s
+                                WHERE s.user_position_assignment_position_id = p.position_id
+                                  AND s.user_position_assignment_kind = 'PRIMARY'
+                                  AND s.user_position_assignment_status = 'ACTIVE'))
     AND NOT EXISTS (
       SELECT 1 FROM sys.sys_user_certifications c
        WHERE c.user_certification_user_id = u.user_id
@@ -2524,11 +2634,39 @@ BEGIN
   WHERE t.user_target_position_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
     AND t.user_target_position_review_status <> 'REJECTED'
     AND (l_meta.livello IS NULL OR l_ora.livello IS NULL
-      OR l_meta.livello >= l_ora.livello                  -- non e' piu' in alto
+      -- non e' piu' in alto: ne' per livello, ne' passando da esecutore a capo (un posto con riporti diretti TITOLARI
+      -- che quello di partenza non ha). A pari livello il passaggio e' ammesso solo se la profondita' del posto
+      -- obiettivo e' cambiata per un riordino autorizzato (storia36_riordini): e' il caso in cui l'obiettivo era
+      -- una crescita quando e' stato scelto e ha perso un livello per una decisione dell'organizzazione (2026-11-29).
+      OR ((l_meta.livello > l_ora.livello
+           OR (l_meta.livello = l_ora.livello
+               AND NOT EXISTS (SELECT 1 FROM sys.sys_organization_unit_history h
+                                WHERE h.organization_unit_history_unit_id = p_meta.position_organization_unit_id
+                                  AND (h.organization_unit_history_effective_at AT TIME ZONE 'Europe/Rome')::date
+                                      = ANY (staging.storia36_riordini())
+                                  -- il riordino e' posteriore alla scelta dell'obiettivo (revisione Fable, 2026-11-30)
+                                  AND h.organization_unit_history_effective_at > t.created_at)))
+          AND NOT (EXISTS (SELECT 1 FROM sys.sys_positions r
+                            WHERE r.position_reports_to_position_id = p_meta.position_id AND r.position_is_active
+                              AND EXISTS (SELECT 1 FROM sys.sys_user_position_assignments rt
+                                           WHERE rt.user_position_assignment_position_id = r.position_id
+                                             AND rt.user_position_assignment_kind = 'PRIMARY'
+                                             AND rt.user_position_assignment_status = 'ACTIVE'))
+                   AND NOT EXISTS (SELECT 1 FROM sys.sys_positions r WHERE r.position_reports_to_position_id = p_ora.position_id AND r.position_is_active)
+                   -- l'eccezione vale solo se l'unita' dell'obiettivo ha avuto un riordino autorizzato dopo la scelta (revisione Fable, 2026-11-30)
+                   AND EXISTS (SELECT 1 FROM sys.sys_organization_unit_history h
+                                WHERE h.organization_unit_history_unit_id = p_meta.position_organization_unit_id
+                                  AND (h.organization_unit_history_effective_at AT TIME ZONE 'Europe/Rome')::date
+                                      = ANY (staging.storia36_riordini())
+                                  AND h.organization_unit_history_effective_at > t.created_at)))
       OR p_meta.position_title = p_ora.position_title     -- e' lo stesso mestiere
+      -- una scrivania che nessuno ha mai occupato; un posto reso vacante (titolarita' chiusa) e' un obiettivo valido
       OR NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a2
                       WHERE a2.user_position_assignment_position_id = p_meta.position_id
-                        AND a2.user_position_assignment_status = 'ACTIVE'));
+                        AND (a2.user_position_assignment_status = 'ACTIVE'
+                             -- o un posto reso vacante da un riordino autorizzato (la titolarita' e' finita il giorno prima)
+                             OR (a2.user_position_assignment_status = 'ENDED' AND p_meta.position_is_active
+                                 AND a2.user_position_assignment_end_date + 1 = ANY (staging.storia36_riordini())))));
   IF v_cnt > 0 THEN
     BEGIN
       RAISE EXCEPTION 'C5c(iv): % obiettivi che non sono una crescita (stesso livello o piu'' in basso, stesso mestiere, o posizione senza titolari) (es. %)', v_cnt, v_sample;
@@ -3080,7 +3218,11 @@ CREATE OR REPLACE FUNCTION staging.storia36_riordini()
 RETURNS date[] LANGUAGE sql IMMUTABLE AS $fn$
   SELECT ARRAY[
     DATE '2025-03-01',   -- il riordino raccontato dalla storia 36 mesi (6 eventi)
-    DATE '2026-08-04'    -- la ricostruzione dell'organigramma, migrazioni 000244-000246
+    DATE '2026-08-04',   -- la ricostruzione dell'organigramma, migrazioni 000244-000246
+    DATE '2026-11-28',   -- la Direzione Organizzazione e Processi e Marketing a staff del DG, decisi da Enzo il 2026-11-28
+                         -- (db/scripts/rtl-organizzazione/direzione-organizzazione.sql e nomenclatura-titoli.sql)
+    DATE '2026-11-29'    -- la Direzione Rete Commerciale ospita le 10 filiali (rete-commerciale.sql) e la Direzione Risorse Umane
+                         -- nasce sotto la divisione (direzione-risorse-umane.sql): decisioni di Enzo del 2026-11-29, stessa data
   ];
 $fn$;
 
@@ -4028,6 +4170,13 @@ END $fn$;
 --      succession_readiness_scores (3 = `..._horizon`) ·
 --      behavioral_assessments (3 = `..._dimension`).
 --
+--  (d) sys_scenario_results — scrive il motore degli scenari (mig 000515) solo
+--      quando una persona di RTL, o l'assistente per lei, calcola uno scenario:
+--      `scenario_result_computed_at` e' l'istante vero del calcolo, non una
+--      data da far seguire a un fatto storico. Dal momento in cui le righe
+--      superano 30 la parte (iii) la vedeva fuori perimetro e la custodia
+--      diventava rossa (29/11/2026): e' il caso (c), quindi esente.
+--
 --  (c) sys_person_evidence_records — ridatata dal C12, ma non ha un fatto
 --      proprio da seguire (nessun periodo): sta fuori dalla parte (i), che
 --      misura l'aderenza a un fatto, non la sola dispersione.
@@ -4055,7 +4204,7 @@ DECLARE
     'sys_flight_risk_scores', 'sys_gap_analysis_results', 'sys_skill_gap_scores',
     'sys_talent_scores', 'sys_employee_position_fit_scores', 'sys_readiness_scores',
     'sys_succession_scores', 'sys_model_predictions', 'sys_succession_readiness_scores',
-    'sys_behavioral_assessments'];
+    'sys_behavioral_assessments', 'sys_scenario_results'];
   v_i     int;
   v_tab   text;
   v_col   text;
@@ -4645,7 +4794,13 @@ BEGIN
      ORDER BY v.version_number DESC LIMIT 1) ult ON true
   WHERE d.document_tenant_id = c_rtl AND d.document_status = 'published'
     AND (d.document_current_version_id IS DISTINCT FROM ult.version_id
-      OR d.document_effective_date IS DISTINCT FROM (ult.created_at AT TIME ZONE 'Europe/Rome')::date);
+      -- ogni pubblicato ha una data da cui vale (il prodotto la mette alla pubblicazione, se manca)
+      OR d.document_effective_date IS NULL
+      -- la regola «vale dal giorno della sua ultima revisione» e' la convenzione dei documenti che la
+      -- storia ha scritto (09_content.sql): una persona puo' dichiarare un'altra data, e non e' un errore.
+      -- Prima del 05/12/2026 l'uguaglianza valeva anche per i documenti scritti dalle persone.
+      OR (d.document_metadata->>'storia36' = 'C9'
+          AND d.document_effective_date IS DISTINCT FROM (ult.created_at AT TIME ZONE 'Europe/Rome')::date));
   IF v_cnt > 0 THEN
     BEGIN
       RAISE EXCEPTION 'C9a(v): % documenti che non puntano alla loro ultima revisione (es. %)', v_cnt, v_sample;
@@ -5128,6 +5283,99 @@ BEGIN
 END $fn$;
 
 -- ============================================================================
+-- C15 — LE USCITE (db/seeds/storia36/15_uscite.sql, voce F3c del piano AI-driven)
+-- ============================================================================
+-- C15a: ogni ex dipendente è uscito davvero e in un modo solo: utenza disattivata e
+-- senza accesso, rapporto e contratto cessati nello stesso giorno, una sola
+-- assegnazione PRIMARY chiusa quel giorno, nessuna assegnazione in corso.
+CREATE OR REPLACE FUNCTION staging.storia36_check_c15a()
+RETURNS void LANGUAGE plpgsql AS $fn$
+DECLARE
+  v_cnt  bigint;
+  v_smpl text;
+BEGIN
+  SELECT count(*), min(u.user_email) INTO v_cnt, v_smpl
+    FROM sys.sys_users u
+    LEFT JOIN sys.sys_user_employment e ON e.user_employment_user_id = u.user_id
+   WHERE u.user_metadata->>'storia36' = 'C15'
+     AND (u.user_status <> 'DEACTIVATED'
+          OR e.user_employment_id IS NULL
+          OR e.user_employment_status <> 'TERMINATED'
+          OR e.user_employment_termination_date IS NULL
+          OR e.user_employment_termination_reason IS NULL
+          OR EXISTS (SELECT 1 FROM sys.sys_auth_identities ai WHERE ai.auth_identity_user_id = u.user_id)
+          OR EXISTS (SELECT 1 FROM sys.sys_user_auth_roles ur WHERE ur.user_auth_role_user_id = u.user_id)
+          OR NOT EXISTS (SELECT 1 FROM sys.sys_user_contracts c
+                          WHERE c.user_contract_user_id = u.user_id AND c.user_contract_status = 'TERMINATED'
+                            AND c.user_contract_termination_date = e.user_employment_termination_date)
+          OR (SELECT count(*) FROM sys.sys_user_position_assignments a
+               WHERE a.user_position_assignment_user_id = u.user_id
+                 AND a.user_position_assignment_kind = 'PRIMARY'
+                 AND a.user_position_assignment_status = 'ENDED'
+                 AND a.user_position_assignment_end_date = e.user_employment_termination_date) <> 1
+          OR EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
+                      WHERE a.user_position_assignment_user_id = u.user_id
+                        AND a.user_position_assignment_status <> 'ENDED'));
+  IF v_cnt > 0 THEN
+    RAISE EXCEPTION 'C15a: % ex dipendenti non usciti in modo coerente (es. %)', v_cnt, v_smpl;
+  END IF;
+END $fn$;
+
+-- C15b: le date tengono. Ingresso prima della finestra e dopo i 22 anni; uscita dopo la
+-- comunicazione e prima dell'arrivo di chi ha preso il posto; la comunicazione non dopo
+-- l'apertura della selezione che lo sostituisce; ogni posto lasciato ha la sua requisizione.
+CREATE OR REPLACE FUNCTION staging.storia36_check_c15b()
+RETURNS void LANGUAGE plpgsql AS $fn$
+DECLARE
+  v_cnt  bigint;
+  v_smpl text;
+BEGIN
+  SELECT count(*), min(u.user_email) INTO v_cnt, v_smpl
+    FROM sys.sys_users u
+    JOIN sys.sys_user_employment e ON e.user_employment_user_id = u.user_id
+    LEFT JOIN sys.sys_user_demographics d ON d.user_demographics_user_id = u.user_id
+    LEFT JOIN sys.sys_job_requisitions rq ON rq.requisition_metadata->>'posto_lasciato_da' = u.user_id::text
+   WHERE u.user_metadata->>'storia36' = 'C15'
+     AND (e.user_employment_hire_date >= DATE '2023-08-01'
+          OR d.user_demographics_birth_date IS NULL
+          OR e.user_employment_hire_date < d.user_demographics_birth_date + interval '22 years'
+          OR rq.requisition_id IS NULL
+          OR (e.user_employment_metadata->>'comunicazione_uscita')::date > rq.requisition_opened_on
+          OR (e.user_employment_metadata->>'comunicazione_uscita')::date >= e.user_employment_termination_date
+          OR NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
+                          WHERE a.user_position_assignment_position_id = rq.requisition_position_id
+                            AND a.user_position_assignment_kind = 'PRIMARY'
+                            AND a.user_position_assignment_user_id <> u.user_id
+                            AND a.user_position_assignment_start_date > e.user_employment_termination_date));
+  IF v_cnt > 0 THEN
+    RAISE EXCEPTION 'C15b: % uscite con date incoerenti o senza la selezione che le sostituisce (es. %)', v_cnt, v_smpl;
+  END IF;
+END $fn$;
+
+-- C15c: niente dopo l'uscita: nessuna presenza e nessuna busta paga con data successiva
+-- alla cessazione (i domini della voce X3 si aggiungono qui quando arrivano).
+CREATE OR REPLACE FUNCTION staging.storia36_check_c15c()
+RETURNS void LANGUAGE plpgsql AS $fn$
+DECLARE
+  v_cnt  bigint;
+  v_smpl text;
+BEGIN
+  SELECT count(*), min(u.user_email) INTO v_cnt, v_smpl
+    FROM sys.sys_users u
+    JOIN sys.sys_user_employment e ON e.user_employment_user_id = u.user_id
+   WHERE u.user_metadata->>'storia36' = 'C15'
+     AND (EXISTS (SELECT 1 FROM sys.sys_attendance at
+                   WHERE at.attendance_subject_user_id = u.user_id
+                     AND at.attendance_date > e.user_employment_termination_date)
+          OR EXISTS (SELECT 1 FROM sys.sys_user_pay_slips ps
+                      WHERE ps.user_pay_slip_user_id = u.user_id
+                        AND ps.user_pay_slip_period_start > e.user_employment_termination_date));
+  IF v_cnt > 0 THEN
+    RAISE EXCEPTION 'C15c: % ex dipendenti con righe dopo l''uscita (es. %)', v_cnt, v_smpl;
+  END IF;
+END $fn$;
+
+-- ============================================================================
 -- SELFTEST (con -v selftest=1) — la falsificabilità: per ogni check nuovo si
 -- inietta una violazione in SUBTRANSAZIONE (rollback garantito dal pattern
 -- exception) e si pretende che il check scatti. Un check mai visto fallire non
@@ -5261,7 +5509,11 @@ BEGIN
     UPDATE sys.sys_time_off_balances SET balance_used_days = balance_used_days + 7
      WHERE ctid = (SELECT ctid FROM sys.sys_time_off_balances
                    WHERE balance_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
-                     AND balance_leave_type = 'VACATION' LIMIT 1);
+                     AND balance_leave_type = 'VACATION'
+                     -- l'anno dell'ultima presenza: dal 1/12 esistono i saldi dell'anno dopo (000535),
+                     -- che C1c(ii) non guarda, e un LIMIT 1 senza anno poteva pescarli.
+                     AND balance_year = extract(year FROM (SELECT max(attendance_date) FROM sys.sys_attendance))::int
+                   LIMIT 1);
     PERFORM staging.storia36_check_c1c(current_setting('storia36.window_start')::date);
     RAISE EXCEPTION 'ST_NOT_FIRED';
   EXCEPTION WHEN OTHERS THEN
@@ -5383,7 +5635,7 @@ BEGIN
     PERFORM staging.storia36_check_c2e();
     RAISE EXCEPTION 'ST_NOT_FIRED';
   EXCEPTION WHEN OTHERS THEN
-    IF SQLERRM LIKE '%C2e:%' THEN v_fired := true;
+    IF SQLERRM LIKE '%C2e:%goal non terminali%' THEN v_fired := true;
     ELSIF SQLERRM <> 'ST_NOT_FIRED' THEN RAISE;
     END IF;
   END;
@@ -5391,6 +5643,116 @@ BEGIN
     RAISE EXCEPTION 'SELFTEST C2e FALLITO: violazione iniettata non rilevata';
   END IF;
   RAISE NOTICE '[OK] SELFTEST C2e (violazione iniettata rilevata, rollback)';
+
+  -- ST-C2e(ii)a: un goal COMPLETED senza data di chiusura (ramo ii, giro 2 del 13/12/2026)
+  v_fired := false;
+  BEGIN
+    UPDATE sys.sys_goals SET goal_completed_at = NULL
+     WHERE ctid = (SELECT g.ctid FROM sys.sys_goals g
+                   WHERE g.goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+                     AND g.goal_status = 'COMPLETED' LIMIT 1);
+    PERFORM staging.storia36_check_c2e();
+    RAISE EXCEPTION 'ST_NOT_FIRED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLERRM LIKE '%C2e:%goal COMPLETED senza data di chiusura%' THEN v_fired := true;
+    ELSIF SQLERRM <> 'ST_NOT_FIRED' THEN RAISE;
+    END IF;
+  END;
+  IF NOT v_fired THEN
+    RAISE EXCEPTION 'SELFTEST C2e(ii)a FALLITO: violazione iniettata non rilevata';
+  END IF;
+  RAISE NOTICE '[OK] SELFTEST C2e(ii)a (violazione iniettata rilevata, rollback)';
+
+  -- ST-C2e(ii)b: un goal COMPLETED col progress staccato dal suo ultimo check-in
+  v_fired := false;
+  BEGIN
+    UPDATE sys.sys_goals
+       SET goal_progress_percent = CASE WHEN goal_progress_percent >= 50 THEN goal_progress_percent - 17 ELSE goal_progress_percent + 17 END
+     WHERE ctid = (SELECT g.ctid FROM sys.sys_goals g
+                   WHERE g.goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+                     AND g.goal_status = 'COMPLETED' AND g.goal_completed_at IS NOT NULL
+                     AND EXISTS (SELECT 1 FROM sys.sys_goal_check_ins c WHERE c.check_in_goal_id = g.goal_id)
+                   LIMIT 1);
+    PERFORM staging.storia36_check_c2e();
+    RAISE EXCEPTION 'ST_NOT_FIRED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLERRM LIKE '%C2e:%goal COMPLETED senza data di chiusura o con progress diverso%' THEN v_fired := true;
+    ELSIF SQLERRM <> 'ST_NOT_FIRED' THEN RAISE;
+    END IF;
+  END;
+  IF NOT v_fired THEN
+    RAISE EXCEPTION 'SELFTEST C2e(ii)b FALLITO: violazione iniettata non rilevata';
+  END IF;
+  RAISE NOTICE '[OK] SELFTEST C2e(ii)b (violazione iniettata rilevata, rollback)';
+
+  -- ST-C2e(ii)c: un goal COMPLETED il cui ultimo check-in torna ON_TRACK (giro 3, G3-7)
+  v_fired := false;
+  BEGIN
+    UPDATE sys.sys_goal_check_ins SET check_in_status_update = 'ON_TRACK'
+     WHERE check_in_id = (SELECT lc.check_in_id FROM sys.sys_goals g
+                          JOIN LATERAL (SELECT c.check_in_id FROM sys.sys_goal_check_ins c WHERE c.check_in_goal_id = g.goal_id
+                                         ORDER BY c.check_in_date DESC, c.created_at DESC, c.check_in_id DESC LIMIT 1) lc ON true
+                          WHERE g.goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+                            AND g.goal_status = 'COMPLETED' LIMIT 1);
+    PERFORM staging.storia36_check_c2e();
+    RAISE EXCEPTION 'ST_NOT_FIRED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLERRM LIKE '%C2e:%ultimo check-in in uno stato diverso da COMPLETED%' THEN v_fired := true;
+    ELSIF SQLERRM <> 'ST_NOT_FIRED' THEN RAISE;
+    END IF;
+  END;
+  IF NOT v_fired THEN
+    RAISE EXCEPTION 'SELFTEST C2e(ii)c FALLITO: violazione iniettata non rilevata';
+  END IF;
+  RAISE NOTICE '[OK] SELFTEST C2e(ii)c (violazione iniettata rilevata, rollback)';
+
+  -- ST-C2e(iv): il voto «obiettivi» di un'annuale 2023-2025 spostato di 2 punti dal raggiungimento (giro 3, G3-7)
+  v_fired := false;
+  BEGIN
+    UPDATE sys.sys_performance_reviews
+       SET review_goal_achievement_rating = CASE WHEN review_goal_achievement_rating >= 3 THEN review_goal_achievement_rating - 2
+                                                 ELSE review_goal_achievement_rating + 2 END
+     WHERE ctid = (SELECT r.ctid FROM sys.sys_performance_reviews r
+                   WHERE r.review_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+                     AND r.review_type = 'ANNUAL' AND r.review_goal_achievement_rating IS NOT NULL
+                     AND r.review_period_start >= DATE '2023-01-01' AND r.review_period_start < DATE '2026-01-01'
+                     AND EXISTS (SELECT 1 FROM sys.sys_goals g
+                                  WHERE g.goal_subject_user_id = r.review_subject_user_id AND g.goal_status <> 'CANCELLED'
+                                    AND g.goal_weight > 0
+                                    AND extract(year FROM g.goal_due_date) = extract(year FROM r.review_period_start))
+                   LIMIT 1);
+    PERFORM staging.storia36_check_c2e();
+    RAISE EXCEPTION 'ST_NOT_FIRED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLERRM LIKE '%C2e:%voto «obiettivi» oltre 0,25 dal raggiungimento pesato%' THEN v_fired := true;
+    ELSIF SQLERRM <> 'ST_NOT_FIRED' THEN RAISE;
+    END IF;
+  END;
+  IF NOT v_fired THEN
+    RAISE EXCEPTION 'SELFTEST C2e(iv) FALLITO: violazione iniettata non rilevata';
+  END IF;
+  RAISE NOTICE '[OK] SELFTEST C2e(iv) (violazione iniettata rilevata, rollback)';
+
+  -- ST-C2e(v): l'ultimo check-in di un obiettivo chiuso spostato a 10 giorni dopo la chiusura (giro 3, onda 3d)
+  v_fired := false;
+  BEGIN
+    UPDATE sys.sys_goal_check_ins
+       SET check_in_date = (SELECT (g.goal_completed_at AT TIME ZONE 'Europe/Rome')::date + 10 FROM sys.sys_goals g WHERE g.goal_id = check_in_goal_id)
+     WHERE ctid = (SELECT c.ctid FROM sys.sys_goal_check_ins c JOIN sys.sys_goals g ON g.goal_id = c.check_in_goal_id
+                   WHERE g.goal_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
+                     AND g.goal_status = 'COMPLETED' AND g.goal_completed_at IS NOT NULL
+                   LIMIT 1);
+    PERFORM staging.storia36_check_c2e();
+    RAISE EXCEPTION 'ST_NOT_FIRED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLERRM LIKE '%C2e:%check-in dopo la data di chiusura%' THEN v_fired := true;
+    ELSIF SQLERRM <> 'ST_NOT_FIRED' THEN RAISE;
+    END IF;
+  END;
+  IF NOT v_fired THEN
+    RAISE EXCEPTION 'SELFTEST C2e(v) FALLITO: violazione iniettata non rilevata';
+  END IF;
+  RAISE NOTICE '[OK] SELFTEST C2e(v) (violazione iniettata rilevata, rollback)';
 
   -- ST-C2f: una review spostata su un soggetto dell'altro tenant
   v_fired := false;
@@ -6109,6 +6471,10 @@ BEGIN
   -- ST-C5f: togliere la criticità in anagrafica a una posizione del registro
   v_fired := false;
   BEGIN
+    -- 000533: il legame registro-anagrafica si spegne qui, e l'eccezione finale lo riaccende
+    -- una transazione lunga sulle posizioni non deve tenere appesa la custodia
+    SET LOCAL lock_timeout = '10s';
+    ALTER TABLE sys.sys_positions DISABLE TRIGGER sys_positions_registro_critiche;
     UPDATE sys.sys_positions SET position_criticality = 'MEDIUM'
      WHERE position_id = (SELECT cp.critical_position_position_id FROM sys.sys_critical_positions cp
                            WHERE cp.critical_position_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0' LIMIT 1);
@@ -6125,6 +6491,10 @@ BEGIN
   -- ST-C5f(ii): dichiarare critica in anagrafica una posizione fuori registro
   v_fired := false;
   BEGIN
+    -- 000533: il legame registro-anagrafica si spegne qui, e l'eccezione finale lo riaccende
+    -- una transazione lunga sulle posizioni non deve tenere appesa la custodia
+    SET LOCAL lock_timeout = '10s';
+    ALTER TABLE sys.sys_positions DISABLE TRIGGER sys_positions_registro_critiche;
     UPDATE sys.sys_positions SET position_criticality = 'CRITICAL'
      WHERE position_id = (SELECT p.position_id FROM sys.sys_positions p
                            WHERE p.position_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
@@ -6499,9 +6869,16 @@ BEGIN
              (staging.storia36_riordini())[2]::timestamp AT TIME ZONE 'Europe/Rome'
      WHERE organization_unit_history_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0';
     PERFORM staging.storia36_check_c6a();
+    -- Il blocco deve SEMPRE annullare cio' che scrive: senza questa eccezione
+    -- l'UPDATE restava nel database (29/11/2026: tutte le date dello storico unita'
+    -- di RTL portate al 2026-08-04). Il rollback del sotto-blocco avviene solo se
+    -- il blocco termina con un'eccezione, quindi si termina sempre con una.
+    RAISE EXCEPTION 'ST_ALLOWED';
   EXCEPTION WHEN OTHERS THEN
-    v_fired := true;
-    RAISE EXCEPTION 'SELFTEST C6a(ii-bis) FALLITO: un riordino REGISTRATO viene rifiutato (%)', SQLERRM;
+    IF SQLERRM <> 'ST_ALLOWED' THEN
+      v_fired := true;
+      RAISE EXCEPTION 'SELFTEST C6a(ii-bis) FALLITO: un riordino REGISTRATO viene rifiutato (%)', SQLERRM;
+    END IF;
   END;
   RAISE NOTICE '[OK] SELFTEST C6a(ii-bis) (il secondo riordino registrato e'' ammesso, rollback)';
 
@@ -7191,6 +7568,23 @@ BEGIN
     IF NOT v_fired THEN RAISE EXCEPTION 'SELFTEST C9a(v) FALLITO: violazione iniettata non rilevata'; END IF;
     RAISE NOTICE '[OK] SELFTEST C9a(v) (documento fermo a una revisione superata, rollback)';
 
+    -- ST-C9a(v)-data: un pubblicato senza data da cui vale (05/12/2026: la regola copre anche i
+    -- documenti scritti dalle persone, non solo quelli della storia)
+    v_fired := false;
+    BEGIN
+      UPDATE sys.sys_content_documents SET document_effective_date = NULL
+       WHERE ctid = (SELECT d2.ctid FROM sys.sys_content_documents d2
+                      WHERE d2.document_tenant_id = c_rtl8 AND d2.document_status = 'published' LIMIT 1);
+      PERFORM staging.storia36_check_c9a();
+      RAISE EXCEPTION 'ST_NOT_FIRED';
+    EXCEPTION WHEN OTHERS THEN
+      IF SQLERRM LIKE '%C9a(v)%' THEN v_fired := true;
+      ELSIF SQLERRM <> 'ST_NOT_FIRED' THEN RAISE;
+      END IF;
+    END;
+    IF NOT v_fired THEN RAISE EXCEPTION 'SELFTEST C9a(v)-data FALLITO: violazione iniettata non rilevata'; END IF;
+    RAISE NOTICE '[OK] SELFTEST C9a(v)-data (pubblicato senza data di validita'', rollback)';
+
     -- ST-C9b: togliere la categoria a un documento pubblicato
     v_fired := false;
     BEGIN
@@ -7254,8 +7648,13 @@ BEGIN
       -- diventato rosso il 2026-09-05, appena la 000372 ha dato le loro scelte
       -- anche a due account senza assunzione. Un autotest deve scegliere il caso
       -- che mette alla prova il predicato, non uno a caso.
-      UPDATE sys.sys_user_consents SET consent_occurred_at = consent_occurred_at - interval '4000 days'
-       WHERE ctid = (SELECT c2.ctid FROM sys.sys_user_consents c2
+      -- e la scelta si porta al giorno prima dell'assunzione di quella persona: 4000 giorni in meno
+      -- non bastano per chi e' assunto da piu' di undici anni (stessa lotteria di ST-C10d, 05/12/2026)
+      UPDATE sys.sys_user_consents c
+         SET consent_occurred_at = (SELECT min(e.user_employment_hire_date) FROM sys.sys_user_employment e
+                                     WHERE e.user_employment_user_id = c.consent_user_id)::timestamp
+                                   - interval '1 day'
+       WHERE c.ctid = (SELECT c2.ctid FROM sys.sys_user_consents c2
                       WHERE EXISTS (SELECT 1 FROM sys.sys_user_employment e
                                      WHERE e.user_employment_user_id = c2.consent_user_id
                                        AND e.user_employment_hire_date IS NOT NULL)
@@ -7339,9 +7738,20 @@ BEGIN
     -- ST-C10d: un accesso registrato prima dell'assunzione
     v_fired := false;
     BEGIN
-      UPDATE sys.sys_auth_login_events SET created_at = created_at - interval '4000 days'
-       WHERE ctid = (SELECT le2.ctid FROM sys.sys_auth_login_events le2
-                      WHERE le2.auth_login_event_details->>'storia36' = 'C10' LIMIT 1);
+      -- l'accesso si porta al giorno prima dell'assunzione di QUELLA persona. Prima si toglievano
+      -- 4000 giorni a una riga qualsiasi (LIMIT 1 senza ordine): per chi e' assunto da piu' di
+      -- undici anni l'accesso restava dopo l'assunzione e il selftest falliva a seconda della riga
+      -- che il database restituiva per prima (visto il 05/12/2026 su una copia fresca della produzione).
+      UPDATE sys.sys_auth_login_events le
+         SET created_at = (SELECT min(e.user_employment_hire_date) FROM sys.sys_user_employment e
+                            WHERE e.user_employment_user_id = le.auth_login_event_user_id)::timestamp
+                          - interval '1 day'
+       WHERE le.ctid = (SELECT le2.ctid FROM sys.sys_auth_login_events le2
+                         WHERE le2.auth_login_event_details->>'storia36' = 'C10'
+                           AND EXISTS (SELECT 1 FROM sys.sys_user_employment e2
+                                        WHERE e2.user_employment_user_id = le2.auth_login_event_user_id
+                                          AND e2.user_employment_hire_date IS NOT NULL)
+                         LIMIT 1);
       PERFORM staging.storia36_check_c10d();
       RAISE EXCEPTION 'ST_NOT_FIRED';
     EXCEPTION WHEN OTHERS THEN
@@ -7755,9 +8165,45 @@ BEGIN
     -- ST-C13d(agenda): un colloquio in agenda che si annulla
     v_fired := false;
     BEGIN
-      UPDATE sys.sys_interviews SET interview_status = 'CANCELLED'
-       WHERE interview_metadata->>'storia36' = 'C13' AND interview_status = 'SCHEDULED';
-      IF NOT FOUND THEN RAISE EXCEPTION 'ST_NO_BAIT'; END IF;
+      -- (2027-01-02) Si annullano solo i colloqui di chi è già in colloquio in
+      -- una selezione aperta e non ha ancora svolto il finale: sono i soli che
+      -- il controllo guarda. Un primo colloquio in agenda appartiene a una
+      -- candidatura in SCREENING (selezioni_in_corso.sql, passo 4): annullarlo
+      -- non costruisce nessuna violazione, e quando in agenda c'erano solo
+      -- quelli (1/1/2027) l'autotest falliva su dati sani.
+      UPDATE sys.sys_interviews i SET interview_status = 'CANCELLED'
+        FROM sys.sys_candidate_applications ap
+        JOIN sys.sys_job_postings jp ON jp.posting_id = ap.application_posting_id
+        JOIN sys.sys_job_requisitions rq ON rq.requisition_id = jp.posting_requisition_id
+       WHERE i.interview_application_id = ap.application_id
+         AND i.interview_status = 'SCHEDULED'
+         AND ap.application_stage = 'INTERVIEWING'
+         AND rq.requisition_metadata->>'storia36' = 'C13' AND rq.requisition_status = 'OPEN'
+         AND NOT EXISTS (SELECT 1 FROM sys.sys_interviews f
+                          WHERE f.interview_application_id = ap.application_id
+                            AND f.interview_kind = 'FINAL' AND f.interview_status = 'COMPLETED');
+      IF NOT FOUND THEN
+        -- (2026-12-13) Nessun colloquio in agenda è uno stato legittimo del
+        -- ciclo notturno: quando tutti i candidati in gara hanno svolto il
+        -- finale e aspettano l'offerta (selezioni_in_corso.sql, passi 5 e 7)
+        -- non c'è niente da annullare. La violazione allora si costruisce
+        -- portando in colloquio una candidatura di una selezione aperta che
+        -- non ha né un colloquio in agenda né un finale svolto.
+        UPDATE sys.sys_candidate_applications SET application_stage = 'INTERVIEWING'
+         WHERE application_id = (
+           SELECT ap.application_id
+             FROM sys.sys_job_requisitions rq
+             JOIN sys.sys_job_postings jp ON jp.posting_requisition_id = rq.requisition_id
+             JOIN sys.sys_candidate_applications ap ON ap.application_posting_id = jp.posting_id
+            WHERE rq.requisition_metadata->>'storia36' = 'C13' AND rq.requisition_status = 'OPEN'
+              AND ap.application_stage <> 'INTERVIEWING'
+              AND NOT EXISTS (SELECT 1 FROM sys.sys_interviews i
+                               WHERE i.interview_application_id = ap.application_id
+                                 AND (i.interview_status = 'SCHEDULED'
+                                      OR (i.interview_kind = 'FINAL' AND i.interview_status = 'COMPLETED')))
+            ORDER BY ap.application_id LIMIT 1);
+        IF NOT FOUND THEN RAISE EXCEPTION 'ST_NO_BAIT'; END IF;
+      END IF;
       PERFORM staging.storia36_check_c13d();
       RAISE EXCEPTION 'ST_NOT_FIRED';
     EXCEPTION WHEN OTHERS THEN
@@ -7767,6 +8213,57 @@ BEGIN
     END;
     IF NOT v_fired THEN RAISE EXCEPTION 'SELFTEST C13d(agenda) FALLITO: una candidatura in colloquio senza agenda è passata'; END IF;
     RAISE NOTICE '[OK] SELFTEST C13d(agenda) (colloqui in agenda annullati, rollback)';
+
+
+    -- ST-C15a: un ex dipendente a cui si riattiva l'utenza
+    v_fired := false;
+    BEGIN
+      UPDATE sys.sys_users SET user_status = 'ACTIVE'
+       WHERE user_id = (SELECT user_id FROM sys.sys_users WHERE user_metadata->>'storia36' = 'C15' ORDER BY user_id LIMIT 1);
+      IF NOT FOUND THEN RAISE EXCEPTION 'ST_NO_BAIT'; END IF;
+      PERFORM staging.storia36_check_c15a();
+      RAISE EXCEPTION 'ST_NOT_FIRED';
+    EXCEPTION WHEN OTHERS THEN
+      IF SQLERRM LIKE '%C15a:%' THEN v_fired := true;
+      ELSIF SQLERRM <> 'ST_NOT_FIRED' THEN RAISE;
+      END IF;
+    END;
+    IF NOT v_fired THEN RAISE EXCEPTION 'SELFTEST C15a FALLITO: un ex dipendente con l''utenza attiva è passato'; END IF;
+    RAISE NOTICE '[OK] SELFTEST C15a (ex dipendente riattivato, rollback)';
+
+    -- ST-C15b: un'uscita spostata a dopo l'arrivo di chi ha preso il posto
+    v_fired := false;
+    BEGIN
+      UPDATE sys.sys_user_employment SET user_employment_termination_date = user_employment_termination_date + 400
+       WHERE user_employment_user_id = (SELECT user_id FROM sys.sys_users WHERE user_metadata->>'storia36' = 'C15' ORDER BY user_id LIMIT 1);
+      IF NOT FOUND THEN RAISE EXCEPTION 'ST_NO_BAIT'; END IF;
+      PERFORM staging.storia36_check_c15b();
+      RAISE EXCEPTION 'ST_NOT_FIRED';
+    EXCEPTION WHEN OTHERS THEN
+      IF SQLERRM LIKE '%C15b:%' THEN v_fired := true;
+      ELSIF SQLERRM <> 'ST_NOT_FIRED' THEN RAISE;
+      END IF;
+    END;
+    IF NOT v_fired THEN RAISE EXCEPTION 'SELFTEST C15b FALLITO: un''uscita dopo l''arrivo del sostituto è passata'; END IF;
+    RAISE NOTICE '[OK] SELFTEST C15b (uscita dopo l''arrivo del sostituto, rollback)';
+
+    -- ST-C15c: una presenza il giorno dopo l'uscita
+    v_fired := false;
+    BEGIN
+      UPDATE sys.sys_attendance SET attendance_subject_user_id = (
+               SELECT user_id FROM sys.sys_users WHERE user_metadata->>'storia36' = 'C15' ORDER BY user_id LIMIT 1),
+             attendance_date = current_date
+       WHERE attendance_id = (SELECT attendance_id FROM sys.sys_attendance ORDER BY attendance_id LIMIT 1);
+      IF NOT FOUND THEN RAISE EXCEPTION 'ST_NO_BAIT'; END IF;
+      PERFORM staging.storia36_check_c15c();
+      RAISE EXCEPTION 'ST_NOT_FIRED';
+    EXCEPTION WHEN OTHERS THEN
+      IF SQLERRM LIKE '%C15c:%' THEN v_fired := true;
+      ELSIF SQLERRM <> 'ST_NOT_FIRED' THEN RAISE;
+      END IF;
+    END;
+    IF NOT v_fired THEN RAISE EXCEPTION 'SELFTEST C15c FALLITO: una presenza dopo l''uscita è passata'; END IF;
+    RAISE NOTICE '[OK] SELFTEST C15c (presenza dopo l''uscita, rollback)';
 
   END;
 END $$;
@@ -8365,6 +8862,30 @@ BEGIN
   EXCEPTION WHEN OTHERS THEN
     GET STACKED DIAGNOSTICS v_msg = MESSAGE_TEXT;
     v_failed := array_append(v_failed, 'C13d'); RAISE WARNING '[ROSSO] %', v_msg;
+  END;
+
+  BEGIN
+    PERFORM staging.storia36_check_c15a();
+    RAISE NOTICE '[OK] C15a ogni ex dipendente è uscito in modo coerente, senza accesso';
+  EXCEPTION WHEN OTHERS THEN
+    GET STACKED DIAGNOSTICS v_msg = MESSAGE_TEXT;
+    v_failed := array_append(v_failed, 'C15a'); RAISE WARNING '[ROSSO] %', v_msg;
+  END;
+
+  BEGIN
+    PERFORM staging.storia36_check_c15b();
+    RAISE NOTICE '[OK] C15b le date delle uscite tengono e ogni posto lasciato ha la sua selezione';
+  EXCEPTION WHEN OTHERS THEN
+    GET STACKED DIAGNOSTICS v_msg = MESSAGE_TEXT;
+    v_failed := array_append(v_failed, 'C15b'); RAISE WARNING '[ROSSO] %', v_msg;
+  END;
+
+  BEGIN
+    PERFORM staging.storia36_check_c15c();
+    RAISE NOTICE '[OK] C15c nessuna riga degli ex dipendenti dopo l''uscita';
+  EXCEPTION WHEN OTHERS THEN
+    GET STACKED DIAGNOSTICS v_msg = MESSAGE_TEXT;
+    v_failed := array_append(v_failed, 'C15c'); RAISE WARNING '[ROSSO] %', v_msg;
   END;
 
   IF array_length(v_failed, 1) > 0 THEN

@@ -1,0 +1,46 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Serra, Claudia",
+ "metodo": "GET",
+ "path": "/v1/me/positions",
+ "stato": 200,
+ "ms": 12,
+ "raccolto_il": "2026-12-08T04:11:55.651Z",
+ "corpo": {
+  "items": [
+   {
+    "userPositionAssignmentId": "e2502954-5a47-42fe-897b-60697b81c290",
+    "positionId": "30d7df46-0f44-4da6-83e6-96358f1bf475",
+    "positionCode": "POS-CMD-DIR-CREDITI",
+    "positionTitle": "Responsabile della Direzione Istruttoria ed Erogazione",
+    "isPrimary": true,
+    "status": "ACTIVE",
+    "startDate": "2026-08-04",
+    "endDate": null
+   },
+   {
+    "userPositionAssignmentId": "d9e719e9-a95f-4194-9434-82449fd2fd8a",
+    "positionId": "24055e9f-60d6-441b-9102-7781feaf21a9",
+    "positionCode": "POS-00000408",
+    "positionTitle": "Direttore Commerciale",
+    "isPrimary": true,
+    "status": "ENDED",
+    "startDate": "2025-01-17",
+    "endDate": "2026-08-03"
+   },
+   {
+    "userPositionAssignmentId": "9c0b4204-0fe4-5da8-9f3c-4e610bbb5fa7",
+    "positionId": "5c90c172-4ca1-4840-aedc-8d94bbf7e5cc",
+    "positionCode": "POS-00000354",
+    "positionTitle": "Direttore di Filiale",
+    "isPrimary": true,
+    "status": "ENDED",
+    "startDate": "2014-09-04",
+    "endDate": "2025-01-16"
+   }
+  ],
+  "total": 3
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con MANAGER pi\u00f9 USER"
+}

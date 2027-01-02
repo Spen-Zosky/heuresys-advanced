@@ -29,10 +29,12 @@ ALTER TABLE sys.sys_auth_roles
 -- -----------------------------------------------------------------------------
 UPDATE sys.sys_auth_roles SET auth_role_category = 'functional'
   WHERE auth_role_code IN
-    ('PLATFORM_ADMIN', 'TENANT_ADMIN', 'BLUEPRINT_MANAGER', 'HRMS_MANAGER', 'PROCESS_OWNER', 'READ_ONLY');
+    ('PLATFORM_ADMIN', 'TENANT_ADMIN', 'BLUEPRINT_MANAGER', 'HRMS_MANAGER', 'PROCESS_OWNER', 'READ_ONLY')
+   AND auth_role_category IS DISTINCT FROM 'functional';
 
 UPDATE sys.sys_auth_roles SET auth_role_category = 'hierarchical_operational'
-  WHERE auth_role_code IN ('MANAGER', 'USER');
+  WHERE auth_role_code IN ('MANAGER', 'USER')
+   AND auth_role_category IS DISTINCT FROM 'hierarchical_operational';
 
 -- -----------------------------------------------------------------------------
 -- 3. CEO role (apex executive, hierarchical_operational)

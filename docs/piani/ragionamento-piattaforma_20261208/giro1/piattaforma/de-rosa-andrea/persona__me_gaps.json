@@ -1,0 +1,115 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "De Rosa, Andrea",
+ "metodo": "GET",
+ "path": "/v1/me/gaps",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T06:20:23.608Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "c1bb85dd-7564-4d3f-9973-ea70cc9344a9",
+    "skillId": null,
+    "positionId": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 2,
+      "gapSeverity": null
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 1,
+      "gapSeverity": null
+     }
+    ],
+    "severity": "LOW",
+    "score": 99.2,
+    "detectedAt": "2025-08-13T17:50:00.000Z"
+   },
+   {
+    "learningGapId": "a6225b95-e6dc-4df4-b7fd-ed8b7a4c4e6f",
+    "skillId": null,
+    "positionId": null,
+    "skillGaps": [
+     {
+      "skillName": "Customer Insight",
+      "currentLevel": 3,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Regulatory Knowledge",
+      "currentLevel": 2,
+      "targetLevel": 5,
+      "gap": null,
+      "gapSeverity": "significant"
+     }
+    ],
+    "severity": "HIGH",
+    "score": 55.77,
+    "detectedAt": "2025-07-28T12:23:00.000Z"
+   },
+   {
+    "learningGapId": "4309f345-4608-42c1-8e07-a7ea6f088612",
+    "skillId": null,
+    "positionId": null,
+    "skillGaps": [
+     {
+      "skillName": "Negotiation",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Customer Insight",
+      "currentLevel": 3,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Negotiation",
+      "currentLevel": 2,
+      "targetLevel": 3,
+      "gap": null,
+      "gapSeverity": "significant"
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": 2,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Regulatory Knowledge",
+      "currentLevel": 2,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "minor"
+     },
+     {
+      "skillName": "Strategic Planning",
+      "currentLevel": 1,
+      "targetLevel": 4,
+      "gap": null,
+      "gapSeverity": "minor"
+     }
+    ],
+    "severity": "MEDIUM",
+    "score": 74.52,
+    "detectedAt": "2025-04-08T12:26:00.000Z"
+   }
+  ],
+  "total": 3
+ }
+}

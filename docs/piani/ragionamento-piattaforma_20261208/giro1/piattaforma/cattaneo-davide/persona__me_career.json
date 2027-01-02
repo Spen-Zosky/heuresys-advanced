@@ -1,0 +1,31 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Cattaneo, Davide",
+ "metodo": "GET",
+ "path": "/v1/me/career",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:18:05.910Z",
+ "corpo": {
+  "items": [
+   {
+    "userTargetPositionId": "e20069c0-4754-5be2-a992-a93af2456aed",
+    "positionId": "d34285d2-3b97-43d9-8d3a-fc7dcd0e0801",
+    "horizon": "LONG_TERM",
+    "reviewStatus": "REJECTED",
+    "reviewNotes": "Rinviato: prerequisiti di ruolo non ancora maturi.",
+    "createdAt": "2026-08-07T10:54:55.320Z"
+   },
+   {
+    "userTargetPositionId": "a770ac07-7347-504e-bee1-c8949f2483de",
+    "positionId": "f6400576-b355-5801-8953-5da0cbb6dadc",
+    "horizon": "LONG_TERM",
+    "reviewStatus": "REJECTED",
+    "reviewNotes": "Rinviato: prerequisiti di ruolo non ancora maturi.",
+    "createdAt": "2026-07-28T16:27:02.629Z"
+   }
+  ],
+  "total": 2
+ }
+}

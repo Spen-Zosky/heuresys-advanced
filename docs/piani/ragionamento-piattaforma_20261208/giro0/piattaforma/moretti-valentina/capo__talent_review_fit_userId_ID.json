@@ -1,0 +1,34 @@
+{
+ "vista": "capo",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/talent-review/fit?userId=d9afa171-4c89-4c73-9f37-24acd5a7d828",
+ "stato": 200,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T04:05:08.580Z",
+ "corpo": {
+  "items": [
+   {
+    "fitScoreId": "f2d2c3e7-33a5-409d-a868-ff037752fa65",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "d9afa171-4c89-4c73-9f37-24acd5a7d828",
+    "subjectUserName": "Moretti, Valentina",
+    "positionId": "7fe6f928-7ce2-4edb-b442-51d2ef59e088",
+    "positionTitle": "Operatore Titoli",
+    "dimension": "OVERALL",
+    "score": 72.58,
+    "payload": {
+     "source_id": "2a866aaf-721f-4304-9c3c-11119a9f9b16",
+     "source_table": "skill_gap_analyses",
+     "analysis_type": "team_benchmark",
+     "coverage_score": 68.52,
+     "proficiency_score": 69.88
+    },
+    "computedAt": "2026-05-13T00:00:00.000Z",
+    "createdAt": "2026-06-03T20:50:57.274Z"
+   }
+  ],
+  "total": 1
+ }
+}

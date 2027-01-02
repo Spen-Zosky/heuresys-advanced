@@ -1,0 +1,40 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Serra, Claudia",
+ "metodo": "GET",
+ "path": "/v1/me/gaps",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T04:11:56.464Z",
+ "corpo": {
+  "items": [
+   {
+    "learningGapId": "e2080809-3793-4bde-b520-ef558f469ed1",
+    "skillId": null,
+    "positionId": null,
+    "skillGaps": [
+     {
+      "skillName": "Leadership",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 2,
+      "gapSeverity": null
+     },
+     {
+      "skillName": "Project Management",
+      "currentLevel": null,
+      "targetLevel": null,
+      "gap": 1,
+      "gapSeverity": null
+     }
+    ],
+    "severity": "HIGH",
+    "score": 61.9,
+    "detectedAt": "2025-10-23T13:49:00.000Z"
+   }
+  ],
+  "total": 1
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con MANAGER pi\u00f9 USER"
+}

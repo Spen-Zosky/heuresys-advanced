@@ -1,0 +1,157 @@
+{
+ "vista": "vertice",
+ "profilo": "CEO",
+ "chi": "Marchetti, Federica",
+ "metodo": "GET",
+ "path": "/v1/agent-signals",
+ "stato": 200,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T03:58:17.149Z",
+ "corpo": {
+  "items": [
+   {
+    "id": "1adb4306-da27-472f-95de-defa8725a575",
+    "signalerCode": "POSIZIONE_CRITICA_SENZA_SUCCESSORE",
+    "domain": "TALENTI",
+    "severity": "HIGH",
+    "status": "APERTA",
+    "recipientBasis": "CATENA",
+    "subjectType": "POSITION",
+    "subjectId": "0088c2f9-2c13-5a7a-af68-9a2d062c2c9d",
+    "positionTitle": "Responsabile della Funzione Internal Audit",
+    "unitName": "Direzione Internal Audit",
+    "evidence": {
+     "unit": "Direzione Internal Audit",
+     "position": "Responsabile della Funzione Internal Audit",
+     "readyNow": 0,
+     "candidates": 2,
+     "ready6Months": 0
+    },
+    "sourceUrl": "/positions/0088c2f9-2c13-5a7a-af68-9a2d062c2c9d",
+    "firstSeenAt": "2026-11-27 22:27:52.049701+00",
+    "lastSeenAt": "2026-12-07 05:47:16.940513+00",
+    "expiresOn": "2026-12-27",
+    "closedAt": null
+   },
+   {
+    "id": "05d3589e-958a-486c-bb31-c290bd766f86",
+    "signalerCode": "POSIZIONE_CRITICA_SENZA_SUCCESSORE",
+    "domain": "TALENTI",
+    "severity": "HIGH",
+    "status": "APERTA",
+    "recipientBasis": "CATENA",
+    "subjectType": "POSITION",
+    "subjectId": "d2555156-09ff-43a9-99ca-d686f97df5c4",
+    "positionTitle": "Responsabile della Divisione Risorse Umane e Organizzazione",
+    "unitName": "Divisione Risorse Umane e Organizzazione",
+    "evidence": {
+     "unit": "Divisione Risorse Umane e Organizzazione",
+     "position": "Responsabile della Divisione Risorse Umane e Organizzazione",
+     "readyNow": 0,
+     "candidates": 2,
+     "ready6Months": 1
+    },
+    "sourceUrl": "/positions/d2555156-09ff-43a9-99ca-d686f97df5c4",
+    "firstSeenAt": "2026-11-27 22:27:52.049701+00",
+    "lastSeenAt": "2026-12-07 05:47:16.940513+00",
+    "expiresOn": "2026-12-27",
+    "closedAt": null
+   },
+   {
+    "id": "4414eaa3-ec40-45f4-8975-9e7af314bbed",
+    "signalerCode": "POSIZIONE_CRITICA_SENZA_SUCCESSORE",
+    "domain": "TALENTI",
+    "severity": "HIGH",
+    "status": "APERTA",
+    "recipientBasis": "CATENA",
+    "subjectType": "POSITION",
+    "subjectId": "08dfa814-de0a-4d93-b1c9-87b9badf1fff",
+    "positionTitle": "Responsabile della Funzione Risk Management",
+    "unitName": "Direzione Gestione dei Rischi",
+    "evidence": {
+     "unit": "Direzione Gestione dei Rischi",
+     "position": "Responsabile della Funzione Risk Management",
+     "readyNow": 0,
+     "candidates": 3,
+     "ready6Months": 0
+    },
+    "sourceUrl": "/positions/08dfa814-de0a-4d93-b1c9-87b9badf1fff",
+    "firstSeenAt": "2026-11-27 22:27:52.049701+00",
+    "lastSeenAt": "2026-12-07 05:47:16.940513+00",
+    "expiresOn": "2026-12-27",
+    "closedAt": null
+   },
+   {
+    "id": "105af561-bdb0-4347-add6-8170f3a0a8cb",
+    "signalerCode": "POSIZIONE_CRITICA_SENZA_SUCCESSORE",
+    "domain": "TALENTI",
+    "severity": "HIGH",
+    "status": "APERTA",
+    "recipientBasis": "CATENA",
+    "subjectType": "POSITION",
+    "subjectId": "f6400576-b355-5801-8953-5da0cbb6dadc",
+    "positionTitle": "Responsabile della Funzione Compliance",
+    "unitName": "Direzione Compliance e Protezione Dati",
+    "evidence": {
+     "unit": "Direzione Compliance e Protezione Dati",
+     "position": "Responsabile della Funzione Compliance",
+     "readyNow": 0,
+     "candidates": 1,
+     "ready6Months": 0
+    },
+    "sourceUrl": "/positions/f6400576-b355-5801-8953-5da0cbb6dadc",
+    "firstSeenAt": "2026-11-27 22:27:52.049701+00",
+    "lastSeenAt": "2026-12-07 05:47:16.940513+00",
+    "expiresOn": "2026-12-27",
+    "closedAt": null
+   },
+   {
+    "id": "6dfe1bc1-d897-48da-b9db-75617e1a6536",
+    "signalerCode": "POSIZIONE_CRITICA_SENZA_SUCCESSORE",
+    "domain": "TALENTI",
+    "severity": "HIGH",
+    "status": "APERTA",
+    "recipientBasis": "CATENA",
+    "subjectType": "POSITION",
+    "subjectId": "4ae9aba1-21a8-46bc-9ce3-62881b104685",
+    "positionTitle": "Responsabile della Funzione Antiriciclaggio",
+    "unitName": "Direzione Antiriciclaggio",
+    "evidence": {
+     "unit": "Direzione Antiriciclaggio",
+     "position": "Responsabile della Funzione Antiriciclaggio",
+     "readyNow": 0,
+     "candidates": 1,
+     "ready6Months": 0
+    },
+    "sourceUrl": "/positions/4ae9aba1-21a8-46bc-9ce3-62881b104685",
+    "firstSeenAt": "2026-11-27 22:27:52.049701+00",
+    "lastSeenAt": "2026-12-07 05:47:16.940513+00",
+    "expiresOn": "2026-12-27",
+    "closedAt": null
+   },
+   {
+    "id": "f9cf0b6b-a50f-4663-b3b4-4903c34fc5e0",
+    "signalerCode": "AMPIEZZA_DI_CONTROLLO",
+    "domain": "ORGANIZZAZIONE",
+    "severity": "MEDIUM",
+    "status": "APERTA",
+    "recipientBasis": "CATENA",
+    "subjectType": "POSITION",
+    "subjectId": "9b1779f0-570c-46ce-a4fd-7ee1a213c794",
+    "positionTitle": "Direttore Generale",
+    "unitName": "RTL Bank S.p.A.",
+    "evidence": {
+     "unit": "RTL Bank S.p.A.",
+     "position": "Direttore Generale",
+     "threshold": 10,
+     "directReports": 12
+    },
+    "sourceUrl": "/positions/9b1779f0-570c-46ce-a4fd-7ee1a213c794",
+    "firstSeenAt": "2026-11-27 22:27:52.049701+00",
+    "lastSeenAt": "2026-12-07 05:47:16.940513+00",
+    "expiresOn": "2026-12-27",
+    "closedAt": null
+   }
+  ]
+ }
+}

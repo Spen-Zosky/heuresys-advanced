@@ -8,6 +8,7 @@ import type { TenantContract, TenantContractsResponse } from "@heuresys/shared";
 import { versioniAttiveDelTenant } from "../hierarchy-levels/repository.js";
 import { livelloNormale } from "../tenant-consolidation/distanza.js";
 import type { DbConnector } from "./repository.js";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
 interface RigaCcnl {
   code: string; name: string; scope: string | null; parties: string | null; effective: string | null;
@@ -111,7 +112,7 @@ export async function contrattiDelTenant(q: DbConnector, tenantId: string): Prom
     `SELECT c.user_contract_ccnl_level AS livello, count(DISTINCT c.user_contract_user_id)::text AS n
        FROM sys.sys_user_contracts c
       WHERE c.user_contract_tenant_id = $1 AND c.user_contract_status = 'ACTIVE'
-        AND (c.user_contract_end_date IS NULL OR c.user_contract_end_date >= current_date)
+        AND (c.user_contract_end_date IS NULL OR c.user_contract_end_date >= ${OGGI_A_ROMA_SQL})
       GROUP BY 1`,
     [tenantId],
   );

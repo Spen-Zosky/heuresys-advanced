@@ -1,0 +1,44 @@
+c442c327-f9ad-4ab8-a3ce-ff1b88cc6e3d|AREA-BSBG|Area Brescia-Bergamo|AREA|ad68de91-2571-4f1d-b1a6-1d4e28c1abb3||64771fa6-8b71-4760-bcb5-f9f93c298bae|false
+1a797f69-ecdb-41fc-9d1d-65c788ccb68f|AREA-MI|Area Milano e Provincia|AREA|ad68de91-2571-4f1d-b1a6-1d4e28c1abb3||a6494c95-206d-45d8-b19f-12eb20a0a230|false
+fb5f18d6-ec49-4c24-a25a-75c0deb8a614|DG|Direzione Generale|GENERAL_MANAGEMENT|aeee7c08-2681-4301-becd-a79d410054da||9f018d3b-438c-490f-85d3-dfb0723b6426|true
+4a075f61-a36f-459e-aee1-f7a857a47ae1|DIR-AML|Direzione Antiriciclaggio|DEPARTMENT|aeee7c08-2681-4301-becd-a79d410054da|ANTIRICICLAGGIO|992de2a7-0e45-4574-aba7-486b0c32e6bb|true
+824d200c-35c8-5638-8ed2-b0a5580978ce|DIR-AUDIT|Direzione Internal Audit|DEPARTMENT|aeee7c08-2681-4301-becd-a79d410054da|INTERNAL_AUDIT|374a3f53-c05a-4bfb-bcbf-27018f82b59e|true
+52c07fa8-a3dc-480a-ad1c-33c0a97d2212|DIR-BACKOFF|Direzione Back Office|DEPARTMENT|3143be6b-fe95-4a00-9039-98edf7bf98bb||688941e4-c258-41b9-b7e3-97da2aed540d|true
+2d86c517-1426-4f22-9ccb-330503fdc503|DIR-BILAN|Direzione Bilancio e Segnalazioni|DEPARTMENT|41b14fe4-1b17-47a1-a490-04d449a2f0f3||37e79435-4ed1-404c-b831-4e62c163fbec|true
+c26c794a-e2e4-4453-ac6d-2d31f57c36e4|DIR-COMPL|Direzione Compliance e Protezione Dati|DEPARTMENT|aeee7c08-2681-4301-becd-a79d410054da|COMPLIANCE|ad432f1a-42c3-41e7-a4b2-99c118acc683|true
+1c6716fc-1520-492c-b4ee-c76c99878707|DIR-COORD|Direzione Rete Commerciale|DEPARTMENT|ad68de91-2571-4f1d-b1a6-1d4e28c1abb3||9b1e08c1-225a-4d4a-945e-90568c15b753|true
+488633ad-a204-4914-a0af-67038aff553d|DIR-CORP|Direzione Corporate Banking|DEPARTMENT|1e2339ef-6684-486b-8a38-d568809e9aae|||false
+e0400296-70a7-43c9-9285-3f3a2586b1af|DIR-CREDITI|Direzione Istruttoria ed Erogazione|DEPARTMENT|1e2339ef-6684-486b-8a38-d568809e9aae||b0f41f94-5b8f-4105-bb00-c73e2072a4bc|true
+8031cdab-81ad-4877-a9c7-f7c4272f0cf8|DIR-DEV|Direzione Sviluppo Software e Canali Digitali|DEPARTMENT|17c31724-a010-49dd-a2ac-7f77e5c6db2d||41798eb9-8ac7-4c7b-94ed-ff0e06cc4f85|true
+81768905-c4ac-4fec-8332-d5d2875a881c|DIR-HR|Direzione Risorse Umane|DEPARTMENT|0e9de83d-9965-46bf-8293-6d8845bb5295||7f4bc1a7-8003-4ae4-9f25-dd13571d6b39|true
+df0c7864-cd22-4fe1-abc5-d2907335be0f|DIR-INFRA|Direzione Infrastrutture|DEPARTMENT|17c31724-a010-49dd-a2ac-7f77e5c6db2d||abd0fe11-4c2a-4e78-8d41-1cfca255b94f|true
+ebd6d8a1-be2b-4ebc-af2e-cb9f29841760|DIR-LEGAL|Direzione Affari Legali e Societari|DEPARTMENT|aeee7c08-2681-4301-becd-a79d410054da||1381feaf-a63a-47e3-b4bc-ad920b1d833c|true
+2b0cbc25-29ff-4562-9b83-6a257ce46e4a|DIR-MONIT|Direzione Monitoraggio e Crediti Deteriorati|DEPARTMENT|1e2339ef-6684-486b-8a38-d568809e9aae||c4c7e6ed-8079-4b7f-915d-7c93cf024cae|true
+b3297610-3b98-4293-a6da-07677308764b|DIR-ORG|Direzione Organizzazione e Processi|DEPARTMENT|0e9de83d-9965-46bf-8293-6d8845bb5295||636182b9-ea79-42de-89a7-9ccd8ee999b4|true
+aba2ff30-7350-4119-accb-549a68e537aa|DIR-PAY|Direzione Pagamenti|DEPARTMENT|3143be6b-fe95-4a00-9039-98edf7bf98bb||35debc04-d8a5-420e-a628-8246010008fa|true
+ffd7475c-0e35-46da-a375-f4b8665048f8|DIR-RETE|Direzione Governo e Supporto Rete|DEPARTMENT|ad68de91-2571-4f1d-b1a6-1d4e28c1abb3||f4a47f86-d606-407a-85aa-0e669a9dc383|true
+20799db5-d69e-4d07-965a-1a2037621a16|DIR-RISKM|Direzione Gestione dei Rischi|DEPARTMENT|aeee7c08-2681-4301-becd-a79d410054da|RISK_MANAGEMENT|f2ef1443-7752-4a99-949a-d13e31785cf1|true
+3e55922c-db35-5a56-ab9b-f86b4474c390|DIR-TREAS|Direzione Tesoreria e Mercati|DEPARTMENT|41b14fe4-1b17-47a1-a490-04d449a2f0f3||6139cd0c-8c67-4f5e-aa2f-1f49f73141f0|true
+41b14fe4-1b17-47a1-a490-04d449a2f0f3|DIV-CFO|Divisione Finanza e Amministrazione|DIVISION|fb5f18d6-ec49-4c24-a25a-75c0deb8a614||9f35467d-1261-4484-a6e2-4c38d81e48c3|true
+1e2339ef-6684-486b-8a38-d568809e9aae|DIV-CRED|Divisione Crediti|DIVISION|fb5f18d6-ec49-4c24-a25a-75c0deb8a614||7469f887-163d-4dce-ac22-e4105325e9b1|true
+0e9de83d-9965-46bf-8293-6d8845bb5295|DIV-HRO|Divisione Risorse Umane e Organizzazione|DIVISION|fb5f18d6-ec49-4c24-a25a-75c0deb8a614||15c601d0-c78e-4b86-8eb6-5f664c7046d1|true
+17c31724-a010-49dd-a2ac-7f77e5c6db2d|DIV-IT|Divisione IT & Digital|DIVISION|fb5f18d6-ec49-4c24-a25a-75c0deb8a614||ad1887ab-8a83-4c01-93c8-62eaf358cb98|true
+2ee132a3-31cb-4779-826f-8a568483b089|DIV-MKT|Direzione Marketing e Comunicazione|DEPARTMENT|fb5f18d6-ec49-4c24-a25a-75c0deb8a614||124a8636-30bf-4d3b-b75a-516b8e0febc0|true
+3143be6b-fe95-4a00-9039-98edf7bf98bb|DIV-OPS|Divisione Operations|DIVISION|fb5f18d6-ec49-4c24-a25a-75c0deb8a614||4713beaf-b74d-46d7-8b79-13805cb43f3e|true
+ad68de91-2571-4f1d-b1a6-1d4e28c1abb3|DIV-RETAIL|Divisione Retail Banking|DIVISION|fb5f18d6-ec49-4c24-a25a-75c0deb8a614||b3e18813-b36d-4349-a048-b2dc415b0062|true
+552ade21-d8d2-4b88-8586-f98b12975c20|DIV-RISK|Divisione Rischi e Compliance|DIVISION|aeee7c08-2681-4301-becd-a79d410054da|||false
+f835f168-a2a8-4fb6-a749-7056dcedddc9|FIL-BG-CEN|Filiale Bergamo Centro|BRANCH|1c6716fc-1520-492c-b4ee-c76c99878707||87254baa-6802-4fe1-96be-4c9b17363b39|true
+71a5c281-9ff3-4a65-a973-8339a8423ce2|FIL-BG-DAL|Filiale Dalmine|BRANCH|1c6716fc-1520-492c-b4ee-c76c99878707||0d52178e-edd9-4ac7-aecf-86fca868d4c5|true
+05ce0c71-e27e-4ed6-83a1-88592a0fd351|FIL-BS-CEN|Filiale Brescia Centro|BRANCH|1c6716fc-1520-492c-b4ee-c76c99878707||af324579-31a6-48dc-83b3-2ee52b0257c9|true
+221c2d55-3b70-486b-ad69-811d49764991|FIL-CO-CEN|Filiale Como|BRANCH|1c6716fc-1520-492c-b4ee-c76c99878707||96fd3925-1add-4b43-a33f-0264babe0d9f|true
+ec74c524-c994-4501-8071-c02346c6a9a1|FIL-MB-MON|Filiale Monza|BRANCH|1c6716fc-1520-492c-b4ee-c76c99878707||6dfdd588-013c-488f-822b-31ade7a0b8b7|true
+85219cbf-6efb-4581-a72e-e58fce88c20a|FIL-MI-CEN|Filiale Milano Centro|BRANCH|1c6716fc-1520-492c-b4ee-c76c99878707||5e9b0769-b901-41ec-b2a6-2837bfecf5cf|true
+eca7f20e-c4aa-4923-b3f8-7d6d8d4c2fdc|FIL-MI-PRO|Filiale Milano Porta Romana|BRANCH|1c6716fc-1520-492c-b4ee-c76c99878707||a7810aa0-040b-4870-a7ca-f37fef3287be|true
+705e9e85-1e8f-4981-9fc7-cc34d9c1f6a3|FIL-MI-SEM|Filiale Milano Sempione|BRANCH|1c6716fc-1520-492c-b4ee-c76c99878707||7a6a4f31-214a-4930-9158-d9e38e886a81|true
+8416e7d4-ded9-4f50-9199-b513ffa64da9|FIL-MI-SSG|Filiale Sesto San Giovanni|BRANCH|1c6716fc-1520-492c-b4ee-c76c99878707||103fc1aa-525b-4282-a372-cd8a3f1cee8b|true
+f98f184c-db68-41f0-9c5a-5bbf78d51437|FIL-VA-CEN|Filiale Varese|BRANCH|1c6716fc-1520-492c-b4ee-c76c99878707||a5e1d8ab-192a-414d-9294-ccb69aeca7d3|true
+aeee7c08-2681-4301-becd-a79d410054da|RTL|RTL Bank S.p.A.|HEADQUARTERS|||9f018d3b-438c-490f-85d3-dfb0723b6426|true
+7daeb6a4-4012-416e-a3d8-db11fe75f5f8|UFF-CRED-PMI|Ufficio Crediti PMI|OFFICE|e0400296-70a7-43c9-9285-3f3a2586b1af||3f849138-f3ae-41f4-ac50-1079ff760c5e|true
+1ad5774b-20e1-4377-9b36-1f8fb204a7b0|UFF-CRED-RETAIL|Ufficio Crediti Retail|OFFICE|e0400296-70a7-43c9-9285-3f3a2586b1af||eadde5b8-e8c6-411d-bdba-b2c2347fdf10|true
+3aaaff5a-f38c-4ec3-b880-3df88231b63a|UFF-ORG|Ufficio Sviluppo e Formazione|OFFICE|81768905-c4ac-4fec-8332-d5d2875a881c||370f670e-776d-4b5f-ab78-73e6fb343e85|true
+d9e12877-0a83-48d1-948b-2dca7fcc5941|UFF-PERS|Ufficio Amministrazione del Personale|OFFICE|81768905-c4ac-4fec-8332-d5d2875a881c||7202f53e-d7bb-41c4-ba80-094cb65559e3|true

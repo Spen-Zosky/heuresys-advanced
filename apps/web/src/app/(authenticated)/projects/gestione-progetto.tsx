@@ -33,8 +33,12 @@ export function usePuoGestireProgetti(): boolean {
 
 function messaggio(err: unknown, t: (k: string) => string): string {
   if (isApiError(err)) {
+    if (err.code === "PROJECT_SELF_MEMBERSHIP") return t("projects.gestione.propriaAppartenenza");
     if (err.status === 403) return t("projects.gestione.vietato");
+    if (err.code === "PROJECT_LEAD_ALREADY_SET") return t("projects.gestione.capoInCarica");
+    if (err.code === "PROJECT_LEAD_DEMOTION") return t("projects.gestione.capoResta");
     if (err.status === 409) return t("projects.gestione.duplicato");
+    if (err.code === "PROJECT_PERSON_NOT_AVAILABLE") return t("projects.gestione.nonInForza");
   }
   return t("projects.gestione.errore");
 }
@@ -113,12 +117,15 @@ export function GestioneProgetto({ progetto }: { progetto: ProjectDetail }) {
   });
   const aggiungi = useMutation({
     mutationFn: async () => {
-      for (const p of persone) await apiFetch(`/v1/projects/${id}/members/${p.userId}`, { method: "PUT", body: { role: ruolo } });
+      for (const p of persone) {
+        await apiFetch(`/v1/projects/${id}/members/${p.userId}`, { method: "PUT", body: { role: ruolo } });
+        setPersone((rimaste) => rimaste.filter((x) => x.userId !== p.userId));
+      }
     },
-    onSuccess: () => { setPersone([]); ricarica(); },
+    onSettled: ricarica,
   });
   const avanzamentoValido = avanzamento.trim() !== "" && Number(avanzamento) >= 0 && Number(avanzamento) <= 100;
-  if (!usePuoGestireProgetti()) return null;
+  if (!usePuoGestireProgetti() || progetto.canManage === false) return null;
   return (
     <Card data-testid="project-manage">
       <CardHeader><CardTitle as="h2">{t("projects.gestione.titolo")}</CardTitle></CardHeader>
@@ -171,7 +178,7 @@ export function GestioneProgetto({ progetto }: { progetto: ProjectDetail }) {
 }
 
 /** Toglie una persona dal progetto, con conferma. */
-export function TogliMembro({ projectId, userId }: { projectId: string; userId: string }) {
+export function TogliMembro({ projectId, userId, puoGestire }: { projectId: string; userId: string; puoGestire: boolean }) {
   const { t } = useTranslation("hr");
   const qc = useQueryClient();
   const puo = usePuoGestireProgetti();
@@ -179,11 +186,14 @@ export function TogliMembro({ projectId, userId }: { projectId: string; userId: 
     mutationFn: () => apiFetch(`/v1/projects/${projectId}/members/${userId}`, { method: "DELETE" }),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ["projects"] }),
   });
-  if (!puo) return null;
+  if (!puo || !puoGestire) return null;
   return (
-    <Button type="button" size="sm" variant="outline" data-testid="project-member-remove" disabled={togli.isPending}
-      onClick={() => { if (window.confirm(t("projects.gestione.confermaTogli"))) togli.mutate(); }}>
-      {togli.isPending ? t("common:saving") : t("projects.gestione.togli")}
-    </Button>
+    <span className="flex items-center gap-2">
+      <Button type="button" size="sm" variant="outline" data-testid="project-member-remove" disabled={togli.isPending}
+        onClick={() => { if (window.confirm(t("projects.gestione.confermaTogli"))) togli.mutate(); }}>
+        {togli.isPending ? t("common:saving") : t("projects.gestione.togli")}
+      </Button>
+      {togli.isError && <span role="alert" className="text-xs text-danger">{messaggio(togli.error, t)}</span>}
+    </span>
   );
 }

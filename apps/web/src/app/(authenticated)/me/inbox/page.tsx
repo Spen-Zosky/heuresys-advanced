@@ -3,7 +3,9 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { AuditFeed, type AuditEvent, type AuditTone, Badge, Button, Card, CardContent, CardHeader, CardTitle } from "@heuresys/ui";
+import type { StructuredMessage } from "@heuresys/shared";
 import { useFormat } from "@/lib/format";
+import { useTestoDelMessaggio } from "@/lib/testo-messaggio";
 import { PageHeader } from "@/components/intestazione-pagina";
 import {
   AlertTriangle,
@@ -24,7 +26,7 @@ interface MeNotification {
   type: string;
   subject: string;
   body: string | null;
-  message?: { code: "APPROVAL_REMINDER" | "APPROVAL_OVERDUE" | "GAP_CLOSURE_DUE" | "AGENT_WEEKLY_SUMMARY"; params: Record<string, string | number> } | null;
+  message?: StructuredMessage | null;
   status: string;
   priority: string;
   createdAt: string;
@@ -72,23 +74,12 @@ function approvalRequestId(actionUrl: string | null): string | null {
 export default function MeInboxPage() {
   const { t } = useTranslation("ess");
   const enumLabel = useEnumLabel();
-  const { relativo, data: giorno } = useFormat();
-  // L'oggetto e il testo di certi avvisi li scrive l'API in italiano: se porta il messaggio strutturato, la frase
-  // si compone qui nella lingua di chi guarda; altrimenti resta il testo salvato.
-  // Le date dei parametri (il riepilogo dell'assistente, ADR-0063 D3) si scrivono nel formato della lingua.
-  const parametri = (n: MeNotification): Record<string, string | number> => {
-    const p = { ...(n.message?.params ?? {}) };
-    for (const k of ["from", "to"]) if (typeof p[k] === "string") p[k] = giorno(p[k] as string);
-    return p;
-  };
-  const oggettoAvviso = (n: MeNotification): string =>
-    n.message ? t(`inbox.messages.${n.message.code}.subject`, parametri(n)) : n.subject;
-  const testoAvviso = (n: MeNotification): string | null => {
-    if (!n.message) return n.body;
-    const p = parametri(n);
-    const segmento = typeof p["segment"] === "string" ? { segment: t(`inbox.messages.GAP_CLOSURE_DUE.segment.${p["segment"]}`) } : {};
-    return t(`inbox.messages.${n.message.code}.body`, { ...p, ...segmento });
-  };
+  const { relativo } = useFormat();
+  // L'oggetto e il testo di certi avvisi li scrive l'API in italiano: se portano il messaggio strutturato, la frase
+  // si compone nella lingua di chi guarda; altrimenti resta il testo salvato.
+  const testoDelMessaggio = useTestoDelMessaggio();
+  const oggettoAvviso = (n: MeNotification): string => testoDelMessaggio(n.message ?? null, "subject") ?? n.subject;
+  const testoAvviso = (n: MeNotification): string | null => testoDelMessaggio(n.message ?? null) ?? n.body;
   const qc = useQueryClient();
   const { connected: streaming } = useInboxStream(() => {
     void qc.invalidateQueries({ queryKey: ["me", "inbox"] });

@@ -4,7 +4,8 @@
  * /admin/catalogo-kpi — quali KPI misurano un processo del modello e quali un'unità organizzativa,
  * con il loro peso (ondata 5a degli endpoint senza consumatori, 2026-11-18). `PUT` e `DELETE` di
  * `/v1/process-kpi-templates` e `/v1/organization-unit-kpi-templates` esistevano senza schermata.
- * Si entra dalla scheda «Modelli dei KPI» accanto al catalogo dei KPI.
+ * Due sezioni (navigazione A + C, Enzo 2026-12-07): i modelli dei KPI e il catalogo dei KPI, che
+ * era la pagina /kpis (scheda senza voce nella barra); il catalogo c'è solo per chi ha `kpi:read`.
  *
  * Un abbinamento è una riga di configurazione, non una storia: toglierlo lo rimuove, e lo si rimette
  * con lo stesso gesto. Gli elenchi di nomi si leggono interi, pagina dopo pagina (mai tronchi).
@@ -16,9 +17,12 @@ import { useTranslation } from "react-i18next";
 import { Button, Card, CardContent, CardHeader, CardTitle, Input } from "@heuresys/ui";
 import type { BlueprintProcess, KpiDefinition, OrganizationUnit, OrganizationUnitKpiTemplate, ProcessKpiTemplate } from "@heuresys/shared";
 import { PageHeader } from "@/components/intestazione-pagina";
+import { SezioniPagina } from "@/components/sezioni-pagina";
+import { CatalogoIndicatori } from "./_components/catalogo-indicatori";
 import { StatoCaricamento, StatoErrore, StatoNegato } from "@/components/stato-pagina";
 import { apiFetch } from "@/lib/api/fetch";
 import { useCurrentUserPermissions } from "@/lib/api/auth";
+import { useScriveInPiattaforma } from "@/lib/scrive-in-piattaforma";
 import { useFormat } from "@/lib/format";
 
 const SELECT_CLASS =
@@ -36,9 +40,12 @@ async function leggiTutto<T>(percorso: string, limite: number): Promise<T[]> {
 }
 
 function useNomi() {
-  const kpi = useQuery({ queryKey: ["kpi-definitions", "tutti"], queryFn: () => leggiTutto<KpiDefinition>("/v1/kpi-definitions", 200) });
-  const processi = useQuery({ queryKey: ["blueprint-processes", "tutti"], queryFn: () => leggiTutto<BlueprintProcess>("/v1/blueprint-processes", 500) });
-  const unita = useQuery({ queryKey: ["organization-units", "tutte"], queryFn: () => leggiTutto<OrganizationUnit>("/v1/organization-units", 200) });
+  // Ogni lettura parte solo se la persona ha il permesso che la rotta chiede: senza, la pagina
+  // si aprirebbe con una chiamata rifiutata (403) e il nome mancherebbe comunque.
+  const perms = useCurrentUserPermissions().data?.permissions ?? [];
+  const kpi = useQuery({ queryKey: ["kpi-definitions", "tutti"], enabled: perms.includes("kpi:read"), queryFn: () => leggiTutto<KpiDefinition>("/v1/kpi-definitions", 200) });
+  const processi = useQuery({ queryKey: ["blueprint-processes", "tutti"], enabled: perms.includes("blueprint:read"), queryFn: () => leggiTutto<BlueprintProcess>("/v1/blueprint-processes", 500) });
+  const unita = useQuery({ queryKey: ["organization-units", "tutte"], enabled: perms.includes("organization_unit:read"), queryFn: () => leggiTutto<OrganizationUnit>("/v1/organization-units", 200) });
   return {
     kpi: [...(kpi.data ?? [])].sort((a, b) => a.name.localeCompare(b.name, "it")),
     processi: [...(processi.data ?? [])].sort((a, b) => a.name.localeCompare(b.name, "it")),
@@ -50,9 +57,9 @@ function PerProcesso() {
   const { t } = useTranslation("admin");
   const fmt = useFormat();
   const qc = useQueryClient();
-  const perms = useCurrentUserPermissions().data?.permissions ?? [];
   // K15: la colonna «Togli» c'è solo per chi può togliere; per gli altri sarebbe vuota in ogni riga.
-  const puoTogliere = perms.includes("process_kpi_template:delete");
+  const puoScrivere = useScriveInPiattaforma();
+  const puoTogliere = puoScrivere("process_kpi_template:delete");
   const nomi = useNomi();
   const [scelta, setScelta] = useState({ processId: "", kpiId: "", peso: "1" });
   const righe = useQuery({ queryKey: ["process-kpi-templates"], queryFn: () => leggiTutto<ProcessKpiTemplate>("/v1/process-kpi-templates", 500) });
@@ -101,7 +108,7 @@ function PerProcesso() {
             ))}
           </tbody>
         </table>
-        {perms.includes("process_kpi_template:update") && (
+        {puoScrivere("process_kpi_template:update") && (
           <div className="grid grid-cols-1 items-end gap-3 md:grid-cols-4">
             <label className="text-sm font-medium text-foreground">{t("catalogoKpi.processi.processo")}
               <select className={SELECT_CLASS} value={scelta.processId} onChange={(e) => setScelta({ ...scelta, processId: e.target.value })} data-testid="kpi-template-process-process">
@@ -205,7 +212,7 @@ function PerUnita() {
   );
 }
 
-export default function CatalogoKpiPage() {
+function ModelliKpi() {
   const { t } = useTranslation("admin");
   const permessi = useCurrentUserPermissions();
   const perms = permessi.data?.permissions ?? [];
@@ -219,5 +226,19 @@ export default function CatalogoKpiPage() {
       {processi && <PerProcesso />}
       {unita && <PerUnita />}
     </div>
+  );
+}
+
+export default function CatalogoKpiPage() {
+  const { t } = useTranslation("admin");
+  const { t: tHr } = useTranslation("hr");
+  const perms = useCurrentUserPermissions().data?.permissions ?? [];
+  return (
+    <SezioniPagina
+      sezioni={[
+        { id: "modelli", titolo: t("catalogoKpi.titolo"), contenuto: <ModelliKpi /> },
+        { id: "indicatori", titolo: tHr("kpis.title"), contenuto: <CatalogoIndicatori />, nascosta: !perms.includes("kpi:read") },
+      ]}
+    />
   );
 }

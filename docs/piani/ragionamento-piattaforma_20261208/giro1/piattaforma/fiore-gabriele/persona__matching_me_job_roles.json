@@ -1,0 +1,86 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Fiore, Gabriele",
+ "metodo": "GET",
+ "path": "/v1/matching/me/job-roles",
+ "stato": 200,
+ "ms": 21,
+ "raccolto_il": "2026-12-08T06:22:10.744Z",
+ "corpo": {
+  "items": [
+   {
+    "jobRoleId": "ac80c5fd-8bc9-44f7-8d3b-a44e7026d976",
+    "jobRoleCode": "RTL-ROLE-RESP-BILANCIO",
+    "jobRoleName": "Responsabile Direzione Bilancio e Segnalazioni",
+    "seniorityLevel": "LEAD",
+    "score": 0.6647386668805393
+   },
+   {
+    "jobRoleId": "fee5948c-387c-4c06-869a-50d44607843b",
+    "jobRoleCode": "RTL-ROLE-GESTORE-PICCOLE-IMPRESE",
+    "jobRoleName": "Gestore Piccole Imprese",
+    "seniorityLevel": "MID",
+    "score": 0.640565182345218
+   },
+   {
+    "jobRoleId": "067e3232-ea51-427a-981c-adc9b278ee07",
+    "jobRoleCode": "RTL-AUDIT",
+    "jobRoleName": "Revisore Interno",
+    "seniorityLevel": "MID",
+    "score": 0.6396988056952717
+   },
+   {
+    "jobRoleId": "130f56c5-dfed-4ae3-884d-d2b45c7d85ff",
+    "jobRoleCode": "RTL-ROLE-GESTORE-RECUPERO-CREDITI",
+    "jobRoleName": "Gestore Recupero Crediti",
+    "seniorityLevel": "MID",
+    "score": 0.6329591894524463
+   },
+   {
+    "jobRoleId": "2861a2ec-0b0c-4d96-8100-49b2da40c3f9",
+    "jobRoleCode": "RTL-ROLE-SPECIALISTA-FORMAZIONE",
+    "jobRoleName": "Specialista Formazione e Sviluppo",
+    "seniorityLevel": "MID",
+    "score": 0.6285610920467126
+   },
+   {
+    "jobRoleId": "7cd7f026-e95a-4f14-806d-094c8cd231dd",
+    "jobRoleCode": "RTL-ROLE-RESP-MONITORAGGIO",
+    "jobRoleName": "Responsabile Direzione Monitoraggio e Crediti Deteriorati",
+    "seniorityLevel": "LEAD",
+    "score": 0.6278590817725691
+   },
+   {
+    "jobRoleId": "f08f0e99-8e16-4eea-8659-1a2708158676",
+    "jobRoleCode": "RTL-ROLE-SISTEMISTA",
+    "jobRoleName": "Sistemista",
+    "seniorityLevel": "MID",
+    "score": 0.622942989572105
+   },
+   {
+    "jobRoleId": "68232354-a5e0-405b-a53d-da5ce695f146",
+    "jobRoleCode": "RTL-ROLE-RESP-CREDITI-PMI",
+    "jobRoleName": "Responsabile Ufficio Crediti PMI",
+    "seniorityLevel": "LEAD",
+    "score": 0.619163446066428
+   },
+   {
+    "jobRoleId": "2b6a94e8-4934-4093-b0a1-221a19204185",
+    "jobRoleCode": "RTL-ROLE-RISK-MANAGER",
+    "jobRoleName": "Responsabile Gestione Rischi",
+    "seniorityLevel": "LEAD",
+    "score": 0.6191243220484305
+   },
+   {
+    "jobRoleId": "b37c1b8b-2457-47f1-b3de-71e4b39333af",
+    "jobRoleCode": "RTL-ROLE-RESP-SVILUPPO-ORG",
+    "jobRoleName": "Responsabile Ufficio Sviluppo, Formazione e Organizzazione",
+    "seniorityLevel": "LEAD",
+    "score": 0.6186708298038779
+   }
+  ],
+  "total": 10,
+  "evidenceCount": 5
+ }
+}

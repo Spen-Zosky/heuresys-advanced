@@ -126,39 +126,47 @@ BEGIN
     SELECT activity_classification_id, activity_classification_description INTO c_id, descr_pre
       FROM sys.sys_activity_classifications ORDER BY activity_classification_id LIMIT 1;
 
-    -- ② prima il testo libero
-    UPDATE sys.sys_activity_classifications
-       SET activity_classification_description =
-             coalesce(activity_classification_description, '') || ' __PROVA_000411__ mario.rossi@example.org'
-     WHERE activity_classification_id = c_id;
-    SELECT count(*) INTO n_persone
-      FROM sys.v_classificazione_di_attivita_con_dato_di_persona WHERE porta = 'descrizione';
-    IF n_persone = 0 THEN
-      RAISE EXCEPTION
-        '000411: la sentinella NON vede un indirizzo di posta iniettato in '
-        '`activity_classification_description` — e'' cieca sul testo libero';
-    END IF;
-    -- il ripristino rimette il valore SALVATO: '' e NULL sono due valori diversi.
-    UPDATE sys.sys_activity_classifications
-       SET activity_classification_description = descr_pre
-     WHERE activity_classification_id = c_id;
+    BEGIN
+      -- ② prima il testo libero
+      UPDATE sys.sys_activity_classifications
+         SET activity_classification_description =
+               coalesce(activity_classification_description, '') || ' __PROVA_000411__ mario.rossi@example.org'
+       WHERE activity_classification_id = c_id;
+      SELECT count(*) INTO n_persone
+        FROM sys.v_classificazione_di_attivita_con_dato_di_persona WHERE porta = 'descrizione';
+      IF n_persone = 0 THEN
+        RAISE EXCEPTION
+          '000411: la sentinella NON vede un indirizzo di posta iniettato in '
+          '`activity_classification_description` — e'' cieca sul testo libero';
+      END IF;
+      -- il ripristino rimette il valore SALVATO: '' e NULL sono due valori diversi.
+      UPDATE sys.sys_activity_classifications
+         SET activity_classification_description = descr_pre
+       WHERE activity_classification_id = c_id;
 
-    -- ① poi il JSONB
-    UPDATE sys.sys_activity_classifications
-       SET activity_classification_metadata =
-             coalesce(activity_classification_metadata, '{}'::jsonb)
-             || '{"__prova_000411_referente": "mario.rossi@example.org"}'::jsonb
-     WHERE activity_classification_id = c_id;
-    SELECT count(*) INTO n_persone
-      FROM sys.v_classificazione_di_attivita_con_dato_di_persona WHERE porta = 'metadata';
-    IF n_persone = 0 THEN
-      RAISE EXCEPTION
-        '000411: la sentinella NON vede un referente iniettato in '
-        '`activity_classification_metadata` — e'' cieca sul JSONB';
-    END IF;
-    UPDATE sys.sys_activity_classifications
-       SET activity_classification_metadata = activity_classification_metadata - '__prova_000411_referente'
-     WHERE activity_classification_metadata ? '__prova_000411_referente';
+      -- ① poi il JSONB
+      UPDATE sys.sys_activity_classifications
+         SET activity_classification_metadata =
+               coalesce(activity_classification_metadata, '{}'::jsonb)
+               || '{"__prova_000411_referente": "mario.rossi@example.org"}'::jsonb
+       WHERE activity_classification_id = c_id;
+      SELECT count(*) INTO n_persone
+        FROM sys.v_classificazione_di_attivita_con_dato_di_persona WHERE porta = 'metadata';
+      IF n_persone = 0 THEN
+        RAISE EXCEPTION
+          '000411: la sentinella NON vede un referente iniettato in '
+          '`activity_classification_metadata` — e'' cieca sul JSONB';
+      END IF;
+      UPDATE sys.sys_activity_classifications
+         SET activity_classification_metadata = activity_classification_metadata - '__prova_000411_referente'
+       WHERE activity_classification_metadata ? '__prova_000411_referente';
+
+      -- le iniezioni si disfano con il rollback del blocco, non con UPDATE di ripristino:
+      -- riscrivere la riga vera muoveva updated_at a ogni rilascio (la catena si riapplica).
+      RAISE EXCEPTION 'rollback-selftest-000411';
+    EXCEPTION WHEN OTHERS THEN
+      IF SQLERRM <> 'rollback-selftest-000411' THEN RAISE; END IF;
+    END;
 
     -- 3. …e dopo le due prove la sentinella e' tornata a zero.
     SELECT count(*) INTO n_persone FROM sys.v_classificazione_di_attivita_con_dato_di_persona;

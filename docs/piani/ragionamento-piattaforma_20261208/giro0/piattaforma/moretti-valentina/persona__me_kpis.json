@@ -1,0 +1,61 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Moretti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/me/kpis",
+ "stato": 200,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T04:10:45.842Z",
+ "corpo": {
+  "items": [
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "bea71ff9-9d41-47ce-ad6f-1cd87e091384",
+    "kpiCode": "KPI3",
+    "kpiName": "Scadenze",
+    "unit": null,
+    "polarity": "HIGHER_IS_BETTER",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": "70.1700",
+    "latestTargetValue": "85.0000",
+    "latestRecordedAt": "2025-01-10T11:47:00.000Z",
+    "assignedTarget": {
+     "kpiTargetId": "f8669925-30a2-4eb4-a3f1-0fc5a4a60eea",
+     "periodStart": "2024-01-01",
+     "periodEnd": "2024-12-31",
+     "targetValue": "85.0000",
+     "minimumValue": "70.0000",
+     "stretchValue": "100.0000",
+     "unit": null
+    }
+   },
+   {
+    "positionKpiRequirementId": null,
+    "positionId": null,
+    "kpiDefinitionId": "8cf636b1-2818-4c5c-8e1b-9fab9ab27a4d",
+    "kpiCode": "BP-010-KPI-03",
+    "kpiName": "Scostamento del conto economico della negoziazione in cambi",
+    "unit": "EUR",
+    "polarity": "TARGET_RANGE",
+    "targetTemplate": {},
+    "weight": "0",
+    "latestMeasuredValue": null,
+    "latestTargetValue": null,
+    "latestRecordedAt": null,
+    "assignedTarget": {
+     "kpiTargetId": "768751c0-f9ec-5935-8fb1-b5451650c63f",
+     "periodStart": "2026-01-01",
+     "periodEnd": "2026-12-31",
+     "targetValue": "150000.0000",
+     "minimumValue": "300000.0000",
+     "stretchValue": "50000.0000",
+     "unit": "EUR"
+    }
+   }
+  ],
+  "total": 2
+ }
+}

@@ -123,7 +123,8 @@ SELECT
   TIMESTAMPTZ '2026-06-21 00:00:00+00'
 FROM raci cw
 JOIN sys.sys_organization_units ou
-  ON ou.organization_unit_code = cw.ou_code
+  ON (ou.organization_unit_code = cw.ou_code
+      OR (cw.ou_code = 'DIV-HR' AND ou.organization_unit_code = 'DIV-HRO'))  -- il codice dal 2026-11-29
  AND ou.organization_unit_tenant_id =
        (SELECT organization_unit_tenant_id FROM sys.sys_organization_units
          WHERE organization_unit_code = 'RTL' LIMIT 1)

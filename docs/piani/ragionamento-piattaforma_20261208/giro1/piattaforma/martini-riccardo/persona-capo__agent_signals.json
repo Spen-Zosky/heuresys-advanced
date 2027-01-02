@@ -1,0 +1,37 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Martini, Riccardo",
+ "metodo": "GET",
+ "path": "/v1/agent-signals",
+ "stato": 200,
+ "ms": 7,
+ "raccolto_il": "2026-12-08T06:23:27.844Z",
+ "corpo": {
+  "items": [
+   {
+    "id": "d5a77e21-2c74-4490-a2fb-0927290187cd",
+    "signalerCode": "AMPIEZZA_DI_CONTROLLO",
+    "domain": "ORGANIZZAZIONE",
+    "severity": "MEDIUM",
+    "status": "APERTA",
+    "recipientBasis": "CATENA",
+    "subjectType": "POSITION",
+    "subjectId": "20ab08da-6d2a-472d-9121-f875fb5aabcf",
+    "positionTitle": "Responsabile della Direzione Rete Commerciale",
+    "unitName": "Direzione Rete Commerciale",
+    "evidence": {
+     "unit": "Direzione Rete Commerciale",
+     "position": "Responsabile della Direzione Rete Commerciale",
+     "threshold": 10,
+     "directReports": 16
+    },
+    "sourceUrl": "/positions/20ab08da-6d2a-472d-9121-f875fb5aabcf",
+    "firstSeenAt": "2026-11-30 05:47:07.305064+00",
+    "lastSeenAt": "2026-12-01 05:50:08.785378+00",
+    "expiresOn": "2026-12-30",
+    "closedAt": null
+   }
+  ]
+ }
+}

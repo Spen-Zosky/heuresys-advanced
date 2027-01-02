@@ -65,7 +65,7 @@ CREATE OR REPLACE FUNCTION staging.contratti_rinnova_scaduti()
 RETURNS TABLE (convertiti int, date_rimosse int, ral_adeguate int)
 LANGUAGE plpgsql AS $$
 DECLARE
-  v_tag       varchar(16) := 'RIC-' || to_char(CURRENT_DATE, 'YYYYMMDD');
+  v_tag       varchar(16) := 'RIC-' || to_char((now() AT TIME ZONE 'Europe/Rome')::date, 'YYYYMMDD');
   v_da_fare   int;
   v_giornale  int;
   v_conv      int := 0;
@@ -78,7 +78,7 @@ BEGIN
     JOIN sys.sys_users u ON u.user_id = c.user_contract_user_id
    WHERE u.user_status = 'ACTIVE'
      AND c.user_contract_end_date IS NOT NULL
-     AND c.user_contract_end_date < CURRENT_DATE
+     AND c.user_contract_end_date < (now() AT TIME ZONE 'Europe/Rome')::date
      AND EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
                   WHERE a.user_position_assignment_user_id = u.user_id
                     AND a.user_position_assignment_status = 'ACTIVE');
@@ -98,7 +98,7 @@ BEGIN
     JOIN sys.sys_users u ON u.user_id = c.user_contract_user_id
    WHERE u.user_status = 'ACTIVE'
      AND c.user_contract_end_date IS NOT NULL
-     AND c.user_contract_end_date < CURRENT_DATE
+     AND c.user_contract_end_date < (now() AT TIME ZONE 'Europe/Rome')::date
      AND EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
                   WHERE a.user_position_assignment_user_id = u.user_id
                     AND a.user_position_assignment_status = 'ACTIVE')
@@ -116,7 +116,7 @@ BEGIN
      SET user_contract_type     = 'permanent',
          user_contract_end_date = NULL,
          user_contract_notes    = coalesce(c.user_contract_notes || ' | ', '') ||
-           'Trasformato a tempo indeterminato il ' || CURRENT_DATE ||
+           'Trasformato a tempo indeterminato il ' || (now() AT TIME ZONE 'Europe/Rome')::date ||
            ' (rinnovo ricorrente ' || v_tag || '): rapporto in corso con contratto scaduto il ' ||
            c.user_contract_end_date,
          updated_at             = now()
@@ -125,7 +125,7 @@ BEGIN
      AND u.user_status = 'ACTIVE'
      AND c.user_contract_type = 'fixed_term'
      AND c.user_contract_end_date IS NOT NULL
-     AND c.user_contract_end_date < CURRENT_DATE
+     AND c.user_contract_end_date < (now() AT TIME ZONE 'Europe/Rome')::date
      AND EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
                   WHERE a.user_position_assignment_user_id = u.user_id
                     AND a.user_position_assignment_status = 'ACTIVE');
@@ -135,7 +135,7 @@ BEGIN
   UPDATE sys.sys_user_contracts c
      SET user_contract_end_date = NULL,
          user_contract_notes    = coalesce(c.user_contract_notes || ' | ', '') ||
-           'Data di fine rimossa il ' || CURRENT_DATE ||
+           'Data di fine rimossa il ' || (now() AT TIME ZONE 'Europe/Rome')::date ||
            ' (rinnovo ricorrente ' || v_tag || '): un contratto a tempo indeterminato non ha scadenza',
          updated_at             = now()
     FROM sys.sys_users u
@@ -143,7 +143,7 @@ BEGIN
      AND u.user_status = 'ACTIVE'
      AND c.user_contract_type <> 'fixed_term'
      AND c.user_contract_end_date IS NOT NULL
-     AND c.user_contract_end_date < CURRENT_DATE
+     AND c.user_contract_end_date < (now() AT TIME ZONE 'Europe/Rome')::date
      AND EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
                   WHERE a.user_position_assignment_user_id = u.user_id
                     AND a.user_position_assignment_status = 'ACTIVE');
@@ -152,7 +152,7 @@ BEGIN
   -- ③ adeguamento al pavimento CCNL: solo verso l'ALTO, solo se sotto
   UPDATE sys.sys_user_contracts c
      SET user_contract_gross_annual_salary =
-           round(staging.storia36_floor_at(c.user_contract_ccnl_level, CURRENT_DATE), 2),
+           round(staging.storia36_floor_at(c.user_contract_ccnl_level, (now() AT TIME ZONE 'Europe/Rome')::date), 2),
          user_contract_notes = coalesce(c.user_contract_notes || ' | ', '') ||
            'Retribuzione portata al minimo CCNL del livello ' || c.user_contract_ccnl_level ||
            ' (rinnovo ricorrente ' || v_tag || ')',
@@ -161,8 +161,8 @@ BEGIN
    WHERE j.user_contract_id = c.user_contract_id
      AND j.migrazione = v_tag
      AND c.user_contract_ccnl_level IS NOT NULL
-     AND staging.storia36_floor_at(c.user_contract_ccnl_level, CURRENT_DATE) IS NOT NULL
-     AND c.user_contract_gross_annual_salary < staging.storia36_floor_at(c.user_contract_ccnl_level, CURRENT_DATE);
+     AND staging.storia36_floor_at(c.user_contract_ccnl_level, (now() AT TIME ZONE 'Europe/Rome')::date) IS NOT NULL
+     AND c.user_contract_gross_annual_salary < staging.storia36_floor_at(c.user_contract_ccnl_level, (now() AT TIME ZONE 'Europe/Rome')::date);
   GET DIAGNOSTICS v_ral = ROW_COUNT;
 
   RAISE NOTICE 'rinnovo contratti (%): % convertiti, % date rimosse, % retribuzioni adeguate',
@@ -206,7 +206,7 @@ SELECT
   count(*) FILTER (WHERE c.user_contract_type = 'fixed_term'
                      AND c.user_contract_end_date IS NULL)              AS fixed_senza_fine,
   count(*) FILTER (WHERE c.user_contract_type = 'fixed_term'
-                     AND c.user_contract_end_date >= CURRENT_DATE)      AS fixed_ancora_in_corso
+                     AND c.user_contract_end_date >= (now() AT TIME ZONE 'Europe/Rome')::date)      AS fixed_ancora_in_corso
   FROM sys.sys_user_contracts c;
 
 -- ── (d) la prima passata: chiude il caso di oggi ─────────────────────────────
@@ -235,7 +235,7 @@ BEGIN
          count(*) FILTER (WHERE c.user_contract_type = 'fixed_term'
                             AND c.user_contract_end_date IS NULL),
          count(*) FILTER (WHERE c.user_contract_type = 'fixed_term'
-                            AND c.user_contract_end_date >= CURRENT_DATE)
+                            AND c.user_contract_end_date >= (now() AT TIME ZONE 'Europe/Rome')::date)
     INTO d_perm, d_senza, d_corso
     FROM sys.sys_user_contracts c;
 

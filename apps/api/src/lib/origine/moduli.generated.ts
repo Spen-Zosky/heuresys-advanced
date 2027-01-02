@@ -31,6 +31,15 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_advisor_suggestions"
     ]
   },
+  "agent-access": {
+    "prefissi": [
+      "/v1/agent-access"
+    ],
+    "tabelle": [
+      "sys_tenancies",
+      "sys_users"
+    ]
+  },
   "agent-capabilities": {
     "prefissi": [
       "/v1/agent-capabilities"
@@ -62,6 +71,26 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_agent_call_log",
       "sys_agent_requests",
       "sys_users"
+    ]
+  },
+  "agent-signals": {
+    "prefissi": [
+      "/v1/agent-signals"
+    ],
+    "tabelle": [
+      "sys_agent_signals",
+      "sys_auth_roles",
+      "sys_organization_units",
+      "sys_position_skill_requirements",
+      "sys_positions",
+      "sys_succession_pools",
+      "sys_successor_candidates",
+      "sys_user_auth_roles",
+      "sys_user_position_assignments",
+      "sys_user_skills",
+      "sys_user_target_positions",
+      "sys_users",
+      "v_agent_signals_fuori_perimetro"
     ]
   },
   "agent-tokens": {
@@ -117,8 +146,12 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_approval_requests",
       "sys_approval_steps",
       "sys_inbox_notifications",
+      "sys_positions",
+      "sys_tenant_blueprint_versions",
       "sys_tenant_process_steps",
       "sys_tenant_processes",
+      "sys_time_off_requests",
+      "sys_user_position_assignments",
       "sys_users"
     ]
   },
@@ -145,6 +178,34 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
     ],
     "tabelle": [
       "sys_assessments",
+      "sys_users"
+    ]
+  },
+  "assistant-knowledge": {
+    "prefissi": [
+      "/v1/assistant-knowledge"
+    ],
+    "tabelle": [
+      "sys_assistant_knowledge_chunks",
+      "sys_assistant_knowledge_proposals",
+      "sys_assistant_knowledge_refresh_queue",
+      "sys_assistant_knowledge_sources",
+      "sys_assistant_knowledge_texts",
+      "sys_assistant_question_routes",
+      "sys_assistant_tenant_settings",
+      "sys_content_documents",
+      "sys_content_media",
+      "sys_goal_check_ins",
+      "sys_goals",
+      "sys_job_families",
+      "sys_job_roles",
+      "sys_kpi_definitions",
+      "sys_organization_units",
+      "sys_performance_reviews",
+      "sys_positions",
+      "sys_tenancies",
+      "sys_tenant_process_steps",
+      "sys_tenant_processes",
       "sys_users"
     ]
   },
@@ -232,7 +293,8 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "/v1/branches"
     ],
     "tabelle": [
-      "sys_branches"
+      "sys_branches",
+      "sys_organization_units"
     ]
   },
   "calibration-sessions": {
@@ -279,6 +341,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_capability_score_lineage",
       "sys_capability_scores",
       "sys_compensation_bands",
+      "sys_critical_positions",
       "sys_organization_units",
       "sys_position_compensation_profiles",
       "sys_position_skill_requirements",
@@ -302,8 +365,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_capability_scores",
       "sys_organization_units",
       "sys_positions",
-      "sys_skill_gap_scores",
-      "sys_succession_readiness_scores",
+      "sys_successor_candidates",
       "sys_user_kpi_evidence",
       "sys_user_position_assignments"
     ]
@@ -327,11 +389,77 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_career_paths"
     ]
   },
+  "cockpit": {
+    "prefissi": [
+      "/v1/cockpit"
+    ],
+    "tabelle": [
+      "sys_agent_activities",
+      "sys_agent_conversations",
+      "sys_agent_proposals",
+      "sys_agent_signals",
+      "sys_approval_requests",
+      "sys_attendance",
+      "sys_calibration_sessions",
+      "sys_candidate_applications",
+      "sys_cockpit_deployment_kpis",
+      "sys_cockpit_deployments",
+      "sys_cockpit_indicators",
+      "sys_cockpit_interventions",
+      "sys_cockpit_model_indicators",
+      "sys_cockpit_models",
+      "sys_cockpit_squads",
+      "sys_cockpit_thresholds",
+      "sys_compensation_bands",
+      "sys_critical_role_coverage_status",
+      "sys_gdpr_requests",
+      "sys_ghost_units",
+      "sys_goals",
+      "sys_job_offers",
+      "sys_job_requisitions",
+      "sys_kpi_definitions",
+      "sys_kpi_measurements",
+      "sys_kpi_targets",
+      "sys_okrs",
+      "sys_organization_units",
+      "sys_overtime",
+      "sys_performance_reviews",
+      "sys_position_compensation_profiles",
+      "sys_positions",
+      "sys_process_kpi_templates",
+      "sys_project_phases",
+      "sys_projects",
+      "sys_reference_translations",
+      "sys_review_cycles",
+      "sys_scenarios",
+      "sys_survey_questions",
+      "sys_survey_responses",
+      "sys_surveys",
+      "sys_tenancies",
+      "sys_tenant_processes",
+      "sys_time_off_requests",
+      "sys_user_certifications",
+      "sys_user_contracts",
+      "sys_user_demographics",
+      "sys_user_employment",
+      "sys_user_learning_assignments",
+      "sys_user_position_assignments",
+      "sys_users",
+      "v_critical_role_coverage_live",
+      "v_ghost_filiali_servite",
+      "v_mandato_da_riconfermare",
+      "v_payslip_contract_mismatch",
+      "v_persona_senza_secondo_fattore",
+      "v_positions_with_critical_skill_gap",
+      "v_straordinari_non_autorizzati"
+    ]
+  },
   "compensation": {
     "prefissi": [
       "/v1/compensation"
     ],
     "tabelle": [
+      "sys_benefit_plans",
       "sys_bonus_pools",
       "sys_compensation_bands",
       "sys_compensation_recommendations",
@@ -342,9 +470,13 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_position_compensation_profiles",
       "sys_position_economic_weight",
       "sys_positions",
+      "sys_reference_translations",
       "sys_reward_gate_catalog",
       "sys_reward_gate_results",
       "sys_reward_gates",
+      "sys_user_benefit_enrollments",
+      "sys_user_contracts",
+      "sys_user_position_assignments",
       "sys_users",
       "sys_variable_pay_calculations"
     ]
@@ -355,9 +487,11 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
     ],
     "tabelle": [
       "sys_content_categories",
+      "sys_content_document_audiences",
       "sys_content_documents",
       "sys_content_media",
       "sys_content_versions",
+      "sys_organization_units",
       "sys_users"
     ]
   },
@@ -372,11 +506,48 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_content_documents"
     ]
   },
+  "contesti": {
+    "prefissi": [
+      "/v1/contesti"
+    ],
+    "tabelle": [
+      "sys_agent_signals",
+      "sys_attendance",
+      "sys_flight_risk_scores",
+      "sys_goal_check_ins",
+      "sys_goals",
+      "sys_job_requisitions",
+      "sys_job_roles",
+      "sys_organization_units",
+      "sys_overtime",
+      "sys_performance_reviews",
+      "sys_position_skill_requirements",
+      "sys_positions",
+      "sys_pulse_checks",
+      "sys_skill_gap_scores",
+      "sys_skill_proficiency_levels",
+      "sys_succession_pools",
+      "sys_successor_candidates",
+      "sys_talent_scores",
+      "sys_tenancies",
+      "sys_user_certifications",
+      "sys_user_contracts",
+      "sys_user_demographics",
+      "sys_user_employment",
+      "sys_user_learning_assignments",
+      "sys_user_position_assignments",
+      "sys_user_skills",
+      "sys_user_target_positions",
+      "sys_users",
+      "v_critical_role_coverage_live"
+    ]
+  },
   "dashboard": {
     "prefissi": [
       "/v1/dashboard"
     ],
     "tabelle": [
+      "sys_agent_signals",
       "sys_approval_requests",
       "sys_assessments",
       "sys_auth_credentials",
@@ -392,6 +563,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_learning_paths",
       "sys_organization_unit_processes",
       "sys_organization_units",
+      "sys_position_skill_requirements",
       "sys_positions",
       "sys_skills",
       "sys_tenancies",
@@ -399,12 +571,14 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_tenant_process_steps",
       "sys_tenant_processes",
       "sys_time_off_requests",
+      "sys_user_employment",
       "sys_user_learning_assignments",
       "sys_user_pay_slips",
       "sys_user_position_assignments",
       "sys_user_skills",
       "sys_user_timeline_events",
-      "sys_users"
+      "sys_users",
+      "v_positions_with_critical_skill_gap"
     ]
   },
   "data-classification": {
@@ -483,6 +657,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_kpi_definitions",
       "sys_learning_modules",
       "sys_performance_review_competency_ratings",
+      "sys_performance_reviews",
       "sys_person_evidence_records",
       "sys_skills",
       "sys_user_assessment_evidence",
@@ -520,6 +695,20 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_generated_record_origins"
     ]
   },
+  "ghost-units": {
+    "prefissi": [
+      "/v1/ghost-units"
+    ],
+    "tabelle": [
+      "sys_ghost_riforma",
+      "sys_ghost_units",
+      "sys_organization_units",
+      "sys_tenancies",
+      "sys_users",
+      "v_ghost_filiali_servite",
+      "v_ghost_units_derivate"
+    ]
+  },
   "goals": {
     "prefissi": [
       "/v1/goals"
@@ -544,6 +733,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_blueprint_content_ccnl_levels",
       "sys_blueprint_content_positions",
       "sys_blueprint_content_units",
+      "sys_blueprint_runs",
       "sys_blueprint_variant_versions",
       "sys_organization_units",
       "sys_positions",
@@ -558,17 +748,28 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
     ],
     "tabelle": [
       "sys_attendance",
+      "sys_candidate_applications",
       "sys_compensation_bands",
       "sys_flight_risk_scores",
+      "sys_job_offers",
+      "sys_job_postings",
+      "sys_job_requisitions",
       "sys_job_role_embeddings",
+      "sys_organization_units",
       "sys_position_compensation_profiles",
       "sys_positions",
       "sys_pulse_checks",
       "sys_skill_gap_scores",
       "sys_succession_readiness_scores",
+      "sys_successor_readiness",
       "sys_survey_questions",
       "sys_survey_responses",
+      "sys_tenancies",
+      "sys_training_initiatives",
+      "sys_user_employment",
       "sys_user_kpi_evidence",
+      "sys_user_learning_assignments",
+      "sys_user_learning_evidence",
       "sys_user_position_assignments",
       "sys_user_profile_embeddings",
       "sys_users"
@@ -706,6 +907,17 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_learning_paths"
     ]
   },
+  "lifecycle": {
+    "prefissi": [
+      "/v1/lifecycle"
+    ],
+    "tabelle": [
+      "sys_organization_units",
+      "sys_positions",
+      "sys_user_position_assignments",
+      "sys_users"
+    ]
+  },
   "mandate-acts": {
     "prefissi": [
       "/v1/mandate-acts"
@@ -714,6 +926,21 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_auth_roles",
       "sys_mandate_acts",
       "sys_user_auth_roles",
+      "sys_user_position_assignments",
+      "sys_users"
+    ]
+  },
+  "mandatory-training": {
+    "prefissi": [
+      "/v1/mandatory-training"
+    ],
+    "tabelle": [
+      "sys_learning_modules",
+      "sys_learning_paths",
+      "sys_organization_units",
+      "sys_positions",
+      "sys_training_initiatives",
+      "sys_user_learning_assignments",
       "sys_user_position_assignments",
       "sys_users"
     ]
@@ -733,10 +960,12 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_flight_risk_scores",
       "sys_goals",
       "sys_inbox_notifications",
+      "sys_job_role_embeddings",
       "sys_kpi_definitions",
       "sys_kpi_targets",
       "sys_learning_gaps",
       "sys_learning_modules",
+      "sys_learning_path_steps",
       "sys_learning_paths",
       "sys_mentor_match_scores",
       "sys_mentorships",
@@ -748,13 +977,18 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_performance_reviews",
       "sys_position_career_paths",
       "sys_position_kpi_requirements",
+      "sys_position_learning_requirements",
+      "sys_position_skill_requirements",
       "sys_positions",
       "sys_predictive_models",
       "sys_pulse_checks",
       "sys_skill_gap_scores",
+      "sys_skill_learning_mappings",
       "sys_skill_proficiency_levels",
       "sys_skills",
+      "sys_succession_pools",
       "sys_succession_readiness_scores",
+      "sys_successor_candidates",
       "sys_survey_assignments",
       "sys_survey_questions",
       "sys_survey_responses",
@@ -782,6 +1016,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_user_position_assignments",
       "sys_user_preferences",
       "sys_user_professional_experiences",
+      "sys_user_profile_embeddings",
       "sys_user_profiles",
       "sys_user_skill_evidence",
       "sys_user_skills",
@@ -865,7 +1100,6 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
     "tabelle": [
       "sys_attendance",
       "sys_capability_maturity_scores",
-      "sys_flight_risk_scores",
       "sys_goals",
       "sys_organization_units",
       "sys_performance_reviews",
@@ -960,6 +1194,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
     ],
     "tabelle": [
       "sys_branches",
+      "sys_critical_positions",
       "sys_kpi_definitions",
       "sys_learning_modules",
       "sys_learning_paths",
@@ -1026,6 +1261,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "/v1/projects"
     ],
     "tabelle": [
+      "sys_organization_units",
       "sys_project_dependencies",
       "sys_project_members",
       "sys_project_phases",
@@ -1087,6 +1323,28 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_review_cycles"
     ]
   },
+  "scenari": {
+    "prefissi": [
+      "/v1/scenari"
+    ],
+    "tabelle": [
+      "sys_scenario_assumptions",
+      "sys_scenario_equity_checks",
+      "sys_scenario_fotografa",
+      "sys_scenario_levers",
+      "sys_scenario_options",
+      "sys_scenario_results",
+      "sys_scenario_shadow_assignments",
+      "sys_scenario_shadow_positions",
+      "sys_scenario_shadow_units",
+      "sys_scenario_sources",
+      "sys_scenario_versions",
+      "sys_scenarios",
+      "sys_succession_pools",
+      "sys_successor_candidates",
+      "sys_users"
+    ]
+  },
   "seed-acquisition-runs": {
     "prefissi": [
       "/v1/seed-acquisition-runs"
@@ -1128,6 +1386,18 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_skills",
       "sys_user_profile_embeddings",
       "sys_user_skill_evidence",
+      "sys_users"
+    ]
+  },
+  "shifts": {
+    "prefissi": [
+      "/v1/shifts"
+    ],
+    "tabelle": [
+      "sys_attendance",
+      "sys_organization_units",
+      "sys_positions",
+      "sys_user_position_assignments",
       "sys_users"
     ]
   },
@@ -1197,6 +1467,20 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_user_position_assignments"
     ]
   },
+  "successione": {
+    "prefissi": [
+      "/v1/successione"
+    ],
+    "tabelle": [
+      "sys_job_roles",
+      "sys_organization_units",
+      "sys_positions",
+      "sys_succession_pools",
+      "sys_successor_candidates",
+      "sys_user_position_assignments",
+      "sys_users"
+    ]
+  },
   "successor-candidates": {
     "prefissi": [
       "/v1/successor-candidates"
@@ -1239,6 +1523,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_succession_scores",
       "sys_successor_candidates",
       "sys_talent_scores",
+      "sys_user_position_assignments",
       "sys_users"
     ]
   },
@@ -1247,8 +1532,10 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "/v1/teams"
     ],
     "tabelle": [
+      "sys_positions",
       "sys_team_members",
       "sys_teams",
+      "sys_user_position_assignments",
       "sys_users"
     ]
   },
@@ -1431,6 +1718,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
     "tabelle": [
       "sys_leave_accrual_rules",
       "sys_leave_balance_transactions",
+      "sys_organization_units",
       "sys_positions",
       "sys_time_off_balances",
       "sys_time_off_requests",
@@ -1446,6 +1734,16 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "sys_learning_modules",
       "sys_training_initiatives",
       "sys_users"
+    ]
+  },
+  "ui-structure": {
+    "prefissi": [
+      "/v1/ui-structure"
+    ],
+    "tabelle": [
+      "sys_ui_interfaces",
+      "sys_ui_structure_nodes",
+      "sys_ui_structure_versions"
     ]
   },
   "user-career-plans": {
@@ -1464,6 +1762,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "/v1/user-position-assignments"
     ],
     "tabelle": [
+      "sys_approval_requests",
       "sys_auth_permissions",
       "sys_auth_role_permissions",
       "sys_positions",
@@ -1495,6 +1794,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "/v1/users"
     ],
     "tabelle": [
+      "sys_auth_login_events",
       "sys_auth_roles",
       "sys_branches",
       "sys_organization_units",

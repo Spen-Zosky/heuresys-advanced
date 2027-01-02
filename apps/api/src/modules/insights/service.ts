@@ -33,6 +33,7 @@ import type {
   SkillGapScore,
   SkillGapListResponse,
 } from "@heuresys/shared";
+import { dichiaraEquita as dichiaraEquitaSu } from "../../lib/equita/index.js";
 import * as repo from "./repository.js";
 import { posizioniNelPerimetroOrganizzativo } from "../dashboard/repository.js";
 import { emitNotificationsBulk } from "../../lib/notifications/emit.js";
@@ -163,7 +164,7 @@ async function buildScope(
   const isPlatform = kind === "PLATFORM";
   const teamPositionIds = kind === "TEAM" ? await posizioniNelPerimetroOrganizzativo(pool, a.userId) : [];
   const tenantId = isPlatform ? null : a.tenantId;
-  return { kind, tenantId, filter: { tenantId, teamPositionIds, isPlatformScope: isPlatform } };
+  return { kind, tenantId, filter: { tenantId, teamPositionIds, teamOnly: kind === "TEAM", isPlatformScope: isPlatform } };
 }
 
 /**
@@ -314,6 +315,32 @@ function horizonOf(v: number): SuccessionReadinessHorizon {
   return "NOT_READY";
 }
 
+/** Gli ingressi dei modelli di rischio di uscita e di divario, come compaiono nelle spiegazioni (E12). */
+export const FLIGHT_RISK_FEATURE_KEYS = ["tenure", "attendance", "kpi", "engagement", "comp", "promotion"] as const;
+export const SKILL_GAP_FEATURE_KEYS = ["role_fit_gap", "evidence_sparsity"] as const;
+/** Gli ingressi del modello di prontezza, come compaiono nelle spiegazioni (E12 li controlla). */
+export const READINESS_FEATURE_KEYS = ["position_fit", "kpi", "tenure"] as const;
+/** Esito favorevole di una proposta di successione: pronto ora o entro sei mesi. */
+export const READINESS_ORIZZONTI_FAVOREVOLI: ReadonlySet<SuccessionReadinessHorizon> = new Set(["READY_NOW", "READY_6_MONTHS"]);
+
+/**
+ * E12 (F6b): la dichiarazione di equità di una proposta sulle persone. L'unità è la persona,
+ * favorevole se lo è per almeno una riga: chi compare per tre posizioni conta una volta. Si calcola
+ * sui valori veri, prima della maschera, ed esce solo aggregata.
+ */
+/** La dichiarazione di equità di una lista di proposte (E12), sul pool dell'API. */
+const dichiaraEquita = <T extends { userId: string }>(
+  items: readonly T[],
+  tenantId: string | null,
+  favorevoleDi: (r: T) => boolean,
+  esitoFavorevole: string,
+  ingressi: readonly string[],
+  oggi = new Date(),
+) => dichiaraEquitaSu(pool, items, tenantId, favorevoleDi, esitoFavorevole, ingressi, oggi);
+
+export const dichiaraEquitaPronti = (items: SuccessionReadinessScore[], tenantId: string | null, oggi = new Date()) =>
+  dichiaraEquita(items, tenantId, (r) => r.horizon !== undefined && READINESS_ORIZZONTI_FAVOREVOLI.has(r.horizon), "PRONTO_ENTRO_6_MESI", READINESS_FEATURE_KEYS, oggi);
+
 /** Pure, deterministic blend → readiness value + horizon + per-feature explanation. */
 export function scoreReadiness(raw: repo.ReadinessFeatureRow): {
   value: number;
@@ -394,6 +421,8 @@ function toReadinessScore(row: repo.StoredSubjectPositionRow): SuccessionReadine
   return {
     userId: row.userId, tenantId: row.tenantId, displayName: row.displayName,
     positionId: row.positionId, positionCode: row.positionCode, positionTitle: row.positionTitle,
+    positionOrgUnitName: row.positionOrgUnitName ?? null,
+    positionSeatNumber: row.positionSeatNumber ?? null, positionSeatCount: row.positionSeatCount ?? null,
     value: row.value, horizon: row.category as SuccessionReadinessHorizon,
     modelVersion: row.modelVersion, computedAt: row.computedAt, features: readFeatures(row.payload),
   };
@@ -407,6 +436,22 @@ function toSkillGapScore(row: repo.StoredSubjectPositionRow): SkillGapScore {
   };
 }
 
+/**
+ * Ordine degli elenchi: per valore decrescente; a parità, per «Cognome, Nome» e poi per
+ * posizione e unità, invece che per identificativo.
+ */
+export function perValorePoiNome<T extends { displayName: string | null; positionTitle?: string | null; positionOrgUnitName?: string | null; positionSeatNumber?: number | null }>(
+  valore: (r: T) => number | undefined,
+): (x: T, y: T) => number {
+  const testo = (a: string | null | undefined, b: string | null | undefined) => (a ?? "").localeCompare(b ?? "", "it");
+  return (x, y) =>
+    (valore(y) ?? 0) - (valore(x) ?? 0) ||
+    testo(x.displayName, y.displayName) ||
+    testo(x.positionTitle, y.positionTitle) ||
+    testo(x.positionOrgUnitName, y.positionOrgUnitName) ||
+    (x.positionSeatNumber ?? 0) - (y.positionSeatNumber ?? 0);
+}
+
 export const insightsService = {
   /** Scored list (scope-filtered), highest risk first. */
   async flightRisk(a: ActorContext): Promise<FlightRiskListResponse> {
@@ -416,12 +461,14 @@ export const insightsService = {
       ...s.filter,
       userIdAllowList: orgAllowList(orgScope),
     });
-    const items = rows.map(toFlightRiskScore).sort((x, y) => (y.score ?? 0) - (x.score ?? 0));
+    const items = rows.map(toFlightRiskScore).sort(perValorePoiNome((r) => r.score));
+    const equita = await dichiaraEquita(items, s.tenantId, (r) => r.band === "LOW" || r.band === "MEDIUM", "NON_A_RISCHIO_ALTO", FLIGHT_RISK_FEATURE_KEYS);
     return maskItems(a, {
       scope: { kind: s.kind, tenantId: s.tenantId },
       items,
       total: items.length,
-      generatedAt: new Date().toISOString(),
+      generatedAt: equita.calcolatoIl,
+      equita,
     }, FLIGHT_RISK_JUDGMENT_FIELDS);
   },
 
@@ -477,8 +524,10 @@ export const insightsService = {
       ...s.filter,
       userIdAllowList: orgAllowList(orgScope),
     });
-    const items = rows.map(toReadinessScore).sort((x, y) => (y.value ?? 0) - (x.value ?? 0));
-    return maskItems(a, { scope: { kind: s.kind, tenantId: s.tenantId }, items, total: items.length, generatedAt: new Date().toISOString() }, READINESS_JUDGMENT_FIELDS);
+    const items = rows.map(toReadinessScore).sort(perValorePoiNome((r) => r.value));
+    // E12 (F6b): il controllo si fa sui valori veri, prima della maschera; esce solo l'aggregato.
+    const equita = await dichiaraEquitaPronti(items, s.tenantId);
+    return maskItems(a, { scope: { kind: s.kind, tenantId: s.tenantId }, items, total: items.length, generatedAt: equita.calcolatoIl, equita }, READINESS_JUDGMENT_FIELDS);
   },
 
   async recomputeReadiness(a: ActorContext): Promise<InsightsRecomputeResponse> {
@@ -506,8 +555,9 @@ export const insightsService = {
       ...s.filter,
       userIdAllowList: orgAllowList(orgScope),
     });
-    const items = rows.map(toSkillGapScore).sort((x, y) => (y.value ?? 0) - (x.value ?? 0));
-    return maskItems(a, { scope: { kind: s.kind, tenantId: s.tenantId }, items, total: items.length, generatedAt: new Date().toISOString() }, SKILL_GAP_JUDGMENT_FIELDS);
+    const items = rows.map(toSkillGapScore).sort(perValorePoiNome((r) => r.value));
+    const equita = await dichiaraEquita(items, s.tenantId, (r) => r.segment === "ALIGNED" || r.segment === "MINOR_GAP", "DIVARIO_AL_PIU_LIEVE", SKILL_GAP_FEATURE_KEYS);
+    return maskItems(a, { scope: { kind: s.kind, tenantId: s.tenantId }, items, total: items.length, generatedAt: equita.calcolatoIl, equita }, SKILL_GAP_JUDGMENT_FIELDS);
   },
 
   async recomputeSkillGap(a: ActorContext): Promise<InsightsRecomputeResponse> {

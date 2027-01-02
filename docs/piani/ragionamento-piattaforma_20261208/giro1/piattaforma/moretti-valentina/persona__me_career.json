@@ -1,0 +1,31 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Moretti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/me/career",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T06:29:07.852Z",
+ "corpo": {
+  "items": [
+   {
+    "userTargetPositionId": "45cc6081-46eb-5f23-919d-68dfb2bb6589",
+    "positionId": "ca32c842-9dbf-4f73-8b51-a837b54a6e93",
+    "horizon": "LONG_TERM",
+    "reviewStatus": "REJECTED",
+    "reviewNotes": "Rinviato: prerequisiti di ruolo non ancora maturi.",
+    "createdAt": "2026-08-07T10:54:55.320Z"
+   },
+   {
+    "userTargetPositionId": "a93cfe05-9420-55b7-8a48-6d0eba544720",
+    "positionId": "f900f027-79eb-5109-a175-44e6273c83b3",
+    "horizon": "LONG_TERM",
+    "reviewStatus": "REJECTED",
+    "reviewNotes": "Rinviato: prerequisiti di ruolo non ancora maturi.",
+    "createdAt": "2026-07-28T16:27:02.629Z"
+   }
+  ],
+  "total": 2
+ }
+}

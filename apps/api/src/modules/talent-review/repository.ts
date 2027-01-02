@@ -6,7 +6,7 @@
  * tables (critical positions / coverage) carry no person rows → tenant filter only.
  */
 import type { Pool, PoolClient } from "pg";
-import { soloPersone } from "../../lib/scope/persone.js";
+import { personaInForza } from "../../lib/scope/persone.js";
 import { K_ANONIMATO_MINIMO } from "../engagement/repository.js";
 import type {
   NineBoxRow, NineBoxListQuery,
@@ -346,6 +346,19 @@ export async function listSuccession(
 
 // ── Critical positions (sys_critical_positions — catalog, no person rows) ────
 
+/**
+ * Il perimetro delle posizioni per chi non vede tutto il tenant: quelle delle unità in cui ricopre un
+ * posto chi sta nel suo perimetro. È lo stesso criterio dei riquadri (`quadro/lenti.ts`), così il
+ * totale del registro e il numero nel riquadro coincidono per chiunque.
+ */
+const nelPerimetro = (positionId: string, param: number): string =>
+  `${positionId} IN (SELECT p1.position_id FROM sys.sys_positions p1
+      WHERE p1.position_organization_unit_id IN (
+            SELECT p2.position_organization_unit_id FROM sys.sys_user_position_assignments a2
+              JOIN sys.sys_positions p2 ON p2.position_id = a2.user_position_assignment_position_id
+             WHERE a2.user_position_assignment_status = 'ACTIVE'
+               AND a2.user_position_assignment_user_id = ANY($${param}::uuid[])))`;
+
 interface CriticalPositionDbRow {
   critical_position_id: string;
   critical_position_tenant_id: string;
@@ -383,14 +396,20 @@ export async function listCriticalPositions(
   q: DbConnector,
   tenantId: string | undefined,
   query: CriticalPositionListQuery,
+  userIdAllowList?: string[],
 ): Promise<{ items: CriticalPosition[]; total: number }> {
-  const where: string[] = [];
+  // il registro conta le sole posizioni attive: stessa definizione dei riquadri e dei segnali
+  const where: string[] = [`EXISTS (SELECT 1 FROM sys.sys_positions attiva WHERE attiva.position_id = critical_position_position_id AND attiva.position_is_active)`];
   const params: unknown[] = [];
   if (tenantId) {
     params.push(tenantId);
     where.push(`critical_position_tenant_id = $${params.length}`);
   }
-  const wc = where.length ? `WHERE ${where.join(" AND ")}` : "";
+  if (userIdAllowList) {
+    params.push(userIdAllowList);
+    where.push(nelPerimetro("critical_position_position_id", params.length));
+  }
+  const wc = `WHERE ${where.join(" AND ")}`;
 
   const totalRow = await q.query<{ total: string }>(
     `SELECT count(*)::text AS total FROM sys.sys_critical_positions ${wc}`,
@@ -468,13 +487,17 @@ export async function listCriticalCoverage(
   /** Il perimetro di chi guarda (sottoalbero o se' stesso): vuoto/assente = tutti i candidati del tenant. */
   userIdAllowList?: string[],
 ): Promise<{ items: CriticalCoverage[]; total: number }> {
-  const where: string[] = [];
+  const where: string[] = [`EXISTS (SELECT 1 FROM sys.sys_positions attiva WHERE attiva.position_id = cp.critical_position_position_id AND attiva.position_is_active)`];
   const params: unknown[] = [];
   if (tenantId) {
     params.push(tenantId);
     where.push(`cp.critical_position_tenant_id = $${params.length}`);
   }
-  const wc = where.length ? `WHERE ${where.join(" AND ")}` : "";
+  if (userIdAllowList) {
+    params.push(userIdAllowList);
+    where.push(nelPerimetro("cp.critical_position_position_id", params.length));
+  }
+  const wc = `WHERE ${where.join(" AND ")}`;
 
   const totalRow = await q.query<{ total: string }>(
     `SELECT count(*)::text AS total FROM sys.sys_critical_positions cp ${wc}`,
@@ -503,7 +526,7 @@ export async function listCriticalCoverage(
               ON sc.successor_candidate_pool_id = sp.succession_pool_id
              AND ($${allow}::uuid[] IS NULL OR sc.successor_candidate_user_id = ANY($${allow}::uuid[]))
              AND EXISTS (SELECT 1 FROM sys.sys_users su
-                          WHERE su.user_id = sc.successor_candidate_user_id AND ${soloPersone("su")})
+                          WHERE su.user_id = sc.successor_candidate_user_id AND ${personaInForza("su")})
        ${wc}
       GROUP BY cp.critical_position_id, cp.critical_position_tenant_id, cp.critical_position_position_id, cp.created_at
       ORDER BY count(DISTINCT sc.successor_candidate_user_id) DESC, 4, cp.critical_position_id
@@ -512,3 +535,53 @@ export async function listCriticalCoverage(
   );
   return { total: Number(totalRow.rows[0]?.total ?? 0), items: res.rows.map(toCriticalCoverage) };
 }
+
+// ── Popolazione per il controllo di equità (E12, F6b) ────────────────────────
+
+type FiltroPerimetro = { tenantId?: string; userIdAllowList?: string[] };
+
+/**
+ * Le persone su cui la revisione dei talenti si pronuncia, tutte e non la sola pagina: il
+ * controllo di equità confronta i gruppi sull'intera popolazione che chi guarda può vedere
+ * (tenant e perimetro organizzativo), senza i filtri della lista (`userId`, `horizon`), che
+ * restringerebbero il confronto fino a renderlo vuoto o banale. Escono solo l'identificativo
+ * della persona e la classe del giudizio; il calcolo resta nel service e ne esce solo l'aggregato.
+ * `tabella`, `prefisso` e `colonnaClasse` sono costanti di questo file, mai input della richiesta.
+ */
+async function popolazione<C>(
+  q: DbConnector,
+  tabella: string,
+  prefisso: string,
+  colonnaClasse: string,
+  filter: FiltroPerimetro,
+): Promise<{ userId: string; classe: C }[]> {
+  const where: string[] = [];
+  const params: unknown[] = [];
+  if (filter.tenantId) {
+    params.push(filter.tenantId);
+    where.push(`${prefisso}_tenant_id = $${params.length}`);
+  }
+  if (filter.userIdAllowList) {
+    if (filter.userIdAllowList.length === 0) return [];
+    params.push(filter.userIdAllowList);
+    where.push(`${prefisso}_user_id = ANY($${params.length}::uuid[])`);
+  }
+  const wc = where.length ? `WHERE ${where.join(" AND ")}` : "";
+  const res = await q.query<{ userId: string; classe: C }>(
+    `SELECT ${prefisso}_user_id AS "userId", ${colonnaClasse} AS "classe" FROM sys.${tabella} ${wc}`,
+    params,
+  );
+  return res.rows;
+}
+
+/** 9-box: la banda di potenziale di ogni persona valutata (stessa regola di `bandCase`). */
+export const popolazioneNineBox = (q: DbConnector, filter: FiltroPerimetro) =>
+  popolazione<TalentBand>(q, "sys_talent_scores", "talent_score", bandCase("talent_score_potential"), filter);
+
+/** Prontezza: l'orizzonte di ogni riga (una persona può averne più d'una, per posizioni diverse). */
+export const popolazioneReadiness = (q: DbConnector, filter: FiltroPerimetro) =>
+  popolazione<string>(q, "sys_readiness_scores", "readiness_score", "readiness_score_horizon", filter);
+
+/** Successione: l'orizzonte di ogni riga. */
+export const popolazioneSuccession = (q: DbConnector, filter: FiltroPerimetro) =>
+  popolazione<string | null>(q, "sys_succession_scores", "succession_score", "succession_score_horizon", filter);

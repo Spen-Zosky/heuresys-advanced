@@ -1,0 +1,24 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Cattaneo, Davide",
+ "metodo": "GET",
+ "path": "/v1/me/skill-gap-scores",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T03:59:46.794Z",
+ "corpo": {
+  "items": [
+   {
+    "skillGapScoreId": "05dd6b30-5286-4575-8ac3-fb9217637511",
+    "positionId": "ecfac3a0-9b9a-4e60-a3cb-6c820ec2dcce",
+    "positionTitle": "Responsabile Ufficio Consulenza Clienti e Fidi",
+    "score": "40.30",
+    "segment": "MINOR_GAP",
+    "modelVersion": "skill-gap-v1",
+    "computedAt": "2026-12-08T02:17:06.112Z"
+   }
+  ],
+  "total": 1
+ }
+}

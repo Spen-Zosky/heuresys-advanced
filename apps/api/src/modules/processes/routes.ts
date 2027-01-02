@@ -10,6 +10,7 @@ import {
   TenantProcessIdParamSchema,
   TenantProcessListQuerySchema,
   TenantProcessListResponseSchema,
+  TenantProcessMapResponseSchema,
   TenantProcessMatrixQuerySchema,
   TenantProcessMatrixResponseSchema,
   TenantProcessSchedaSchema,
@@ -29,8 +30,13 @@ export const processesRoutes: FastifyPluginAsyncZod = async (app) => {
     async (req) => processService.matrice(actor(req), req.query),
   );
   app.get(
+    "/mappa",
+    { preHandler: [requirePermission("organization_unit_processes:read")], schema: { querystring: TenantProcessMatrixQuerySchema, response: { 200: TenantProcessMapResponseSchema } } },
+    async (req) => processService.mappa(actor(req), req.query, req.locale),
+  );
+  app.get(
     "/:id/scheda",
     { preHandler: [requirePermission("organization_unit_processes:read")], schema: { params: TenantProcessIdParamSchema, response: { 200: TenantProcessSchedaSchema } } },
-    async (req) => processService.scheda(actor(req), req.params.id),
+    async (req) => processService.scheda(actor(req), req.params.id, req.locale),
   );
 };

@@ -1,0 +1,17 @@
+{
+ "vista": "persona-capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fiore, Tommaso",
+ "metodo": "GET",
+ "path": "/v1/analytics/kpi",
+ "stato": 403,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T04:04:25.196Z",
+ "corpo": {
+  "error": {
+   "code": "FORBIDDEN",
+   "message": "Missing permission: analytics:view",
+   "requestId": "bac5fad7-d20a-4bc1-b358-97e6b14293de"
+  }
+ }
+}

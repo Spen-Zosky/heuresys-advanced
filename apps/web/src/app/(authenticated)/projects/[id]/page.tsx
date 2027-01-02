@@ -103,7 +103,7 @@ export default function ProjectDetailPage() {
         <CardContent>
           <ul className="divide-y" data-testid="project-members-list">
             {correnti.map((m) => (
-              <li key={m.userId} className="flex items-center justify-between py-3"
+              <li key={m.memberId} className="flex items-center justify-between py-3"
                   data-testid="project-member-row">
                 <div className="min-w-0">
                   <p className="break-words text-sm font-medium" data-testid="member-name">
@@ -111,14 +111,15 @@ export default function ProjectDetailPage() {
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {t("projects.since", { date: fmt.data(m.startsOn) })}
+                    {m.isLastDay && ` · ${t("projects.lastDay")}`}
                   </p>
                 </div>
                 <span className="flex items-center gap-2">
                   <Badge data-testid="member-role">
-                    {m.role === "LEAD" && <Crown className="mr-1 size-3" aria-hidden />}
+                    {m.role === "LEAD" && !m.isLastDay && <Crown className="mr-1 size-3" aria-hidden />}
                     {t(`projects.role.${m.role}`)}
                   </Badge>
-                  <TogliMembro projectId={p.projectId} userId={m.userId} />
+                  <TogliMembro projectId={p.projectId} userId={m.userId} puoGestire={m.canRemove === true} />
                 </span>
               </li>
             ))}

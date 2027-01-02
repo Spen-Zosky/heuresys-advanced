@@ -18,6 +18,7 @@ import {
   useApplications, useCandidates, usePostings,
 } from "@/lib/recruiting";
 import { useFormat } from "@/lib/format";
+import { oggiARoma } from "@/lib/oggi-a-roma";
 
 const SELECT_CLASS =
   "w-full rounded-control border border-border bg-card px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -60,7 +61,7 @@ export default function CandidatesPage() {
   const [feedback, setFeedback] = useState<{ kind: "ok" | "err"; msg: string } | null>(null);
   const [postingFor, setPostingFor] = useState<Record<string, string>>({});
 
-  const oggi = new Date().toISOString().slice(0, 10);
+  const oggi = oggiARoma();
   const { register, handleSubmit, reset } = useForm<FormValues>({
     defaultValues: { firstName: "", lastName: "", email: "", phone: "", source: "DIRECT", consentGivenOn: oggi, retentionUntil: "" },
   });

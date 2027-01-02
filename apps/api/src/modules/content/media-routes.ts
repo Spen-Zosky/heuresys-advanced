@@ -18,6 +18,7 @@ import {
   ListContentMediaResponseSchema,
   ContentMediaDocParamSchema,
   ContentMediaIdParamSchema,
+  ContentMediaTextResponseSchema,
   ContentMediaDeleteResponseSchema,
 } from "@heuresys/shared";
 import { env } from "../../config/env.js";
@@ -103,6 +104,19 @@ export const contentMediaRoutes: FastifyPluginAsyncZod<ContentMediaRoutesOptions
         .header("x-content-type-options", "nosniff");
       return reply.send(stream);
     },
+  );
+
+  /* --- GET /media/:mediaId/text — il testo del file (R4b-2) ------------ */
+  app.get(
+    "/media/:mediaId/text",
+    {
+      preHandler: [requirePermission("content:read")],
+      schema: {
+        params: ContentMediaIdParamSchema,
+        response: { 200: ContentMediaTextResponseSchema },
+      },
+    },
+    async (req) => service.testo(actor(req), req.params.mediaId),
   );
 
   /* --- DELETE /media/:mediaId ------------------------------------------ */

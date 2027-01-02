@@ -18,6 +18,7 @@ import { EvidenceDrawer } from "@/components/evidence-drawer";
 import { useFormat } from "@/lib/format";
 import { NomeOppure } from "@/components/senza-nome";
 import { LavoroInCorso } from "@/components/lavoro-in-corso";
+import { DichiarazioneEquita } from "@/components/dichiarazione-equita";
 
 // Higher value = larger gap = worse: ALIGNED → success, MAJOR_GAP → destructive.
 // Only confirmed @heuresys/ui Badge variants + registered text tokens.
@@ -36,7 +37,7 @@ const SEGMENT_TEXT: Record<SkillGapSegment, string> = {
 
 const positionLabel = (r: SkillGapScore, senzaNome: string) => r.positionTitle ?? r.positionCode ?? senzaNome;
 
-export default function SkillGapPage() {
+function DivarioCompetenze() {
   const { t } = useTranslation("admin");
   const fmt = useFormat();
   const qc = useQueryClient();
@@ -118,6 +119,13 @@ export default function SkillGapPage() {
         caption={t("insightsSkillGap.caption")}
       />
 
+      {/* E12 (F6b): ogni proposta sulle persone dichiara il suo controllo di equità. */}
+      {data.data?.equita && (
+        <div className="mx-auto max-w-7xl px-6">
+          <DichiarazioneEquita equita={data.data.equita} />
+        </div>
+      )}
+
       <LavoroInCorso attivo={recompute.isPending} titolo={t("insightsSkillGap.recomputing")} dettaglio={t("common:attesa.siSbloccaAllaFine")} />
 
       {feedback && (
@@ -182,4 +190,14 @@ export default function SkillGapPage() {
       )}
     </div>
   );
+}
+
+/**
+ * Il divario di competenze per posizione. Spento per tutti dall'8/12/2026 (giro 1 del ragionamento,
+ * `GIUDIZI_SPENTI`): il layout della cartella mostra lo stato spento al posto di questa vista. Le
+ * lacune formative delle persone (la vecchia /gaps), che non sono spente, stanno nella sezione
+ * «Lacune formative» del Catalogo competenze (/skills).
+ */
+export default function SkillGapPage() {
+  return <DivarioCompetenze />;
 }

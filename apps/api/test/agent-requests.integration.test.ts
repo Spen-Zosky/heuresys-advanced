@@ -157,7 +157,7 @@ describe("chi vede e chi decide", () => {
 
 describe("il registro di costo e durata", () => {
   const chiamata = (o: Record<string, unknown> = {}) => ({
-    agentCode: "assistente-hr", model: "claude-sonnet-5-5", outcome: "OK" as const, durationMs: 1200,
+    agentCode: "assistente-hr", model: "claude-sonnet-5-6", outcome: "OK" as const, durationMs: 1200,
     inputTokens: 1000, outputTokens: 200, costUsd: 0.0123, ...o,
   });
 

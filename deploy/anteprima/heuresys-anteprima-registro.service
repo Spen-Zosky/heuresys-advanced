@@ -1,0 +1,17 @@
+# Template dell'ANTEPRIMA (ADR-0068 D6): la pagina del registro, in sola lettura, sull'indirizzo Tailscale.
+[Unit]
+Description=Heuresys Advanced — ANTEPRIMA, pagina del registro
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@@UTENTE@@
+Group=@@GRUPPO@@
+ExecStart=/usr/bin/python3 -m http.server @@REG_PORT@@ --bind @@HOST@@ --directory @@BASE@@/pubblico
+Nice=10
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

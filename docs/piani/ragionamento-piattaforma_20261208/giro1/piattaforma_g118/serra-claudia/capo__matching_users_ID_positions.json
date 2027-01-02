@@ -1,0 +1,22 @@
+{
+ "vista": "capo",
+ "profilo": "MANAGER",
+ "chi": "Caputo, Paolo",
+ "metodo": "GET",
+ "path": "/v1/matching/users/b0f41f94-5b8f-4105-bb00-c73e2072a4bc/positions",
+ "stato": 410,
+ "ms": 6,
+ "raccolto_il": "2026-12-08T14:48:35.643Z",
+ "corpo": {
+  "error": {
+   "code": "JUDGMENT_SWITCHED_OFF",
+   "message": "Giudizio spento: Le posizioni e i ruoli compatibili di un'altra persona sono spenti dall'8/12/2026: misuravano solo la somiglianza delle competenze e proponevano a chi guida una struttura posti sotto il suo, e a chi lavora in una funzione di controllo posti di business senza dirlo. Tornano quando mostreranno solo posti di crescita (giro 3 del piano). Restano le tavole di successione dichiarate e le posizioni della propria crescita.",
+   "details": {
+    "alternativa": null,
+    "motivo": "Le posizioni e i ruoli compatibili di un'altra persona sono spenti dall'8/12/2026: misuravano solo la somiglianza delle competenze e proponevano a chi guida una struttura posti sotto il suo, e a chi lavora in una funzione di controllo posti di business senza dirlo. Tornano quando mostreranno solo posti di crescita (giro 3 del piano). Restano le tavole di successione dichiarate e le posizioni della propria crescita.",
+    "spento": "COMPATIBILI_DI_ALTRI"
+   },
+   "requestId": "1e238c00-012e-45d2-a0c0-c1c274939b8e"
+  }
+ }
+}

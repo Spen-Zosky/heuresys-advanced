@@ -208,6 +208,57 @@ fi
 # check qui sotto, che ora e' un GATE e non una stampa.
 [ "$rc" -ne 0 ] && echo "[clone-vm-db] pg_restore exit=$rc (notice benigni possibili — verifico sotto)"
 
+# I PERMESSI DEI RUOLI CHE QUESTO CLUSTER HA (13/12/2026). Il restore e' `--no-acl` perche'
+# il cluster locale non ha tutti i ruoli della VM, e un GRANT a un ruolo assente farebbe
+# cadere il restore. Ma un ruolo che QUI esiste e resta senza permessi rompe la catena al
+# deploy: 000338, 000340 e 000533 controllano che codex_auditor, gov_worker, heuresys_app,
+# se esistono, abbiano le stesse letture e scritture della produzione (misurato il 13/12:
+# tre deploy del gemello caduti di fila su questi controlli). Quindi si leggono dalla VM i
+# GRANT dati ai soli ruoli che esistono anche qui — schemi, tabelle e viste, sequenze,
+# funzioni, il CONNECT sul database — e si applicano al database di scena, prima delle
+# verifiche e dello scambio. Un ruolo della VM che qui non c'e' resta fuori, come prima.
+GRANT_SQL="$(mktemp)"
+ROLES_LOCAL="$(pg_maint -tAc "SELECT string_agg(quote_literal(rolname), ',' ORDER BY rolname)
+                                FROM pg_roles WHERE rolname !~ '^pg_' AND rolname <> 'postgres'")"
+if [ -n "$ROLES_LOCAL" ]; then
+  cat >"$GRANT_SQL" <<SQL
+WITH ruoli AS (SELECT oid, rolname FROM pg_roles WHERE rolname IN ($ROLES_LOCAL))
+SELECT g FROM (
+  SELECT format('GRANT %s ON SCHEMA %I TO %I;', a.privilege_type, n.nspname, ru.rolname) AS g
+    FROM pg_namespace n, LATERAL aclexplode(n.nspacl) a JOIN ruoli ru ON ru.oid = a.grantee
+  UNION ALL
+  SELECT format('GRANT %s ON %s %I.%I TO %I;', a.privilege_type,
+                CASE c.relkind WHEN 'S' THEN 'SEQUENCE' ELSE 'TABLE' END, n.nspname, c.relname, ru.rolname)
+    FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace,
+         LATERAL aclexplode(c.relacl) a JOIN ruoli ru ON ru.oid = a.grantee
+   WHERE c.relkind IN ('r','v','m','S','p','f')
+  UNION ALL
+  SELECT format('GRANT EXECUTE ON FUNCTION %s TO %I;', p.oid::regprocedure, ru.rolname)
+    FROM pg_proc p, LATERAL aclexplode(p.proacl) a JOIN ruoli ru ON ru.oid = a.grantee
+   WHERE a.privilege_type = 'EXECUTE'
+  UNION ALL
+  SELECT format('GRANT %s ON DATABASE %I TO %I;', a.privilege_type, '$STAGE_DB', ru.rolname)
+    FROM pg_database d, LATERAL aclexplode(d.datacl) a JOIN ruoli ru ON ru.oid = a.grantee
+   WHERE d.datname = current_database()
+) x ORDER BY g;
+SQL
+  GRANTS="$(ssh "${SSH_OPTS[@]}" "$VM_HOST" "sudo -u postgres psql -d '$DB_NAME' -tA -v ON_ERROR_STOP=1" <"$GRANT_SQL")" || {
+    rm -f "$GRANT_SQL"
+    echo "[clone-vm-db] FATAL: non ho letto dalla VM i permessi dei ruoli; il clone non si scambia." >&2
+    exit 1
+  }
+  n_grant="$(printf '%s\n' "$GRANTS" | grep -c '^GRANT ' || true)"
+  if [ "$n_grant" -gt 0 ]; then
+    printf 'BEGIN;\n%s\nCOMMIT;\n' "$GRANTS" | pg_super -v ON_ERROR_STOP=1 -q || {
+      rm -f "$GRANT_SQL"
+      echo "[clone-vm-db] FATAL: i permessi dei ruoli non si applicano al database di scena; il clone non si scambia." >&2
+      exit 1
+    }
+  fi
+  echo "[clone-vm-db] permessi dei ruoli presenti anche qui: $n_grant GRANT dalla VM applicati a $STAGE_DB"
+fi
+rm -f "$GRANT_SQL"
+
 echo "[clone-vm-db] sanity row-counts (local vs VM):"
 mismatch=0
 unmeasured=0

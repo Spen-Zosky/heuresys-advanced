@@ -82,8 +82,8 @@ function cookieHeader(c: Map<string, string>): string {
   return [...c.entries()].map(([n, v]) => `${n}=${v}`).join("; ");
 }
 
-async function login(app: TestApp, email: string): Promise<Session> {
-  const r = await loginRaw(app.app, email, PWD);
+async function login(app: TestApp, email: string, profilo?: string): Promise<Session> {
+  const r = await loginRaw(app.app, email, PWD, profilo ? { profilo } : {});
   const cookies = new Map<string, string>();
   for (const c of r.cookies) cookies.set(c.name, c.value);
   const body = r.json() as { csrfToken: string; user: { userId: string } };
@@ -209,8 +209,9 @@ beforeAll(async () => {
 
   admin = await login(suite, EMAILS.admin);
   federica = await login(suite, EMAILS.federica);
-  paolo = await login(suite, EMAILS.paolo);
-  tommaso = await login(suite, emailSottoposto);
+  // ADR-0066: entrano con il profilo ORG_DIRECTOR che la prova concede loro.
+  paolo = await login(suite, EMAILS.paolo, "ORG_DIRECTOR");
+  tommaso = await login(suite, emailSottoposto, "ORG_DIRECTOR");
 
   // FIXTURE 2 — deterministic EMPLOYEE score rows for tommaso (in paolo's sub-tree) and antonio
   // (outsider). computed_at in the future wins the DISTINCT-ON latest-cohort pick, so both are

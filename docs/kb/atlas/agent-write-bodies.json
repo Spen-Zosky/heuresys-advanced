@@ -1700,6 +1700,107 @@
     }
    }
   },
+  "consolidation-runs": {
+   "post_by_runid_alignment_discard": {
+    "schema": "(nessun corpo)",
+    "body": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    }
+   },
+   "put_by_runid_alignment_drafts": {
+    "schema": "AlignmentDraftBodySchema",
+    "body": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "voci": {
+       "minItems": 1,
+       "maxItems": 5000,
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "dominio": {
+          "type": "string",
+          "enum": [
+           "ateco",
+           "classe",
+           "ccnl",
+           "processi",
+           "unita",
+           "organigramma",
+           "obblighi",
+           "ruoli",
+           "copertura",
+           "inquadramento",
+           "fasi",
+           "skill",
+           "obiettivi",
+           "metriche",
+           "derivati",
+           "bersagli",
+           "formazione",
+           "carriere",
+           "incentivi",
+           "commesse",
+           "criticita",
+           "condizioni",
+           "ruoli_funzionali",
+           "utenti"
+          ]
+         },
+         "chiave": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+         },
+         "decisione": {
+          "type": "string",
+          "enum": [
+           "UNISCO",
+           "ADOTTO",
+           "TENGO",
+           "TOLGO"
+          ]
+         }
+        },
+        "required": [
+         "dominio",
+         "chiave",
+         "decisione"
+        ]
+       }
+      }
+     },
+     "required": [
+      "voci"
+     ]
+    }
+   }
+  },
+  "consolidation-vocabulary": {
+   "post_by_id_status": {
+    "schema": "VocabularyDecideBodySchema",
+    "body": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "APPROVATA",
+        "RITIRATA"
+       ]
+      }
+     },
+     "required": [
+      "status"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
   "content": {
    "patch_by_id": {
     "schema": "ContentDocumentUpdateSchema",
@@ -1965,6 +2066,69 @@
      },
      "required": [
       "name"
+     ]
+    }
+   },
+   "put_by_id_audience": {
+    "schema": "ContentAudienceSetSchema",
+    "body": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "items": {
+       "maxItems": 50,
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "enum": [
+           "TENANT",
+           "RUOLO",
+           "UNITA",
+           "RISERVATO"
+          ]
+         },
+         "roleCode": {
+          "anyOf": [
+           {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "unitId": {
+          "anyOf": [
+           {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "withDescendants": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "kind",
+         "roleCode",
+         "unitId",
+         "withDescendants"
+        ]
+       }
+      }
+     },
+     "required": [
+      "items"
      ]
     }
    }
@@ -4903,6 +5067,104 @@
      }
     }
    },
+   "post_requests": {
+    "schema": "CreateMeRequestBodySchema",
+    "body": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "oneOf": [
+      {
+       "type": "object",
+       "properties": {
+        "kind": {
+         "type": "string",
+         "const": "CERTIFICATO"
+        },
+        "certificate": {
+         "type": "string",
+         "enum": [
+          "SERVIZIO",
+          "RETRIBUZIONE",
+          "CERTIFICAZIONE_UNICA"
+         ]
+        },
+        "note": {
+         "type": "string",
+         "maxLength": 1000
+        }
+       },
+       "required": [
+        "kind",
+        "certificate"
+       ]
+      },
+      {
+       "type": "object",
+       "properties": {
+        "kind": {
+         "type": "string",
+         "const": "NOTA_SPESE"
+        },
+        "expenseDate": {
+         "type": "string",
+         "format": "date",
+         "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        "category": {
+         "type": "string",
+         "enum": [
+          "TRASFERTA",
+          "VITTO",
+          "ALLOGGIO",
+          "TRASPORTO",
+          "ALTRO"
+         ]
+        },
+        "amountEur": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "maximum": 10000
+        },
+        "description": {
+         "type": "string",
+         "minLength": 3,
+         "maxLength": 1000
+        }
+       },
+       "required": [
+        "kind",
+        "expenseDate",
+        "category",
+        "amountEur",
+        "description"
+       ]
+      },
+      {
+       "type": "object",
+       "properties": {
+        "kind": {
+         "type": "string",
+         "const": "RICHIESTA_GENERICA"
+        },
+        "subject": {
+         "type": "string",
+         "minLength": 3,
+         "maxLength": 200
+        },
+        "description": {
+         "type": "string",
+         "minLength": 3,
+         "maxLength": 2000
+        }
+       },
+       "required": [
+        "kind",
+        "subject",
+        "description"
+       ]
+      }
+     ]
+    }
+   },
    "post_skills_self_assessments": {
     "schema": "CreateMeSelfAssessmentBodySchema",
     "body": {
@@ -6721,6 +6983,12 @@
         }
        ]
       },
+      "criticalityRationale": {
+       "description": "Perché la posizione è critica: obbligatoria quando criticality diventa CRITICAL.",
+       "type": "string",
+       "minLength": 3,
+       "maxLength": 2000
+      },
       "economicWeight": {
        "anyOf": [
         {
@@ -6897,6 +7165,12 @@
          "type": "null"
         }
        ]
+      },
+      "criticalityRationale": {
+       "description": "Perché la posizione è critica: obbligatoria quando criticality diventa CRITICAL.",
+       "type": "string",
+       "minLength": 3,
+       "maxLength": 2000
       },
       "economicWeight": {
        "anyOf": [
@@ -7767,6 +8041,119 @@
      "required": [
       "to"
      ]
+    }
+   }
+  },
+  "scenari": {
+   "post_nel_tempo": {
+    "schema": "ScenarioOverTimeCreateSchema",
+    "body": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "horizonsMonths": {
+       "minItems": 1,
+       "maxItems": 7,
+       "type": "array",
+       "items": {
+        "type": "number",
+        "enum": [
+         3,
+         6,
+         9,
+         12,
+         18,
+         24,
+         36
+        ]
+       }
+      },
+      "draws": {
+       "type": "integer",
+       "minimum": 100,
+       "maximum": 5000
+      },
+      "annualExitRate": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "exclusiveMaximum": 1
+      }
+     },
+     "additionalProperties": false
+    }
+   },
+   "post_sotto_vincoli": {
+    "schema": "ScenarioConstrainedCreateSchema",
+    "body": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "positionIds": {
+       "minItems": 1,
+       "maxItems": 50,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+       }
+      },
+      "constraints": {
+       "type": "object",
+       "properties": {
+        "maxMoves": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 50
+        },
+        "maxReadinessMonths": {
+         "type": "number",
+         "enum": [
+          0,
+          6,
+          12,
+          24
+         ]
+        },
+        "protectCritical": {
+         "type": "boolean"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "additionalProperties": false
+    }
+   },
+   "post_uscite": {
+    "schema": "ScenarioExitsCreateSchema",
+    "body": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "userIds": {
+       "minItems": 1,
+       "maxItems": 20,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+       }
+      },
+      "family": {
+       "type": "string",
+       "enum": [
+        "EFFETTO_DIRETTO",
+        "CASCATA"
+       ]
+      }
+     },
+     "required": [
+      "userIds",
+      "family"
+     ],
+     "additionalProperties": false
     }
    }
   },
@@ -9236,6 +9623,183 @@
     }
    }
   },
+  "tenant-consolidations": {
+   "post": {
+    "schema": "StartConsolidationBodySchema",
+    "body": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "variantVersionId": {
+       "type": "string",
+       "format": "uuid",
+       "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "runId": {
+       "type": "string",
+       "format": "uuid",
+       "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "closeOpen": {
+       "type": "boolean"
+      },
+      "trigger": {
+       "type": "string",
+       "enum": [
+        "RILASCIO",
+        "VERSIONE_NUOVA",
+        "RICHIESTA"
+       ]
+      }
+     },
+     "required": [
+      "trigger"
+     ]
+    }
+   },
+   "post_by_id_discard_changes": {
+    "schema": "DiscardChangesBodySchema",
+    "body": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "proposalIds": {
+       "minItems": 1,
+       "maxItems": 1000,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+       }
+      }
+     },
+     "additionalProperties": false
+    }
+   },
+   "post_by_id_groups_by_group_close": {
+    "schema": "(nessun corpo)",
+    "body": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    }
+   },
+   "post_by_id_groups_by_group_run": {
+    "schema": "(nessun corpo)",
+    "body": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    }
+   },
+   "post_by_id_preview_changes": {
+    "schema": "(nessun corpo)",
+    "body": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    }
+   },
+   "post_proposals_bulk_decision": {
+    "schema": "BulkDecideBodySchema",
+    "body": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "proposalIds": {
+       "minItems": 1,
+       "maxItems": 1000,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+       }
+      },
+      "mode": {
+       "type": "string",
+       "enum": [
+        "RACCOMANDATA",
+        "RIFIUTO",
+        "CASCATA"
+       ]
+      },
+      "cascade": {
+       "type": "boolean"
+      },
+      "onlyUndecided": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "proposalIds",
+      "mode"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "post_proposals_by_proposalid_decision": {
+    "schema": "DecideProposalBodySchema",
+    "body": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "decision": {
+       "type": "string",
+       "enum": [
+        "CONFERMATA",
+        "RIFIUTATA",
+        "ADOTTATA",
+        "NON_ADOTTATA",
+        "PERSONALIZZAZIONE"
+       ]
+      },
+      "form": {
+       "type": "string",
+       "enum": [
+        "NORMALIZZATA",
+        "FORMA_TENANT",
+        "NOME_PROTOTIPO"
+       ]
+      },
+      "reason": {
+       "type": "string",
+       "maxLength": 1000
+      },
+      "cascade": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "decision"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "post_proposals_confirm_certain": {
+    "schema": "ConfirmCertainBodySchema",
+    "body": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "proposalIds": {
+       "minItems": 1,
+       "maxItems": 500,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+       }
+      }
+     },
+     "required": [
+      "proposalIds"
+     ]
+    }
+   }
+  },
   "tenant-materialization": {
    "post": {
     "schema": "MaterializeRequestBodySchema",
@@ -9697,7 +10261,9 @@
        "maximum": 1
       },
       "startDate": {
-       "type": "string"
+       "type": "string",
+       "format": "date",
+       "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
       },
       "notes": {
        "anyOf": [
@@ -9725,7 +10291,9 @@
      "type": "object",
      "properties": {
       "endDate": {
-       "type": "string"
+       "type": "string",
+       "format": "date",
+       "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
       },
       "notes": {
        "anyOf": [
@@ -9756,7 +10324,9 @@
        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
       },
       "startDate": {
-       "type": "string"
+       "type": "string",
+       "format": "date",
+       "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
       },
       "notes": {
        "anyOf": [
@@ -9773,6 +10343,23 @@
      "required": [
       "newPositionId",
       "startDate"
+     ]
+    }
+   },
+   "post_scheduled_by_id_cancel": {
+    "schema": "CancelScheduledDecisionBodySchema",
+    "body": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "reason": {
+       "type": "string",
+       "minLength": 3,
+       "maxLength": 500
+      }
+     },
+     "required": [
+      "reason"
      ]
     }
    }

@@ -17,15 +17,23 @@
     "typecheck:test": "tsc -p tsconfig.test.json --noEmit",
     "seed:reference-bank": "tsx ../../db/scripts/seed-reference-bank.ts",
     "embeddings:backfill": "tsx src/modules/semantic-matching/backfill.ts",
+    "assistant-knowledge:carica": "tsx src/modules/assistant-knowledge/carica-piattaforma.ts",
+    "assistant-knowledge:carica-tenant": "tsx src/modules/assistant-knowledge/carica-tenant.ts",
+    "assistant-knowledge:aggiorna": "tsx src/modules/assistant-knowledge/aggiorna.ts",
+    "assistant-knowledge:proposte": "tsx src/modules/assistant-knowledge/proposte-settimanali.ts",
     "reference-sync:run": "tsx src/modules/reference-sync/sync-cli.ts",
     "insights:recompute": "tsx src/modules/insights/recompute-cli.ts",
+    "insights:stime": "tsx src/modules/insights/stime-cli.ts",
     "capability:recompute": "tsx src/modules/capability-composition/recompute-cli.ts",
     "capability-maturity:recompute": "tsx src/modules/capability-maturity/recompute-cli.ts",
     "notifications:digest": "tsx src/modules/notifications/digest-cli.ts",
     "agents:weekly-summary": "tsx src/modules/agent-weekly-summary/summary-cli.ts",
+    "agents:signals": "tsx src/modules/agent-signals/signals-cli.ts",
     "approvals:sla": "tsx src/modules/approvals/sla-cli.ts",
     "consolidation:run": "tsx src/modules/tenant-consolidation/giri-cli.ts",
-    "consolidation:distance": "tsx src/modules/tenant-consolidation/distanza-cli.ts"
+    "consolidation:translate-reasons": "tsx src/modules/tenant-consolidation/motivi-cli.ts",
+    "consolidation:distance": "tsx src/modules/tenant-consolidation/distanza-cli.ts",
+    "kpi:importa": "tsx src/modules/kpi-measurements/import-cli.ts"
   },
   "dependencies": {
     "@fastify/cookie": "11.1.5",
@@ -38,7 +46,7 @@
     "@fastify/swagger-ui": "^6.1.2",
     "@heuresys/shared": "workspace:*",
     "@simplewebauthn/server": "^13.3.3",
-    "argon2": "0.45.1",
+    "argon2": "0.45.3",
     "dotenv": "17.4.2",
     "exceljs": "4.4.0",
     "fastify": "5.12.6",
@@ -63,7 +71,7 @@
     "tsup": "^9.0.0",
     "tsx": "4.23.15",
     "typescript": "6.0.3",
-    "vite": "8.2.4",
+    "vite": "8.3.7",
     "vitest": "5.0.5"
   }
 }

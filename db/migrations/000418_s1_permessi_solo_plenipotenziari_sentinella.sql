@@ -205,6 +205,44 @@ SELECT v.code, 'Richieste dell''agente con previsione di spesa: decidere e legge
   ) AS v(code)
 ON CONFLICT (permission_code) DO NOTHING;
 
+-- [motore degli scenari F3b-2, mig 000524] gli scenari what-if leggono le tavole di successione di tutto
+-- il tenant: per decisione vanno ai soli mandati HR (I22) finché il calcolo non legge con un perimetro
+-- più stretto (voci F3d e G5 del piano AI-driven). È la regola, non un debito.
+INSERT INTO sys.sys_permessi_plenipotenziari_ammessi (permission_code, motivo, data)
+SELECT v.code, 'ADR-0063 D5, piano AI-driven F3b-2: uno scenario legge le tavole di successione di tutto il tenant, quindi va ai soli mandati HR (I22) finché il calcolo non legge con un perimetro più stretto. E'' la regola, non un debito.', DATE '2026-11-26'
+  FROM (VALUES
+  ('scenario:read'),
+  ('scenario:create')
+  ) AS v(code)
+ON CONFLICT (permission_code) DO NOTHING;
+
+-- [Backstage G1, mig 000526] il Backstage (l'organizzazione ghost) è per ora dei soli ruoli di Enzo
+-- (PLATFORM_ADMIN) e di Valentina Conti (HRMS_MANAGER), per decisione di Enzo del 2026-11-28, in attesa
+-- del gruppo autonomo degli agenti e degli assistenti per i ruoli apicali. È la regola, non un debito.
+INSERT INTO sys.sys_permessi_plenipotenziari_ammessi (permission_code, motivo, data)
+SELECT v.code, 'Enzo 2026-11-28: il Backstage e'' per ora dei soli ruoli PLATFORM_ADMIN e HRMS_MANAGER, in attesa del gruppo degli agenti e degli assistenti per i ruoli apicali. E'' la regola, non un debito.', DATE '2026-11-28'
+  FROM (VALUES
+  ('ghost_unit:read'),
+  ('ghost_unit:reform')
+  ) AS v(code)
+ON CONFLICT (permission_code) DO NOTHING;
+
+-- [pennino «Modifica» della barra laterale, mig 000542] la struttura della barra, uguale per tutti, la gestisce
+-- il solo ruolo PLATFORM_ADMIN, per decisione di Enzo del 2026-11-29 e del 2026-11-30. È la regola, non un debito.
+INSERT INTO sys.sys_permessi_plenipotenziari_ammessi (permission_code, motivo, data)
+SELECT v.code, 'Enzo 2026-11-29/30: la struttura della barra laterale, uguale per tutti, la gestisce il solo ruolo PLATFORM_ADMIN. E'' la regola, non un debito.', DATE '2026-11-30'
+  FROM (VALUES
+  ('ui_structure:manage')
+  ) AS v(code)
+ON CONFLICT (permission_code) DO NOTHING;
+
+-- [Cockpit dei ruoli ghost, mig 000548] approvare o ritirare il cockpit di un ruolo ghost in un tenant
+-- è del solo mandato di piattaforma (scelta B approvata da Enzo il 2026-11-30: il cockpit lo approva
+-- lui tenant per tenant, le soglie chi tiene il ruolo). È la regola, non un debito.
+INSERT INTO sys.sys_permessi_plenipotenziari_ammessi (permission_code, motivo, data)
+VALUES ('cockpit:approve', 'Enzo 2026-11-30, scelta B: il cockpit di un ruolo ghost lo approva o lo ritira il solo mandato di piattaforma, tenant per tenant; le soglie le approva chi tiene il ruolo. E'' la regola, non un debito.', DATE '2026-11-30')
+ON CONFLICT (permission_code) DO NOTHING;
+
 CREATE OR REPLACE VIEW sys.v_permessi_solo_plenipotenziari AS
 WITH titolari AS (
   SELECT p.auth_permission_code AS permission_code,

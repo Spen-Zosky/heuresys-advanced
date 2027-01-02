@@ -134,11 +134,36 @@ export type LoginEnrollmentRequiredResponse = z.infer<
   typeof LoginEnrollmentRequiredResponseSchema
 >;
 
-/** /login 200 body union — success bundle, MFA challenge, or enrollment gate. */
+/**
+ * ADR-0066 D2: la persona ha più profili e deve sceglierne uno. Il server ha emesso una sessione
+ * di sola scelta (claim `psel`, roles [], nessun token di rinnovo): il client mostra i profili e
+ * chiama `POST /v1/auth/active-role`. `lastRoleCode` è il profilo usato l'ultima volta, da
+ * proporre in cima, mai da scegliere da sé.
+ */
+export const LoginRoleSelectionRequiredResponseSchema = z.object({
+  status: z.literal("role_selection_required"),
+  user: z.object({
+    userId: z.uuid(),
+    email: z.email(),
+  }),
+  profiles: z.array(RoleCodeSchema),
+  lastRoleCode: RoleCodeSchema.nullable(),
+  csrfToken: z.string().min(1),
+});
+export type LoginRoleSelectionRequiredResponse = z.infer<typeof LoginRoleSelectionRequiredResponseSchema>;
+
+/** ADR-0066 D2/D4: il profilo scelto (o il nuovo profilo, nel cambio dall'intestazione). */
+export const ActiveRoleBodySchema = z.object({
+  roleCode: RoleCodeSchema,
+});
+export type ActiveRoleBody = z.infer<typeof ActiveRoleBodySchema>;
+
+/** /login 200 body union — success bundle, MFA challenge, enrollment gate, or profile choice. */
 export const LoginResultResponseSchema = z.discriminatedUnion("status", [
   LoginResponseSchema,
   LoginMfaRequiredResponseSchema,
   LoginEnrollmentRequiredResponseSchema,
+  LoginRoleSelectionRequiredResponseSchema,
 ]);
 export type LoginResultResponse = z.infer<typeof LoginResultResponseSchema>;
 
@@ -147,8 +172,23 @@ export type LoginResultResponse = z.infer<typeof LoginResultResponseSchema>;
 export const MeResponseSchema = z.object({
   userId: z.uuid(),
   email: z.email(),
+  /** ADR-0066: i ruoli della SESSIONE (il profilo attivo e USER), non tutte le concessioni. */
   roles: z.array(RoleCodeSchema),
+  /** ADR-0066 D3: il profilo con cui lavora la sessione; null = la persona ha solo USER. */
+  activeRole: RoleCodeSchema.nullable(),
+  /** ADR-0066 D1: i profili fra cui la persona può scegliere (i suoi ruoli, escluso USER). */
+  profiles: z.array(RoleCodeSchema),
+  /** ADR-0066 D2: la sessione è di sola scelta e aspetta il profilo. */
+  roleSelectionPending: z.boolean(),
+  /** ADR-0066 D2: il profilo usato l'ultima volta, valorizzato solo mentre si sceglie. */
+  lastRoleCode: RoleCodeSchema.nullable(),
   tenantId: z.uuid().nullable(),
+  /**
+   * Il tenant a cui la persona appartiene, anche quando `tenantId` è vuoto perché il mandato è di
+   * piattaforma: serve alle pagine che, per un mandato di piattaforma, partono dal primo cliente e
+   * non dal tenant della piattaforma stessa.
+   */
+  homeTenantId: z.uuid().nullable(),
   /** Nome della persona, per l'intestazione: il web lo scrive «Cognome, Nome». */
   firstName: z.string().nullable(),
   lastName: z.string().nullable(),

@@ -73,7 +73,7 @@ const attesa = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function seguiRotazione(ctx, sigla) {
   ctx.on('response', async (r) => {
-    if (!/\/v1\/auth\/(login|refresh)$/.test(new URL(r.url()).pathname) || r.status() !== 200) return;
+    if (!/\/v1\/auth\/(login|refresh|active-role)$/.test(new URL(r.url()).pathname) || r.status() !== 200) return;
     try { sessioni.set(sigla, await ctx.cookies()); } catch { /* contesto chiuso */ }
   });
 }
@@ -115,6 +115,7 @@ async function accedi(ctx, p, profilo, base) {
   if (r1.status() !== 200) return `rifiutato al primo passo (${r1.status()})`;
   const b1 = await r1.json();
   if (b1.status === 'success' || b1.status === undefined) return 'ok';
+  if (b1.status === 'role_selection_required') return scegliProfilo(ctx, p, base, b1, 'ok');
   if (b1.status !== 'mfa_required') return `stato inatteso ${b1.status}`;
   const q = await db(profilo);
   const [f] = await q(`select f.auth_mfa_factor_secret s from sys.sys_auth_mfa_factors f
@@ -125,7 +126,19 @@ async function accedi(ctx, p, profilo, base) {
   const codice = new otp.TOTP({ algorithm: 'SHA1', digits: 6, period: 30, secret: otp.Secret.fromBase32(decryptSecret(f.s)) }).generate();
   const r2 = await postConPazienza(ctx, `${base}/api/v1/auth/login`, { email: p.email, password, challengeToken: b1.challengeToken, mfaCode: codice });
   const b2 = await r2.json().catch(() => ({}));
+  if (r2.status() === 200 && b2.status === 'role_selection_required') return scegliProfilo(ctx, p, base, b2, 'ok (secondo fattore)');
   return r2.status() === 200 && b2.status === 'success' ? 'ok (secondo fattore)' : `rifiutato al secondo passo (${r2.status()})`;
+}
+
+// ADR-0066 D2: chi ha più ruoli sceglie il profilo; il giro entra con il ruolo per cui ha scelto
+// la persona, mai con un altro.
+async function scegliProfilo(ctx, p, base, b, esito) {
+  if (!b.profiles?.includes(p.ruolo)) return `la persona ha più profili (${(b.profiles ?? []).join(', ')}) e nessuno è ${p.ruolo}`;
+  const r = await ctx.request.post(`${base}/api/v1/auth/active-role`, {
+    data: { roleCode: p.ruolo },
+    headers: { 'x-csrf-token': b.csrfToken },
+  });
+  return r.status() === 200 ? `${esito} (profilo ${p.ruolo})` : `scelta del profilo rifiutata (${r.status()})`;
 }
 
 // La lingua: il cookie NEXT_LOCALE per il primo disegno, e la preferenza salvata (GET /v1/me/preferences)

@@ -36,6 +36,7 @@ import { useCurrentUser, useCurrentUserPermissions } from "@/lib/api/auth";
 import { useFormat } from "@/lib/format";
 import { codiceInParole } from "@/lib/enum-labels";
 import { Leggibile } from "@/lib/leggibile";
+import { oggiARoma, piuGiorni } from "@/lib/oggi-a-roma";
 
 const SELECT_CLASS =
   "w-full rounded-control border border-border bg-card px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -72,7 +73,7 @@ const ROLE_CODES: readonly RoleCode[] = [
 const MANDATI = new Set<RoleCode>(MANDATE_ROLE_CODES);
 
 function fraGiorni(n: number): string {
-  return new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
+  return piuGiorni(oggiARoma(), n);
 }
 
 /** L'atto che si sta scrivendo: GRANT dal selettore, REVOKE e CONFIRM da una riga. */

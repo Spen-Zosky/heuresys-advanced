@@ -66,6 +66,7 @@ function sommario(r: Record<string, unknown>): AgentConversationSummary {
     createdAt: iso(r.agent_conversation_created_at) as string,
     updatedAt: iso(r.agent_conversation_updated_at) as string,
     lastActivityStatus: (r.ultimo_stato as AgentConversationSummary["lastActivityStatus"]) ?? null,
+    archivedAt: iso(r.agent_conversation_archived_at),
   };
 }
 
@@ -90,16 +91,63 @@ const ULTIMO_STATO = `(SELECT ${STATO_ATTIVITA} FROM sys.sys_agent_activities a
     WHERE a.agent_activity_conversation_id = c.agent_conversation_id
     ORDER BY a.agent_activity_started_at DESC LIMIT 1)`;
 
-export async function list(db: Q, chi: Proprietario): Promise<AgentConversationSummary[]> {
+/** Le conversazioni della persona: le attive, oppure (con `archiviate`) quelle messe da parte (000561). */
+export async function list(db: Q, chi: Proprietario, archiviate = false): Promise<AgentConversationSummary[]> {
   const r = await db.query(
     `SELECT c.*, ${ULTIMO_STATO} AS ultimo_stato
        FROM sys.sys_agent_conversations c
       WHERE c.agent_conversation_tenant_id = $1 AND c.agent_conversation_user_id = $2
+        AND (c.agent_conversation_archived_at IS NOT NULL) = $3
       ORDER BY c.agent_conversation_updated_at DESC
       LIMIT 200`,
-    [chi.tenantId, chi.userId],
+    [chi.tenantId, chi.userId, archiviate],
   );
   return r.rows.map(sommario);
+}
+
+/**
+ * Le conversazioni della persona, fra `ids`, che hanno ancora un giro aperto e recente: non si
+ * archiviano né si eliminano mentre l'assistente ci lavora. Un giro aperto più vecchio della durata
+ * massima si legge interrotto e non le blocca.
+ */
+export async function conGiroAperto(db: Q, chi: Proprietario, ids: string[]): Promise<string[]> {
+  const r = await db.query<{ id: string }>(
+    `SELECT DISTINCT c.agent_conversation_id AS id
+       FROM sys.sys_agent_conversations c
+       JOIN sys.sys_agent_activities a ON a.agent_activity_conversation_id = c.agent_conversation_id
+      WHERE c.agent_conversation_id = ANY($1::uuid[])
+        AND c.agent_conversation_tenant_id = $2 AND c.agent_conversation_user_id = $3
+        AND a.agent_activity_status IN ('IN_CORSO', 'IN_ATTESA')
+        AND a.agent_activity_started_at >= now() - interval '${AGENT_ACTIVITY_STALE_MINUTES} minutes'`,
+    [ids, chi.tenantId, chi.userId],
+  );
+  return r.rows.map((x) => x.id);
+}
+
+/**
+ * Archivia, ripristina o elimina le conversazioni della persona fra `ids` (000561). Le righe di un
+ * altro non si toccano: il filtro su tenant e persona sta nella stessa istruzione. Torna gli
+ * identificativi davvero cambiati.
+ */
+export async function gestisci(
+  db: Q,
+  chi: Proprietario,
+  azione: "ARCHIVIA" | "RIPRISTINA" | "ELIMINA",
+  ids: string[],
+): Promise<string[]> {
+  if (ids.length === 0) return [];
+  const dove = `agent_conversation_id = ANY($1::uuid[])
+        AND agent_conversation_tenant_id = $2 AND agent_conversation_user_id = $3`;
+  const sql =
+    azione === "ELIMINA"
+      ? `DELETE FROM sys.sys_agent_conversations WHERE ${dove} RETURNING agent_conversation_id AS id`
+      : azione === "ARCHIVIA"
+        ? `UPDATE sys.sys_agent_conversations SET agent_conversation_archived_at = now()
+            WHERE ${dove} AND agent_conversation_archived_at IS NULL RETURNING agent_conversation_id AS id`
+        : `UPDATE sys.sys_agent_conversations SET agent_conversation_archived_at = NULL
+            WHERE ${dove} AND agent_conversation_archived_at IS NOT NULL RETURNING agent_conversation_id AS id`;
+  const r = await db.query<{ id: string }>(sql, [ids, chi.tenantId, chi.userId]);
+  return r.rows.map((x) => x.id);
 }
 
 export async function create(db: Q, chi: Proprietario, agentCode: string, title: string): Promise<string> {
@@ -186,7 +234,8 @@ export async function closeStaleActivities(db: Q, chi: Proprietario, conversatio
 export async function createActivity(db: Q, chi: Proprietario, conversationId: string, prompt: string): Promise<string | undefined> {
   const r = await db.query<{ id: string }>(
     `WITH c AS (
-       UPDATE sys.sys_agent_conversations SET agent_conversation_updated_at = now()
+       -- una domanda nuova in una conversazione archiviata la riporta fra le attive (000561)
+       UPDATE sys.sys_agent_conversations SET agent_conversation_updated_at = now(), agent_conversation_archived_at = NULL
         WHERE agent_conversation_id = $1
           AND agent_conversation_tenant_id = $2 AND agent_conversation_user_id = $3
         RETURNING agent_conversation_id)

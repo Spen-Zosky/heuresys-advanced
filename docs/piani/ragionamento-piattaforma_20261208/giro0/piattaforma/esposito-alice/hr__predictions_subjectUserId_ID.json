@@ -1,0 +1,121 @@
+{
+ "vista": "hr",
+ "profilo": "HRMS_MANAGER",
+ "chi": "Conti, Valentina",
+ "metodo": "GET",
+ "path": "/v1/predictions?subjectUserId=f2ef1443-7752-4a99-949a-d13e31785cf1",
+ "stato": 200,
+ "ms": 14,
+ "raccolto_il": "2026-12-08T04:01:17.242Z",
+ "corpo": {
+  "items": [
+   {
+    "predictionId": "e6bac463-5cad-4e93-8d85-3d147629eeb2",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "naturalKey": "LEGACY_MPRED::df83ed69-257c-4376-8a84-45ac01136a1a",
+    "modelId": null,
+    "subjectUserId": "f2ef1443-7752-4a99-949a-d13e31785cf1",
+    "type": "GENERIC",
+    "value": 0.896,
+    "label": "low_risk",
+    "confidence": 0.85,
+    "details": {
+     "entity_type": "employee",
+     "feature_importance": {
+      "tenure_months": 0.22,
+      "salary_percentile": 0.11,
+      "performance_rating": 0.01
+     },
+     "prediction_details": {
+      "top_factor": "engagement",
+      "secondary_factors": [
+       "workload",
+       "manager_relationship"
+      ]
+     }
+    },
+    "validUntil": "2026-01-11T04:34:03.615Z",
+    "computedAt": "2025-12-12T04:34:03.615Z",
+    "metadata": {
+     "source_table": "model_predictions",
+     "legacy_model_id": "81a3c97f-d161-43e8-bfcc-d9322da1e3cc",
+     "unresolved_model": "81a3c97f-d161-43e8-bfcc-d9322da1e3cc",
+     "legacy_employee_id": "51e989a2-0266-4c70-abae-1af8e742fe42",
+     "legacy_prediction_id": "df83ed69-257c-4376-8a84-45ac01136a1a"
+    },
+    "createdAt": "2026-06-07T01:00:29.219Z"
+   },
+   {
+    "predictionId": "8d5f808e-17ce-49a7-9c8d-f9e74907ec81",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "naturalKey": "LEGACY_PPRED::bba3285b-1621-4e46-a45c-671c3b6e47ea",
+    "modelId": "49ebd2c5-6663-472b-9804-7f6020499f7d",
+    "subjectUserId": "f2ef1443-7752-4a99-949a-d13e31785cf1",
+    "type": "PERFORMANCE",
+    "value": 2.26,
+    "label": null,
+    "confidence": null,
+    "details": {
+     "is_current": true,
+     "model_name": "heuresys-perf-v1",
+     "model_version": 1,
+     "is_high_potential": false,
+     "prediction_period": "Q1 2025",
+     "influencing_factors": [
+      "tenure",
+      "past_performance",
+      "skills"
+     ],
+     "confidence_interval_low": 3.11,
+     "improvement_suggestions": [
+      "training",
+      "mentorship",
+      "stretch_projects"
+     ],
+     "confidence_interval_high": 4.03
+    },
+    "validUntil": null,
+    "computedAt": "2025-12-12T04:30:21.133Z",
+    "metadata": {
+     "source_table": "performance_predictions",
+     "legacy_employee_id": "51e989a2-0266-4c70-abae-1af8e742fe42",
+     "legacy_prediction_id": "bba3285b-1621-4e46-a45c-671c3b6e47ea"
+    },
+    "createdAt": "2026-06-07T01:00:29.219Z"
+   },
+   {
+    "predictionId": "be552843-7c3b-4f1d-8f73-2615d8b8b226",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "naturalKey": "LEGACY_TRISK::3c220886-5361-4b9b-af24-34f942e25e02",
+    "modelId": "2e5bb320-0849-4702-965c-82cfae7d3670",
+    "subjectUserId": "f2ef1443-7752-4a99-949a-d13e31785cf1",
+    "type": "TURNOVER",
+    "value": 0.1869,
+    "label": "medium",
+    "confidence": 0.1869,
+    "details": {
+     "is_current": true,
+     "valid_from": "2025-11-12T04:30:10.235559+00:00",
+     "risk_factors": [
+      "tenure",
+      "engagement"
+     ],
+     "model_version": 1,
+     "recommended_actions": [
+      "1on1",
+      "compensation"
+     ]
+    },
+    "validUntil": "2026-01-11T04:30:10.235Z",
+    "computedAt": "2025-12-12T04:30:10.235Z",
+    "metadata": {
+     "source_table": "turnover_risk_scores",
+     "legacy_employee_id": "51e989a2-0266-4c70-abae-1af8e742fe42",
+     "legacy_prediction_id": "3c220886-5361-4b9b-af24-34f942e25e02"
+    },
+    "createdAt": "2026-06-07T01:00:29.219Z"
+   }
+  ],
+  "total": 3
+ }
+}

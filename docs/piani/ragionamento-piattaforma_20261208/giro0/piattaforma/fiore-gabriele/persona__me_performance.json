@@ -1,0 +1,63 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Fiore, Gabriele",
+ "metodo": "GET",
+ "path": "/v1/me/performance",
+ "stato": 200,
+ "ms": 9,
+ "raccolto_il": "2026-12-08T04:03:45.819Z",
+ "corpo": {
+  "items": [
+   {
+    "type": "MID_YEAR",
+    "status": "COMPLETED",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-06-30",
+    "overallRating": 2.78,
+    "goalRating": 2.68,
+    "competencyRating": 2.88,
+    "potentialRating": "LOW",
+    "performanceBox": 2,
+    "potentialBox": 1
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2025-01-01",
+    "periodEnd": "2025-12-31",
+    "overallRating": 2.95,
+    "goalRating": 3.15,
+    "competencyRating": 2.85,
+    "potentialRating": "LOW",
+    "performanceBox": 2,
+    "potentialBox": 1
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2024-01-01",
+    "periodEnd": "2024-12-31",
+    "overallRating": 3.04,
+    "goalRating": 3.12,
+    "competencyRating": 2.88,
+    "potentialRating": "MEDIUM",
+    "performanceBox": 2,
+    "potentialBox": 2
+   },
+   {
+    "type": "ANNUAL",
+    "status": "COMPLETED",
+    "periodStart": "2023-01-01",
+    "periodEnd": "2023-12-31",
+    "overallRating": 3.16,
+    "goalRating": 3.26,
+    "competencyRating": 3.16,
+    "potentialRating": "HIGH",
+    "performanceBox": 2,
+    "potentialBox": 3
+   }
+  ],
+  "total": 4
+ }
+}

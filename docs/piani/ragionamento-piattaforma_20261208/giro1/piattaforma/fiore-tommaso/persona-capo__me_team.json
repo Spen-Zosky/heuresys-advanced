@@ -1,0 +1,329 @@
+{
+ "vista": "persona-capo",
+ "profilo": "BRANCH_MANAGER",
+ "chi": "Fiore, Tommaso",
+ "metodo": "GET",
+ "path": "/v1/me/team",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T06:22:46.613Z",
+ "corpo": {
+  "teams": [
+   {
+    "teamId": "255f1a6b-2952-4b77-8686-a323e3c4ce97",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "code": "TM-COMM",
+    "name": "Squadra Banca Commerciale",
+    "organizationUnitId": "1e2339ef-6684-486b-8a38-d568809e9aae",
+    "leadUserId": "7469f887-163d-4dce-ac22-e4105325e9b1",
+    "isActive": true,
+    "metadata": {
+     "ou_code": "DIV-COMM",
+     "derived_from": "organization_unit"
+    },
+    "memberCount": 33,
+    "createdAt": "2026-06-01T22:52:36.725Z",
+    "updatedAt": "2026-11-11T17:45:00.886Z",
+    "members": [
+     {
+      "userId": "7469f887-163d-4dce-ac22-e4105325e9b1",
+      "role": "LEAD",
+      "email": "paolo.caputo@rtl-bank.org",
+      "fullName": "Paolo Caputo",
+      "isActive": true,
+      "etichetta": "Caputo, Paolo",
+      "posizione": "Responsabile della Divisione Crediti"
+     },
+     {
+      "userId": "6dfdd588-013c-488f-822b-31ade7a0b8b7",
+      "role": "MEMBER",
+      "email": "alessandro.gatti@rtl-bank.org",
+      "fullName": "Alessandro Gatti",
+      "isActive": true,
+      "etichetta": "Gatti, Alessandro",
+      "posizione": "Direttore di Filiale"
+     },
+     {
+      "userId": "4195b1fd-52f0-4386-b547-1bd75a5e185c",
+      "role": "MEMBER",
+      "email": "antonio.bernardi@rtl-bank.org",
+      "fullName": "Antonio Bernardi",
+      "isActive": true,
+      "etichetta": "Bernardi, Antonio",
+      "posizione": "Gestore Piccole Imprese"
+     },
+     {
+      "userId": "434dabf1-8fd1-4625-b926-5bc5b9aa793a",
+      "role": "MEMBER",
+      "email": "beatrice.gentile@rtl-bank.org",
+      "fullName": "Beatrice Gentile",
+      "isActive": true,
+      "etichetta": "Gentile, Beatrice",
+      "posizione": "Cassiere"
+     },
+     {
+      "userId": "b0f41f94-5b8f-4105-bb00-c73e2072a4bc",
+      "role": "MEMBER",
+      "email": "claudia.serra@rtl-bank.org",
+      "fullName": "Claudia Serra",
+      "isActive": true,
+      "etichetta": "Serra, Claudia",
+      "posizione": "Responsabile della Direzione Istruttoria ed Erogazione"
+     },
+     {
+      "userId": "af324579-31a6-48dc-83b3-2ee52b0257c9",
+      "role": "MEMBER",
+      "email": "cristina.costa@rtl-bank.org",
+      "fullName": "Cristina Costa",
+      "isActive": true,
+      "etichetta": "Costa, Cristina",
+      "posizione": "Direttore di Filiale"
+     },
+     {
+      "userId": "4e7d140a-d92e-4a6a-9cf7-f5aaaebbe4d0",
+      "role": "MEMBER",
+      "email": "daniele.mariani@rtl-bank.org",
+      "fullName": "Daniele Mariani",
+      "isActive": true,
+      "etichetta": "Mariani, Daniele",
+      "posizione": "Responsabile Ufficio Consulenza Clienti e Fidi"
+     },
+     {
+      "userId": "0f43cad0-8081-4d8a-af53-0364a86e3b37",
+      "role": "MEMBER",
+      "email": "elena.fiore@rtl-bank.org",
+      "fullName": "Elena Fiore",
+      "isActive": true,
+      "etichetta": "Fiore, Elena",
+      "posizione": "Cassiere"
+     },
+     {
+      "userId": "b2aca6bb-7749-4dd3-bb55-09726b6ebf94",
+      "role": "MEMBER",
+      "email": "gabriele.giordano@rtl-bank.org",
+      "fullName": "Gabriele Giordano",
+      "isActive": true,
+      "etichetta": "Giordano, Gabriele",
+      "posizione": "Cassiere"
+     },
+     {
+      "userId": "7a6a4f31-214a-4930-9158-d9e38e886a81",
+      "role": "MEMBER",
+      "email": "gabriele.santoro@rtl-bank.org",
+      "fullName": "Gabriele Santoro",
+      "isActive": true,
+      "etichetta": "Santoro, Gabriele",
+      "posizione": "Direttore di Filiale"
+     },
+     {
+      "userId": "a8ac4f8c-b328-4c5d-a207-38722273dfbc",
+      "role": "MEMBER",
+      "email": "giorgio.fabbri@rtl-bank.org",
+      "fullName": "Giorgio Fabbri",
+      "isActive": true,
+      "etichetta": "Fabbri, Giorgio",
+      "posizione": "Responsabile Ufficio Sportello e Cassa"
+     },
+     {
+      "userId": "03c3e9cb-f6a4-41dd-9c25-fd0ea1d6473a",
+      "role": "MEMBER",
+      "email": "giulia.caruso@rtl-bank.org",
+      "fullName": "Giulia Caruso",
+      "isActive": true,
+      "etichetta": "Caruso, Giulia",
+      "posizione": "Operatore Cambi"
+     },
+     {
+      "userId": "5de58008-05dd-4f1b-b46b-48f58a3d4f71",
+      "role": "MEMBER",
+      "email": "laura.moretti@rtl-bank.org",
+      "fullName": "Laura Moretti",
+      "isActive": true,
+      "etichetta": "Moretti, Laura",
+      "posizione": "Cassiere"
+     },
+     {
+      "userId": "a04bb1c6-9cba-49fb-bfb5-b75ea52b3f16",
+      "role": "MEMBER",
+      "email": "lorenzo.rinaldi@rtl-bank.org",
+      "fullName": "Lorenzo Rinaldi",
+      "isActive": true,
+      "etichetta": "Rinaldi, Lorenzo",
+      "posizione": "Consulente Clientela"
+     },
+     {
+      "userId": "1dc4b053-3e89-4542-b05e-06a5f4e956f2",
+      "role": "MEMBER",
+      "email": "marco.ferri@rtl-bank.org",
+      "fullName": "Marco Ferri",
+      "isActive": true,
+      "etichetta": "Ferri, Marco",
+      "posizione": "Cassiere"
+     },
+     {
+      "userId": "87254baa-6802-4fe1-96be-4c9b17363b39",
+      "role": "MEMBER",
+      "email": "marta.greco@rtl-bank.org",
+      "fullName": "Marta Greco",
+      "isActive": true,
+      "etichetta": "Greco, Marta",
+      "posizione": "Direttore di Filiale"
+     },
+     {
+      "userId": "64771fa6-8b71-4760-bcb5-f9f93c298bae",
+      "role": "MEMBER",
+      "email": "marta.pellegrini@rtl-bank.org",
+      "fullName": "Marta Pellegrini",
+      "isActive": true,
+      "etichetta": "Pellegrini, Marta",
+      "posizione": "Coordinatore territoriale Brescia-Bergamo"
+     },
+     {
+      "userId": "e10f69a2-90b6-4d41-b361-95073204e9b9",
+      "role": "MEMBER",
+      "email": "martina.caruso@rtl-bank.org",
+      "fullName": "Martina Caruso",
+      "isActive": true,
+      "etichetta": "Caruso, Martina",
+      "posizione": "Responsabile Ufficio Sportello e Cassa"
+     },
+     {
+      "userId": "e2e3aaca-3966-4317-ab62-db89eb7b184d",
+      "role": "MEMBER",
+      "email": "martina.russo@rtl-bank.org",
+      "fullName": "Martina Russo",
+      "isActive": true,
+      "etichetta": "Russo, Martina",
+      "posizione": "Consulente Clientela"
+     },
+     {
+      "userId": "103fc1aa-525b-4282-a372-cd8a3f1cee8b",
+      "role": "MEMBER",
+      "email": "martina.santoro@rtl-bank.org",
+      "fullName": "Martina Santoro",
+      "isActive": true,
+      "etichetta": "Santoro, Martina",
+      "posizione": "Direttore di Filiale"
+     },
+     {
+      "userId": "ab2988af-96bd-4968-a352-0f2f21ad3ea1",
+      "role": "MEMBER",
+      "email": "matteo.esposito@rtl-bank.org",
+      "fullName": "Matteo Esposito",
+      "isActive": true,
+      "etichetta": "Esposito, Matteo",
+      "posizione": "Responsabile Ufficio Consulenza Clienti e Fidi"
+     },
+     {
+      "userId": "39b1ef5b-8b05-4caf-aa57-cf893cf98733",
+      "role": "MEMBER",
+      "email": "matteo.pagano@rtl-bank.org",
+      "fullName": "Matteo Pagano",
+      "isActive": true,
+      "etichetta": "Pagano, Matteo",
+      "posizione": "Responsabile Ufficio Consulenza Clienti e Fidi"
+     },
+     {
+      "userId": "107a40dd-c2da-4835-a138-670a982c2e95",
+      "role": "MEMBER",
+      "email": "michele.monti@rtl-bank.org",
+      "fullName": "Michele Monti",
+      "isActive": true,
+      "etichetta": "Monti, Michele",
+      "posizione": "Operatore di Sportello e Cassa"
+     },
+     {
+      "userId": "c9531981-18d7-4690-b888-b8d329df2207",
+      "role": "MEMBER",
+      "email": "nicola.testa@rtl-bank.org",
+      "fullName": "Nicola Testa",
+      "isActive": true,
+      "etichetta": "Testa, Nicola",
+      "posizione": "Operatore di Sportello e Cassa"
+     },
+     {
+      "userId": "f1fed6c2-5ca4-48f4-a7cd-56502e49e369",
+      "role": "MEMBER",
+      "email": "noemi.santoro@rtl-bank.org",
+      "fullName": "Noemi Santoro",
+      "isActive": true,
+      "etichetta": "Santoro, Noemi",
+      "posizione": "Specialista Sviluppo Vendite"
+     },
+     {
+      "userId": "f4a47f86-d606-407a-85aa-0e669a9dc383",
+      "role": "MEMBER",
+      "email": "olivia.villa@rtl-bank.org",
+      "fullName": "Olivia Villa",
+      "isActive": true,
+      "etichetta": "Villa, Olivia",
+      "posizione": "Responsabile della Direzione Governo e Supporto Rete"
+     },
+     {
+      "userId": "03d54610-714c-44bf-b2a7-117de781d0dd",
+      "role": "MEMBER",
+      "email": "paolo.ferrara@rtl-bank.org",
+      "fullName": "Paolo Ferrara",
+      "isActive": true,
+      "etichetta": "Ferrara, Paolo",
+      "posizione": "Responsabile Ufficio Consulenza Clienti e Fidi"
+     },
+     {
+      "userId": "2fa7d505-baa7-422b-b1f2-3018c3b21c6b",
+      "role": "MEMBER",
+      "email": "pietro.sanna@rtl-bank.org",
+      "fullName": "Pietro Sanna",
+      "isActive": true,
+      "etichetta": "Sanna, Pietro",
+      "posizione": "Specialista Sviluppo Vendite"
+     },
+     {
+      "userId": "fc138263-2127-4864-be7b-1315d7766b7a",
+      "role": "MEMBER",
+      "email": "simone.leone@rtl-bank.org",
+      "fullName": "Simone Leone",
+      "isActive": true,
+      "etichetta": "Leone, Simone",
+      "posizione": "Cassiere"
+     },
+     {
+      "userId": "a5e1d8ab-192a-414d-9294-ccb69aeca7d3",
+      "role": "MEMBER",
+      "email": "tommaso.fiore@rtl-bank.org",
+      "fullName": "Tommaso Fiore",
+      "isActive": true,
+      "etichetta": "Fiore, Tommaso",
+      "posizione": "Direttore di Filiale"
+     },
+     {
+      "userId": "e9ce79d7-f76b-4efe-bd02-634b9665b852",
+      "role": "MEMBER",
+      "email": "umberto.deluca@rtl-bank.org",
+      "fullName": "Umberto Deluca",
+      "isActive": true,
+      "etichetta": "Deluca, Umberto",
+      "posizione": "Responsabile Ufficio Sportello e Cassa"
+     },
+     {
+      "userId": "ff58929e-7740-4529-b82d-8f3a36ad95cb",
+      "role": "MEMBER",
+      "email": "yuri.longo@rtl-bank.org",
+      "fullName": "Yuri Longo",
+      "isActive": true,
+      "etichetta": "Longo, Yuri",
+      "posizione": "Cassiere"
+     },
+     {
+      "userId": "31b59767-52db-4390-a66a-23e2c6c834c9",
+      "role": "MEMBER",
+      "email": "zelda.martini@rtl-bank.org",
+      "fullName": "Zelda Martini",
+      "isActive": true,
+      "etichetta": "Martini, Zelda",
+      "posizione": "Consulente Clientela"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Gallo, Roberta",
+ "metodo": "GET",
+ "path": "/v1/me/skills",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T04:05:30.913Z",
+ "corpo": {
+  "items": [
+   {
+    "userSkillEvidenceId": "79cff4c7-62a5-4aed-846a-5c819a9d79b0",
+    "skillId": "a6b3b9a1-7174-453b-acce-3d23b593129a",
+    "skillCode": "ESCO::b97ba676-0a19-423c-a511-304e8ee95810",
+    "skillName": "applicare le competenze tecniche di comunicazione",
+    "declaredProficiency": "PROFICIENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2026-02-20T12:37:00.000Z",
+    "score": 0.9,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "2703b4b0-cca4-4ae9-bf93-1b96f444eb70",
+    "skillId": "a7b44021-c802-41be-96eb-084ce56f7045",
+    "skillCode": "ESCO::95e1b844-b4a7-4f55-9bc5-551c3925c59a",
+    "skillName": "risolvere problemi",
+    "declaredProficiency": "PROFICIENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2025-12-29T16:24:00.000Z",
+    "score": 0.9,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "ff096d90-fd33-4079-a5d8-43c11c482f66",
+    "skillId": "0c12a7f8-1212-440f-8d6a-c60ca5af82bd",
+    "skillCode": "ESCO::29650d5e-f3c6-47b8-98f6-bd91ec366c97",
+    "skillName": "gestire la contabilità",
+    "declaredProficiency": "EXPERT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2024-06-26T13:50:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "9e6a6fe6-6e51-4796-9829-daed4694ee2b",
+    "skillId": "3f1a4a2b-b16f-46ab-8f73-0710f75f2f33",
+    "skillCode": "ESCO::b7ba3ccd-1242-4ecd-9ce6-b63eb29d5100",
+    "skillName": "servizio clienti",
+    "declaredProficiency": "EXPERT",
+    "source": "MANAGER_ASSESSMENT",
+    "assessedAt": "2024-04-15T11:09:00.000Z",
+    "score": 1,
+    "comment": null
+   },
+   {
+    "userSkillEvidenceId": "cba9834a-2c88-4cb0-ad37-f46070c2af34",
+    "skillId": "80593e55-184a-4292-b3da-539ef79de142",
+    "skillCode": "ESCO::553798f9-245d-451a-9c1c-eb99b5c269d4",
+    "skillName": "Gestione del tempo",
+    "declaredProficiency": "PROFICIENT",
+    "source": "SELF_ASSESSMENT",
+    "assessedAt": "2024-01-31T10:09:00.000Z",
+    "score": 0.9,
+    "comment": null
+   }
+  ],
+  "total": 5
+ }
+}

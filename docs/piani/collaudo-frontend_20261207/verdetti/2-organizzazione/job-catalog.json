@@ -1,0 +1,1347 @@
+{
+  "rotta": "/job-catalog",
+  "gruppo": "ORGANIZZAZIONE",
+  "sottogruppo": "Struttura",
+  "voce": "Mansioni",
+  "file": "apps/web/src/app/(authenticated)/job-catalog/page.tsx",
+  "data": "2026-12-07",
+  "processo": "B",
+  "base": "anteprima A-017, ramo claude/project-thread-1qxxzy, commit 6a65465",
+  "verdetti": [
+    {
+      "criteri": [
+        "NV-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "app/(authenticated)/layout.tsx:418 le etichette di gruppo sono `uppercase`"
+    },
+    {
+      "criteri": [
+        "NV-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "comportamento della barra laterale: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "IN-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "ricerca globale del guscio: criterio del guscio comune, giudicato una volta"
+    },
+    {
+      "criteri": [
+        "AG-05"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'assistente di pagina è del guscio; dal codice della pagina non si sa che contesto riceve",
+      "misura": "processo A: domanda all'assistente su un numero della pagina con una persona di RTL (Responsabile Direzione HR e un capo filiale)",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-01"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "contrasto e tastiera si misurano dal vivo",
+      "misura": "processo A: axe-core sulla pagina",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "SP-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "l'uscita dal guscio si vede solo a pagina aperta",
+      "misura": "processo A: 1440, 1280 e 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il tempo alla pagina utilizzabile si misura dal vivo",
+      "misura": "processo A: tempo alla pagina utilizzabile con RTL",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-07"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "errori di rete e console si vedono solo dal vivo",
+      "misura": "processo A: console e chiamate /v1/*",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "la larghezza delle colonne si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 1440 px della tabella",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "TB-11"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "il ripiegamento a 390 px si vede solo a pagina aperta",
+      "misura": "processo A: schermata a 390 px",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "job-families/repository.ts:3 le famiglie sono di piattaforma, senza tenant; job-roles/repository.ts:70-75 i ruoli uniscono il catalogo comune e quelli del tenant: dentro Struttura del tenant si vede il catalogo di tutti",
+      "gravita": "media",
+      "classe": "catalogo-senza-scelta-del-tenant",
+      "proposta": "Mostrare le famiglie e i ruoli usati dal tenant (con quante posizioni), il catalogo comune in una scheda a parte"
+    },
+    {
+      "criteri": [
+        "PC-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/page.tsx:28-35 nessuna sezione dice se il ruolo è del catalogo comune o del tenant (il campo `isGlobal` c'è, job-roles/repository.ts:52, usato solo per nascondere Modifica a job-roles-panel.tsx:160)",
+      "gravita": "media",
+      "classe": "catalogo-senza-scelta-del-tenant",
+      "proposta": "Colonna o segno «comune / del tenant»"
+    },
+    {
+      "criteri": [
+        "PC-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "sorelle di Struttura senza ossatura comune (vedi tavola)",
+      "gravita": "media",
+      "classe": "sottogruppo-struttura-disomogeneo",
+      "proposta": "Ossatura comune di Struttura"
+    },
+    {
+      "criteri": [
+        "PC-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/page.tsx:33-34 due elenchi con il modulo di creazione sotto: né sintesi né eccezioni",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi: famiglie usate, ruoli senza famiglia, ruoli senza posizioni"
+    },
+    {
+      "criteri": [
+        "PC-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna scomposizione di un totale"
+    },
+    {
+      "criteri": [
+        "PC-06"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "job-families-panel.tsx:59-60 e job-roles-panel.tsx:62-63 i comandi seguono `job_family:create`/`update` e `job_role:*`; le famiglie sono di piattaforma (job-families/repository.ts:3), quindi chi ha il permesso nel tenant modifica il catalogo di tutti",
+      "misura": "ruoli con job_family:create e job_family:update (db/migrations/000418_s1_permessi_solo_plenipotenziari_sentinella.sql:74-78) e se un HRMS_MANAGER di RTL può cambiare una famiglia che vedono gli altri tenant",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "PC-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di catalogo"
+    },
+    {
+      "criteri": [
+        "VD-01"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "i conteggi del catalogo non compaiono altrove"
+    },
+    {
+      "criteri": [
+        "VD-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessuna data né fonte del catalogo (ESCO, aziendale, importato)",
+      "gravita": "lieve",
+      "classe": "catalogo-senza-scelta-del-tenant",
+      "proposta": "Fonte di ogni ruolo (catalogo comune, tenant, importato) e data"
+    },
+    {
+      "criteri": [
+        "VD-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/_components/job-roles-panel.tsx:86-87 famiglia mancante scritta «—», non inventata"
+    },
+    {
+      "criteri": [
+        "VD-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "nomi dal dato",
+      "misura": "su RTL: famiglie e ruoli plausibili per una banca",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-05",
+        "VD-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura"
+    },
+    {
+      "criteri": [
+        "VD-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "job-families/repository.ts:3 e 51 nessun filtro per industria o tenant: RTL vede le famiglie di tutte le industrie, contro I21 (in advanced un tenant vede il proprio perimetro)",
+      "gravita": "media",
+      "classe": "catalogo-senza-scelta-del-tenant",
+      "proposta": "Filtrare famiglie e ruoli sull'industria del tenant (ADR-0043); misura su RTL: famiglie non del credito"
+    },
+    {
+      "criteri": [
+        "VD-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/_components/job-families-panel.tsx:113 descrizione «—» dove manca; job-catalog/_components/job-roles-panel.tsx:151 livello «—»",
+      "gravita": "lieve",
+      "classe": "catalogo-senza-scelta-del-tenant",
+      "proposta": "Se la descrizione manca quasi ovunque, la colonna esce e la lacuna si segnala"
+    },
+    {
+      "criteri": [
+        "VD-09"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "nomi dal dato",
+      "misura": "su RTL: nessun ruolo o famiglia di collaudo",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VD-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/_components/conteggio.ts:5-12 il conteggio dice «N di M» quando l'elenco è troncato a 200"
+    },
+    {
+      "criteri": [
+        "VD-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna data"
+    },
+    {
+      "criteri": [
+        "VD-12"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "job-roles/repository.ts:70-75 unione del catalogo comune e di quello del tenant",
+      "misura": "su RTL: ruoli con lo stesso nome due volte (comune e del tenant)",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "VA-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/page.tsx:3-16 il commento dice perché la pagina è nata (dare una pagina a due API), non che cosa ci si decide",
+      "gravita": "media",
+      "classe": "misura-senza-valore-decisionale",
+      "proposta": "Domanda: quali mestieri servono alla banca e dove mancano persone"
+    },
+    {
+      "criteri": [
+        "VA-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nomi, descrizioni e seniority: per ogni ruolo non si vede quante posizioni lo usano né quante persone lo svolgono",
+      "gravita": "grave",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Colonne: posizioni che usano il ruolo, persone, scoperte"
+    },
+    {
+      "criteri": [
+        "VA-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo: nessun valore da confrontare (l'assenza di misure è in VA-02)"
+    },
+    {
+      "criteri": [
+        "VA-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo senza misure nel tempo"
+    },
+    {
+      "criteri": [
+        "VA-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "ruoli senza famiglia (ADR-0015, job-roles-panel.tsx:8-14) non sono segnalati",
+      "gravita": "lieve",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Segnale «N ruoli senza famiglia» con l'elenco"
+    },
+    {
+      "criteri": [
+        "VA-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun dato sommerso (ruoli inutilizzati, famiglie senza ruoli)",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Ruoli senza posizioni e famiglie vuote in evidenza"
+    },
+    {
+      "criteri": [
+        "VA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/_components/job-roles-panel.tsx:205-218 filtro per famiglia lato server"
+    },
+    {
+      "criteri": [
+        "VA-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun elenco di problemi"
+    },
+    {
+      "criteri": [
+        "VA-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo"
+    },
+    {
+      "criteri": [
+        "VA-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "due tabelle compatte"
+    },
+    {
+      "criteri": [
+        "VA-11"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/_components/job-families-panel.tsx:109 e job-catalog/_components/job-roles-panel.tsx:141 il codice tecnico non va a video"
+    },
+    {
+      "criteri": [
+        "VA-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un ruolo non apre le posizioni che lo usano",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Clic sul ruolo: posizioni e persone"
+    },
+    {
+      "criteri": [
+        "RA-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tabelle per un catalogo"
+    },
+    {
+      "criteri": [
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-08",
+        "RA-09",
+        "RA-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun grafico né decimale"
+    },
+    {
+      "criteri": [
+        "RA-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/_components/job-roles-panel.tsx:86-87 nome della famiglia al posto dell'identificativo; job-catalog/_components/job-roles-panel.tsx:151 seniority in parole"
+    },
+    {
+      "criteri": [
+        "RA-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "conteggi come numeri interi"
+    },
+    {
+      "criteri": [
+        "RA-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun colore"
+    },
+    {
+      "criteri": [
+        "ET-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Mansioni», titolo «Catalogo Mansioni», sezioni «Famiglie professionali» e «Ruoli professionali»: il glossario definisce «mansione» come «il lavoro che la persona svolge, come descritto nel contratto» e «ruolo professionale» come il mestiere del catalogo (locales/it/common.json glossario.concetti.mansione e ruoloProfessionale): la voce promette un'altra cosa",
+      "gravita": "media",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "Voce e titolo «Ruoli Professionali» (o «Catalogo dei Ruoli»), come le sezioni e il glossario"
+    },
+    {
+      "criteri": [
+        "ET-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/glossario.ts:45-56 `spiegazioneDi` lega l'aiuto all'intestazione per uguaglianza di parola (components/spiegazione.tsx:58-69, data-table-panel.tsx:251): la colonna «Livello» (job-catalog/_components/job-roles-panel.tsx:148, locales/it/admin.json jobCatalog.role.seniority) riceve la voce «Il livello d'inquadramento del contratto collettivo» (glossario.concetti.livello) sopra valori di seniority (ENTRY…EXECUTIVE)",
+      "gravita": "media",
+      "classe": "spiegazione-per-omonimia",
+      "proposta": "Colonna «Seniority» con la sua voce di glossario; aiuto per chiave, non per parola"
+    },
+    {
+      "criteri": [
+        "ET-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/_components/job-families-panel.tsx:109 e job-catalog/_components/job-roles-panel.tsx:141 nessun codice in tabella"
+    },
+    {
+      "criteri": [
+        "ET-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json jobCatalog.searchPlaceholder «codice o nome…» invita a cercare per codice, che a video non c'è; locales/en/admin.json jobCatalog.title «Job Catalog»",
+      "gravita": "lieve",
+      "classe": "catalogo-senza-scelta-del-tenant",
+      "proposta": "Segnaposto «nome del ruolo…»"
+    },
+    {
+      "criteri": [
+        "ET-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "«Livello» qui è la seniority, in Livelli gerarchici l'inquadramento, in Rete organizzativa la distanza dal vertice (vedi la tavola delle sorelle)",
+      "gravita": "media",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "Un nome per concetto"
+    },
+    {
+      "criteri": [
+        "ET-06"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna persona"
+    },
+    {
+      "criteri": [
+        "ET-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titoli e conteggi senza plurali composti"
+    },
+    {
+      "criteri": [
+        "ET-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "titoli delle sezioni dicono che cosa contengono"
+    },
+    {
+      "criteri": [
+        "ET-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json jobCatalog.role.familyHint «l'API non permette di rimuoverla»: un vincolo tecnico detto come tale alla persona",
+      "gravita": "lieve",
+      "classe": "testo-tecnico-a-video",
+      "proposta": "«Una volta assegnata, la famiglia si può cambiare ma non togliere»"
+    },
+    {
+      "criteri": [
+        "ET-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna misura"
+    },
+    {
+      "criteri": [
+        "TB-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "colonne nome, famiglia, livello: manca l'uso (posizioni, persone)",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Vedi VA-02"
+    },
+    {
+      "criteri": [
+        "TB-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/_components/job-roles-panel.tsx:148 «Livello» per la seniority",
+      "gravita": "lieve",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "«Seniority»"
+    },
+    {
+      "criteri": [
+        "TB-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "tre colonne più i comandi"
+    },
+    {
+      "criteri": [
+        "TB-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "EntityTable con pagine da 25 righe (data-table-panel.tsx:131)"
+    },
+    {
+      "criteri": [
+        "TB-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun ordinamento per colonna; ordine per nome dal server (job-roles/repository.ts:104)",
+      "gravita": "lieve",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "Ordinamento per famiglia e seniority"
+    },
+    {
+      "criteri": [
+        "TB-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/_components/job-roles-panel.tsx:35 e 175-179 manca il filtro per seniority e per «comune / del tenant»",
+      "gravita": "lieve",
+      "classe": "catalogo-senza-scelta-del-tenant",
+      "proposta": "Filtri seniority e origine"
+    },
+    {
+      "criteri": [
+        "TB-08"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato"
+    },
+    {
+      "criteri": [
+        "TB-09"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:200-201 colonne vuote ovunque escono"
+    },
+    {
+      "criteri": [
+        "TB-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e data-table-panel.tsx:296-311 la riempie con le stesse colonne già visibili: niente in più",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "La riga apre il ruolo con posizioni e persone"
+    },
+    {
+      "criteri": [
+        "TB-12"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun numero da sommare"
+    },
+    {
+      "criteri": [
+        "SP-01"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/page.tsx:33-34 sezioni una sotto l'altra, non affiancate"
+    },
+    {
+      "criteri": [
+        "SP-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il primo schermo è un elenco con il modulo di creazione",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Sintesi in testa; creazione in una finestra"
+    },
+    {
+      "criteri": [
+        "SP-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "due carte, sotto le tre schermate con 25 righe ciascuna"
+    },
+    {
+      "criteri": [
+        "SP-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/page.tsx:28-32 PageHeader comune"
+    },
+    {
+      "criteri": [
+        "SP-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/page.tsx:27 `max-w-7xl`"
+    },
+    {
+      "criteri": [
+        "SP-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/_components/job-families-panel.tsx:167-205 il modulo di creazione, sempre aperto, pesa quanto l'elenco",
+      "gravita": "lieve",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Creazione dietro un pulsante «Nuova famiglia»"
+    },
+    {
+      "criteri": [
+        "IN-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "components/data-table-panel.tsx:266-271 senza `onRowClick` il clic sulla riga apre la «scheda della riga» e data-table-panel.tsx:296-311 la riempie con le stesse colonne già visibili: niente in più",
+      "gravita": "media",
+      "classe": "scheda-riga-che-ripete-la-riga",
+      "proposta": "Vedi TB-10"
+    },
+    {
+      "criteri": [
+        "IN-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/_components/job-families-panel.tsx:94-106 e job-catalog/_components/job-roles-panel.tsx:122-138 i salvataggi chiamano l'API"
+    },
+    {
+      "criteri": [
+        "IN-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/_components/job-families-panel.tsx:59-60, job-catalog/_components/job-roles-panel.tsx:62-63 e job-catalog/_components/job-roles-panel.tsx:160 i comandi seguono i permessi e il catalogo comune"
+    },
+    {
+      "criteri": [
+        "IN-04"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/_components/job-families-panel.tsx:88-91 e 102-105 dopo il salvataggio la tabella si aggiorna ma nessun messaggio d'esito; il modulo di modifica si chiude in silenzio",
+      "gravita": "lieve",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Messaggio «Salvato» con il nome"
+    },
+    {
+      "criteri": [
+        "IN-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "salvataggi brevi"
+    },
+    {
+      "criteri": [
+        "IN-06"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/_components/job-families-panel.tsx:195-241 la modifica si apre in fondo alla carta, lontano dalla riga scelta, non in una finestra",
+      "gravita": "lieve",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Modifica in una finestra ampia sopra la riga"
+    },
+    {
+      "criteri": [
+        "IN-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "pulsanti e righe si presentano come tali"
+    },
+    {
+      "criteri": [
+        "IN-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/_components/job-families-panel.tsx:97-101 e job-catalog/_components/job-roles-panel.tsx:122-133 PATCH al clic su Salva senza riepilogo di che cosa cambia; su una famiglia di piattaforma la modifica vale per tutti i tenant",
+      "gravita": "media",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Riepilogo della modifica e conferma; per il catalogo comune, avviso che vale per tutti"
+    },
+    {
+      "criteri": [
+        "IN-10"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/_components/job-families-panel.tsx:65 e job-catalog/_components/job-roles-panel.tsx:69-70 ricerca e filtro nello stato, non nell'indirizzo",
+      "gravita": "lieve",
+      "classe": "stato-non-nell-indirizzo",
+      "proposta": "Ricerca e filtro nell'indirizzo"
+    },
+    {
+      "criteri": [
+        "NV-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "locales/it/shell.json nav.voci: «Mansioni» è una sola parola piena con l'iniziale maiuscola"
+    },
+    {
+      "criteri": [
+        "NV-03"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Mansioni», titolo «Catalogo Mansioni» (locales/it/admin.json jobCatalog.title)",
+      "gravita": "lieve",
+      "classe": "titolo-diverso-dalla-voce",
+      "proposta": "Il titolo è il nome della voce"
+    },
+    {
+      "criteri": [
+        "NV-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "le due chiamate non hanno guardia di permesso nella pagina",
+      "misura": "processo A: aprire la pagina con un ruolo senza job_role:read",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "NV-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "rotta della barra (lib/menu-albero.ts:261)"
+    },
+    {
+      "criteri": [
+        "NV-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "pagina di primo livello"
+    },
+    {
+      "criteri": [
+        "NV-08"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un catalogo di piattaforma dentro Struttura del tenant (vedi PC-01)",
+      "gravita": "media",
+      "classe": "catalogo-senza-scelta-del-tenant",
+      "proposta": "Struttura mostra i ruoli in uso nel tenant; il catalogo comune va in Configurazione › Dati di base"
+    },
+    {
+      "criteri": [
+        "ST-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "data-table-panel.tsx:144-146; components/stato-pagina.tsx:32-46 StatoCaricamento è una riga con la rotella, non lo scheletro",
+      "gravita": "lieve",
+      "classe": "caricamento-senza-scheletro",
+      "proposta": "Scheletro della pagina (Skeleton di @heuresys/ui) con la forma delle sezioni"
+    },
+    {
+      "criteri": [
+        "ST-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "locales/it/admin.json jobCatalog.family.emptyTitle e role.emptyTitle senza motivo né passo",
+      "gravita": "lieve",
+      "classe": "vuoto-senza-motivo",
+      "proposta": "Vuoto con il motivo (filtro, nessun ruolo nel catalogo)"
+    },
+    {
+      "criteri": [
+        "ST-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/_components/job-families-panel.tsx:154-157 errore con il messaggio"
+    },
+    {
+      "criteri": [
+        "ST-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "nessuna guardia di permesso nella pagina",
+      "misura": "processo A: ruolo senza permesso",
+      "via": "pagina aperta, processo A",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "ST-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le due carte hanno query separate: una che fallisce lascia l'altra"
+    },
+    {
+      "criteri": [
+        "AG-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale degli agenti sul catalogo",
+      "gravita": "grave",
+      "classe": "nessun-segnale-degli-agenti",
+      "proposta": "Segnali: ruoli inutilizzati, posizioni senza ruolo"
+    },
+    {
+      "criteri": [
+        "AG-02",
+        "AG-03",
+        "AG-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun segnale, proposta o modifica a video"
+    },
+    {
+      "criteri": [
+        "AG-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun testo d'agente"
+    },
+    {
+      "criteri": [
+        "AG-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo senza misure da raccontare"
+    },
+    {
+      "criteri": [
+        "AG-08"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "le scritture del catalogo sono rotte; non è verificato lo strumento dell'agente",
+      "misura": "cercare in agent-capabilities gli strumenti job_family e job_role",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "AC-02"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "nessun significato affidato al colore"
+    },
+    {
+      "criteri": [
+        "AC-03"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/_components/job-families-panel.tsx:141-150 campi con etichetta"
+    },
+    {
+      "criteri": [
+        "AC-04"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "testo dei dati `text-sm`"
+    },
+    {
+      "criteri": [
+        "AC-05"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "PageHeader h1, carte h2 (job-families-panel.tsx:132)"
+    },
+    {
+      "criteri": [
+        "RS-01",
+        "RS-02",
+        "RS-03"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato personale"
+    },
+    {
+      "criteri": [
+        "RS-04"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "i comandi seguono il permesso (IN-03), ma il catalogo comune è di tutti",
+      "misura": "come PC-06",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-01"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "Workday e SAP organizzano l'architettura dei mestieri (famiglie, profili) collegata alle posizioni e alle persone; il datasheet di Workday Organization Management lega organizzazione e posizioni (https://www.workday.com/content/dam/web/uk/documents/datasheets/organization-management-in-workday-datasheet.pdf, dal risultato di ricerca del 2026-12-07). Qui il catalogo non dice dove è usato",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Per ogni ruolo posizioni, persone e competenze richieste"
+    },
+    {
+      "criteri": [
+        "MK-02"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un modulo di amministrazione con moduli sempre aperti",
+      "gravita": "media",
+      "classe": "elenco-anagrafico-senza-sintesi",
+      "proposta": "Vedi VA-02"
+    },
+    {
+      "criteri": [
+        "MK-03"
+      ],
+      "verdetto": "NON-VERIFICATO",
+      "sezione": "tutte",
+      "evidenza": "catalogo pieno se popolato",
+      "misura": "su RTL: 27 famiglie e 137 ruoli citati in job-families-panel.tsx:63 e job-roles-panel.tsx:67",
+      "via": "dato RTL in sola lettura",
+      "motivo": "rimandata a dopo le correzioni, nel collaudo con il browser sulle pagine corrette (scelta del 2026-12-07)"
+    },
+    {
+      "criteri": [
+        "MK-04"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "catalogo"
+    },
+    {
+      "criteri": [
+        "MK-05"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/_components/job-families-panel.tsx:167-205 moduli inline sempre aperti, stile diverso dalle pagine curate",
+      "gravita": "lieve",
+      "classe": "scrittura-senza-conferma",
+      "proposta": "Creazione e modifica in finestra"
+    },
+    {
+      "criteri": [
+        "PC-07"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/page.tsx:28-32 non dice che il catalogo è comune a tutti i tenant e non solo di RTL",
+      "gravita": "media",
+      "classe": "catalogo-senza-scelta-del-tenant",
+      "proposta": "Dire in testa «catalogo comune e ruoli di RTL Bank»"
+    },
+    {
+      "criteri": [
+        "PC-09"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "job-families/repository.ts:3 le famiglie sono di piattaforma, senza tenant; job-roles/repository.ts:70-75 i ruoli uniscono il catalogo comune e quelli del tenant: dentro Struttura del tenant si vede il catalogo di tutti",
+      "gravita": "media",
+      "classe": "catalogo-senza-scelta-del-tenant",
+      "proposta": "Mostrare le famiglie e i ruoli usati dal tenant (con quante posizioni), il catalogo comune in una scheda a parte"
+    },
+    {
+      "criteri": [
+        "ET-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "voce «Mansioni», titolo «Catalogo Mansioni», sezioni «Famiglie professionali» e «Ruoli professionali»: il glossario definisce «mansione» come «il lavoro che la persona svolge, come descritto nel contratto» e «ruolo professionale» come il mestiere del catalogo (locales/it/common.json glossario.concetti.mansione e ruoloProfessionale): la voce promette un'altra cosa",
+      "gravita": "media",
+      "classe": "stesso-nome-per-concetti-diversi",
+      "proposta": "Voce e titolo «Ruoli Professionali» (o «Catalogo dei Ruoli»), come le sezioni e il glossario"
+    },
+    {
+      "criteri": [
+        "ET-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lib/glossario.ts:45-56 `spiegazioneDi` lega l'aiuto all'intestazione per uguaglianza di parola (components/spiegazione.tsx:58-69, data-table-panel.tsx:251): la colonna «Livello» (job-catalog/_components/job-roles-panel.tsx:148, locales/it/admin.json jobCatalog.role.seniority) riceve la voce «Il livello d'inquadramento del contratto collettivo» (glossario.concetti.livello) sopra valori di seniority (ENTRY…EXECUTIVE)",
+      "gravita": "media",
+      "classe": "spiegazione-per-omonimia",
+      "proposta": "Colonna «Seniority» con la sua voce di glossario; aiuto per chiave, non per parola"
+    },
+    {
+      "criteri": [
+        "VA-13"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "l'API dei ruoli accetta anche `seniorityLevel` e, per la piattaforma, `tenantId` per vedere il catalogo come lo vede un cliente (shared/src/schemas/job-roles.ts:40-48; job-roles/service.ts:37-43); la pagina passa solo ricerca e famiglia (job-catalog/_components/job-roles-panel.tsx:72-80)",
+      "gravita": "lieve",
+      "classe": "filtri-dell-api-non-esposti",
+      "proposta": "filtro per seniority e, per la piattaforma, la scelta del cliente"
+    },
+    {
+      "criteri": [
+        "VA-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun piano con date: niente Gantt né scadenze"
+    },
+    {
+      "criteri": [
+        "VA-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna coda di lavoro sulla pagina"
+    },
+    {
+      "criteri": [
+        "RA-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun legame disegnato: tabelle e indicatori"
+    },
+    {
+      "criteri": [
+        "SP-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i moduli di creazione stanno sotto le tabelle (job-catalog/_components/job-families-panel.tsx:141-193; job-catalog/_components/job-roles-panel.tsx:222-236)"
+    },
+    {
+      "criteri": [
+        "IN-11"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il modulo di modifica della famiglia si riempie con il nome mostrato (job-catalog/_components/job-families-panel.tsx:64-67), che in una lingua diversa dall'italiano è la traduzione sovrapposta (job-families/service.ts:42; lib/i18n/localize.ts:28-32); il salvataggio la scrive nel nome canonico italiano (job-catalog/_components/job-families-panel.tsx:85-89; job-families/repository.ts:103): chi corregge in inglese cambia il nome italiano che leggono tutti",
+      "gravita": "media",
+      "classe": "scrittura-e-lettura-su-chiavi-diverse",
+      "proposta": "modificare il nome nella lingua che si sta guardando (la traduzione) oppure il canonico dichiarandolo, mai l'uno al posto dell'altro"
+    },
+    {
+      "criteri": [
+        "AG-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna approvazione sulla pagina: le lenti del suo quadro non hanno il passo «decidi» (modules/quadro/risoluzione.ts:64-70)"
+    },
+    {
+      "criteri": [
+        "MK-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "famiglie e ruoli si scrivono dalla pagina stessa (job-catalog/_components/job-families-panel.tsx:85-89; job-catalog/_components/job-roles-panel.tsx:236)"
+    },
+    {
+      "criteri": [
+        "MK-07"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "job-catalog/page.tsx:1-37 due pannelli; nessun `localStorage`, nessuna nota di revisione né pulsante per copiare appunti nei file della pagina"
+    },
+    {
+      "criteri": [
+        "VD-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna percentuale di raggiungimento sulla pagina"
+    },
+    {
+      "criteri": [
+        "VD-14"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna previsione né scenario sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun obbligo normativo sulla pagina"
+    },
+    {
+      "criteri": [
+        "VA-17"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è di scenari what-if"
+    },
+    {
+      "criteri": [
+        "SP-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "la pagina non è divisa in schede"
+    },
+    {
+      "criteri": [
+        "IN-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il quadro della pagina apre l'area posizioni (lib/quadro-aree.ts:27); la lente «posizioni critiche scoperte» rimanda con «Vedi le posizioni» a /positions (modules/quadro/lenti.ts:103), ma l'elenco non dice quali posizioni sono nel registro delle critiche, distinto dal grado di criticità (lib/posizioni-critiche.ts:1-17), e non ha un filtro per scoperte o critiche (positions/page.tsx:115-118 e 164-198)",
+      "gravita": "media",
+      "classe": "rimando-a-una-pagina-che-non-ha-il-dato",
+      "proposta": "aprire /positions con il filtro «critiche scoperte» e il segno del registro delle critiche in colonna"
+    },
+    {
+      "criteri": [
+        "AG-10"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "le lenti dell'area posizioni filtrano sulla catena di chi guarda (modules/quadro/lenti.ts:30-40): le verifiche contate girano davvero sul suo perimetro"
+    },
+    {
+      "criteri": [
+        "RS-05"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun campo mascherato sulla pagina"
+    },
+    {
+      "criteri": [
+        "RS-06"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "la voce non dichiara classi (000219_ui_interface_job_catalog.sql:37 e 43) e la pagina mostra famiglie e ruoli di mansione, un catalogo di posti e non di persone (lib/scope/data-classes.ts:191)"
+    },
+    {
+      "criteri": [
+        "RS-07"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna retribuzione, offerta, valutazione o scenario sulle persone sulla pagina"
+    },
+    {
+      "criteri": [
+        "VD-15"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuno stato mostrato come in vigore (permessi, regole, impostazioni)"
+    },
+    {
+      "criteri": [
+        "VD-16"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun confronto con una grandezza che matura nell'anno (ferie, budget, ore, obiettivi)"
+    },
+    {
+      "criteri": [
+        "VA-18"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun punteggio calcolato su chi guarda e mostrato a lui"
+    },
+    {
+      "criteri": [
+        "IN-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessuna decisione da dare: la pagina non ha una coda di doveri"
+    },
+    {
+      "criteri": [
+        "AG-11"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "non è una pagina di controllo degli agenti"
+    },
+    {
+      "criteri": [
+        "AG-12"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "il percorso «Risolvi» del quadro (components/quadro-insight.tsx:53-64) dice «L'agente di area elenca che cosa è fuori posto e propone la correzione» (modules/quadro/risoluzione.ts:111), ma le lenti di questa pagina sono query a soglia fissa (modules/quadro/lenti.ts:91-105, posizioni critiche senza titolare): nessun modello ragiona",
+      "gravita": "media",
+      "classe": "regola-chiamata-agente",
+      "proposta": "chiamare «regola» le lenti a soglia e scrivere la soglia nel passo; «agente» solo dove un modello ragiona (ADR-0063 D9)"
+    },
+    {
+      "criteri": [
+        "AG-13"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun agente nominato con la sua identità: l'«agente di area» del percorso «Risolvi» è una regola, giudicata in AG-12"
+    },
+    {
+      "criteri": [
+        "AG-14"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "un catalogo apre gli avvisi dell'area posizioni per la riga /job-catalog (lib/quadro-aree.ts:27), contro la regola dello stesso file: «Le pagine di catalogo, tassonomia e provenienza dei dati non aprono avvisi operativi» (lib/quadro-aree.ts:9-10)",
+      "gravita": "media",
+      "classe": "quadro-per-prefisso-non-per-pagina",
+      "proposta": "togliere le aree da /job-catalog, come le altre pagine di catalogo"
+    },
+    {
+      "criteri": [
+        "AG-15"
+      ],
+      "verdetto": "DIFETTO",
+      "sezione": "tutte",
+      "evidenza": "lo schema del segnale non ha un campo di giudizio (shared/src/schemas/quadro.ts:39-51) e la voce del quadro offre solo «Risolvi» (components/quadro-insight.tsx:34-77): chi lo legge non può dire se è utile o inutile, né perché",
+      "gravita": "lieve",
+      "classe": "segnale-senza-giudizio-di-utilita",
+      "proposta": "«Utile / Inutile, perché…» sotto ogni segnale, salvato e riletto dalla lente (ADR-0063 D7)"
+    },
+    {
+      "criteri": [
+        "RS-08"
+      ],
+      "verdetto": "OK",
+      "sezione": "tutte",
+      "evidenza": "i ruoli si leggono nel perimetro del tenant (job-roles/repository.ts:66-76); le famiglie sono un catalogo di piattaforma scritto solo dalla piattaforma (job-families/service.ts:30-37), e il catalogo senza la scelta del tenant è già giudicato in PC-01 e PC-09"
+    },
+    {
+      "criteri": [
+        "RS-09"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun dato riservato (valutazione, rischio di uscita, retribuzione, successione) sulla pagina"
+    },
+    {
+      "criteri": [
+        "RS-10"
+      ],
+      "verdetto": "NON-APPLICABILE",
+      "sezione": "tutte",
+      "evidenza": "nessun modulo in cui la persona scrive di sé"
+    }
+  ]
+}

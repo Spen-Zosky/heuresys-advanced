@@ -1,0 +1,30 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Longo, Yuri",
+ "metodo": "GET",
+ "path": "/v1/me/career-paths",
+ "stato": 200,
+ "ms": 19,
+ "raccolto_il": "2026-12-08T06:26:12.826Z",
+ "corpo": {
+  "fromPositionTitle": "Cassiere",
+  "paths": [
+   {
+    "careerPathId": "6eff1ff1-a428-479d-ad12-9333e4cf186c",
+    "code": "LEGACY_CP::32d41abe-6da7-4934-9ae0-a6aec5fca1e2",
+    "name": "Percorso Operations Bancarie",
+    "kind": "VERTICAL",
+    "steps": [
+     {
+      "ordinal": 1,
+      "originPositionTitle": null,
+      "targetPositionTitle": "Addetto Mantenimento Conti",
+      "typicalDurationMonths": 24
+     }
+    ]
+   }
+  ],
+  "plans": []
+ }
+}

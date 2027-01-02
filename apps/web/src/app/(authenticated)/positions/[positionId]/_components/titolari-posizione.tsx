@@ -9,16 +9,18 @@
  */
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import Link from "next/link";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Card, CardContent, CardHeader, CardTitle, Input } from "@heuresys/ui";
 import type {
-  PositionAssignmentProposalSubmitted, User, UserPositionAssignment, UserPositionAssignmentListResponse,
+  PositionAssignmentProposalSubmitted, ScheduledPositionDecision, ScheduledPositionDecisionList, User, UserPositionAssignment, UserPositionAssignmentListResponse,
 } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
 import { isApiError } from "@/lib/api/errors";
 import { useCurrentUserPermissions } from "@/lib/api/auth";
 import { useFormat } from "@/lib/format";
+import { oggiARoma } from "@/lib/oggi-a-roma";
 import { useEnumLabel } from "@/lib/enum-labels";
 import { PersonPicker } from "@/components/person-picker";
 import { NomeOppure } from "@/components/senza-nome";
@@ -26,11 +28,26 @@ import { NomeOppure } from "@/components/senza-nome";
 const SELECT_CLASS =
   "w-full rounded-control border border-border bg-card px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const TIPI = ["PRIMARY", "SECONDARY", "INTERIM", "ACTING"] as const;
-const oggi = () => new Date().toISOString().slice(0, 10);
+
+const RIFIUTI: Record<string, string> = {
+  POSITION_NOT_ACTIVE: "posizioneSpenta",
+  POSITION_ASSIGNMENT_PERSON_LEFT: "personaUscita",
+  POSITION_ASSIGNMENT_SCHEDULED: "programmato",
+  POSITION_ASSIGNMENT_BEFORE_START: "primaDellInizio",
+  POSITION_ASSIGNMENT_PRIMARY_ACTIVE: "principaleAttivo",
+  POSITION_ASSIGNMENT_OVERLAP: "principaleSovrapposto",
+  POSITION_ASSIGNMENT_ENDED: "incaricoFinito",
+  POSITION_ASSIGNMENT_NEXT_SCHEDULED: "successivoApprovato",
+  CANCELLATION_PENDING: "annullamentoProposto",
+  SCHEDULED_DECISION_NOT_FOUND: "nonPiuInAttesa",
+  POSITION_ASSIGNMENT_NOT_SCHEDULED: "nonPiuInAttesa",
+};
 
 function messaggio(err: unknown, t: (k: string) => string): string {
   if (isApiError(err)) {
     if (err.status === 403) return t("positions.titolari.vietato");
+    const noto = RIFIUTI[err.code];
+    if (noto) return t(`positions.titolari.${noto}`);
     if (err.status === 409) return t("positions.titolari.conflitto");
   }
   return t("positions.titolari.errore");
@@ -53,13 +70,13 @@ function Esito({ r }: { r: PositionAssignmentProposalSubmitted }) {
 function AzioniIncarico({ incarico, onEsito }: { incarico: UserPositionAssignment; onEsito: (r: PositionAssignmentProposalSubmitted) => void }) {
   const { t } = useTranslation("admin");
   const [modo, setModo] = useState<"" | "fine" | "trasferimento">("");
-  const [data, setData] = useState(oggi());
+  const [data, setData] = useState(oggiARoma());
   const [cerca, setCerca] = useState("");
   const [nuova, setNuova] = useState("");
   const posizioni = useQuery({
-    queryKey: ["positions", "scelta", cerca],
+    queryKey: ["positions", "scelta", "attive", cerca],
     queryFn: () => apiFetch<{ items: { positionId: string; title: string; code: string }[] }>(
-      `/v1/positions?limit=50${cerca.trim() ? `&search=${encodeURIComponent(cerca.trim())}` : ""}`),
+      `/v1/positions?limit=50&isActive=true${cerca.trim() ? `&search=${encodeURIComponent(cerca.trim())}` : ""}`),
     enabled: modo === "trasferimento",
   });
   const invia = useMutation({
@@ -104,6 +121,74 @@ function AzioniIncarico({ incarico, onEsito }: { incarico: UserPositionAssignmen
   );
 }
 
+/** Annullare una decisione già approvata è un'altra proposta: serve un motivo, e la firma un'altra persona. */
+function AnnullaDecisione({ decisione, onEsito }: { decisione: ScheduledPositionDecision; onEsito: (r: PositionAssignmentProposalSubmitted) => void }) {
+  const { t } = useTranslation("admin");
+  const qc = useQueryClient();
+  const [aperto, setAperto] = useState(false);
+  const [motivo, setMotivo] = useState("");
+  const invia = useMutation({
+    mutationFn: () => apiFetch<PositionAssignmentProposalSubmitted>(
+      `/v1/user-position-assignments/scheduled/${decisione.approvalRequestId}/cancel`, { method: "POST", body: { reason: motivo.trim() } }),
+    onSuccess: (r) => { setAperto(false); onEsito(r); },
+    onSettled: () => void qc.invalidateQueries({ queryKey: ["user-position-assignments"] }),
+  });
+  if (!aperto) {
+    return (
+      <Button type="button" size="sm" variant="outline" data-testid="scheduled-cancel-open" onClick={() => setAperto(true)}>{t("positions.titolari.annullaDecisione")}</Button>
+    );
+  }
+  return (
+    <form className="flex flex-wrap items-end gap-2" data-testid="scheduled-cancel-form" onSubmit={(e) => { e.preventDefault(); invia.mutate(); }}>
+      <label className="text-xs text-muted-foreground">
+        {t("positions.titolari.motivo")}
+        <Input value={motivo} maxLength={500} autoFocus className="w-64" onChange={(e) => setMotivo(e.target.value)} data-testid="scheduled-cancel-reason" />
+      </label>
+      <Button type="submit" size="sm" data-testid="scheduled-cancel-submit" disabled={motivo.trim().length < 3 || invia.isPending}>
+        {invia.isPending ? t("common:saving") : t("positions.titolari.proponiAnnullamento")}
+      </Button>
+      <Button type="button" size="sm" variant="outline" onClick={() => setAperto(false)}>{t("positions.titolari.chiudi")}</Button>
+      {invia.isError && <span data-testid="scheduled-cancel-error" className="text-xs text-danger">{messaggio(invia.error, t)}</span>}
+    </form>
+  );
+}
+
+/** Ciò che è già approvato e aspetta la sua data: chi arriva, chi lascia, chi si sposta. */
+function InAttesa({ positionId, puoCambiare, onEsito }: {
+  positionId: string; puoCambiare: boolean; onEsito: (r: PositionAssignmentProposalSubmitted) => void;
+}) {
+  const { t } = useTranslation("admin");
+  const fmt = useFormat();
+  const attese = useQuery({
+    queryKey: ["user-position-assignments", positionId, "scheduled"],
+    queryFn: () => apiFetch<ScheduledPositionDecisionList>(`/v1/user-position-assignments/scheduled?positionId=${positionId}`),
+  });
+  const righe = attese.data?.items ?? [];
+  if (attese.isError) return <p className="text-sm text-danger">{t("positions.titolari.attesaErrore")}</p>;
+  if (righe.length === 0) return null;
+  return (
+    <div data-testid="position-scheduled" className="space-y-2">
+      <h3 className="text-sm font-medium">{t("positions.titolari.inAttesa")}</h3>
+      <ul className="divide-y divide-border rounded-card border border-border">
+        {righe.map((d) => (
+          <li key={d.approvalRequestId} data-testid="position-scheduled-row" className="flex flex-wrap items-center justify-between gap-3 px-4 py-2 text-sm">
+            <span>
+              <span className="font-medium"><NomeOppure nome={d.userDisplayName} id={d.userId} /></span>
+              <span className="text-xs text-muted-foreground">
+                {" · "}{t(`positions.titolari.attesa.${d.action === "TRANSFER" && d.fromPositionId === positionId ? "TRANSFER_OUT" : d.action}`, {
+                  data: fmt.data(d.date), posizione: d.positionTitle ?? "", da: d.fromPositionTitle ?? "" })}
+              </span>
+            </span>
+            {d.cancelRequestId
+              ? <Link href={`/approvals/${d.cancelRequestId}`} data-testid="scheduled-cancel-pending" className="text-xs text-warning hover:underline">{t("positions.titolari.annullamentoInAttesa")}</Link>
+              : puoCambiare && d.canCancel && <AnnullaDecisione decisione={d} onEsito={onEsito} />}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function TitolariPosizione({ positionId }: { positionId: string }) {
   const { t } = useTranslation("admin");
   const fmt = useFormat();
@@ -116,7 +201,7 @@ export function TitolariPosizione({ positionId }: { positionId: string }) {
   const [persone, setPersone] = useState<User[]>([]);
   const [tipo, setTipo] = useState<(typeof TIPI)[number]>("PRIMARY");
   const [fte, setFte] = useState("1");
-  const [dal, setDal] = useState(oggi());
+  const [dal, setDal] = useState(oggiARoma());
   const [esito, setEsito] = useState<PositionAssignmentProposalSubmitted | null>(null);
   const incarichi = useQuery({
     queryKey: ["user-position-assignments", positionId],
@@ -147,6 +232,7 @@ export function TitolariPosizione({ positionId }: { positionId: string }) {
                   <span className="font-medium"><NomeOppure nome={a.userDisplayName} id={a.userId} /></span>
                   <span className="text-xs text-muted-foreground">
                     {" · "}{enumLabel("assignmentKind", a.kind)} · {t("positions.titolari.fte", { fte: a.fte })} · {t("positions.titolari.dal", { data: fmt.data(a.startDate) })}
+                    {a.endDate && <>{" "}{t("positions.titolari.al", { data: fmt.data(a.endDate) })}</>}
                   </span>
                 </span>
                 {puoCambiare && <AzioniIncarico incarico={a} onEsito={setEsito} />}
@@ -154,6 +240,7 @@ export function TitolariPosizione({ positionId }: { positionId: string }) {
             ))}
           </ul>
         )}
+        <InAttesa positionId={positionId} puoCambiare={puoCambiare} onEsito={setEsito} />
         {puoProporre && (
           <div data-testid="assignment-propose" className="grid grid-cols-1 gap-3 md:grid-cols-4">
             <div className="md:col-span-4">

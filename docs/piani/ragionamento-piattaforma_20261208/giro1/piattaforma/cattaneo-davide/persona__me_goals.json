@@ -1,0 +1,113 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Cattaneo, Davide",
+ "metodo": "GET",
+ "path": "/v1/me/goals",
+ "stato": 200,
+ "ms": 8,
+ "raccolto_il": "2026-12-08T06:18:06.396Z",
+ "corpo": {
+  "items": [
+   {
+    "goalId": "b7ad4a2a-440f-5916-9a71-6d1e94a57f49",
+    "title": "Contenimento del cost/income di area — MBO 2026",
+    "description": "Contenimento del cost/income di area — MBO 2026. Obiettivo assegnato nel ciclo MBO 2026.",
+    "type": "PERFORMANCE",
+    "category": null,
+    "status": "IN_PROGRESS",
+    "priority": "MEDIUM",
+    "progressPercent": 46,
+    "weight": 0.5,
+    "startDate": "2026-01-19",
+    "dueDate": "2026-12-31",
+    "completedAt": null
+   },
+   {
+    "goalId": "4b43df8d-4df0-5a30-9905-3e9d5fba4723",
+    "title": "Sviluppo competenze di credito specialistico — MBO 2026",
+    "description": "Sviluppo competenze di credito specialistico — MBO 2026. Obiettivo assegnato nel ciclo MBO 2026.",
+    "type": "DEVELOPMENT",
+    "category": null,
+    "status": "IN_PROGRESS",
+    "priority": "MEDIUM",
+    "progressPercent": 22,
+    "weight": 0.3,
+    "startDate": "2026-01-28",
+    "dueDate": "2026-12-31",
+    "completedAt": null
+   },
+   {
+    "goalId": "170b8881-2f22-5fbe-bc1e-94797f31b470",
+    "title": "Digitalizzazione delle pratiche di fido — MBO 2026",
+    "description": "Digitalizzazione delle pratiche di fido — MBO 2026. Obiettivo assegnato nel ciclo MBO 2026.",
+    "type": "EFFICIENCY",
+    "category": null,
+    "status": "COMPLETED",
+    "priority": "LOW",
+    "progressPercent": 100,
+    "weight": 0.2,
+    "startDate": "2026-01-25",
+    "dueDate": "2026-06-30",
+    "completedAt": "2026-06-24T11:00:00.000Z"
+   },
+   {
+    "goalId": "b563b61e-e110-44b9-8bba-fd184990cca3",
+    "title": "Raggiungere 98% tasso risoluzione alert AML",
+    "description": "Gestire in modo efficace le segnalazioni antiriciclaggio con un tasso di risoluzione del 98%. Misurabile ogni mese sul sistema di gestione dei casi. Azzerare l'arretrato di segnalazioni aperte da oltre 30 giorni.",
+    "type": "INDIVIDUAL",
+    "category": "compliance",
+    "status": "IN_PROGRESS",
+    "priority": "MEDIUM",
+    "progressPercent": 44,
+    "weight": 1,
+    "startDate": "2025-01-01",
+    "dueDate": "2025-12-31",
+    "completedAt": null
+   },
+   {
+    "goalId": "f36e90c6-4bdb-48cf-b0e7-683c120d1bc1",
+    "title": "Ridurre a 24 ore il tempo di risoluzione dei reclami - 4T 2025",
+    "description": "Migliorare l'efficienza nella gestione dei reclami",
+    "type": "CUSTOMER",
+    "category": "servizio al cliente",
+    "status": "IN_PROGRESS",
+    "priority": "MEDIUM",
+    "progressPercent": 54,
+    "weight": 0.21,
+    "startDate": "2025-10-01",
+    "dueDate": "2025-12-31",
+    "completedAt": null
+   },
+   {
+    "goalId": "93c2d8cb-ccfe-472f-8ae8-df9e64d4c140",
+    "title": "Ridurre del 15% l'incidenza dei crediti deteriorati - 4T 2025",
+    "description": "Ridurre i crediti deteriorati migliorando la valutazione del rischio",
+    "type": "PERFORMANCE",
+    "category": "gestione del rischio",
+    "status": "COMPLETED",
+    "priority": "HIGH",
+    "progressPercent": 100,
+    "weight": 0.34,
+    "startDate": "2025-10-01",
+    "dueDate": "2025-12-31",
+    "completedAt": "2025-12-31T14:00:00.000Z"
+   },
+   {
+    "goalId": "5a3b830b-bb31-4c24-bea2-ef34267c369f",
+    "title": "Ridurre del 20% i tempi di elaborazione delle transazioni - 4T 2025",
+    "description": "Ottimizzare i flussi di elaborazione di pagamenti e bonifici",
+    "type": "EFFICIENCY",
+    "category": "operations",
+    "status": "IN_PROGRESS",
+    "priority": "HIGH",
+    "progressPercent": 44,
+    "weight": 0.39,
+    "startDate": "2025-10-01",
+    "dueDate": "2025-12-31",
+    "completedAt": null
+   }
+  ],
+  "total": 7
+ }
+}

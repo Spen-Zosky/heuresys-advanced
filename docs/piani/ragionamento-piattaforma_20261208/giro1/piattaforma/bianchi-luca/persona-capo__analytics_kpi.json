@@ -1,0 +1,127 @@
+{
+ "vista": "persona-capo",
+ "profilo": "MANAGER",
+ "chi": "Bianchi, Luca",
+ "metodo": "GET",
+ "path": "/v1/analytics/kpi",
+ "stato": 200,
+ "ms": 50,
+ "raccolto_il": "2026-12-08T06:15:51.314Z",
+ "corpo": {
+  "scope": {
+   "kind": "TEAM",
+   "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0"
+  },
+  "totalTargets": 43,
+  "distinctKpis": 15,
+  "datoAl": "2025-12-31",
+  "byKpi": [
+   {
+    "kpiCode": "KPI1",
+    "kpiName": "Produttività",
+    "targetsCount": 8,
+    "measuredCount": 8,
+    "avgAchievementPct": 82.84117647058824
+   },
+   {
+    "kpiCode": "KPI2",
+    "kpiName": "Qualità",
+    "targetsCount": 7,
+    "measuredCount": 7,
+    "avgAchievementPct": 82.8672268907563
+   },
+   {
+    "kpiCode": "BP-002-KPI-01",
+    "kpiName": "Tempo elaborazione",
+    "targetsCount": 5,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "RISK-ACCURACY",
+    "kpiName": "Accuratezza della valutazione del rischio",
+    "targetsCount": 5,
+    "measuredCount": 5,
+    "avgAchievementPct": 98.54736842105264
+   },
+   {
+    "kpiCode": "KPI4",
+    "kpiName": "Clienti",
+    "targetsCount": 4,
+    "measuredCount": 4,
+    "avgAchievementPct": 83.00294117647059
+   },
+   {
+    "kpiCode": "KPI3",
+    "kpiName": "Scadenze",
+    "targetsCount": 2,
+    "measuredCount": 2,
+    "avgAchievementPct": 82.94117647058823
+   },
+   {
+    "kpiCode": "BP-002-KPI-02",
+    "kpiName": "Tasso errori",
+    "targetsCount": 2,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "REPORT-ACCURACY",
+    "kpiName": "Accuratezza della reportistica",
+    "targetsCount": 2,
+    "measuredCount": 2,
+    "avgAchievementPct": 103.73333333333333
+   },
+   {
+    "kpiCode": "KPI-015",
+    "kpiName": "Automazione dei processi",
+    "targetsCount": 2,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M145",
+    "kpiName": "Tempo medio di lavorazione delle pratiche di chiusura conto",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M131",
+    "kpiName": "Percentuale di tutte le transazioni retail completate tramite canali self-service",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M185",
+    "kpiName": "Percentuale di bonifici SEPA eseguiti entro il tempo massimo regolamentare (D+1)",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M187",
+    "kpiName": "Percentuale di bonifici istantanei SEPA eseguiti entro 10 secondi 24/7",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M134",
+    "kpiName": "Tasso di errore nelle variazioni dati sui conti in gestione",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   },
+   {
+    "kpiCode": "TJB-M188",
+    "kpiName": "Percentuale di reclami sui servizi di pagamento gestiti entro i tempi massimi regolamentari",
+    "targetsCount": 1,
+    "measuredCount": 0,
+    "avgAchievementPct": null
+   }
+  ],
+  "generatedAt": "2026-12-08T06:15:51.308Z"
+ }
+}

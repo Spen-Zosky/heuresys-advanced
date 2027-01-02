@@ -1,0 +1,166 @@
+{
+ "vista": "persona",
+ "profilo": "USER",
+ "chi": "Gallo, Roberta",
+ "metodo": "GET",
+ "path": "/v1/me/certifications",
+ "stato": 200,
+ "ms": 10,
+ "raccolto_il": "2026-12-08T04:05:31.551Z",
+ "corpo": {
+  "items": [
+   {
+    "userCertificationId": "c4e308ee-bcd2-5d04-b024-85cf1a43cfed",
+    "name": "Addetto antincendio - rischio basso (DM 02/09/2021)",
+    "issuer": "INAIL",
+    "issuedDate": "2026-11-21",
+    "expiresDate": "2031-11-20",
+    "credentialId": "ATT-C6A119F008",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1,
+     "designazione": "avanzamento"
+    },
+    "createdAt": "2026-12-06T13:33:28.591Z",
+    "updatedAt": "2026-12-06T13:33:28.591Z"
+   },
+   {
+    "userCertificationId": "efdfadab-160f-5935-bddc-64ddc6ca598f",
+    "name": "Addetto primo soccorso - gruppo B (DM 388/2003)",
+    "issuer": "INAIL",
+    "issuedDate": "2026-07-16",
+    "expiresDate": "2029-07-30",
+    "credentialId": "ATT-60C3C96B74",
+    "documentUri": null,
+    "metadata": {
+     "storia36": "C4",
+     "rinnovo_di": "398c1136-1c9b-5481-892e-1f7e08eb60ab",
+     "progressivo": 1
+    },
+    "createdAt": "2026-08-08T15:08:23.224Z",
+    "updatedAt": "2026-08-08T15:08:23.224Z"
+   },
+   {
+    "userCertificationId": "455f00a5-283b-4018-95de-7233f8519497",
+    "name": "Antiriciclaggio AML Specialist",
+    "issuer": "AICOM",
+    "issuedDate": "2025-10-18",
+    "expiresDate": "2027-08-22",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "24",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "732aacf7-0576-4fd7-8c22-a45a44f54e47"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "7396b715-2246-47dd-a131-c4c33242ec42",
+    "name": "ABA Bank Teller Certificate",
+    "issuer": "American Bankers Association",
+    "issuedDate": "2025-02-14",
+    "expiresDate": "2027-08-28",
+    "credentialId": null,
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "24",
+     "verification_status": "unverified",
+     "legacy_employee_certification_id": "65f6fe4d-686b-48d1-8c95-a06c65796f0a"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "fedc130f-5e55-456b-8581-399cbc6e2273",
+    "name": "GDPR Data Protection Officer",
+    "issuer": "TUV",
+    "issuedDate": "2024-06-25",
+    "expiresDate": "2028-01-24",
+    "credentialId": "CRED-767eca57-b3e2",
+    "documentUri": null,
+    "metadata": {
+     "status": "active",
+     "is_internal": "f",
+     "validity_months": "24",
+     "verification_status": "verified",
+     "legacy_employee_certification_id": "b1c624bb-f599-4192-903d-f70023b85ad6"
+    },
+    "createdAt": "2026-05-30T16:33:23.388Z",
+    "updatedAt": "2026-05-30T16:33:23.388Z"
+   },
+   {
+    "userCertificationId": "398c1136-1c9b-5481-892e-1f7e08eb60ab",
+    "name": "Addetto primo soccorso - gruppo B (DM 388/2003)",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-28",
+    "expiresDate": "2026-07-31",
+    "credentialId": "ATT-60C3C96B74",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "f0e6bbba-e83e-55c8-9c15-b47f84d132c1",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2023-07-13",
+    "expiresDate": "2028-07-30",
+    "credentialId": "ATT-60A6DCCFA0",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 2
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "9279d021-5d28-5c6c-88be-0aae8b06abb8",
+    "name": "Addetto primo soccorso - gruppo B (DM 388/2003)",
+    "issuer": "INAIL",
+    "issuedDate": "2020-07-31",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-06D7FEDFC7",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   },
+   {
+    "userCertificationId": "b7039da8-ae64-5ab2-8776-b0ef5184b1c3",
+    "name": "Sicurezza Base D.Lgs 81/08",
+    "issuer": "INAIL",
+    "issuedDate": "2018-08-02",
+    "expiresDate": "2023-08-01",
+    "credentialId": "ATT-5636903E01",
+    "documentUri": null,
+    "metadata": {
+     "blocco": "sicurezza",
+     "storia36": "C4",
+     "progressivo": 1
+    },
+    "createdAt": "2026-07-28T15:00:24.206Z",
+    "updatedAt": "2026-07-28T15:00:24.206Z"
+   }
+  ],
+  "total": 9
+ }
+}

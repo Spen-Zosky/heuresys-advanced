@@ -55,7 +55,7 @@ let famiglie: { code: string; permesso: string | null; viste: number }[];
 beforeAll(async () => {
   app = await buildTestApp();
   platform = await login(app, "platform-test-admin@collaudo.invalid");
-  tenant = await login(app, "governo@collaudo.invalid");
+  tenant = await login(app, "responsabile-hr@collaudo.invalid");
   const manager = await unManagerConPosizioniAttive(pool);
   const fuori = await unEstraneoOrganizzativo(pool, manager.userId);
   estraneo = await login(app, fuori.email);
@@ -129,7 +129,7 @@ describe("GET /v1/dashboard/catalog — chi vede quali famiglie", () => {
   });
 
   it("chi governa il tenant NON vede il cruscotto di piattaforma", async () => {
-    // Il secondo caso di divieto, ed è quello che distingue i due mandati: `TENANT_ADMIN`
+    // Il secondo caso di divieto, ed è quello che distingue i due mandati: il mandato HR
     // non ha `dashboard_platform:view`, quindi quella famiglia non compare — non compare
     // vuota, non compare mascherata: non c'è.
     const r = await app.app.inject({
@@ -191,7 +191,7 @@ describe("GET /v1/dashboard/catalog/:code — il dettaglio, e la mascheratura", 
     // PLATFORM_ADMIN: mandato tecnico. M1 gli dà `mask` su COMPENSATION → la vista c'è,
     // i valori no. Se sparisse sarebbe indistinguibile da una vista mai esistita.
     expect((await vistaEconomica(platform)).access).toBe("masked");
-    // TENANT_ADMIN: mandato HR. La stessa vista, aperta. Il confronto fra i due è ciò che
+    // HRMS_MANAGER: mandato HR (ADR-0067). La stessa vista, aperta. Il confronto fra i due è ciò che
     // rende questa prova capace di fallire: se la mascheratura smettesse di funzionare le
     // due righe direbbero la stessa cosa, e una delle due diventerebbe rossa.
     expect((await vistaEconomica(tenant)).access).toBe("open");

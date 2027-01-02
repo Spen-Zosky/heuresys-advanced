@@ -6,11 +6,19 @@
  */
 import { describe, it, expect } from "vitest";
 import {
-  testoPromemoriaApprovazione,
-  testoScadenzaApprovazione,
-  testoGapCompetenze,
-  testoRiepilogoAgente,
   messaggioDellAvviso,
+  testoGapCompetenze,
+  testoPromemoriaApprovazione,
+  testoRiepilogoAgente,
+  testoScadenzaApprovazione,
+  testoSegnalazioneAmpiezza,
+  testoSegnalazioneBuco,
+  testoAnnullamentoImpossibile, testoAssegnazioneAnnullata, testoChiusuraAnnullata,
+  testoTrasferimentoAnnullato,
+  testoSegnalazioneInAttesa,
+  testoSegnalazioneNonRilevate,
+  testoSegnalazioneScoperta,
+  testoSegnalazioneSuccessione,
 } from "../../src/lib/notifications/messaggi.js";
 
 describe("messaggio strutturato degli avvisi", () => {
@@ -60,6 +68,79 @@ describe("messaggio strutturato degli avvisi", () => {
       params: { from: "2026-11-16", to: "2026-11-22", confirmed: 7, denied: 2, autonomous: 0 },
     });
     expect(messaggioDellAvviso("SYSTEM", t.subject, "testo cambiato a mano")).toBeNull();
+  });
+
+  it("le segnalazioni degli agenti (ADR-0063 E6) si riconoscono con titolo, unità e numeri", () => {
+    const a = testoSegnalazioneSuccessione("Direttore Risorse Umane", "Divisione Risorse Umane e Organizzazione", 2, 1);
+    expect(messaggioDellAvviso("SYSTEM", a.subject, a.body)).toEqual({
+      code: "AGENT_SIGNAL_POSIZIONE_CRITICA_SENZA_SUCCESSORE",
+      params: { position: "Direttore Risorse Umane", unit: "Divisione Risorse Umane e Organizzazione", candidates: 2, ready6Months: 1 },
+    });
+    const b = testoSegnalazioneAmpiezza("Direttore Generale", "Direzione Generale", 12, 10);
+    expect(messaggioDellAvviso("SYSTEM", b.subject, b.body)).toEqual({
+      code: "AGENT_SIGNAL_AMPIEZZA_DI_CONTROLLO",
+      params: { position: "Direttore Generale", unit: "Direzione Generale", reports: 12, threshold: 10 },
+    });
+    const c = testoSegnalazioneScoperta("Cassiere", "Filiale Sesto San Giovanni", 94);
+    expect(messaggioDellAvviso("SYSTEM", c.subject, c.body)).toEqual({
+      code: "AGENT_SIGNAL_POSIZIONE_SCOPERTA",
+      params: { position: "Cassiere", unit: "Filiale Sesto San Giovanni", count: 94 },
+    });
+    expect(messaggioDellAvviso("SYSTEM", c.subject, "testo cambiato a mano")).toBeNull();
+  });
+
+  it("i segnalatori del giro 3 (G3-14) si riconoscono con persona, posizione e numeri", () => {
+    const a = testoSegnalazioneNonRilevate("Rossi, Alice", "Analista Rischio", 4, 12);
+    expect(messaggioDellAvviso("SYSTEM", a.subject, a.body)).toEqual({
+      code: "AGENT_SIGNAL_COMPETENZE_NON_RILEVATE",
+      params: { person: "Rossi, Alice", position: "Analista Rischio", count: 4, required: 12 },
+    });
+    for (const n of [1, 3]) {
+      const b = testoSegnalazioneInAttesa("Esposito, Alice", n, 95);
+      expect(messaggioDellAvviso("SYSTEM", b.subject, b.body)).toEqual({
+        code: "AGENT_SIGNAL_OBIETTIVO_DI_CARRIERA_IN_ATTESA", params: { person: "Esposito, Alice", count: n, days: 95 },
+      });
+    }
+    const c = testoSegnalazioneBuco("Responsabile Gestione Rischi", "Direzione Rischi", "Responsabile della Funzione Risk Management");
+    expect(messaggioDellAvviso("SYSTEM", c.subject, c.body)).toEqual({
+      code: "AGENT_SIGNAL_BUCO_A_CATENA",
+      params: { position: "Responsabile Gestione Rischi", unit: "Direzione Rischi", target: "Responsabile della Funzione Risk Management" },
+    });
+    expect(messaggioDellAvviso("SYSTEM", c.subject, "testo cambiato a mano")).toBeNull();
+  });
+
+  it("un trasferimento annullato si riconosce con la sua causa", () => {
+    for (const causa of ["PERSONA", "POSIZIONE", "CHIUSURA", "FINITO", "DATA", "ANNULLATA"] as const) {
+      const t = testoTrasferimentoAnnullato("Rossi, Alice", "Analista Rischio", "2027-02-01", causa);
+      expect(messaggioDellAvviso("SYSTEM", t.subject, t.body)).toEqual({
+        code: `TRANSFER_CANCELLED_${causa}`, params: { person: "Rossi, Alice", position: "Analista Rischio", from: "2027-02-01" },
+      });
+      expect(messaggioDellAvviso("SYSTEM", t.subject, `${t.body} aggiunta a mano`)).toBeNull();
+    }
+  });
+
+  it("un'assegnazione annullata si riconosce con la sua causa", () => {
+    for (const causa of ["PERSONA", "POSIZIONE", "INCARICO", "SOVRAPPOSTO", "ANNULLATA"] as const) {
+      const t = testoAssegnazioneAnnullata("Rossi, Alice", "Analista Rischio", "2027-02-01", causa);
+      expect(messaggioDellAvviso("SYSTEM", t.subject, t.body)).toEqual({
+        code: `ASSIGNMENT_CANCELLED_${causa}`, params: { person: "Rossi, Alice", position: "Analista Rischio", from: "2027-02-01" },
+      });
+      expect(messaggioDellAvviso("SYSTEM", t.subject, `${t.body} aggiunta a mano`)).toBeNull();
+    }
+  });
+
+  it("una chiusura annullata si riconosce con la sua causa, e un annullamento arrivato tardi anche", () => {
+    for (const causa of ["FINITO", "SUPERATA", "DATA", "ANNULLATA"] as const) {
+      const t = testoChiusuraAnnullata("Rossi, Alice", "Analista Rischio", "2027-02-01", causa);
+      expect(messaggioDellAvviso("SYSTEM", t.subject, t.body)).toEqual({
+        code: `TERMINATION_CANCELLED_${causa}`, params: { person: "Rossi, Alice", position: "Analista Rischio", from: "2027-02-01" },
+      });
+      expect(messaggioDellAvviso("SYSTEM", t.subject, `${t.body} aggiunta a mano`)).toBeNull();
+    }
+    for (const [causa, code] of [["TARDI", "CANCELLATION_TOO_LATE"], ["PERSONA", "CANCELLATION_PERSON_LEFT"]] as const) {
+      const t = testoAnnullamentoImpossibile("Rossi, Alice", causa);
+      expect(messaggioDellAvviso("SYSTEM", t.subject, t.body)).toEqual({ code, params: { person: "Rossi, Alice" } });
+    }
   });
 
   it("un avviso di un altro tipo, o con un testo che non e' quello atteso, resta com'e' (null)", () => {

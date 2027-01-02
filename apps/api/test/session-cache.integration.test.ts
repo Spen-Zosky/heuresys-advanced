@@ -14,6 +14,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
+import { profiloPer } from "./helpers/profili-di-prova.js";
 import {
   azzeraCache,
   leggiSessione,
@@ -22,6 +23,8 @@ import {
 } from "./helpers/session-cache.js";
 
 const EMAIL = "federica.marchetti@rtl-bank.org";
+// ADR-0066: la copia della sessione è per persona e profilo, come la sessione stessa.
+const CHIAVE = profiloPer(EMAIL) ? `${EMAIL}#${profiloPer(EMAIL)}` : EMAIL;
 
 /** Quanti login veri risultano finora per questa email (0 se non ne ha mai fatti). */
 const contatore = (): number => loginVeri()[EMAIL.toLowerCase()] ?? 0;
@@ -65,7 +68,7 @@ describe("Z-251 F2 — le sessioni condivise fra file", () => {
   });
 
   it("la sessione cachata autentica una richiesta su UN'ALTRA istanza dell'app", async () => {
-    const salvata = leggiSessione(EMAIL);
+    const salvata = leggiSessione(CHIAVE);
     expect(salvata, "la prova precedente deve averla lasciata in cache").not.toBeNull();
 
     const access = salvata?.cookies.find((c) => c.name === "hrx_access")?.value;
@@ -97,7 +100,7 @@ describe("Z-251 F2 — le sessioni condivise fra file", () => {
 
   it("azzerare la cache costringe al login vero successivo", async () => {
     azzeraCache();
-    expect(leggiSessione(EMAIL)).toBeNull();
+    expect(leggiSessione(CHIAVE)).toBeNull();
     const prima = contatore();
     const r = await loginRaw(a.app, EMAIL);
     expect(r.statusCode).toBe(200);

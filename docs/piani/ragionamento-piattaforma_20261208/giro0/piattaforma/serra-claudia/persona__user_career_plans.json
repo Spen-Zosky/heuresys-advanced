@@ -1,0 +1,205 @@
+{
+ "vista": "persona",
+ "profilo": "MANAGER",
+ "chi": "Serra, Claudia",
+ "metodo": "GET",
+ "path": "/v1/user-career-plans",
+ "stato": 200,
+ "ms": 11,
+ "raccolto_il": "2026-12-08T04:11:59.161Z",
+ "corpo": {
+  "items": [
+   {
+    "userCareerPlanId": "3ca509fe-7e4a-402e-b3a5-a81829071373",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "6e815bb9-81f3-46b5-b234-0d807fdbe518",
+    "pathId": "740e4352-dc44-4c28-ba7b-af93acf9a4b2",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "d90bda33-715b-4e29-b631-8058aecf41b0",
+      "started_at": "2009-05-07T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2012-05-07"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "7f639581-9185-4f4f-87e6-83243164ad61",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "f174e0d6-0436-4477-85f6-5384d27feacf",
+    "pathId": "0d0bdb44-1f0d-4302-99fe-2abeba8c3b38",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "93fc98e3-fadc-486f-82af-aefa61f2ad48",
+      "started_at": "2020-12-05T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2023-12-05"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "94642954-b79f-47ed-ab8f-23ade30ec092",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "74994558-9f53-4945-a000-d4fa53961539",
+    "pathId": "740e4352-dc44-4c28-ba7b-af93acf9a4b2",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "f531b5f5-4011-4b4f-a3e4-4251b7f1735f",
+      "started_at": "2012-01-31T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2015-01-31"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "aafc8330-7761-4e81-a218-760767c966a5",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "6e815bb9-81f3-46b5-b234-0d807fdbe518",
+    "pathId": "6eff1ff1-a428-479d-ad12-9333e4cf186c",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "c1644218-7275-411c-a193-be51473fdeb4",
+      "started_at": "2009-05-07T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2012-05-07"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "d1eca039-1394-48e5-b8ca-244459042a44",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "cf26b6a2-262f-4078-aa3d-67877798c006",
+    "pathId": "0d0bdb44-1f0d-4302-99fe-2abeba8c3b38",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "ab87b368-5943-4c57-bf4c-b24d1c836532",
+      "started_at": "2018-05-20T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2021-05-20"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "e9419550-ba4e-4fbf-8691-f74f43b0c72d",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "f174e0d6-0436-4477-85f6-5384d27feacf",
+    "pathId": "740e4352-dc44-4c28-ba7b-af93acf9a4b2",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "35ac2ac2-6118-40fa-93f6-8e4c4946d1fa",
+      "started_at": "2020-12-05T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2023-12-05"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "ebecc402-8c9d-421e-8127-aa74cf9353b7",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "f174e0d6-0436-4477-85f6-5384d27feacf",
+    "pathId": "0d8d4333-9a0f-43e3-bc41-4c0849eb0a2d",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "70de08f1-922b-4853-9674-1d1ed730e9b0",
+      "started_at": "2020-12-05T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2023-12-05"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "fefcd14c-de7a-4f45-90b6-c33543f4c557",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "74994558-9f53-4945-a000-d4fa53961539",
+    "pathId": "6eff1ff1-a428-479d-ad12-9333e4cf186c",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "ACTIVE",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "active",
+      "source_id": "4b20fb87-d49d-474f-b195-51070b4e19f1",
+      "started_at": "2012-01-31T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2015-01-31"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   },
+   {
+    "userCareerPlanId": "ffbe3c83-2d07-4327-8b45-9b99a727b934",
+    "tenantId": "86ba7a65-217f-48ba-8ce5-5c09b40a66b0",
+    "userId": "74994558-9f53-4945-a000-d4fa53961539",
+    "pathId": "0d0bdb44-1f0d-4302-99fe-2abeba8c3b38",
+    "targetPositionId": null,
+    "horizonMonths": null,
+    "status": "COMPLETED",
+    "metadata": {
+     "legacy": {
+      "notes": "Assigned based on role assessment",
+      "status": "completed",
+      "source_id": "431585c2-a03a-41c5-9f51-98f11e17027b",
+      "started_at": "2012-01-31T00:00:00",
+      "source_table": "employee_career_paths",
+      "target_completion": "2015-01-31"
+     }
+    },
+    "createdAt": "2026-06-03T17:47:31.344Z",
+    "updatedAt": "2026-06-03T17:47:31.344Z"
+   }
+  ],
+  "total": 9
+ },
+ "nota_profilo": "etichetta corretta dopo la corsa: USER non \u00e8 un profilo selezionabile (ADR-0066 D1), la sessione lavorava con MANAGER pi\u00f9 USER"
+}

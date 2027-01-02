@@ -51,20 +51,50 @@ export const UserPositionAssignmentListResponseSchema = z.object({
 });
 export type UserPositionAssignmentListResponse = z.infer<typeof UserPositionAssignmentListResponseSchema>;
 
+/** GET /v1/user-position-assignments/scheduled — le decisioni già approvate che aspettano la loro data. */
+export const ScheduledPositionDecisionQuerySchema = z.object({ positionId: z.uuid() });
+export const ScheduledPositionDecisionSchema = z.object({
+  approvalRequestId: z.uuid(),
+  action: z.enum(["ASSIGN", "TERMINATE", "TRANSFER"]),
+  userId: z.uuid(),
+  userDisplayName: z.string().nullable(),
+  /** La posizione che si prende, o quella che si lascia per una chiusura. */
+  positionId: z.uuid(),
+  positionTitle: z.string().nullable(),
+  /** Solo per un trasferimento: la posizione che si lascia. */
+  fromPositionId: z.uuid().nullable(),
+  fromPositionTitle: z.string().nullable(),
+  kind: z.string(),
+  /** L'ultimo giorno per una chiusura, il primo per le altre. */
+  date: z.string(),
+  /** La richiesta di annullarla, se qualcuno l'ha già proposta e non è ancora decisa. */
+  cancelRequestId: z.uuid().nullable(),
+  /** Falso quando la data è arrivata: la decisione si sta applicando, e non si annulla più. */
+  canCancel: z.boolean(),
+});
+export type ScheduledPositionDecision = z.infer<typeof ScheduledPositionDecisionSchema>;
+export const ScheduledPositionDecisionListSchema = z.object({ items: z.array(ScheduledPositionDecisionSchema) });
+export type ScheduledPositionDecisionList = z.infer<typeof ScheduledPositionDecisionListSchema>;
+
+/** POST /v1/user-position-assignments/scheduled/:id/cancel — propone di annullare una decisione che aspetta la
+ *  sua data. `id` è la richiesta con cui fu approvata. */
+export const CancelScheduledDecisionBodySchema = z.object({ reason: z.string().trim().min(3).max(500) });
+export type CancelScheduledDecisionBody = z.infer<typeof CancelScheduledDecisionBodySchema>;
+
 /** POST /v1/user-position-assignments — propone una nuova assegnazione (nessuna preesistente). */
 export const AssignPositionBodySchema = z.object({
   userId: z.uuid(),
   positionId: z.uuid(),
   kind: UserPositionAssignmentKindEnum.optional().default("PRIMARY"),
   fte: z.number().min(0.01).max(1).optional().default(1),
-  startDate: z.string(),
+  startDate: z.iso.date(),
   notes: z.string().max(2000).nullable().optional(),
 });
 export type AssignPositionBody = z.infer<typeof AssignPositionBodySchema>;
 
 /** POST /v1/user-position-assignments/:id/terminate — propone la chiusura dell'intervallo. */
 export const TerminatePositionAssignmentBodySchema = z.object({
-  endDate: z.string(),
+  endDate: z.iso.date(),
   notes: z.string().max(2000).nullable().optional(),
 });
 export type TerminatePositionAssignmentBody = z.infer<typeof TerminatePositionAssignmentBodySchema>;
@@ -72,7 +102,7 @@ export type TerminatePositionAssignmentBody = z.infer<typeof TerminatePositionAs
 /** POST /v1/user-position-assignments/:id/transfer — propone: termina la riga corrente, apre la nuova. */
 export const TransferPositionAssignmentBodySchema = z.object({
   newPositionId: z.uuid(),
-  startDate: z.string(),
+  startDate: z.iso.date(),
   notes: z.string().max(2000).nullable().optional(),
 });
 export type TransferPositionAssignmentBody = z.infer<typeof TransferPositionAssignmentBodySchema>;
@@ -80,7 +110,7 @@ export type TransferPositionAssignmentBody = z.infer<typeof TransferPositionAssi
 export const PositionAssignmentProposalSubmittedSchema = z.object({
   approvalRequestId: z.uuid(),
   status: z.string(),
-  action: z.enum(["ASSIGN", "TERMINATE", "TRANSFER"]),
+  action: z.enum(["ASSIGN", "TERMINATE", "TRANSFER", "CANCEL"]),
   /** Gli avvisi gerarchia-livelli che l'assegnazione introdurrebbe se fosse approvata (#265): avvisa, non blocca; sempre presente, vuoto se nessuno. */
   avvisiGerarchiaLivelli: z.array(AvvisoGerarchiaSchema),
 });

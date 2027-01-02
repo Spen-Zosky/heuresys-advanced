@@ -69,8 +69,12 @@ export const calibrationSessionsService = {
       throw new NotFoundError("CalibrationSession");
     }
     const scope = await resolveOrgReadScope(pool, actor);
+    // Un capo legge le discussioni sulle sue persone, mai quella su se stesso: l'area personale non
+    // mostra la calibrazione, e qui arriverebbe il voto di partenza con le ragioni della rettifica.
     const allowList =
-      scope.kind === "subtree" || scope.kind === "self" ? scope.userIdAllowList : undefined;
+      scope.kind === "subtree" || scope.kind === "self"
+        ? scope.userIdAllowList.filter((id) => id !== actor.userId)
+        : undefined;
     const page = await repo.listDiscussions(pool, sessionId, allowList);
     const items: Masked<CalibrationDiscussion>[] = page.items.map((d) =>
       masksUnderPlatformMandate(actor, "EVALUATION", d.subjectUserId)

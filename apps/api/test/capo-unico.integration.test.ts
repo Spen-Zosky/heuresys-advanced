@@ -182,6 +182,25 @@ describe("ADR-0069 D3 — i capi di ufficio e di filiale leggono obiettivi e val
       expect((cal.json() as { items: Record<string, unknown>[] }).items.filter((s) => Object.hasOwn(s, "summaryNotes"))).toEqual([]);
     });
   }
+
+  it("un capo legge le discussioni di calibrazione sulle sue persone, mai quella su se stesso", async () => {
+    const capo = await capoCon("TEAM_LEADER");
+    const sua = [...sotto(capo.id)][0]!;
+    const sessione = (await pool.query<{ id: string }>(
+      `SELECT s.calibration_session_id AS id FROM sys.sys_calibration_sessions s
+         JOIN sys.sys_users u ON u.user_tenant_id = s.calibration_session_tenant_id WHERE u.user_id = $1 ORDER BY 1 LIMIT 1`, [capo.id])).rows[0]!.id;
+    for (const chi of [capo.id, sua]) {
+      await pool.query(
+        `INSERT INTO sys.sys_calibration_discussions (calibration_discussion_session_id, calibration_discussion_tenant_id,
+                calibration_discussion_subject_user_id, calibration_discussion_notes)
+         SELECT $1, user_tenant_id, user_id, 'prova ADR-0069' FROM sys.sys_users WHERE user_id = $2
+         ON CONFLICT DO NOTHING`, [sessione, chi]);
+    }
+    const { cookie } = await entra(capo.email);
+    const d = (await get(`/v1/calibration-sessions/${sessione}/discussions`, cookie)).json() as { items: { subjectUserId: string }[] };
+    expect(d.items.map((x) => x.subjectUserId)).toContain(sua);
+    expect(d.items.map((x) => x.subjectUserId)).not.toContain(capo.id);
+  });
 });
 
 describe("ADR-0069 D4 — i nomi dei successori al capo del posto e all'HR, non a chi lo occupa", () => {

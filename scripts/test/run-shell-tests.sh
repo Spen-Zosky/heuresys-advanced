@@ -60,6 +60,54 @@ else
   printf '  \033[33mskip\033[0m shellcheck not installed here (gate active on CI runner)\n'
 fi
 
+# ------------------------------------------- B2. migrazioni una-tantum
+# 2027-01-02: `awk | grep -q` con pipefail riconosceva il segno «una-tantum» solo quasi sempre, e
+# sotto carico la catena RIAPPLICAVA migrazioni che cancellano righe. Qui gira il vero migrate.sh
+# su una catena finta, con uno psql finto che risponde dal registro della fixture.
+section "migrate.sh — una migrazione una-tantum gia' applicata si salta sempre"
+UT="$RUN_TMP/una-tantum"
+mkdir -p "$UT/bin" "$UT/bin-awk"
+cat > "$UT/bin/psql" <<'PSQL'
+#!/usr/bin/env bash
+[ "${FINTO_ROTTO:-}" = 1 ] && { echo "connessione rifiutata" >&2; exit 2; }
+case "$*" in
+  *to_regclass*) echo "${FINTO_REGISTRO:-t}" ;;
+  *file_name*) [ "${FINTO_REGISTRO:-t}" = t ] && cat "$UT_ALBERO/registro" || { echo "relation does not exist" >&2; exit 1; } ;;
+  *) echo toccato >> "$UT_ALBERO/toccato"; cat > /dev/null ;;
+esac
+PSQL
+# awk che sbaglia come sbagliava la pipe: dice «non e' una-tantum» e basta.
+printf '#!/usr/bin/env bash\ncase "$*" in *@migrate*) exit 1;; esac\nexec %s "$@"\n' "$(command -v awk)" > "$UT/bin-awk/awk"
+chmod +x "$UT/bin/psql" "$UT/bin-awk/awk"
+# Testata lunga come quelle vere (piu' di un blocco di scrittura di awk): e' li' che si perdeva il segno.
+{ echo '-- @migrate: once'; for i in $(seq 1 120); do echo "-- riga $i di una testata lunga che racconta perche' esiste questa migrazione"; done; echo 'SELECT 1;'; } > "$UT/modello.sql"
+UT_SHA="$(sha256sum < "$UT/modello.sql" | cut -d' ' -f1)"
+# albero <nome> <quante>: un repo minimo con tante una-tantum, tutte gia' nel registro
+albero() {
+  local d="$UT/$1" i
+  mkdir -p "$d/db/scripts" "$d/db/migrations" "$d/deploy/postgres"
+  cp db/scripts/migrate.sh "$d/db/scripts/"; cp deploy/postgres/env-proprietario.sh "$d/deploy/postgres/"
+  printf 'POSTGRES_HOST=finto\nPOSTGRES_PORT=1\nPOSTGRES_DB=finto\nPOSTGRES_USER=finto\nPOSTGRES_PASSWORD=finto\n' > "$d/.env"
+  for i in $(seq 100001 $((100000 + $2))); do cp "$UT/modello.sql" "$d/db/migrations/${i}_x.sql"; echo "${i}_x.sql|$UT_SHA" >> "$d/registro"; done
+}
+corsa() { UT_ALBERO="$UT/$1" PATH="${2:-$UT/bin}:$UT/bin:$PATH" HEURESYS_PROPRIETARIO_DB_ENV="$UT/assente" MIGRATE_DRY_RUN="${DRY:-1}" bash "$UT/$1/db/scripts/migrate.sh" "$UT/$1/.env" 2>&1; }
+# Dieci corse insieme si fanno carico a vicenda: 5000 riconoscimenti, zero errori ammessi.
+albero tante 500; UT_PID=""
+for g in $(seq 1 10); do corsa tante > "$UT/giro$g" & UT_PID="$UT_PID $!"; done
+# shellcheck disable=SC2086
+wait $UT_PID
+UT_OK="$(cat "$UT"/giro* | grep -c "applicherebbe 0 file, salterebbe 500")"
+if [ "$UT_OK" = 10 ]; then ok "5000 riconoscimenti sotto carico, nessuna una-tantum da riapplicare"; else fail "una-tantum da riapplicare sotto carico: $(cat "$UT"/giro* | grep applicherebbe | sort | uniq -c | tr '\n' ';')"; fi
+albero una 1
+o="$(FINTO_ROTTO=1 corsa una)"; r=$?
+if [ $r != 0 ] && printf '%s' "$o" | grep 'FERMO: il registro' >/dev/null; then ok "registro illeggibile: si ferma, non lo crede vuoto"; else fail "registro illeggibile: exit $r ($o)"; fi
+o="$(FINTO_REGISTRO=f corsa una)"; r=$?
+if [ $r = 0 ] && printf '%s' "$o" | grep 'applicherebbe 1 file, salterebbe 0' >/dev/null; then ok "database nuovo, senza registro: applica tutto"; else fail "database nuovo: exit $r ($o)"; fi
+o="$(DRY=0 corsa una "$UT/bin-awk")"; r=$?
+if [ $r != 0 ] && [ ! -e "$UT/una/toccato" ] && printf '%s' "$o" | grep 'FERMO: 100001_x.sql' >/dev/null; then ok "segno letto in due modi diversi: si ferma prima di toccare il database"; else fail "segno discorde: exit $r ($o)"; fi
+echo '-- cambiata' >> "$UT/una/db/migrations/100001_x.sql"; o="$(corsa una)"
+if printf '%s' "$o" | grep 'applicherebbe 1 file, salterebbe 0' >/dev/null; then ok "una-tantum cambiata dopo l'applicazione: torna ad applicarsi"; else fail "una-tantum cambiata: $o"; fi
+
 # ------------------------------------- C. env-key-merge.sh merge core (fixtures)
 section "env-key-merge.sh — merge_env_into fixtures (ENV_MERGE_LOCAL)"
 T="$(mktemp -d)"   # sotto RUN_TMP: lo ripulisce il trap EXIT di testa

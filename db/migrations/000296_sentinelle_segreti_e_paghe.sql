@@ -87,7 +87,9 @@ WITH ultima AS (
                            FROM sys.sys_variable_pay_calculations v
                           WHERE v.variable_pay_calculation_user_id = x.uid
                             AND extract(year FROM v.variable_pay_calculation_period_start)
-                                = extract(year FROM x.inizio_periodo) - 1), 0)
+                                = extract(year FROM x.inizio_periodo) - 1
+                            -- un premio registrato dopo la chiusura della busta non poteva esserci dentro
+                            AND v.created_at::date <= x.fine_periodo), 0)
              ELSE 0 END AS premio,
              coalesce((SELECT (x.fine_periodo + 1 - e.user_employment_hire_date)::numeric
                               / (x.fine_periodo + 1 - x.inizio_periodo)

@@ -312,10 +312,11 @@ if [ "$SOLO_STORIA" = 1 ]; then
   # Il bersaglio è la copia (ENV_TMP) e i rapporti vanno nel registro della corsa, mai fra quelli della produzione.
   storia() {
     if ENV_FILE="$ENV_TMP" STORIA36_REPORT_DURABLE_DIR="$REG/storia36-$1" bash "$ROOT/db/scripts/storia36.sh" "${@:2}" > "$REG/$1.out" 2>&1; then
-      say "$1: verde ($(grep -h -c '\[OK\]' "$REG/storia36-$1"/custodia-*.md) controlli e autotest [OK])"
+      # Il rapporto ripete le righe nel log grezzo: si contano solo quelle prima di <details>.
+      say "$1: verde ($(sed '/<details>/,$d' "$REG/storia36-$1"/custodia-*.md | grep -c '\[OK\] ' || true) controlli e autotest [OK])"
     else
-      say "ROSSO: $1 (vedi $REG/$1.out)"; tail -10 "$REG/$1.out" >&2
-      grep -h -E '\[ROSSO\]|ERROR' "$REG/storia36-$1"/custodia-*.md 2>/dev/null | sort -u | head -20 >&2; ROSSO=1
+      ROSSO=1; say "ROSSO: $1 (vedi $REG/$1.out)"; tail -10 "$REG/$1.out" >&2
+      grep -h -E '\[ROSSO\]|ERROR' "$REG/storia36-$1"/custodia-*.md 2>/dev/null | sort -u | head -20 >&2 || true
     fi
   }
   log "3. custodia della storia RTL sulla copia, con i dati di oggi"

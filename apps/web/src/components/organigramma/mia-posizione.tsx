@@ -19,6 +19,7 @@ import { useFormat } from "@/lib/format";
 import { isApiError } from "@/lib/api/errors";
 import { righe } from "@/lib/organigramma-blocchi";
 import { iniziali, miaPosizione } from "@/lib/mia-posizione";
+import { useRubrica } from "@/lib/leggibile";
 import { Riferimento, useScheda, type TipoScheda } from "@/components/scheda-rapida";
 import { StatoCaricamento, StatoErrore, StatoVuoto } from "@/components/stato-pagina";
 import { AreaNavigabile, ATTR_OGGETTO } from "./area-navigabile";
@@ -53,6 +54,7 @@ export function MiaPosizione({ testId = "mia-posizione" }: { testId?: string }) 
   const qc = useQueryClient();
   const io = useQuery({ queryKey: ["me", "profile"], queryFn: ({ signal }) => apiFetch<{ userId: string }>("/v1/me/profile", { signal }), retry: false, staleTime: 300_000 });
   const q = useOrganigramma(null);
+  const rubrica = useRubrica();
   const schede = useScheda();
   const m = useMemo(() => miaPosizione(q.data, io.data?.userId), [q.data, io.data?.userId]);
 
@@ -84,7 +86,8 @@ export function MiaPosizione({ testId = "mia-posizione" }: { testId?: string }) 
   const hP = bp.length ? yP[yP.length - 1]! + bp[bp.length - 1]!.h : TESTA;
   const larghezza = COL2 + 2 * R + 12 + PW + 4;
   const altezza = Math.max(hU, hP) + 4;
-  const capo = m.riporti.length > 1 ? m.riporti[m.riporti.length - 2]! : null;
+  const io_ = rubrica.data?.persone.find((p) => p.id === io.data?.userId);
+  const capo = io_?.capoId ? rubrica.data?.persone.find((p) => p.id === io_.capoId) : undefined;
   const unitaMia = m.unita[m.unita.length - 1];
 
   const oggetto = (f: (() => void) | undefined, etichetta: string) => ({
@@ -104,8 +107,8 @@ export function MiaPosizione({ testId = "mia-posizione" }: { testId?: string }) 
         <span><span className="text-muted-foreground">{t("miaPosizione.posizione")}: </span><Riferimento tipo="posizione" id={m.posizioneId}>{m.posizione}</Riferimento></span>
         {unitaMia ? <span><span className="text-muted-foreground">{t("miaPosizione.unita")}: </span><Riferimento tipo="unita" id={unitaMia.id}>{unitaMia.nome}</Riferimento></span> : null}
         <span>
-          <span className="text-muted-foreground">{t("miaPosizione.riportiA")}: </span>
-          {capo?.titolareId ? <Riferimento tipo="persona" id={capo.titolareId}>{capo.titolare}</Riferimento> : capo ? <Riferimento tipo="posizione" id={capo.id}>{capo.titolo}</Riferimento> : t("miaPosizione.nessuno")}
+          <span className="text-muted-foreground">{t("miaPosizione.responsabile")}: </span>
+          {capo ? <Riferimento tipo="persona" id={capo.id}>{capo.etichetta}</Riferimento> : rubrica.isLoading ? "…" : t("miaPosizione.nessuno")}
         </span>
         <span><span className="text-muted-foreground">{t("miaPosizione.tiRiportano")}: </span>{m.tiRiportano ? t("miaPosizione.posizioni", { count: m.tiRiportano }) : t("miaPosizione.nessuno")}</span>
         <span className="ml-auto text-xs text-muted-foreground" data-testid={`${testId}-calcolato`}>{t("organigramma.calcolato", { quando: fmt.dataOra(q.data!.calcolatoIl) })}</span>

@@ -18,7 +18,8 @@ import type {
 } from "@heuresys/shared";
 import * as repo from "./repository.js";
 import { findPoolById } from "../succession-pools/repository.js";
-import { resolveOrgReadScope, canReadOrgTarget } from "../../lib/scope/resolver.js";
+import { resolveOrgReadScope, canReadOrgTarget, type OrgReadScope } from "../../lib/scope/resolver.js";
+import { postiSottoDiMe } from "../../lib/scope/org.js";
 import { masksUnderPlatformMandate, maskFields } from "../../lib/scope/mask.js";
 
 /**
@@ -28,6 +29,15 @@ import { masksUnderPlatformMandate, maskFields } from "../../lib/scope/mask.js";
  */
 const CANDIDATE_JUDGMENT_FIELDS = ["readinessLevel"] as const;
 
+/**
+ * ADR-0069 D4 — per chi legge per catena, i nomi dei successori solo dei posti sopra cui sta (più le
+ * proprie candidature); un mandato sul tenant (HR, DPO, piattaforma) non ha questo filtro.
+ */
+export async function nomiPerCatena(actor: ActorContext, scope: OrgReadScope): Promise<repo.NomiPer | undefined> {
+  if (scope.kind === "all" || scope.kind === "tenant") return undefined;
+  return { userId: actor.userId, posti: scope.kind === "subtree" ? await postiSottoDiMe(pool, actor.userId) : [] };
+}
+
 export const successorCandidatesService = {
   async list(actor: ActorContext, query: SuccessorCandidateListQuery) {
     // ADR-0027 F3: filter the list by the actor's organizational read scope (D-50).
@@ -35,7 +45,8 @@ export const successorCandidatesService = {
     const tenantId = scope.kind === "all" ? undefined : scope.tenantId;
     const userIdAllowList =
       scope.kind === "subtree" || scope.kind === "self" ? scope.userIdAllowList : undefined;
-    const page = await repo.listCandidates(pool, { tenantId, userIdAllowList, query });
+    const nomiPer = await nomiPerCatena(actor, scope);
+    const page = await repo.listCandidates(pool, { tenantId, userIdAllowList, nomiPer, query });
     if (!masksUnderPlatformMandate(actor, "EVALUATION", null)) return page;
     return {
       ...page,
@@ -74,6 +85,8 @@ export const successorCandidatesService = {
     if (!(await canReadOrgTarget(pool, actor, target.userId, target.tenantId))) {
       throw new NotFoundError("SuccessorCandidate");
     }
+    const nomiPer = await nomiPerCatena(actor, await resolveOrgReadScope(pool, actor));
+    if (nomiPer && !(await repo.candidaturaNominabile(pool, id, nomiPer))) throw new NotFoundError("SuccessorCandidate");
     return masksUnderPlatformMandate(actor, "EVALUATION", target.userId)
       ? maskFields(target, CANDIDATE_JUDGMENT_FIELDS)
       : target;

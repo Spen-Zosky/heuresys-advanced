@@ -23,6 +23,7 @@ import type { DataClass } from "../../lib/scope/data-classes.js";
 import { normalizzaCompetenze } from "../learning-gaps/repository.js";
 import { CRESCITA_SQL, GUIDA_CARRIERA_SQL, MIA_POSIZIONE_SQL } from "../../lib/carriera/crescita.js";
 import { PARTECIPANTI_OGGI_SQL } from "../../lib/scope/functional.js";
+import { capoDellaPersona } from "../../lib/scope/org.js";
 import { messaggioDellAvviso } from "../../lib/notifications/messaggi.js";
 
 export type DbConnector = Pool | PoolClient;
@@ -192,6 +193,17 @@ export async function upsertProfile(
   );
 }
 
+/** Il capo della persona (ADR-0069 D2), scritto «Cognome, Nome»; null per chi non ne ha uno. */
+async function nomeDelCapo(q: DbConnector, userId: string): Promise<string | null> {
+  const capo = await capoDellaPersona(q, userId);
+  if (!capo) return null;
+  const r = await q.query<{ nome: string | null }>(
+    `SELECT concat_ws(', ', NULLIF(trim(user_last_name), ''), NULLIF(trim(user_first_name), '')) AS nome
+       FROM sys.sys_users WHERE user_id = $1`, [capo],
+  );
+  return r.rows[0]?.nome || null;
+}
+
 /* --- extended profile (full aggregate — anagraphic satellites, mig 000164) -- */
 
 export async function loadProfileFull(q: DbConnector, userId: string, roles: string[]): Promise<MeProfileFull | null> {
@@ -205,7 +217,7 @@ export async function loadProfileFull(q: DbConnector, userId: string, roles: str
   const u = userRes.rows[0];
   if (!u) return null;
 
-  const [demoRes, docsRes, addrRes, famRes, eduRes, bankRes, empRes, orgRes] = await Promise.all([
+  const [demoRes, docsRes, addrRes, famRes, eduRes, bankRes, empRes, orgRes, capo] = await Promise.all([
     q.query<{
       middle_name: string | null; birth_date: string | null; birth_place: string | null;
       gender: string | null; nationality: string | null; marital_status: string | null; tax_id: string | null;
@@ -275,39 +287,12 @@ export async function loadProfileFull(q: DbConnector, userId: string, roles: str
               to_char(user_employment_termination_date,'YYYY-MM-DD') AS termination_date,
               user_employment_termination_reason AS termination_reason, user_employment_status AS status
          FROM sys.sys_user_employment WHERE user_employment_user_id = $1`, [userId]),
-    q.query<{ position_code: string | null; position_title: string | null; org_unit_name: string | null; manager_name: string | null }>(
+    q.query<{ position_code: string | null; position_title: string | null; org_unit_name: string | null }>(
       `SELECT p.position_code, p.position_title,
-              ou.organization_unit_name AS org_unit_name,
-              COALESCE(
-                -- il responsabile e' chi TIENE la posizione di destinazione (I1: titolare e
-                -- proprietario sono distinti); il proprietario resta come ripiego.
-                (SELECT (tu.user_last_name || ', ' || tu.user_first_name)
-                   FROM sys.sys_user_position_assignments ta
-                   JOIN sys.sys_users tu ON tu.user_id = ta.user_position_assignment_user_id
-                  WHERE ta.user_position_assignment_position_id = p.position_reports_to_position_id
-                    AND ta.user_position_assignment_kind = 'PRIMARY'
-                    AND ta.user_position_assignment_status = 'ACTIVE'
-                  ORDER BY ta.user_position_assignment_start_date DESC NULLS LAST
-                  LIMIT 1),
-                mu.user_last_name || ', ' || mu.user_first_name) AS manager_name
+              ou.organization_unit_name AS org_unit_name
          FROM sys.sys_user_position_assignments a
          JOIN sys.sys_positions p ON p.position_id = a.user_position_assignment_position_id
          LEFT JOIN sys.sys_organization_units ou ON ou.organization_unit_id = p.position_organization_unit_id
-         LEFT JOIN sys.sys_positions mp ON mp.position_id = p.position_reports_to_position_id
-         -- Il responsabile è il TITOLARE della posizione a cui si riporta (incarico PRIMARY ACTIVE),
-         -- non il suo proprietario (I1: proprietario e titolare sono distinti). Il 15/11/2026, con il
-         -- proprietario, 126 persone su 161 vedevano «Responsabile: —» (rilievo forense D2-01).
-         -- Il proprietario resta come ripiego, per la posizione superiore scoperta.
-         LEFT JOIN LATERAL (
-               SELECT ma.user_position_assignment_user_id AS user_id
-                 FROM sys.sys_user_position_assignments ma
-                WHERE ma.user_position_assignment_position_id = mp.position_id
-                  AND ma.user_position_assignment_status = 'ACTIVE'
-                ORDER BY (ma.user_position_assignment_kind = 'PRIMARY') DESC,
-                         ma.user_position_assignment_start_date DESC NULLS LAST, ma.user_position_assignment_user_id
-                LIMIT 1
-         ) mt ON true
-         LEFT JOIN sys.sys_users mu ON mu.user_id = coalesce(mt.user_id, mp.position_owner_user_id)
         WHERE a.user_position_assignment_user_id = $1
           AND a.user_position_assignment_kind = 'PRIMARY'
           -- come sopra: l'ordinamento da solo non basta, un incarico chiuso di
@@ -315,6 +300,8 @@ export async function loadProfileFull(q: DbConnector, userId: string, roles: str
           AND a.user_position_assignment_status = 'ACTIVE'
         ORDER BY a.user_position_assignment_start_date DESC NULLS LAST
         LIMIT 1`, [userId]),
+    // «Responsabile»: il capo unico di ADR-0069 D2, lo stesso che approva ferie e note spese.
+    nomeDelCapo(q, userId),
   ]);
 
   const d = demoRes.rows[0];
@@ -360,7 +347,7 @@ export async function loadProfileFull(q: DbConnector, userId: string, roles: str
       orgUnit: org?.org_unit_name ?? null,
       location: null,
       costCenter: null,
-      managerName: org?.manager_name ?? null,
+      managerName: capo,
       positionCode: org?.position_code ?? null,
       positionTitle: org?.position_title ?? null,
     },

@@ -30,28 +30,8 @@ describe("portale personale: rilievi D2 del controllo forense", () => {
   beforeAll(async () => { suite = await buildTestApp(); });
   afterAll(async () => { await suite.app.close(); await closePool(); });
 
-  it("D2-01: il responsabile e' il TITOLARE della posizione di destinazione, in forma «Cognome, Nome»", async () => {
-    // una persona la cui posizione risponde a una posizione tenuta da qualcuno e senza proprietario
-    const { rows } = await pool.query<{ email: string; resp: string }>(
-      `SELECT u.user_email AS email, (tu.user_last_name || ', ' || tu.user_first_name) AS resp
-         FROM sys.sys_user_position_assignments a
-         JOIN sys.sys_users u ON u.user_id = a.user_position_assignment_user_id
-         JOIN sys.sys_positions p ON p.position_id = a.user_position_assignment_position_id
-         JOIN sys.sys_positions mp ON mp.position_id = p.position_reports_to_position_id
-         JOIN sys.sys_user_position_assignments ta ON ta.user_position_assignment_position_id = mp.position_id
-              AND ta.user_position_assignment_kind = 'PRIMARY' AND ta.user_position_assignment_status = 'ACTIVE'
-         JOIN sys.sys_users tu ON tu.user_id = ta.user_position_assignment_user_id
-        WHERE a.user_position_assignment_kind = 'PRIMARY' AND a.user_position_assignment_status = 'ACTIVE'
-          AND mp.position_owner_user_id IS NULL
-          AND u.user_email LIKE '%@rtl-bank.org' AND u.user_status = 'ACTIVE'
-        ORDER BY u.user_email LIMIT 1`,
-    );
-    const target = rows[0];
-    expect(target, "serve almeno una persona con responsabile titolare e posizione senza proprietario").toBeDefined();
-    const r = await get(await cookieOf(target!.email), "/v1/me/profile/full");
-    expect(r.statusCode).toBe(200);
-    expect((r.json() as { organization: { managerName: string | null } }).organization.managerName).toBe(target!.resp);
-  });
+  // D2-01 (il responsabile non è mai vuoto per chi ne ha uno) vive in `capo-unico.integration.test.ts`:
+  // dal 2027-01-02 il responsabile è quello dell'unità (ADR-0069 D2).
 
   it("D2-03 e D2-16: analisi = ferie dell'anno in corso e competenze possedute", async () => {
     const email = "antonio.parisi@rtl-bank.org";

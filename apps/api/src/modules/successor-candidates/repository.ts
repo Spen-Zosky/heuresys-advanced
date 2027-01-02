@@ -28,6 +28,17 @@ interface Row {
   pool_name?: string | null;
 }
 
+/** Chi guarda per catena: la propria persona e i posti sopra cui sta (`postiSottoDiMe`). */
+export interface NomiPer { userId: string; posti: string[] }
+
+/** La candidatura `sys_successor_candidates` si può nominare a chi guarda: è sua, o il posto è sotto di lui. */
+export function nominabile(filtro: NomiPer, params: unknown[]): string {
+  params.push(filtro.userId, filtro.posti);
+  return `(successor_candidate_user_id = $${params.length - 1}
+           OR successor_candidate_pool_id IN (SELECT sp.succession_pool_id FROM sys.sys_succession_pools sp
+                                               WHERE sp.succession_pool_position_id = ANY($${params.length}::uuid[])))`;
+}
+
 const COLS = `successor_candidate_id, successor_candidate_pool_id, successor_candidate_tenant_id,
   successor_candidate_user_id, successor_candidate_status, successor_candidate_readiness_level,
   successor_candidate_metadata, created_at, updated_at`;
@@ -55,6 +66,8 @@ export async function listCandidates(
     /** Restrict to candidates whose user is in this set (org sub-tree / self, ADR-0027
      *  F3). undefined = no restriction; empty = nobody is visible. */
     userIdAllowList?: string[];
+    /** ADR-0069 D4: le candidature a questi posti, più le proprie. undefined = nessun filtro (mandato). */
+    nomiPer?: NomiPer;
     query: SuccessorCandidateListQuery;
   },
 ): Promise<{ items: SuccessorCandidate[]; total: number }> {
@@ -72,6 +85,7 @@ export async function listCandidates(
     params.push(filter.userIdAllowList);
     where.push(`successor_candidate_user_id = ANY($${params.length}::uuid[])`);
   }
+  if (filter.nomiPer) where.push(nominabile(filter.nomiPer, params));
   if (filter.query.poolId) {
     params.push(filter.query.poolId);
     where.push(`successor_candidate_pool_id = $${params.length}`);
@@ -134,6 +148,14 @@ export async function getReadinessDistribution(
   const items = res.rows.map((r) => ({ readinessLevel: r.readiness_level, count: Number(r.count) }));
   const total = items.reduce((sum, i) => sum + i.count, 0);
   return { items, total };
+}
+
+/** La candidatura si può nominare a chi guarda (vedi {@link nominabile}). */
+export async function candidaturaNominabile(q: DbConnector, id: string, filtro: NomiPer): Promise<boolean> {
+  const params: unknown[] = [id];
+  const r = await q.query(
+    `SELECT 1 FROM sys.sys_successor_candidates WHERE successor_candidate_id = $1 AND ${nominabile(filtro, params)}`, params);
+  return (r.rowCount ?? 0) > 0;
 }
 
 export async function findCandidateById(q: DbConnector, id: string): Promise<SuccessorCandidate | null> {

@@ -133,15 +133,13 @@ function Corpo({ passo, ix, blocchi }: { passo: Passo; ix: Indici; blocchi: Unit
   if (passo.tipo === "persona") {
     const p = ix.persone.get(passo.id);
     if (!p) return <p className="text-sm text-muted-foreground">{t("schedaRapida.personaFuori")}</p>;
-    const pos = p.posizioneId ? ix.posizioni.get(p.posizioneId) : undefined;
-    const capo = pos?.riportaAId ? ix.posizioni.get(pos.riportaAId) : undefined;
     const colleghi = [...ix.persone.values()].filter((x) => x.unitaId && x.unitaId === p.unitaId && x.id !== p.id);
     return (
       <>
         <dl className="divide-y divide-border">
           <Riga etichetta={t("schedaRapida.posizione")}>{rif("posizione", p.posizioneId)}</Riga>
           <Riga etichetta={t("schedaRapida.unita")}>{rif("unita", p.unitaId)}</Riga>
-          <Riga etichetta={t("schedaRapida.riportaA")}>{capo?.titolareId ? rif("persona", capo.titolareId) : capo ? rif("posizione", capo.id) : null}</Riga>
+          <Riga etichetta={t("schedaRapida.responsabile")}>{rif("persona", p.capoId)}</Riga>
           <Riga etichetta={t("schedaRapida.stato")}>{p.attiva ? t("schedaRapida.attiva") : t("schedaRapida.nonAttiva")}</Riga>
         </dl>
         <Elenco titolo={t("schedaRapida.stessaUnita")} voci={colleghi.slice(0, 50).map((c) => ({ tipo: "persona", id: c.id, nome: c.etichetta, nota: c.posizione }))} />

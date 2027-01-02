@@ -2117,7 +2117,7 @@
     "description": "Where you sit in the organization: the chain of units from General Management down to yours, and the reporting line up to your position. Calculated from today's data.",
     "posizione": "Position",
     "unita": "Unit",
-    "riportiA": "You report to",
+    "responsabile": "Manager",
     "tiRiportano": "Reporting to you",
     "nessuno": "nobody",
     "posizioni_one": "{{count}} position",

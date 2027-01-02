@@ -10,13 +10,14 @@
  */
 import { pool } from "../../db/client.js";
 import { perimetroClienti, type ActorContext } from "../../lib/actor.js";
+import { capiDellePersone } from "../../lib/scope/org.js";
 import type { RubricaResponse } from "@heuresys/shared";
 
 export async function leggiRubrica(actor: ActorContext): Promise<RubricaResponse> {
   const perimetro = perimetroClienti(actor);
   const tenants = perimetro === undefined ? null : [...perimetro];
 
-  const persone = await pool.query<RubricaResponse["persone"][number]>(
+  const persone = await pool.query<Omit<RubricaResponse["persone"][number], "capoId">>(
     `SELECT u.user_id AS id, u.user_email AS email,
             CASE WHEN nullif(trim(u.user_last_name), '') IS NOT NULL AND nullif(trim(u.user_first_name), '') IS NOT NULL
                    THEN trim(u.user_last_name) || ', ' || trim(u.user_first_name)
@@ -82,5 +83,6 @@ export async function leggiRubrica(actor: ActorContext): Promise<RubricaResponse
     [tenants],
   );
 
-  return { persone: persone.rows, posizioni: posizioni.rows, unita: unita.rows };
+  const capi = await capiDellePersone(pool, persone.rows.map((p) => p.id));
+  return { persone: persone.rows.map((p) => ({ ...p, capoId: capi.get(p.id) ?? null })), posizioni: posizioni.rows, unita: unita.rows };
 }

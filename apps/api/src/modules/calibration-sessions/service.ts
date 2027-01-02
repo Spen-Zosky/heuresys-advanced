@@ -29,16 +29,25 @@ function catalogTenant(actor: ActorContext): string | undefined {
   return isPlatform(actor) ? undefined : actor.tenantId ?? undefined;
 }
 
-function sealSession(actor: ActorContext, s: CalibrationSession): Masked<CalibrationSession> {
-  return masksUnderPlatformMandate(actor, "EVALUATION", null)
-    ? maskFields(s, SESSION_AGGREGATE_FIELDS)
-    : s;
+/**
+ * Le note di sintesi riassumono giudizi su tutte le persone della sessione, che può non essere della
+ * catena di chi guarda: le legge chi ha un mandato sul tenant. Un capo (ADR-0069 D3) vede la sessione
+ * e le discussioni sulle sue persone, le note arrivano nascoste e dichiarate in `masked`.
+ */
+async function nascondeLeNote(actor: ActorContext): Promise<boolean> {
+  if (masksUnderPlatformMandate(actor, "EVALUATION", null)) return true;
+  const scope = await resolveOrgReadScope(pool, actor);
+  return scope.kind === "subtree" || scope.kind === "self";
 }
+
+const sealSession = (nascondi: boolean, s: CalibrationSession): Masked<CalibrationSession> =>
+  nascondi ? maskFields(s, SESSION_AGGREGATE_FIELDS) : s;
 
 export const calibrationSessionsService = {
   async list(actor: ActorContext, query: CalibrationSessionListQuery) {
     const page = await repo.listSessions(pool, catalogTenant(actor), query);
-    return { ...page, items: page.items.map((s) => sealSession(actor, s)) };
+    const nascondi = await nascondeLeNote(actor);
+    return { ...page, items: page.items.map((s) => sealSession(nascondi, s)) };
   },
 
   async getById(actor: ActorContext, id: string) {
@@ -47,7 +56,7 @@ export const calibrationSessionsService = {
       throw new NotFoundError("CalibrationSession");
     }
     const participants = await repo.listParticipants(pool, id);
-    return { session: sealSession(actor, session), participants };
+    return { session: sealSession(await nascondeLeNote(actor), session), participants };
   },
 
   /** Le discussioni della sessione, limitate ai soggetti che l'attore puo'

@@ -3,7 +3,7 @@ import { costruisci, nomeOOmissis } from "./leggibile-nucleo";
 import { formati } from "./format";
 
 const rubrica = {
-  persone: [{ id: "2208f6e5-3d60-47cc-9664-42e45c196bae", email: "xenia.leone@rtl-bank.org", etichetta: "Leone, Xenia", posizione: null, unita: null, posizioneId: null, unitaId: null, attiva: true }],
+  persone: [{ id: "2208f6e5-3d60-47cc-9664-42e45c196bae", email: "xenia.leone@rtl-bank.org", etichetta: "Leone, Xenia", posizione: null, unita: null, posizioneId: null, unitaId: null, capoId: null, attiva: true }],
   posizioni: [{ id: "08dfa814-de0a-4d93-b1c9-87b9badf1fff", codice: "POS-1", titolo: "Cassiere", unita: "Filiale Monza", titolare: null, unitaId: null, titolareId: null, riportaAId: null, criticita: null, attiva: true }],
   unita: [],
 };

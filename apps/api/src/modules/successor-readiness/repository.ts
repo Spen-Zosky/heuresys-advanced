@@ -11,6 +11,8 @@ import type {
   CreateSuccessorReadinessBody,
 } from "@heuresys/shared";
 
+import { nominabile, type NomiPer } from "../successor-candidates/repository.js";
+
 export type DbConnector = Pool | PoolClient;
 
 interface Row {
@@ -43,7 +45,7 @@ function toRd(r: Row): SuccessorReadiness {
 
 export async function listReadiness(
   q: DbConnector,
-  filter: { tenantId?: string; userIdAllowList?: string[]; query: SuccessorReadinessListQuery },
+  filter: { tenantId?: string; userIdAllowList?: string[]; nomiPer?: NomiPer; query: SuccessorReadinessListQuery },
 ): Promise<{ items: SuccessorReadiness[]; total: number }> {
   const where: string[] = [];
   const params: unknown[] = [];
@@ -59,6 +61,10 @@ export async function listReadiness(
     where.push(
       `successor_readiness_candidate_id IN (SELECT successor_candidate_id FROM sys.sys_successor_candidates WHERE successor_candidate_user_id = ANY($${params.length}::uuid[]))`,
     );
+  }
+  if (filter.nomiPer) {
+    // ADR-0069 D4: la stessa regola delle candidature da cui la prontezza dipende.
+    where.push(`successor_readiness_candidate_id IN (SELECT successor_candidate_id FROM sys.sys_successor_candidates WHERE ${nominabile(filter.nomiPer, params)})`);
   }
   if (filter.query.candidateId) {
     params.push(filter.query.candidateId);

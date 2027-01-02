@@ -56,6 +56,7 @@ import {
   testoSegnalazioneSuccessione,
 } from "../../lib/notifications/messaggi.js";
 import * as repo from "./repository.js";
+import { capoDellUnita } from "../../lib/scope/org.js";
 
 type Base = "CATENA" | "MANDATO_HR";
 
@@ -185,7 +186,7 @@ export async function destinatari(db: repo.Db, r: Rilevazione, mandatoHr: string
   const out: Destinazione[] = [];
   const basi = SEGNALATORI[r.signalerCode].to;
   if (basi.includes("CATENA") && r.unitId) {
-    const capo = await repo.capoPiuVicino(db, r.unitId, r.esclusi);
+    const capo = await capoDellUnita(db, r.unitId, r.esclusi);
     if (capo) out.push({ userId: capo, basis: "CATENA" });
   }
   for (const u of basi.includes("MANDATO_HR") ? mandatoHr : []) {

@@ -22,7 +22,7 @@ import { loginRaw } from "./helpers/login.js";
 import { pool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 import { isRealPerson } from "../scripts/derive-access.mjs";
-import { findPersonApproverUserId } from "../src/modules/time-off/repository.js";
+import { capoDellaPersona } from "../src/lib/scope/org.js";
 
 interface S { cookies: Map<string, string>; csrfToken: string; userId: string }
 const ch = (c: Map<string, string>) => [...c.entries()].map(([n, v]) => `${n}=${v}`).join("; ");
@@ -95,8 +95,8 @@ describe("#34 B3 — time-off request → manager approval → applied effect", 
     // giorni disponibili, ed entrambi possono autenticarsi. La coppia viene ordinata
     // per email, quindi la scelta e' deterministica e non dipende dal planner.
     // Giro 1 (G1-13, 8/12/2026): l'approvatore non è più il titolare della posizione a cui si
-    // riporta, ma chi la persona la può vedere (`findPersonApproverUserId`: il capo per riporto se
-    // guida un'unità della catena, altrimenti il capo d'unità più vicino salendo). La coppia si
+    // riporta. Dal 2027-01-02 (ADR-0069 D2) è il capo unico: il responsabile dell'unità
+    // (`capoDellaPersona`, provato a parte in `capo-unico.integration.test.ts`). La coppia si
     // sceglie quindi con la stessa funzione che userà il servizio: prima i richiedenti possibili,
     // poi il loro approvatore, che deve poter autenticarsi e applicare la richiesta.
     const richiedenti = await pool.query<{ id: string; email: string }>(
@@ -116,7 +116,7 @@ describe("#34 B3 — time-off request → manager approval → applied effect", 
     );
     let scelta: { richiedente: string; approvatore: string } | undefined;
     for (const r of richiedenti.rows) {
-      const approvatore = await findPersonApproverUserId(pool, r.id);
+      const approvatore = await capoDellaPersona(pool, r.id);
       if (!approvatore) continue;
       // e il capo deve poter APPLICARE la richiesta: il passo finale del flusso
       // chiede 'approval:create'. Il permesso si interroga sulla mappa RBAC viva,

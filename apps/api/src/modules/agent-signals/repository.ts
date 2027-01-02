@@ -278,30 +278,6 @@ export async function buchiACatena(db: Db): Promise<BucoACatena[]> {
   return r.rows;
 }
 
-/** Chi dirige l'unità più vicina sopra (o uguale a) `unitId`, escludendo `esclusi`; persone attive. */
-export async function capoPiuVicino(db: Db, unitId: string, esclusi: string[]): Promise<string | null> {
-  const r = await db.query<{ user_id: string }>(
-    `WITH RECURSIVE su AS (
-       SELECT o.organization_unit_id, o.organization_unit_parent_id, 0 AS depth
-         FROM sys.sys_organization_units o WHERE o.organization_unit_id = $1
-       UNION ALL
-       SELECT o.organization_unit_id, o.organization_unit_parent_id, su.depth + 1
-         FROM sys.sys_organization_units o JOIN su ON o.organization_unit_id = su.organization_unit_parent_id
-        WHERE su.depth < 64
-     )
-     SELECT o.organization_unit_manager_user_id::text AS user_id
-       FROM su
-       JOIN sys.sys_organization_units o ON o.organization_unit_id = su.organization_unit_id
-       JOIN sys.sys_users u ON u.user_id = o.organization_unit_manager_user_id AND u.user_status = 'ACTIVE'
-      WHERE o.organization_unit_is_active
-        AND NOT (o.organization_unit_manager_user_id = ANY($2::uuid[]))
-      ORDER BY su.depth
-      LIMIT 1`,
-    [unitId, esclusi],
-  );
-  return r.rows[0]?.user_id ?? null;
-}
-
 /** Le persone attive del tenant con il mandato HR. */
 export async function personeConMandatoHr(db: Db, tenantId: string): Promise<string[]> {
   const r = await db.query<{ user_id: string }>(

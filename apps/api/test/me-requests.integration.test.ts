@@ -13,7 +13,7 @@ import { loginRaw } from "./helpers/login.js";
 import { closePool, pool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 import { isRealPerson } from "../scripts/derive-access.mjs";
-import { findPersonApproverUserId } from "../src/modules/time-off/repository.js";
+import { capoDellaPersona } from "../src/lib/scope/org.js";
 import type { MeRequestListResponse, MeRequestSubmitted } from "@heuresys/shared";
 
 interface S { cookies: string; csrfToken: string; userId: string }
@@ -41,7 +41,7 @@ beforeAll(async () => {
   suite = await buildTestApp();
   // Una persona e chi ne approva le richieste, entrambi con le credenziali di prova (fattore MFA
   // registrato). Giro 1 (G1-13, 8/12/2026): chi approva è chi può vedere la persona
-  // (`findPersonApproverUserId`), non più il solo titolare della posizione a cui riporta. La coppia
+  // (ADR-0069 D2: `capoDellaPersona`), non più il solo titolare della posizione a cui riporta. La coppia
   // si sceglie con la stessa funzione del servizio.
   const persone = await pool.query<{ id: string; email: string; tenant: string }>(
     `SELECT ru.user_id AS id, ru.user_email AS email, ru.user_tenant_id AS tenant
@@ -55,7 +55,7 @@ beforeAll(async () => {
   let scelta: { richiedente: string; capo: string; tenant: string } | undefined;
   for (const p of persone.rows) {
     if (isRealPerson(p.email)) continue;
-    const approvatore = await findPersonApproverUserId(pool, p.id);
+    const approvatore = await capoDellaPersona(pool, p.id);
     if (!approvatore) continue;
     const m = await pool.query<{ email: string }>(
       `SELECT mu.user_email AS email FROM sys.sys_users mu

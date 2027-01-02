@@ -129,6 +129,67 @@ export async function orgAncestorUserIds(q: DbConnector, userId: string): Promis
   return res.rows.map((r) => r.user_id);
 }
 
+/* ── ADR-0069 D2 — il CAPO di una persona, uno solo ─────────────────────────── */
+
+/**
+ * La risalita che trova il capo: il responsabile dell'unità di partenza; se manca, non è una persona
+ * attiva o è fra gli esclusi, quello dell'unità madre, e così via. `partenze` è una SELECT con tre
+ * colonne: chiave (text), unità (uuid), persone escluse (uuid[]). Una riga per chiave, solo se il capo c'è.
+ */
+const risalitaAlCapo = (partenze: string): string => `
+  WITH RECURSIVE partenze(chiave, ou, esclusi) AS (${partenze}),
+  su AS (
+    SELECT chiave, ou, esclusi, 0 AS depth FROM partenze
+    UNION ALL
+    SELECT su.chiave, o.organization_unit_parent_id, su.esclusi, su.depth + 1
+      FROM su JOIN sys.sys_organization_units o ON o.organization_unit_id = su.ou
+     WHERE o.organization_unit_parent_id IS NOT NULL AND su.depth < 64
+  )
+  SELECT DISTINCT ON (su.chiave) su.chiave, o.organization_unit_manager_user_id::text AS capo
+    FROM su
+    JOIN sys.sys_organization_units o ON o.organization_unit_id = su.ou AND o.organization_unit_is_active
+    JOIN sys.sys_users u ON u.user_id = o.organization_unit_manager_user_id AND u.user_status = 'ACTIVE'
+   WHERE NOT (o.organization_unit_manager_user_id = ANY(su.esclusi))
+   ORDER BY su.chiave, su.depth`;
+
+/** Chi dirige l'unità, o quella più vicina salendo, escludendo `esclusi`; solo persone attive. */
+export async function capoDellUnita(q: DbConnector, unitId: string, esclusi: string[]): Promise<string | null> {
+  const r = await q.query<{ capo: string }>(risalitaAlCapo("SELECT 'unita'::text, $1::uuid, $2::uuid[]"), [unitId, esclusi]);
+  return r.rows[0]?.capo ?? null;
+}
+
+/**
+ * Il capo di ogni persona chiesta (ADR-0069 D2): il responsabile dell'unità della sua posizione
+ * primaria attiva; se è lei stessa la responsabile, quello dell'unità madre. Chi non ha un capo (il
+ * vertice) o non ha una posizione non è nella mappa. È la catena del perimetro ({@link orgSubtreeUserIds}):
+ * il capo può sempre leggere la persona. L'albero delle posizioni non decide il capo: descrive i
+ * riporti e regola la delega ({@link delegationChainUserIds}).
+ */
+export async function capiDellePersone(q: DbConnector, userIds: readonly string[]): Promise<Map<string, string>> {
+  if (userIds.length === 0) return new Map();
+  const r = await q.query<{ chiave: string; capo: string }>(
+    risalitaAlCapo(`
+      SELECT DISTINCT ON (a.user_position_assignment_user_id)
+             a.user_position_assignment_user_id::text, p.position_organization_unit_id,
+             ARRAY[a.user_position_assignment_user_id]
+        FROM sys.sys_user_position_assignments a
+        JOIN sys.sys_positions p ON p.position_id = a.user_position_assignment_position_id
+       WHERE a.user_position_assignment_user_id = ANY($1::uuid[])
+         AND a.user_position_assignment_status = 'ACTIVE'
+         AND a.user_position_assignment_kind = 'PRIMARY'
+         AND p.position_organization_unit_id IS NOT NULL
+       ORDER BY a.user_position_assignment_user_id, a.user_position_assignment_start_date DESC NULLS LAST,
+                a.user_position_assignment_id`),
+    [userIds],
+  );
+  return new Map(r.rows.map((x) => [x.chiave, x.capo]));
+}
+
+/** Il capo di una persona sola: vedi {@link capiDellePersone}. */
+export async function capoDellaPersona(q: DbConnector, userId: string): Promise<string | null> {
+  return (await capiDellePersone(q, [userId])).get(userId) ?? null;
+}
+
 /**
  * True iff the user is the explicit manager of at least one organization unit
  * (`organization_unit_manager_user_id`) — i.e. responsabile di Divisione / Direzione / centro
@@ -184,6 +245,29 @@ export async function isInOrgSubtree(
     [actorUserId, targetUserId],
   );
   return res.rows[0]?.hit ?? false;
+}
+
+/* ── ADR-0069 D4 — di quali posti un capo legge i nomi dei successori ───────── */
+
+/**
+ * Le posizioni sopra cui sta l'attore: quelle delle unità del suo sotto-albero, tranne le proprie.
+ * I nomi dei successori li leggono il capo del posto e l'HR: chi occupa il posto ne vede solo la
+ * copertura, e chi ha una persona candidata a un posto fuori dalla sua catena non lo sa da qui.
+ */
+export async function postiSottoDiMe(q: DbConnector, actorUserId: string): Promise<string[]> {
+  const unita = await orgSubtreeUnitIds(q, actorUserId);
+  if (unita.length === 0) return [];
+  const r = await q.query<{ id: string }>(
+    `SELECT p.position_id::text AS id
+       FROM sys.sys_positions p
+      WHERE p.position_organization_unit_id = ANY($1::uuid[])
+        AND NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
+                         WHERE a.user_position_assignment_position_id = p.position_id
+                           AND a.user_position_assignment_user_id = $2
+                           AND a.user_position_assignment_status = 'ACTIVE')`,
+    [unita, actorUserId],
+  );
+  return r.rows.map((x) => x.id);
 }
 
 /* ── #99 F4 — il qualificatore «soglia di catena» ──────────────────────────── */

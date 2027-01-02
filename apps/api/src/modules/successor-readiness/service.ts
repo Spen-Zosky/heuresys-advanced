@@ -14,7 +14,8 @@ import type {
   CreateSuccessorReadinessBody,
 } from "@heuresys/shared";
 import * as repo from "./repository.js";
-import { findCandidateById, subjectsOfCandidates } from "../successor-candidates/repository.js";
+import { candidaturaNominabile, findCandidateById, subjectsOfCandidates } from "../successor-candidates/repository.js";
+import { nomiPerCatena } from "../successor-candidates/service.js";
 import { masksUnderPlatformMandate, maskFields } from "../../lib/scope/mask.js";
 
 /**
@@ -35,7 +36,8 @@ export const successorReadinessService = {
     const tenantId = scope.kind === "all" ? undefined : scope.tenantId;
     const userIdAllowList =
       scope.kind === "subtree" || scope.kind === "self" ? scope.userIdAllowList : undefined;
-    const page = await repo.listReadiness(pool, { tenantId, userIdAllowList, query });
+    const nomiPer = await nomiPerCatena(actor, scope);
+    const page = await repo.listReadiness(pool, { tenantId, userIdAllowList, nomiPer, query });
     // #124 — pre-check a costo zero: solo se l'attore legge per solo mandato
     // piattaforma si paga la query che risolve i soggetti.
     if (!masksUnderPlatformMandate(actor, "EVALUATION", null)) return page;
@@ -60,6 +62,8 @@ export const successorReadinessService = {
     if (!(await canReadOrgTarget(pool, actor, candidate.userId, target.tenantId))) {
       throw new NotFoundError("SuccessorReadiness");
     }
+    const nomiPer = await nomiPerCatena(actor, await resolveOrgReadScope(pool, actor));
+    if (nomiPer && !(await candidaturaNominabile(pool, target.candidateId, nomiPer))) throw new NotFoundError("SuccessorReadiness");
     // Il candidato e' gia' stato caricato per il cancello organizzativo: I17 non
     // costa una query in piu'.
     return masksUnderPlatformMandate(actor, "EVALUATION", candidate.userId)

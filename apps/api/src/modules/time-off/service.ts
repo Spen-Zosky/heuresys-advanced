@@ -24,6 +24,7 @@ import type {
 } from "@heuresys/shared";
 import * as repo from "./repository.js";
 import { resolveOrgReadScope } from "../../lib/scope/resolver.js";
+import { capoDellaPersona } from "../../lib/scope/org.js";
 import { ConflictError, ForbiddenError, ValidationError } from "../../errors/index.js";
 import { approvalService } from "../approvals/service.js";
 import { TIME_OFF_REQUEST } from "../approvals/effects/time-off-request.js";
@@ -116,7 +117,7 @@ export const timeOffService = {
       );
     }
 
-    const managerId = await repo.findPersonApproverUserId(pool, actor.userId);
+    const managerId = await capoDellaPersona(pool, actor.userId);
     if (!managerId) {
       throw new ConflictError("No direct manager resolvable for the requester", "NO_APPROVER_RESOLVABLE");
     }

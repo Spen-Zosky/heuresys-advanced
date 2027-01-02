@@ -19,6 +19,8 @@ export const RubricaPersonaSchema = z.object({
   unita: z.string().nullable(),
   posizioneId: z.string().uuid().nullable(),
   unitaId: z.string().uuid().nullable(),
+  /** Il capo: il responsabile della sua unità, o dell'unità madre se la guida lei (ADR-0069 D2). */
+  capoId: z.string().uuid().nullable(),
   attiva: z.boolean(),
 });
 export type RubricaPersona = z.infer<typeof RubricaPersonaSchema>;

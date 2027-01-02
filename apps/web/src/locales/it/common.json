@@ -2117,7 +2117,7 @@
     "description": "Dove stai nell'organizzazione: la catena delle unità dalla Direzione Generale alla tua, e la linea di riporto fino alla tua posizione. Calcolata dai dati di oggi.",
     "posizione": "Posizione",
     "unita": "Unità",
-    "riportiA": "Riporti a",
+    "responsabile": "Responsabile",
     "tiRiportano": "Ti riportano",
     "nessuno": "nessuno",
     "posizioni_one": "{{count}} posizione",

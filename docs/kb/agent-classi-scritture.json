@@ -2269,6 +2269,18 @@
     "percorso": "/",
     "ragione": "anagrafica di una persona"
    },
+   "post_by_id_access_remove": {
+    "fuori": "accessi",
+    "metodo": "POST",
+    "percorso": "/:id/access/remove",
+    "ragione": "togliere gli accessi a una persona: il governo degli accessi lo fa chi amministra le utenze dalla pagina, mai l'agente (L9, A-3)"
+   },
+   "post_by_id_access_restore": {
+    "fuori": "accessi",
+    "metodo": "POST",
+    "percorso": "/:id/access/restore",
+    "ragione": "ridare gli accessi a una persona: il governo degli accessi lo fa chi amministra le utenze dalla pagina, mai l'agente (L9, A-3)"
+   },
    "post_by_id_roles": {
     "fuori": "accessi",
     "metodo": "POST",

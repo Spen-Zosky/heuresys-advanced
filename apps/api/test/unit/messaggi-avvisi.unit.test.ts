@@ -13,6 +13,7 @@ import {
   testoScadenzaApprovazione,
   testoSegnalazioneAmpiezza,
   testoSegnalazioneBuco,
+  testoAssegnazioneAnnullata,
   testoTrasferimentoAnnullato,
   testoSegnalazioneInAttesa,
   testoSegnalazioneNonRilevate,
@@ -113,6 +114,16 @@ describe("messaggio strutturato degli avvisi", () => {
       const t = testoTrasferimentoAnnullato("Rossi, Alice", "Analista Rischio", "2027-02-01", causa);
       expect(messaggioDellAvviso("SYSTEM", t.subject, t.body)).toEqual({
         code: `TRANSFER_CANCELLED_${causa}`, params: { person: "Rossi, Alice", position: "Analista Rischio", from: "2027-02-01" },
+      });
+      expect(messaggioDellAvviso("SYSTEM", t.subject, `${t.body} aggiunta a mano`)).toBeNull();
+    }
+  });
+
+  it("un'assegnazione annullata si riconosce con la sua causa", () => {
+    for (const causa of ["PERSONA", "POSIZIONE"] as const) {
+      const t = testoAssegnazioneAnnullata("Rossi, Alice", "Analista Rischio", "2027-02-01", causa);
+      expect(messaggioDellAvviso("SYSTEM", t.subject, t.body)).toEqual({
+        code: `ASSIGNMENT_CANCELLED_${causa}`, params: { person: "Rossi, Alice", position: "Analista Rischio", from: "2027-02-01" },
       });
       expect(messaggioDellAvviso("SYSTEM", t.subject, `${t.body} aggiunta a mano`)).toBeNull();
     }

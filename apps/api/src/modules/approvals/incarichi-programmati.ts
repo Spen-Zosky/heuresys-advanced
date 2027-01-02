@@ -1,6 +1,6 @@
 /**
- * apps/api/src/modules/approvals/incarichi-programmati.ts — le chiusure e i trasferimenti di
- * incarico approvati in anticipo, applicati quando arriva la loro data.
+ * apps/api/src/modules/approvals/incarichi-programmati.ts — le chiusure, i trasferimenti e le
+ * assegnazioni approvati in anticipo, applicati quando arriva la loro data.
  *
  * L'effetto dell'approvazione (`effects/position-assignment.ts`) lascia la decisione sulla riga, in
  * `metadata.programmato`; qui la si esegue. Gira nel rito orario delle approvazioni (`sla-cli.ts`),
@@ -8,11 +8,17 @@
  *
  * Si toccano solo le righe programmate, e solo se la data è ancora quella approvata: un incarico con
  * una fine scritta da un'altra strada non si chiude da qui.
+ *
+ * Le assegnazioni nuove non hanno ancora una riga: la decisione aspetta sulla richiesta approvata
+ * (`metadata.programmata`). Vengono per ultime, così chi finisce ieri e comincia oggi trova libero il posto.
  */
 import { pool, withTransaction } from "../../db/client.js";
 import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 import { personaInForza } from "../../lib/scope/persone.js";
-import { applicaAdesso, avvisaTrasferimentoAnnullato, parseMeta, rinunciaAlTrasferimento } from "./effects/position-assignment.js";
+import {
+  applicaAdesso, avvisaAssegnazioneAnnullata, avvisaTrasferimentoAnnullato, concludiAssegnazione, parseMeta, rinunciaAlTrasferimento,
+  USER_POSITION_ASSIGNMENT,
+} from "./effects/position-assignment.js";
 
 export interface EsitoProgrammati { trovati: number; applicati: number; falliti: number }
 
@@ -87,22 +93,68 @@ async function applica(id: string, oggi: string | null): Promise<Esito> {
   });
 }
 
+/** `$1` è il giorno da considerare oggi, o null. Chi è disattivato non comincerà: non si aspetta la data. */
+const ASSEGNAZIONI_DOVUTE = `q.approval_request_resource_type = '${USER_POSITION_ASSIGNMENT}' AND q.approval_request_metadata ? 'programmata'
+  AND ((q.approval_request_metadata #>> '{programmata,startDate}')::date <= coalesce($1::date, ${OGGI_A_ROMA_SQL})
+       OR EXISTS (SELECT 1 FROM sys.sys_users d
+                   WHERE d.user_id::text = q.approval_request_metadata #>> '{programmata,userId}' AND d.user_status = 'DEACTIVATED'))`;
+
+async function applicaAssegnazione(richiesta: string, oggi: string | null): Promise<Esito> {
+  return withTransaction(async (client) => {
+    const r = await client.query<{ tenant_id: string; programmata: Record<string, unknown>; in_forza: boolean; attiva: boolean }>(
+      `SELECT q.approval_request_tenant_id AS tenant_id, q.approval_request_metadata -> 'programmata' AS programmata,
+              EXISTS (SELECT 1 FROM sys.sys_users u
+                       WHERE u.user_id::text = q.approval_request_metadata #>> '{programmata,userId}' AND ${personaInForza("u")}) AS in_forza,
+              EXISTS (SELECT 1 FROM sys.sys_positions p
+                       WHERE p.position_id::text = q.approval_request_metadata #>> '{programmata,positionId}'
+                         AND p.position_tenant_id = q.approval_request_tenant_id AND p.position_is_active) AS attiva
+         FROM sys.sys_approval_requests q
+        WHERE q.approval_request_id = $2 AND ${ASSEGNAZIONI_DOVUTE}
+          FOR UPDATE OF q`,
+      [oggi, richiesta],
+    );
+    const riga = r.rows[0];
+    if (!riga) return "superato";
+    const meta = parseMeta(riga.programmata);
+    if (meta.action !== "ASSIGN") throw new Error("la decisione in attesa non è un'assegnazione");
+    if (!riga.in_forza || !riga.attiva) {
+      const motivo = await avvisaAssegnazioneAnnullata(client, riga.tenant_id, meta, richiesta, riga.in_forza ? "POSIZIONE" : "PERSONA");
+      await concludiAssegnazione(client, richiesta, { esito: "ANNULLATA", motivo });
+      console.error(`assegnazione programmata ${richiesta}: annullata, ${riga.in_forza ? "posizione non attiva" : "persona non in forza"}`);
+      return "rinunciato";
+    }
+    await applicaAdesso(client, riga.tenant_id, meta, { richiesta });
+    await concludiAssegnazione(client, richiesta, { esito: "APPLICATA" });
+    return "applicato";
+  });
+}
+
 export async function applicaIncarichiProgrammati(oggi: string | null = null): Promise<EsitoProgrammati> {
-  const r = await pool.query<{ id: string }>(
+  const esito: EsitoProgrammati = { trovati: 0, applicati: 0, falliti: 0 };
+  const giro = async (che: string, ids: string[], uno: (id: string, oggi: string | null) => Promise<Esito>) => {
+    esito.trovati += ids.length;
+    for (const id of ids) {
+      try {
+        const come = await uno(id, oggi);
+        if (come === "applicato") esito.applicati++;
+        if (come === "rinunciato") esito.falliti++;
+      } catch (err) {
+        esito.falliti++;
+        console.error(`${che} ${id} non applicato: ${(err as Error).message}`);
+      }
+    }
+  };
+  const righe = await pool.query<{ id: string }>(
     `SELECT a.user_position_assignment_id AS id FROM sys.sys_user_position_assignments a
       WHERE ${DOVUTE} ORDER BY a.user_position_assignment_end_date, 1`,
     [oggi],
   );
-  const esito: EsitoProgrammati = { trovati: r.rows.length, applicati: 0, falliti: 0 };
-  for (const { id } of r.rows) {
-    try {
-      const come = await applica(id, oggi);
-      if (come === "applicato") esito.applicati++;
-      if (come === "rinunciato") esito.falliti++;
-    } catch (err) {
-      esito.falliti++;
-      console.error(`incarico programmato ${id} non applicato: ${(err as Error).message}`);
-    }
-  }
+  await giro("incarico programmato", righe.rows.map((x) => x.id), applica);
+  const nuove = await pool.query<{ id: string }>(
+    `SELECT q.approval_request_id AS id FROM sys.sys_approval_requests q
+      WHERE ${ASSEGNAZIONI_DOVUTE} ORDER BY q.approval_request_metadata #>> '{programmata,startDate}', 1`,
+    [oggi],
+  );
+  await giro("assegnazione programmata", nuove.rows.map((x) => x.id), applicaAssegnazione);
   return esito;
 }

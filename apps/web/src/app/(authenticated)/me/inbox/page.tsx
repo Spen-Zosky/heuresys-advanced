@@ -38,7 +38,9 @@ interface MeNotification {
       | "AGENT_SIGNAL_BUCO_A_CATENA"
       | "TRANSFER_CANCELLED_PERSONA"
       | "TRANSFER_CANCELLED_POSIZIONE"
-      | "TRANSFER_CANCELLED_CHIUSURA";
+      | "TRANSFER_CANCELLED_CHIUSURA"
+      | "ASSIGNMENT_CANCELLED_PERSONA"
+      | "ASSIGNMENT_CANCELLED_POSIZIONE";
     params: Record<string, string | number>;
   } | null;
   status: string;

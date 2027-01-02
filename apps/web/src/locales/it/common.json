@@ -54,6 +54,7 @@
       "errors": {
         "invalid": "Email o password non valide",
         "rateLimited": "Troppi tentativi. Riprova tra qualche minuto.",
+        "tenantSuspended": "Gli accessi della tua azienda sono sospesi. Rivolgiti a chi la amministra.",
         "network": "Impossibile contattare il server"
       },
       "mfa": {

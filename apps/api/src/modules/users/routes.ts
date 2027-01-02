@@ -16,6 +16,8 @@ import {
   CreateUserBodySchema,
   UpdateUserBodySchema,
   UserIdParamSchema,
+  AccessChangeBodySchema,
+  UserAccessSchema,
   RoleGrantSchema,
   RoleGrantListResponseSchema,
   GrantRoleBodySchema,
@@ -108,6 +110,34 @@ export const usersRoutes: FastifyPluginAsyncZod = async (app) => {
       await usersService.deactivate(actorFromReq(req), req.params.id);
       reply.code(204).send({});
     },
+  );
+
+  /* --- Gli accessi di una persona: toglierli subito, ridarli, e la traccia ---
+     Il permesso è quello di chi modifica le utenze; che serva il mandato lo controlla il service. */
+  app.get(
+    "/:id/access",
+    {
+      config: { orgGate: "service", tenantGate: "service" },
+      preHandler: [requirePermission("user:update")],
+      schema: { params: UserIdParamSchema, response: { 200: UserAccessSchema } },
+    },
+    async (req) => usersService.access(actorFromReq(req), req.params.id),
+  );
+  app.post(
+    "/:id/access/remove",
+    {
+      preHandler: [app.verifyCsrf, requirePermission("user:update")],
+      schema: { params: UserIdParamSchema, body: AccessChangeBodySchema, response: { 200: UserAccessSchema } },
+    },
+    async (req) => usersService.removeAccess(actorFromReq(req), req.params.id, req.body.reason),
+  );
+  app.post(
+    "/:id/access/restore",
+    {
+      preHandler: [app.verifyCsrf, requirePermission("user:update")],
+      schema: { params: UserIdParamSchema, body: AccessChangeBodySchema, response: { 200: UserAccessSchema } },
+    },
+    async (req) => usersService.restoreAccess(actorFromReq(req), req.params.id, req.body.reason),
   );
 
   /* --- DELETE /v1/users/:id/purge (hard → revoca di creazione) ----- */

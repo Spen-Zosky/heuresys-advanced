@@ -5,7 +5,7 @@
  */
 import type { Pool, PoolClient } from "pg";
 import { cognomeNomeSql } from "../../lib/nome-persona-sql.js";
-import type { UserPositionAssignmentListQuery } from "@heuresys/shared";
+import type { ScheduledPositionDecision, UserPositionAssignmentListQuery } from "@heuresys/shared";
 import { toDateOnly } from "../../lib/date-only.js";
 import { personaInForza } from "../../lib/scope/persone.js";
 
@@ -122,6 +122,39 @@ export async function findApproversInTenant(db: DbConnector, tenantId: string, e
     [tenantId, excludeUserId],
   );
   return r.rows.map((x) => x.user_id);
+}
+
+/** Le decisioni approvate che aspettano la loro data: le chiusure e i trasferimenti stanno sull'incarico
+ *  che cambiano, le assegnazioni nuove sulla richiesta. Un trasferimento si vede dalle due posizioni. */
+export async function decisioniInAttesa(db: DbConnector, tenantId: string | null, positionId: string): Promise<ScheduledPositionDecision[]> {
+  const r = await db.query<ScheduledPositionDecision>(
+    `WITH attese AS (
+       SELECT a.user_position_assignment_tenant_id AS tenant, x.p ->> 'approvalRequestId' AS richiesta, x.p ->> 'action' AS azione,
+              a.user_position_assignment_user_id AS persona,
+              coalesce((x.p ->> 'newPositionId')::uuid, a.user_position_assignment_position_id) AS posizione,
+              CASE WHEN x.p ->> 'action' = 'TRANSFER' THEN a.user_position_assignment_position_id END AS da,
+              a.user_position_assignment_kind AS tipo, coalesce(x.p ->> 'endDate', x.p ->> 'startDate') AS data
+         FROM sys.sys_user_position_assignments a
+        CROSS JOIN LATERAL (SELECT a.user_position_assignment_metadata -> 'programmato' AS p) x
+        WHERE a.user_position_assignment_status = 'ACTIVE' AND x.p IS NOT NULL
+       UNION ALL
+       SELECT q.approval_request_tenant_id, q.approval_request_id::text, 'ASSIGN', (x.p ->> 'userId')::uuid, (x.p ->> 'positionId')::uuid,
+              NULL, x.p ->> 'kind', x.p ->> 'startDate'
+         FROM sys.sys_approval_requests q
+        CROSS JOIN LATERAL (SELECT q.approval_request_metadata -> 'programmata' AS p) x
+        WHERE q.approval_request_resource_type = 'USER_POSITION_ASSIGNMENT' AND x.p IS NOT NULL)
+     SELECT t.richiesta AS "approvalRequestId", t.azione AS action, t.persona AS "userId", ${cognomeNomeSql("u")} AS "userDisplayName",
+            t.posizione AS "positionId", p.position_title AS "positionTitle",
+            t.da AS "fromPositionId", d.position_title AS "fromPositionTitle", t.tipo AS kind, t.data AS date
+       FROM attese t
+       LEFT JOIN sys.sys_users u ON u.user_id = t.persona
+       LEFT JOIN sys.sys_positions p ON p.position_id = t.posizione
+       LEFT JOIN sys.sys_positions d ON d.position_id = t.da
+      WHERE ($1::uuid IS NULL OR t.tenant = $1) AND $2::uuid IN (t.posizione, t.da)
+      ORDER BY t.data, "userDisplayName"`,
+    [tenantId, positionId],
+  );
+  return r.rows;
 }
 
 /** La decisione gia' approvata che aspetta il suo giorno su questo incarico, con la sua data. */

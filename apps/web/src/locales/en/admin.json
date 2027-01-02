@@ -406,6 +406,25 @@
         "manage": "Management"
       }
     },
+    "accessi": {
+      "titolo": "Access",
+      "attivi": "This person can sign in.",
+      "tolti": "Access has been removed: this person cannot sign in and open pages no longer work.",
+      "altro": "This account is not active.",
+      "spiega": "Removing access takes effect immediately: it closes the open sessions and prevents new ones. Assignments and employment do not change.",
+      "togli": "Remove access now",
+      "ridai": "Give access back",
+      "motivo": "Reason",
+      "motivoAiuto": "It stays in the record with your name and the time.",
+      "conferma": "Confirm",
+      "annulla": "Cancel",
+      "storia": "Who removed or gave back access",
+      "REMOVED": "Access removed",
+      "RESTORED": "Access given back",
+      "riga": "{{data}}, {{chi}}: {{motivo}}",
+      "ignoto": "unknown person",
+      "errore": "Operation failed. Try again."
+    },
     "sessioni": {
       "titolo": "Open sessions ({{count}})",
       "titolo_one": "Open session ({{count}})",
@@ -811,7 +830,7 @@
     },
     "titolari": {
       "titolo": "Who holds the position",
-      "spiegazione": "Assigning, ending or transferring an assignment creates an approval request: the assignment changes only once it is approved. An ending or a transfer takes effect on the chosen date.",
+      "spiegazione": "Assigning, ending or transferring an assignment creates an approval request: the assignment changes only once it is approved. Every change takes effect on the chosen date.",
       "vuoto": "No active assignment on this position.",
       "fte": "FTE {{fte}}",
       "dal": "since {{data}}",
@@ -834,6 +853,14 @@
       "conflitto": "Another proposal or assignment prevents it.",
       "posizioneSpenta": "The new position is not active: choose another one.",
       "personaUscita": "This person is no longer employed: they cannot be transferred. To end the assignment use “End”.",
+      "inAttesa": "Already approved, waiting for their date",
+      "attesaErrore": "The changes already approved could not be read. Try again.",
+      "attesa": {
+        "ASSIGN": "takes the position from {{data}}",
+        "TERMINATE": "leaves the position, last day {{data}}",
+        "TRANSFER": "arrives on {{data}}, now in “{{da}}”",
+        "TRANSFER_OUT": "moves on {{data}} to “{{posizione}}”"
+      },
       "programmato": "This assignment already has an approved end or transfer waiting for its date.",
       "errore": "Sending failed. Try again."
     }

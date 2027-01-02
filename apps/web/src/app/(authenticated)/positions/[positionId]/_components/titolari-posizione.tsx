@@ -13,7 +13,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Card, CardContent, CardHeader, CardTitle, Input } from "@heuresys/ui";
 import type {
-  PositionAssignmentProposalSubmitted, User, UserPositionAssignment, UserPositionAssignmentListResponse,
+  PositionAssignmentProposalSubmitted, ScheduledPositionDecisionList, User, UserPositionAssignment, UserPositionAssignmentListResponse,
 } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
 import { isApiError } from "@/lib/api/errors";
@@ -107,6 +107,35 @@ function AzioniIncarico({ incarico, onEsito }: { incarico: UserPositionAssignmen
   );
 }
 
+/** Ciò che è già approvato e aspetta la sua data: chi arriva, chi lascia, chi si sposta. */
+function InAttesa({ positionId }: { positionId: string }) {
+  const { t } = useTranslation("admin");
+  const fmt = useFormat();
+  const attese = useQuery({
+    queryKey: ["user-position-assignments", positionId, "scheduled"],
+    queryFn: () => apiFetch<ScheduledPositionDecisionList>(`/v1/user-position-assignments/scheduled?positionId=${positionId}`),
+  });
+  const righe = attese.data?.items ?? [];
+  if (attese.isError) return <p className="text-sm text-danger">{t("positions.titolari.attesaErrore")}</p>;
+  if (righe.length === 0) return null;
+  return (
+    <div data-testid="position-scheduled" className="space-y-2">
+      <h3 className="text-sm font-medium">{t("positions.titolari.inAttesa")}</h3>
+      <ul className="divide-y divide-border rounded-card border border-border">
+        {righe.map((d) => (
+          <li key={d.approvalRequestId} data-testid="position-scheduled-row" className="px-4 py-2 text-sm">
+            <span className="font-medium"><NomeOppure nome={d.userDisplayName} id={d.userId} /></span>
+            <span className="text-xs text-muted-foreground">
+              {" · "}{t(`positions.titolari.attesa.${d.action === "TRANSFER" && d.fromPositionId === positionId ? "TRANSFER_OUT" : d.action}`, {
+                data: fmt.data(d.date), posizione: d.positionTitle ?? "", da: d.fromPositionTitle ?? "" })}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function TitolariPosizione({ positionId }: { positionId: string }) {
   const { t } = useTranslation("admin");
   const fmt = useFormat();
@@ -158,6 +187,7 @@ export function TitolariPosizione({ positionId }: { positionId: string }) {
             ))}
           </ul>
         )}
+        <InAttesa positionId={positionId} />
         {puoProporre && (
           <div data-testid="assignment-propose" className="grid grid-cols-1 gap-3 md:grid-cols-4">
             <div className="md:col-span-4">

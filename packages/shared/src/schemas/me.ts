@@ -865,6 +865,8 @@ export const MeInboxNotificationSchema = z.object({
         "TRANSFER_CANCELLED_PERSONA",
         "TRANSFER_CANCELLED_POSIZIONE",
         "TRANSFER_CANCELLED_CHIUSURA",
+        "ASSIGNMENT_CANCELLED_PERSONA",
+        "ASSIGNMENT_CANCELLED_POSIZIONE",
       ]),
       params: z.record(z.string(), z.union([z.string(), z.number()])),
     })

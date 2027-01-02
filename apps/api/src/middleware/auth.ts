@@ -11,6 +11,7 @@ import { COOKIES } from "../config/constants.js";
 import { ForbiddenError, UnauthorizedError } from "../errors/index.js";
 import type { RoleCode } from "../config/constants.js";
 import { pool } from "../db/client.js";
+import { sessioneConsentita } from "../lib/accesso.js";
 
 /**
  * Piano interfacce L9, A-1/A-2/A-3 (ADR-0050 D6): chi chiama è un AGENTE che agisce per conto
@@ -241,6 +242,15 @@ const plugin: FastifyPluginAsync = async (app) => {
     } catch (err) {
       // Token invalid / expired — leave req.user undefined; RBAC handles 401.
       req.log.debug({ err }, "JWT verify failed");
+    }
+    // Utenza sospesa o azienda chiusa dopo l'emissione del gettone: la sessione non vale più, da
+    // questa richiesta. Fuori dal try: un guasto del database è un errore, non un'uscita. Chi sta
+    // ancora scegliendo il profilo non ha permessi, e l'azienda la controlla la scelta.
+    if (
+      req.user &&
+      !(await sessioneConsentita(pool, req.user.userId, req.user.tenantId !== null && !req.user.roleSelectionPending))
+    ) {
+      req.user = null;
     }
     // OUTSIDE the try/catch (the catch above swallows verify failures and must
     // never swallow this): A-3, l'agente resta fuori dall'autenticazione.

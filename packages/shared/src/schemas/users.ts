@@ -184,3 +184,23 @@ export const GrantIdParamSchema = z.object({
   grantId: z.uuid(),
 });
 export type GrantIdParam = z.infer<typeof GrantIdParamSchema>;
+
+/* --- POST /v1/users/:id/access/remove · restore ------------------------ */
+
+/** Togliere subito gli accessi, o ridarli: sempre con un motivo, che resta nella traccia. */
+export const AccessChangeBodySchema = z.object({ reason: z.string().trim().min(3).max(500) });
+export type AccessChangeBody = z.infer<typeof AccessChangeBodySchema>;
+
+export const UserAccessSchema = z.object({
+  status: UserStatusSchema,
+  /** Se chi guarda può togliere o ridare gli accessi a questa persona: la pagina offre il comando solo allora. */
+  canChange: z.boolean(),
+  /** Dal più recente; vuoto per chi non amministra le utenze. */
+  items: z.array(z.object({
+    action: z.enum(["REMOVED", "RESTORED"]),
+    reason: z.string(),
+    at: z.iso.datetime(),
+    byName: z.string().nullable(),
+  })),
+});
+export type UserAccess = z.infer<typeof UserAccessSchema>;

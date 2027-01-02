@@ -51,6 +51,11 @@ export const userPositionAssignmentsService = {
     return { items: res.items, total: res.total, limit: query.limit, offset: query.offset };
   },
 
+  /** Le decisioni approvate che aspettano la loro data e toccano questa posizione. */
+  async scheduled(actor: ActorContext, positionId: string) {
+    return { items: await repo.decisioniInAttesa(pool, isPlatform(actor) ? null : tenantOf(actor), positionId) };
+  },
+
   async get(actor: ActorContext, id: string) {
     const row = await repo.findAssignmentById(pool, id);
     if (!row || (!isPlatform(actor) && row.tenantId !== tenantOf(actor))) {

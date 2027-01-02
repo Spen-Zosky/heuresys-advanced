@@ -15,6 +15,11 @@
  * nella stessa transazione) e `v_tenant_boundary_violations` (l'assignment nasce sempre nel
  * tenant di utente e posizione, mai altrove).
  *
+ * UN INCARICO NUOVO CON UNA DATA FUTURA non ha ancora una riga: scriverla adesso, ACTIVE, darebbe
+ * subito posizione e accessi, e in un altro stato la conterebbero le letture che lo stato non lo
+ * guardano. La decisione resta sulla richiesta approvata, in `metadata.programmata`, e la riga
+ * nasce quando il giorno arriva, con lo stesso rito.
+ *
  * LA DATA VALE. Una chiusura o un trasferimento con una data che deve ancora venire non cambia
  * niente all'approvazione: la riga resta ACTIVE, porta la sua `end_date` e, in
  * `metadata.programmato`, la decisione approvata. La applica quando il giorno arriva
@@ -34,7 +39,9 @@ import { OGGI_A_ROMA_SQL } from "../../../lib/date-only.js";
 import { cognomeNomeSql } from "../../../lib/nome-persona-sql.js";
 import { personaInForza } from "../../../lib/scope/persone.js";
 import { emitNotification } from "../../../lib/notifications/emit.js";
-import { testoTrasferimentoAnnullato, type CausaTrasferimentoAnnullato } from "../../../lib/notifications/messaggi.js";
+import {
+  testoAssegnazioneAnnullata, testoTrasferimentoAnnullato, type CausaAssegnazioneAnnullata, type CausaTrasferimentoAnnullato,
+} from "../../../lib/notifications/messaggi.js";
 
 export const USER_POSITION_ASSIGNMENT = "USER_POSITION_ASSIGNMENT";
 
@@ -48,7 +55,7 @@ export const guasti = { transferNonApre: false };
 
 type Action = "ASSIGN" | "TERMINATE" | "TRANSFER";
 
-interface AssignMeta {
+export interface AssignMeta {
   action: "ASSIGN";
   userId: string;
   positionId: string;
@@ -82,7 +89,8 @@ export function parseMeta(m: Record<string, unknown>): Meta {
     const { userId, positionId, kind, fte, startDate } = m;
     if (typeof userId !== "string" || typeof positionId !== "string") fail("metadata.userId/positionId missing");
     if (typeof kind !== "string" || typeof fte !== "number" || typeof startDate !== "string") fail("metadata.kind/fte/startDate missing");
-    return { action, userId, positionId, kind, fte, startDate, notes: typeof m["notes"] === "string" ? m["notes"] : null };
+    // il contratto accetta gli identificativi anche in maiuscolo, il database li scrive in minuscolo
+    return { action, userId: userId.toLowerCase(), positionId: positionId.toLowerCase(), kind, fte, startDate, notes: typeof m["notes"] === "string" ? m["notes"] : null };
   }
   if (action === "TERMINATE") {
     const { assignmentId, endDate } = m;
@@ -111,34 +119,64 @@ interface AssignmentRow {
   programmato: (Record<string, unknown> & { action: Action; endDate?: string; startDate?: string }) | null;
 }
 
-async function assign(client: PoolClient, tenantId: string, meta: AssignMeta): Promise<void> {
+/** Le assegnazioni principali già approvate che aspettano il loro giorno, per una persona. */
+const ASSEGNAZIONI_IN_ATTESA = `sys.sys_approval_requests q
+  WHERE q.approval_request_resource_type = '${USER_POSITION_ASSIGNMENT}'
+    AND q.approval_request_metadata #>> '{programmata,userId}' = $1 AND q.approval_request_metadata #>> '{programmata,kind}' = 'PRIMARY'`;
+
+type Quando = "PER_DOPO" | "SUBITO" | "IL_GIORNO";
+
+/**
+ * La persona e la posizione, rilette: valgono all'approvazione e il giorno. Un solo incarico
+ * principale per volta: il nuovo comincia dopo l'ultimo giorno di quello di adesso.
+ * `richiesta` è la richiesta che si sta applicando: la sua decisione in attesa non è un ostacolo.
+ */
+async function verificaAssegnazione(
+  client: PoolClient, tenantId: string, meta: AssignMeta, richiesta: string | null, quando: Quando,
+): Promise<void> {
+  // Sotto lock: due assegnazioni principali della stessa persona si vedono una dopo l'altra.
   const utente = await client.query<{ user_status: string; user_tenant_id: string }>(
-    `SELECT user_status, user_tenant_id FROM sys.sys_users WHERE user_id = $1`,
+    `SELECT user_status, user_tenant_id FROM sys.sys_users WHERE user_id = $1 FOR NO KEY UPDATE`,
     [meta.userId],
   );
   if (utente.rowCount !== 1 || utente.rows[0]!.user_tenant_id !== tenantId) fail("l'utente non esiste piu' in questo tenant");
-  if (utente.rows[0]!.user_status !== "ACTIVE") fail("l'utente non e' ACTIVE: la proposta non descrive piu' la realta'");
+  // Chi è sospeso il giorno in cui comincia prende il posto lo stesso: è in forza, e al rientro lo trova.
+  if (quando !== "IL_GIORNO" && utente.rows[0]!.user_status !== "ACTIVE") fail("l'utente non e' ACTIVE: la proposta non descrive piu' la realta'");
 
-  const posizione = await client.query<{ position_tenant_id: string }>(
-    `SELECT position_tenant_id FROM sys.sys_positions WHERE position_id = $1`,
+  const posizione = await client.query<{ position_tenant_id: string; position_is_active: boolean }>(
+    `SELECT position_tenant_id, position_is_active FROM sys.sys_positions WHERE position_id = $1`,
     [meta.positionId],
   );
   if (posizione.rowCount !== 1 || posizione.rows[0]!.position_tenant_id !== tenantId) fail("la posizione non esiste piu' in questo tenant");
+  if (!posizione.rows[0]!.position_is_active) fail("la posizione non e' attiva", "POSITION_NOT_ACTIVE");
 
-  if (meta.kind === "PRIMARY") {
-    const gia = await client.query<{ chiusura: string | null }>(
-      `SELECT CASE WHEN user_position_assignment_metadata #>> '{programmato,action}' = 'TERMINATE'
-                   THEN to_char(user_position_assignment_end_date, 'YYYY-MM-DD') END AS chiusura
-         FROM sys.sys_user_position_assignments
-        WHERE user_position_assignment_user_id = $1
-          AND user_position_assignment_kind = 'PRIMARY' AND user_position_assignment_status = 'ACTIVE'`,
-      [meta.userId],
-    );
-    const chiusura = gia.rows[0]?.chiusura;
-    if (chiusura) fail(`l'incarico PRIMARY di adesso finisce il ${chiusura}: quello nuovo comincia dal giorno dopo, e si applica da quel giorno`, "POSITION_ASSIGNMENT_ENDING");
-    if ((gia.rowCount ?? 0) > 0) fail("l'utente ha gia' un incarico PRIMARY attivo: usa TRANSFER, non ASSIGN");
+  if (meta.kind !== "PRIMARY") return;
+  const gia = await client.query<{ chiusura: string | null; prima: boolean }>(
+    `SELECT CASE WHEN user_position_assignment_metadata #>> '{programmato,action}' = 'TERMINATE'
+                 THEN to_char(user_position_assignment_end_date, 'YYYY-MM-DD') END AS chiusura,
+            coalesce(user_position_assignment_end_date < $2::date, false) AS prima
+       FROM sys.sys_user_position_assignments
+      WHERE user_position_assignment_user_id = $1
+        AND user_position_assignment_kind = 'PRIMARY' AND user_position_assignment_status = 'ACTIVE'`,
+    [meta.userId, meta.startDate],
+  );
+  for (const { chiusura, prima } of gia.rows) {
+    if (!chiusura) fail("l'utente ha gia' un incarico PRIMARY attivo: usa TRANSFER, non ASSIGN");
+    // Finito ma non ancora chiuso dal rito orario: si riprova al giro dopo.
+    if (!prima || quando !== "PER_DOPO") fail(`l'incarico PRIMARY di adesso finisce il ${chiusura}: quello nuovo comincia dal giorno dopo`, "POSITION_ASSIGNMENT_ENDING");
   }
+  const attesa = await client.query<{ dal: string }>(
+    `SELECT q.approval_request_metadata #>> '{programmata,startDate}' AS dal FROM ${ASSEGNAZIONI_IN_ATTESA}
+        AND q.approval_request_id IS DISTINCT FROM $2::uuid LIMIT 1`,
+    [meta.userId, richiesta],
+  );
+  if (attesa.rows[0]) fail(`la persona ha gia' un incarico PRIMARY approvato, dal ${attesa.rows[0].dal}`, "POSITION_ASSIGNMENT_SCHEDULED");
+}
 
+async function assign(
+  client: PoolClient, tenantId: string, meta: AssignMeta, richiesta: string | null, quando: Quando,
+): Promise<void> {
+  await verificaAssegnazione(client, tenantId, meta, richiesta, quando);
   await client.query(
     `INSERT INTO sys.sys_user_position_assignments
        (user_position_assignment_tenant_id, user_position_assignment_user_id, user_position_assignment_position_id,
@@ -146,6 +184,31 @@ async function assign(client: PoolClient, tenantId: string, meta: AssignMeta): P
         user_position_assignment_status, user_position_assignment_notes, origine_dato)
      VALUES ($1, $2, $3, $4, $5, $6, 'ACTIVE', $7, 'NATIVO')`,
     [tenantId, meta.userId, meta.positionId, meta.kind, meta.fte, meta.startDate, meta.notes],
+  );
+}
+
+/** Lascia la decisione sulla richiesta approvata, fino al giorno in cui l'incarico comincia. */
+async function programmaAssegnazione(
+  client: PoolClient, tenantId: string, meta: AssignMeta, request: ApprovalRequestRow,
+): Promise<void> {
+  await verificaAssegnazione(client, tenantId, meta, request.approvalRequestId, "PER_DOPO");
+  const upd = await client.query(
+    `UPDATE sys.sys_approval_requests
+        SET approval_request_metadata = approval_request_metadata || jsonb_build_object('programmata', $2::jsonb), updated_at = now()
+      WHERE approval_request_id = $1`,
+    [request.approvalRequestId, JSON.stringify(meta)],
+  );
+  if (upd.rowCount !== 1) fail("la richiesta non c'e' piu'");
+}
+
+/** Il giorno è arrivato, o non arriverà: la decisione esce dalla coda e sulla richiesta resta com'è finita. */
+export async function concludiAssegnazione(client: PoolClient, richiesta: string, esito: Record<string, string>): Promise<void> {
+  await client.query(
+    `UPDATE sys.sys_approval_requests
+        SET approval_request_metadata = (approval_request_metadata - 'programmata') || jsonb_build_object('esitoProgrammata', $2::jsonb),
+            updated_at = now()
+      WHERE approval_request_id = $1`,
+    [richiesta, JSON.stringify(esito)],
   );
 }
 
@@ -166,21 +229,11 @@ async function loadActive(client: PoolClient, tenantId: string, assignmentId: st
   return r.rows[0]!;
 }
 
-/** La richiesta del trasferimento risulta applicata: senza un avviso, chi l'ha proposto e chi l'ha
- *  approvato non saprebbero che lo spostamento non ci sara'. Torna il testo, per le note. */
-export async function avvisaTrasferimentoAnnullato(
-  client: PoolClient, tenantId: string, programmato: Record<string, unknown>, causa: CausaTrasferimentoAnnullato,
-): Promise<string> {
-  const chi = await client.query<{ persona: string | null; posizione: string | null }>(
-    `SELECT (SELECT ${cognomeNomeSql("u")} FROM sys.sys_user_position_assignments a
-               JOIN sys.sys_users u ON u.user_id = a.user_position_assignment_user_id
-              WHERE a.user_position_assignment_id = $1) AS persona,
-            (SELECT position_title FROM sys.sys_positions WHERE position_id = $2) AS posizione`,
-    [programmato["assignmentId"], programmato["newPositionId"]],
-  );
-  const testo = testoTrasferimentoAnnullato(
-    chi.rows[0]?.persona ?? "", chi.rows[0]?.posizione ?? "", String(programmato["startDate"]), causa);
-  const richiesta = programmato["approvalRequestId"];
+/** La richiesta risulta applicata: senza un avviso, chi l'ha proposta e chi l'ha approvata non
+ *  saprebbero che la decisione non ha avuto effetto. */
+async function avvisaChiHaDeciso(
+  client: PoolClient, tenantId: string, richiesta: unknown, testo: { subject: string; body: string },
+): Promise<void> {
   const r = await client.query<{ user_id: string }>(
     `SELECT created_by AS user_id FROM sys.sys_approval_requests WHERE approval_request_id = $1 AND created_by IS NOT NULL
       UNION
@@ -194,6 +247,36 @@ export async function avvisaTrasferimentoAnnullato(
       tenantId, userId: user_id, type: "SYSTEM", ...testo, priority: "HIGH", actionUrl: `/approvals/${String(richiesta)}`,
     });
   }
+}
+
+/** Torna il testo dell'avviso, per la traccia sulla richiesta. */
+export async function avvisaAssegnazioneAnnullata(
+  client: PoolClient, tenantId: string, meta: AssignMeta, richiesta: string, causa: CausaAssegnazioneAnnullata,
+): Promise<string> {
+  const chi = await client.query<{ persona: string | null; posizione: string | null }>(
+    `SELECT (SELECT ${cognomeNomeSql("u")} FROM sys.sys_users u WHERE u.user_id = $1) AS persona,
+            (SELECT position_title FROM sys.sys_positions WHERE position_id = $2) AS posizione`,
+    [meta.userId, meta.positionId],
+  );
+  const testo = testoAssegnazioneAnnullata(chi.rows[0]?.persona ?? "", chi.rows[0]?.posizione ?? "", meta.startDate, causa);
+  await avvisaChiHaDeciso(client, tenantId, richiesta, testo);
+  return testo.body;
+}
+
+/** Come sopra, per un trasferimento. Torna il testo, per le note dell'incarico. */
+export async function avvisaTrasferimentoAnnullato(
+  client: PoolClient, tenantId: string, programmato: Record<string, unknown>, causa: CausaTrasferimentoAnnullato,
+): Promise<string> {
+  const chi = await client.query<{ persona: string | null; posizione: string | null }>(
+    `SELECT (SELECT ${cognomeNomeSql("u")} FROM sys.sys_user_position_assignments a
+               JOIN sys.sys_users u ON u.user_id = a.user_position_assignment_user_id
+              WHERE a.user_position_assignment_id = $1) AS persona,
+            (SELECT position_title FROM sys.sys_positions WHERE position_id = $2) AS posizione`,
+    [programmato["assignmentId"], programmato["newPositionId"]],
+  );
+  const testo = testoTrasferimentoAnnullato(
+    chi.rows[0]?.persona ?? "", chi.rows[0]?.posizione ?? "", String(programmato["startDate"]), causa);
+  await avvisaChiHaDeciso(client, tenantId, programmato["approvalRequestId"], testo);
   return testo.body;
 }
 
@@ -263,15 +346,15 @@ async function transfer(client: PoolClient, tenantId: string, meta: TransferMeta
 /** La data della decisione se deve ancora venire, altrimenti `null`: si applica adesso. L'ultimo giorno
  *  di un incarico che finisce si lavora ancora; il primo di uno che comincia e' gia' il nuovo.
  *  Chiudere un incarico futuro nel giorno in cui comincerebbe e' disdirlo: vale subito. */
-async function dataFutura(client: PoolClient, meta: TerminateMeta | TransferMeta): Promise<string | null> {
+async function dataFutura(client: PoolClient, meta: Meta): Promise<string | null> {
   const [data, confronto] = meta.action === "TERMINATE" ? [meta.endDate, ">="] : [meta.startDate, ">"];
   const r = await client.query<{ data: string; futura: boolean }>(
     `SELECT to_char($1::date, 'YYYY-MM-DD') AS data,
             $1::date ${confronto} ${OGGI_A_ROMA_SQL}
               AND NOT ($2 AND EXISTS (SELECT 1 FROM sys.sys_user_position_assignments
-                                       WHERE user_position_assignment_id = $3 AND user_position_assignment_start_date = $1::date
+                                       WHERE user_position_assignment_id = $3::uuid AND user_position_assignment_start_date = $1::date
                                          AND user_position_assignment_start_date > ${OGGI_A_ROMA_SQL})) AS futura`,
-    [data, meta.action === "TERMINATE", meta.assignmentId],
+    [data, meta.action === "TERMINATE", meta.action === "ASSIGN" ? null : meta.assignmentId],
   );
   return r.rows[0]!.futura ? r.rows[0]!.data : null;
 }
@@ -323,6 +406,23 @@ export async function rinunciaAlTrasferimento(
   );
 }
 
+/** Spostare in avanti la fine di un incarico principale oltre l'inizio del nuovo, gia' approvato, ne
+ *  lascerebbe due negli stessi giorni, e il nuovo non partirebbe mai. */
+async function nonScavalca(client: PoolClient, meta: TerminateMeta): Promise<void> {
+  const r = await client.query<{ dal: string }>(
+    `SELECT q.approval_request_metadata #>> '{programmata,startDate}' AS dal
+       FROM sys.sys_user_position_assignments a
+       JOIN sys.sys_approval_requests q ON q.approval_request_resource_type = '${USER_POSITION_ASSIGNMENT}'
+        AND q.approval_request_metadata #>> '{programmata,userId}' = a.user_position_assignment_user_id::text
+        AND q.approval_request_metadata #>> '{programmata,kind}' = 'PRIMARY'
+      WHERE a.user_position_assignment_id = $1 AND a.user_position_assignment_kind = 'PRIMARY'
+        AND (q.approval_request_metadata #>> '{programmata,startDate}')::date <= $2::date
+      LIMIT 1`,
+    [meta.assignmentId, meta.endDate],
+  );
+  if (r.rows[0]) fail(`la persona ha gia' un nuovo incarico PRIMARY approvato, dal ${r.rows[0].dal}`, "POSITION_ASSIGNMENT_SCHEDULED");
+}
+
 export async function applyPositionAssignment(client: PoolClient, request: ApprovalRequestRow): Promise<void> {
   const tenantId = request.tenantId;
   if (!tenantId) fail("la richiesta non ha un tenant");
@@ -341,15 +441,18 @@ export async function applyPositionAssignment(client: PoolClient, request: Appro
       fail(`questa proposta e' precedente alla chiusura gia' approvata, con ultimo giorno ${programmato.endDate}: se la data cambia, va riproposta`, "POSITION_ASSIGNMENT_SUPERSEDED");
     }
   }
-  const data = meta.action === "ASSIGN" ? null : await dataFutura(client, meta);
-
-  if (meta.action !== "ASSIGN" && data) await programma(client, tenantId, meta, data, request);
-  else await applicaAdesso(client, tenantId, meta);
+  const data = await dataFutura(client, meta);
+  if (meta.action === "TERMINATE") await nonScavalca(client, meta);
+  if (!data) return applicaAdesso(client, tenantId, meta);
+  if (meta.action === "ASSIGN") return programmaAssegnazione(client, tenantId, { ...meta, startDate: data }, request);
+  return programma(client, tenantId, meta, data, request);
 }
 
 /** Scrive l'effetto senza guardare la data: l'hanno gia' guardata l'approvazione o il rito orario. */
-export async function applicaAdesso(client: PoolClient, tenantId: string, meta: Meta): Promise<void> {
-  if (meta.action === "ASSIGN") await assign(client, tenantId, meta);
+export async function applicaAdesso(
+  client: PoolClient, tenantId: string, meta: Meta, programmata: { richiesta: string } | null = null,
+): Promise<void> {
+  if (meta.action === "ASSIGN") await assign(client, tenantId, meta, programmata?.richiesta ?? null, programmata ? "IL_GIORNO" : "SUBITO");
   else if (meta.action === "TERMINATE") await terminate(client, tenantId, meta);
   else await transfer(client, tenantId, meta);
 

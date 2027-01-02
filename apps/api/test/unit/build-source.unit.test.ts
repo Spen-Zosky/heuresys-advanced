@@ -66,7 +66,7 @@ describe("#132 F3 — l'archetipo è stato ritirato, non rinominato", () => {
       if (trovati.length > 0) colpevoli.push(`${relative(SRC, f)} → ${trovati.join(", ")}`);
     }
     expect(colpevoli, `l'archetipo è ancora nominato:\n  ${colpevoli.join("\n  ")}`).toHaveLength(0);
-  });
+  }, 30_000); // legge tutto `src`: sui runner carichi i 5 s predefiniti non bastano
 
   it("CONTROPROVA: il cancello sa vedere un nome che c'è davvero", () => {
     // Senza questo caso, il precedente sarebbe verde anche se la scansione non leggesse

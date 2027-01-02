@@ -19,7 +19,7 @@ type Queryable = Pool | PoolClient;
 const IN_FORZA = `u.user_type IS DISTINCT FROM 'SERVICE' AND u.user_status IS DISTINCT FROM 'DEACTIVATED'
   AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment ce
                    WHERE ce.user_employment_user_id = u.user_id
-                     AND ce.user_employment_termination_date <= current_date)`;
+                     AND ce.user_employment_termination_date <= ${OGGI_A_ROMA_SQL})`;
 
 const ETICHETTA = `COALESCE(NULLIF(concat_ws(', ', NULLIF(trim(u.user_last_name), ''), NULLIF(trim(u.user_first_name), '')), ''), u.user_display_name)`;
 
@@ -68,27 +68,27 @@ export async function caricaPersone(q: Queryable, t: string, retribuzioni: boole
               count(*) AS giorni_365,
               count(*) FILTER (WHERE x.attendance_status = 'SICK') AS malattia_365,
               count(*) FILTER (WHERE x.attendance_status = 'VACATION') AS ferie_365,
-              count(*) FILTER (WHERE x.attendance_date > current_date - 90) AS giorni_90,
-              count(*) FILTER (WHERE x.attendance_date > current_date - 90 AND x.attendance_status = 'REMOTE') AS remoto_90
+              count(*) FILTER (WHERE x.attendance_date > ${OGGI_A_ROMA_SQL} - 90) AS giorni_90,
+              count(*) FILTER (WHERE x.attendance_date > ${OGGI_A_ROMA_SQL} - 90 AND x.attendance_status = 'REMOTE') AS remoto_90
          FROM sys.sys_attendance x
-        WHERE x.attendance_tenant_id = $1 AND x.attendance_date > current_date - 365 AND x.attendance_date <= current_date
+        WHERE x.attendance_tenant_id = $1 AND x.attendance_date > ${OGGI_A_ROMA_SQL} - 365 AND x.attendance_date <= ${OGGI_A_ROMA_SQL}
         GROUP BY 1),
      presenze_prec AS (
        SELECT x.attendance_subject_user_id AS chi,
               count(*) AS giorni_prec_365,
               count(*) FILTER (WHERE x.attendance_status = 'SICK') AS malattia_prec_365
          FROM sys.sys_attendance x
-        WHERE x.attendance_tenant_id = $1 AND x.attendance_date > current_date - 730 AND x.attendance_date <= current_date - 365
+        WHERE x.attendance_tenant_id = $1 AND x.attendance_date > ${OGGI_A_ROMA_SQL} - 730 AND x.attendance_date <= ${OGGI_A_ROMA_SQL} - 365
         GROUP BY 1),
      straordinari AS (
        SELECT o.overtime_subject_user_id AS chi,
               coalesce(sum(o.overtime_hours), 0) AS ore_365,
-              coalesce(sum(o.overtime_hours) FILTER (WHERE o.overtime_date > current_date - 90), 0) AS ore_90,
-              coalesce(sum(o.overtime_hours) FILTER (WHERE o.overtime_date > current_date - 180
-                                                       AND o.overtime_date <= current_date - 90), 0) AS ore_prec_90
+              coalesce(sum(o.overtime_hours) FILTER (WHERE o.overtime_date > ${OGGI_A_ROMA_SQL} - 90), 0) AS ore_90,
+              coalesce(sum(o.overtime_hours) FILTER (WHERE o.overtime_date > ${OGGI_A_ROMA_SQL} - 180
+                                                       AND o.overtime_date <= ${OGGI_A_ROMA_SQL} - 90), 0) AS ore_prec_90
          FROM sys.sys_overtime o
         WHERE o.overtime_tenant_id = $1 AND o.overtime_status IN ('APPROVED', 'PAID')
-          AND o.overtime_date > current_date - 365 AND o.overtime_date <= current_date
+          AND o.overtime_date > ${OGGI_A_ROMA_SQL} - 365 AND o.overtime_date <= ${OGGI_A_ROMA_SQL}
         GROUP BY 1),
      ultimo_clima AS (
        SELECT max(pulse_check_date) AS il FROM sys.sys_pulse_checks WHERE pulse_check_tenant_id = $1),
@@ -101,13 +101,13 @@ export async function caricaPersone(q: Queryable, t: string, retribuzioni: boole
      SELECT pe.user_id AS id, pe.etichetta, pe.unita,
             (SELECT upper(btrim(d.user_demographics_gender)) FROM sys.sys_user_demographics d
               WHERE d.user_demographics_user_id = pe.user_id LIMIT 1) AS genere,
-            (SELECT extract(year FROM age(current_date, d.user_demographics_birth_date)) FROM sys.sys_user_demographics d
+            (SELECT extract(year FROM age(${OGGI_A_ROMA_SQL}, d.user_demographics_birth_date)) FROM sys.sys_user_demographics d
               WHERE d.user_demographics_user_id = pe.user_id AND d.user_demographics_birth_date IS NOT NULL LIMIT 1) AS eta,
-            (SELECT extract(epoch FROM age(current_date, e.user_employment_hire_date)) / 31557600.0 FROM sys.sys_user_employment e
+            (SELECT extract(epoch FROM age(${OGGI_A_ROMA_SQL}, e.user_employment_hire_date)) / 31557600.0 FROM sys.sys_user_employment e
               WHERE e.user_employment_user_id = pe.user_id AND e.user_employment_hire_date IS NOT NULL
               ORDER BY e.user_employment_hire_date DESC LIMIT 1) AS anzianita,
             EXISTS (SELECT 1 FROM sys.sys_user_employment e WHERE e.user_employment_user_id = pe.user_id
-                     AND e.user_employment_hire_date > current_date - 365) AS assunto_12m,
+                     AND e.user_employment_hire_date > ${OGGI_A_ROMA_SQL} - 365) AS assunto_12m,
             coalesce(s.ore_90, 0) AS ore_str_90, coalesce(s.ore_prec_90, 0) AS ore_str_prec_90, coalesce(s.ore_365, 0) AS ore_str_365,
             coalesce(pr.malattia_365, 0) AS malattia_365, coalesce(pr.giorni_365, 0) AS giorni_365,
             coalesce(pp.malattia_prec_365, 0) AS malattia_prec_365, coalesce(pp.giorni_prec_365, 0) AS giorni_prec_365,
@@ -121,7 +121,7 @@ export async function caricaPersone(q: Queryable, t: string, retribuzioni: boole
             (SELECT count(*) FROM sys.sys_user_learning_assignments l
               WHERE l.user_learning_assignment_user_id = pe.user_id AND l.user_learning_assignment_is_mandatory
                 AND l.user_learning_assignment_status NOT IN ('COMPLETED', 'CANCELLED', 'WAIVED')
-                AND l.user_learning_assignment_deadline < current_date) AS obblig_scaduti,
+                AND l.user_learning_assignment_deadline < ${OGGI_A_ROMA_SQL}) AS obblig_scaduti,
             EXISTS (SELECT 1 FROM sys.sys_skill_gap_scores g WHERE g.skill_gap_score_user_id = pe.user_id
                      AND g.skill_gap_score_segment IN ('MODERATE_GAP', 'MAJOR_GAP')) AS lacuna_rilevante,
             cl.umore, cl.carico, coalesce(cl.risposte, 0) AS clima_risposte,
@@ -155,11 +155,11 @@ export interface CertificazioneRow { chi: string; nome: string; scaduta: boolean
 export async function caricaCertificazioniCritiche(q: Queryable, t: string): Promise<CertificazioneRow[]> {
   const r = await q.query<CertificazioneRow>(
     `SELECT c.user_certification_user_id AS chi, c.user_certification_name AS nome,
-            (c.user_certification_expires_date < current_date) AS scaduta
+            (c.user_certification_expires_date < ${OGGI_A_ROMA_SQL}) AS scaduta
        FROM sys.sys_user_certifications c
        JOIN sys.sys_users u ON u.user_id = c.user_certification_user_id
       WHERE c.user_certification_tenant_id = $1 AND ${IN_FORZA}
-        AND c.user_certification_expires_date <= current_date + 90`, [t]);
+        AND c.user_certification_expires_date <= ${OGGI_A_ROMA_SQL} + 90`, [t]);
   return r.rows;
 }
 
@@ -215,7 +215,7 @@ export interface UscitaRow { chi: string; unita: string | null; motivo: string |
 export async function caricaUscite(q: Queryable, t: string): Promise<UscitaRow[]> {
   const r = await q.query<UscitaRow>(
     `SELECT e.user_employment_user_id AS chi, e.user_employment_termination_reason AS motivo,
-            (e.user_employment_termination_date > current_date - 365) AS recente,
+            (e.user_employment_termination_date > ${OGGI_A_ROMA_SQL} - 365) AS recente,
             (SELECT pos.position_organization_unit_id FROM sys.sys_user_position_assignments a
                JOIN sys.sys_positions pos ON pos.position_id = a.user_position_assignment_position_id
               WHERE a.user_position_assignment_user_id = e.user_employment_user_id
@@ -224,8 +224,8 @@ export async function caricaUscite(q: Queryable, t: string): Promise<UscitaRow[]
        FROM sys.sys_user_employment e
        JOIN sys.sys_users u ON u.user_id = e.user_employment_user_id
       WHERE e.user_employment_tenant_id = $1 AND u.user_type IS DISTINCT FROM 'SERVICE'
-        AND e.user_employment_termination_date > current_date - 730
-        AND e.user_employment_termination_date <= current_date`, [t]);
+        AND e.user_employment_termination_date > ${OGGI_A_ROMA_SQL} - 730
+        AND e.user_employment_termination_date <= ${OGGI_A_ROMA_SQL}`, [t]);
   return r.rows;
 }
 

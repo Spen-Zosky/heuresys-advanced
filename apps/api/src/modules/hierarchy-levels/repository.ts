@@ -7,6 +7,7 @@
 import type { DbConnector } from "../tenant-materialization/build-source.js";
 import type { Scala, Unita } from "./logic.js";
 import { VERSIONE_IN_VIGORE_SQL } from "../../lib/scope/profilo.js";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
 /** I livelli dei contratti collettivi di queste versioni di modello, dal più basso (minimo annuo) al più alto. */
 export async function scalaDaVersioni(q: DbConnector, versionIds: readonly string[]): Promise<Scala> {
@@ -56,8 +57,8 @@ export async function versioniAttiveDelTenant(q: DbConnector, tenantId: string):
          ON ${VERSIONE_IN_VIGORE_SQL}
       WHERE a.blueprint_activation_tenant_id = $1
         AND a.blueprint_activation_status = 'ACTIVE'
-        AND a.blueprint_activation_effective_from <= current_date
-        AND (a.blueprint_activation_effective_to IS NULL OR a.blueprint_activation_effective_to >= current_date)`,
+        AND a.blueprint_activation_effective_from <= ${OGGI_A_ROMA_SQL}
+        AND (a.blueprint_activation_effective_to IS NULL OR a.blueprint_activation_effective_to >= ${OGGI_A_ROMA_SQL})`,
     [tenantId],
   );
   return r.rows.map((x) => x.id);

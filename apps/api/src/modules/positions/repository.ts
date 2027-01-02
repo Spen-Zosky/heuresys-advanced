@@ -45,7 +45,7 @@ interface RawPositionRow {
   updated_at: Date;
 }
 
-import { toDateOnly } from "../../lib/date-only.js";
+import { OGGI_A_ROMA_SQL, toDateOnly } from "../../lib/date-only.js";
 
 function dateOnly(d: Date | null): string | null {
   return toDateOnly(d);
@@ -230,7 +230,7 @@ export async function insertPosition(
         position_effective_from, position_effective_to,
         position_metadata, position_ai_hints, created_by
       ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11,
-                COALESCE($12::date, CURRENT_DATE), $13, $14::jsonb, $15::jsonb, $16)
+                COALESCE($12::date, ${OGGI_A_ROMA_SQL}), $13, $14::jsonb, $15::jsonb, $16)
       RETURNING ${POSITION_COLS}`,
     [
       tenantId,

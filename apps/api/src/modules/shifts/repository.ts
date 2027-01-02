@@ -16,7 +16,7 @@ export interface Finestra { tenantId: string; from: string; to: string; userIds:
 
 export async function finestra(db: Db, months: number): Promise<{ from: string; to: string }> {
   const r = await db.query<{ da: Date | string; a: Date | string }>(
-    `SELECT (current_date - make_interval(months => $1))::date AS da, current_date AS a`,
+    `SELECT (${OGGI_A_ROMA_SQL} - make_interval(months => $1))::date AS da, ${OGGI_A_ROMA_SQL} AS a`,
     [months],
   );
   const row = r.rows[0]!;

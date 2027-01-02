@@ -39,8 +39,8 @@ SELECT
   c.user_contract_id,
   u.user_email,
   e.user_employment_hire_date                                   AS assunto_il,
-  date_part('year', age(current_date, e.user_employment_hire_date)) * 12
-    + date_part('month', age(current_date, e.user_employment_hire_date))  AS mesi_di_anzianita,
+  date_part('year', age((now() AT TIME ZONE 'Europe/Rome')::date, e.user_employment_hire_date)) * 12
+    + date_part('month', age((now() AT TIME ZONE 'Europe/Rome')::date, e.user_employment_hire_date))  AS mesi_di_anzianita,
   c.user_contract_end_date                                      AS scadenza
 FROM sys.sys_user_contracts c
 JOIN sys.sys_users u           ON u.user_id = c.user_contract_user_id
@@ -48,7 +48,7 @@ JOIN sys.sys_user_employment e ON e.user_employment_user_id = c.user_contract_us
 WHERE c.user_contract_status = 'ACTIVE'
   AND c.user_contract_type   = 'fixed_term'
   AND e.user_employment_hire_date IS NOT NULL
-  AND age(current_date, e.user_employment_hire_date) > interval '12 months';
+  AND age((now() AT TIME ZONE 'Europe/Rome')::date, e.user_employment_hire_date) > interval '12 months';
 
 COMMENT ON VIEW sys.v_contratto_a_termine_fuori_ammissibilita IS
   'ROSSA se un contratto a termine appartiene a chi ha piu'' di 12 mesi di anzianita'': '
@@ -99,7 +99,7 @@ BEGIN
   JOIN sys.sys_user_employment e ON e.user_employment_user_id = c.user_contract_user_id
   WHERE c.user_contract_status = 'ACTIVE'
     AND e.user_employment_hire_date IS NOT NULL
-    AND age(current_date, e.user_employment_hire_date) > interval '12 months'
+    AND age((now() AT TIME ZONE 'Europe/Rome')::date, e.user_employment_hire_date) > interval '12 months'
   LIMIT 1;
 
   IF v_contratto IS NULL THEN

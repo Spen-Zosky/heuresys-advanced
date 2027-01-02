@@ -141,7 +141,7 @@ SELECT cp.critical_position_tenant_id   AS tenant_id,
                        AND su.user_status IS DISTINCT FROM 'DEACTIVATED'
                        AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment ue
                                         WHERE ue.user_employment_user_id = su.user_id
-                                          AND ue.user_employment_termination_date <= current_date))
+                                          AND ue.user_employment_termination_date <= (now() AT TIME ZONE 'Europe/Rome')::date))
  WHERE EXISTS (SELECT 1 FROM sys.sys_positions attiva
                 WHERE attiva.position_id = cp.critical_position_position_id AND attiva.position_is_active)
  GROUP BY cp.critical_position_tenant_id, cp.critical_position_id, cp.critical_position_position_id;

@@ -373,7 +373,7 @@ export async function inserisci(db: Db, s: NuovaSegnalazione): Promise<string> {
        agent_signal_tenant_id, agent_signal_signaler_code, agent_signal_domain, agent_signal_subject_type,
        agent_signal_subject_id, agent_signal_recipient_user_id, agent_signal_recipient_basis, agent_signal_severity,
        agent_signal_dedupe_key, agent_signal_evidence, agent_signal_source_url, agent_signal_expires_on
-     ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11, current_date + $12::int)
+     ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11, ${OGGI_A_ROMA_SQL} + $12::int)
      RETURNING agent_signal_id::text AS id`,
     [s.tenantId, s.signalerCode, s.domain, s.subjectType, s.subjectId, s.recipientUserId, s.recipientBasis,
       s.severity, s.dedupeKey, JSON.stringify(s.evidence), s.sourceUrl, s.validDays],

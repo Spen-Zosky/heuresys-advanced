@@ -53,7 +53,7 @@ WHERE a.user_position_assignment_status = 'ACTIVE'
                WHERE c.user_contract_user_id = a.user_position_assignment_user_id)
   AND NOT EXISTS (SELECT 1 FROM sys.sys_user_contracts c
                    WHERE c.user_contract_user_id = a.user_position_assignment_user_id
-                     AND (c.user_contract_end_date IS NULL OR c.user_contract_end_date >= CURRENT_DATE));
+                     AND (c.user_contract_end_date IS NULL OR c.user_contract_end_date >= (now() AT TIME ZONE 'Europe/Rome')::date));
 
 COMMENT ON VIEW sys.v_incarico_attivo_senza_contratto IS
   'SENTINELLA (attesa: 0 righe). Chi ha un incarico ATTIVO, ha avuto un contratto, e non '

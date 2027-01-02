@@ -20,6 +20,7 @@ import type { Pool, PoolClient } from "pg";
 import { cognomeNomeSql } from "../../lib/nome-persona-sql.js";
 import { ANALYTICS_ROW_CAP, guardResultCap } from "../../lib/result-cap.js";
 import { personaInForza } from "../../lib/scope/persone.js";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
 export type DbConnector = Pool | PoolClient;
 
@@ -211,7 +212,7 @@ export async function extractFlightRiskFeatures(
     )
     SELECT s.user_id, s.user_tenant_id AS tenant_id, s.user_display_name AS display_name,
            CASE WHEN asg.first_start IS NOT NULL
-                THEN (CURRENT_DATE - asg.first_start)::numeric / 365.25 END AS tenure_years,
+                THEN (${OGGI_A_ROMA_SQL} - asg.first_start)::numeric / 365.25 END AS tenure_years,
            CASE WHEN att.worked IS NOT NULL AND att.worked > 0
                 THEN att.ot / att.worked END AS ot_ratio,
            att.absence_ratio,
@@ -219,7 +220,7 @@ export async function extractFlightRiskFeatures(
            eng.engagement_avg,
            comp.band_pct AS comp_band_pct,
            CASE WHEN asg.last_start IS NOT NULL
-                THEN (CURRENT_DATE - asg.last_start) END AS days_since_last_move
+                THEN (${OGGI_A_ROMA_SQL} - asg.last_start) END AS days_since_last_move
     FROM scoped s
     LEFT JOIN asg  ON asg.user_id  = s.user_id
     LEFT JOIN att  ON att.user_id  = s.user_id
@@ -498,7 +499,7 @@ export async function extractReadinessFeatures(
     )
     SELECT c.user_id, c.tenant_id, c.display_name, c.position_id, c.position_code, c.position_title,
            c.cosine AS position_fit, kpi.achievement AS kpi_achievement,
-           CASE WHEN ten.first_start IS NOT NULL THEN (CURRENT_DATE - ten.first_start)::numeric / 365.25 END AS tenure_years
+           CASE WHEN ten.first_start IS NOT NULL THEN (${OGGI_A_ROMA_SQL} - ten.first_start)::numeric / 365.25 END AS tenure_years
     FROM cand c
     LEFT JOIN kpi ON kpi.user_id = c.user_id
     LEFT JOIN ten ON ten.user_id = c.user_id

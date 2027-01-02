@@ -10,6 +10,7 @@
  */
 import { pool } from "../../db/client.js";
 import type { PublicJobPosting } from "@heuresys/shared";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
 interface Row {
   posting_id: string;
@@ -45,7 +46,7 @@ const SELECT_BASE = `
     JOIN sys.sys_tenancies t ON t.tenant_id = p.posting_tenant_id
    WHERE p.posting_status = 'PUBLISHED'
      AND p.posting_visibility = 'PUBLIC'
-     AND (p.posting_expires_on IS NULL OR p.posting_expires_on >= CURRENT_DATE)`;
+     AND (p.posting_expires_on IS NULL OR p.posting_expires_on >= ${OGGI_A_ROMA_SQL})`;
 
 export async function list(): Promise<{ items: PublicJobPosting[]; total: number }> {
   const res = await pool.query<Row>(

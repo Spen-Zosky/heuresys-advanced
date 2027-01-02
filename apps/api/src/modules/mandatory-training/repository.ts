@@ -18,9 +18,9 @@ const STATO = `CASE
     WHEN a.user_learning_assignment_status = 'COMPLETED' THEN 'COMPLETATA'
     WHEN a.user_learning_assignment_status IN ('WAIVED', 'CANCELLED') THEN 'ESONERATA'
     WHEN a.user_learning_assignment_status = 'OVERDUE'
-      OR (a.user_learning_assignment_deadline IS NOT NULL AND a.user_learning_assignment_deadline < current_date) THEN 'SCADUTA'
+      OR (a.user_learning_assignment_deadline IS NOT NULL AND a.user_learning_assignment_deadline < ${OGGI_A_ROMA_SQL}) THEN 'SCADUTA'
     WHEN a.user_learning_assignment_deadline IS NOT NULL
-      AND a.user_learning_assignment_deadline <= current_date + ${GIORNI_IN_SCADENZA} THEN 'IN_SCADENZA'
+      AND a.user_learning_assignment_deadline <= ${OGGI_A_ROMA_SQL} + ${GIORNI_IN_SCADENZA} THEN 'IN_SCADENZA'
     WHEN a.user_learning_assignment_status = 'IN_PROGRESS' THEN 'IN_CORSO'
     ELSE 'DA_INIZIARE'
   END`;
@@ -54,7 +54,7 @@ export async function voci(db: Db, p: Perimetro) {
                   AND a.user_learning_assignment_module_id IS NULL
                   AND a.user_learning_assignment_initiative_id IS NULL THEN 'PERCORSO' ELSE 'MODULO' END AS kind,
             a.user_learning_assignment_deadline AS deadline,
-            (a.user_learning_assignment_deadline - current_date)::int AS days_left,
+            (a.user_learning_assignment_deadline - ${OGGI_A_ROMA_SQL})::int AS days_left,
             ${STATO} AS state
        FROM sys.sys_user_learning_assignments a
        JOIN sys.sys_users u ON u.user_id = a.user_learning_assignment_user_id AND u.user_tenant_id = $1

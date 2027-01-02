@@ -37,6 +37,7 @@ import {
   puoConcedereRuoli,
   ruoloDelPianoDiPiattaforma,
 } from "../../lib/scope/mandati.js";
+import { oggiARoma } from "../../lib/date-only.js";
 import * as usersRepo from "../users/repository.js";
 import * as repo from "./repository.js";
 
@@ -45,14 +46,6 @@ import * as repo from "./repository.js";
 function puoVedere(actor: ActorContext, act: { tenantId: string | null }): boolean {
   if (haMandatoPiattaforma(actor)) return true;
   return act.tenantId !== null && act.tenantId === actor.tenantId;
-}
-
-function oggiUtc(): string {
-  return new Date().toISOString().slice(0, 10);
-}
-
-function fraGiorni(giorni: number): string {
-  return new Date(Date.now() + giorni * 86_400_000).toISOString().slice(0, 10);
 }
 
 /** Un errore di un trigger della 000475 diventa un rifiuto leggibile, con il suo codice. */
@@ -174,7 +167,7 @@ export const mandateActsService = {
     }
 
     const reviewBy = body.kind === "REVOKE" ? null : body.reviewBy!;
-    if (reviewBy !== null && (reviewBy <= oggiUtc() || reviewBy > fraGiorni(MANDATE_REVIEW_MAX_DAYS))) {
+    if (reviewBy !== null && (reviewBy <= oggiARoma() || reviewBy > oggiARoma(MANDATE_REVIEW_MAX_DAYS))) {
       throw new ValidationError(
         [{ path: ["reviewBy"], message: `reviewBy must be after today and within ${MANDATE_REVIEW_MAX_DAYS} days` }],
         "Invalid review date",

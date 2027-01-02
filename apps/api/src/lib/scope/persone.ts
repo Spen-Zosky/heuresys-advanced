@@ -6,6 +6,7 @@
  * lascia fuori. UN punto solo, usato da analytics, dashboard e insights, cosi' la regola non si
  * riscrive (e non si dimentica) in ogni repository.
  */
+import { OGGI_A_ROMA_SQL } from "../date-only.js";
 
 /** Predicato SQL: l'alias passato e' una riga di `sys.sys_users`. */
 export function soloPersone(alias = "u"): string {
@@ -27,5 +28,5 @@ export function personaInForza(alias = "u"): string {
            AND ${alias}.user_status IS DISTINCT FROM 'DEACTIVATED'
            AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment ue_inforza
                             WHERE ue_inforza.user_employment_user_id = ${alias}.user_id
-                              AND ue_inforza.user_employment_termination_date <= current_date))`;
+                              AND ue_inforza.user_employment_termination_date <= ${OGGI_A_ROMA_SQL}))`;
 }

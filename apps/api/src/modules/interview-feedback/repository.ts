@@ -20,6 +20,7 @@ import type {
   InterviewFeedbackListQuery,
   InterviewFeedbackUpdateBody,
 } from "@heuresys/shared";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
 type Db = Pool | PoolClient;
 
@@ -190,7 +191,7 @@ export async function insertFeedback(
         feedback_recommendation, feedback_score, feedback_notes, feedback_submitted_on,
         feedback_metadata, created_by, updated_by)
      VALUES ($1, $2, $3, coalesce($4, 'NEUTRAL'), $5, $6,
-             coalesce($7::date, current_date),
+             coalesce($7::date, ${OGGI_A_ROMA_SQL}),
              coalesce($8::jsonb, '{}'::jsonb), $9, $9)
      RETURNING feedback_id`,
     [

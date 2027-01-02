@@ -11,6 +11,7 @@ import type {
   CandidateApplicationListQuery,
   CandidateApplicationUpdateBody,
 } from "@heuresys/shared";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
 type Db = Pool | PoolClient;
 
@@ -175,7 +176,7 @@ export async function insertApplication(
     `INSERT INTO sys.sys_candidate_applications
        (application_tenant_id, application_candidate_id, application_posting_id,
         application_stage, application_applied_on, application_metadata, created_by, updated_by)
-     VALUES ($1, $2, $3, 'APPLIED', coalesce($4::date, current_date),
+     VALUES ($1, $2, $3, 'APPLIED', coalesce($4::date, ${OGGI_A_ROMA_SQL}),
              coalesce($5::jsonb, '{}'::jsonb), $6, $6)
      RETURNING application_id`,
     [

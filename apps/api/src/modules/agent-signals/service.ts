@@ -38,6 +38,7 @@
  * promemoria). Ogni segnalazione nuova mette un avviso nella casella della piattaforma della
  * persona (tipo SYSTEM, niente posta).
  */
+import { oggiARoma } from "../../lib/date-only.js";
 import type {
   AgentAgenda, AgentSignal, AgentSignalList, AgentSignalOutcome, AgentSignalOutcomeBody, AgentSignalStatus,
   AgentSignalerCode, AgentSignalSubjectType,
@@ -239,7 +240,7 @@ export async function giroDentro(db: repo.Db): Promise<EsitoGiro> {
     }
   }
   const chiaviVere = new Set(rilevate.map(chiave));
-  const oggi = new Date().toISOString().slice(0, 10);
+  const oggi = oggiARoma();
 
   const esito: EsitoGiro = {
     detected: rilevate.length, opened: 0, kept: 0, resolved: 0, withdrawn: 0, expired: 0, notified: 0, outOfScope: 0,

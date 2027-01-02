@@ -148,7 +148,7 @@ BEGIN
     IF NEW.mandate_act_kind = 'GRANT' AND NEW.mandate_act_grant_id IS NOT NULL THEN
       RAISE EXCEPTION 'mandate act refused: a GRANT proposal has no grant yet (ADR-0050 D4)' USING ERRCODE = 'check_violation';
     END IF;
-    IF NEW.mandate_act_review_by IS NOT NULL AND NEW.mandate_act_review_by <= CURRENT_DATE THEN
+    IF NEW.mandate_act_review_by IS NOT NULL AND NEW.mandate_act_review_by <= (now() AT TIME ZONE 'Europe/Rome')::date THEN
       RAISE EXCEPTION 'mandate act refused: review_by must be in the future (ADR-0050 D4)' USING ERRCODE = 'check_violation';
     END IF;
     RETURN NEW;
@@ -411,7 +411,7 @@ SELECT g.user_auth_role_id        AS concessione,
   JOIN sys.sys_auth_roles r ON r.auth_role_id = g.user_auth_role_role_id
  WHERE g.user_auth_role_revoked_at IS NULL
    AND g.user_auth_role_act_id IS NOT NULL
-   AND g.user_auth_role_review_by < CURRENT_DATE;
+   AND g.user_auth_role_review_by < (now() AT TIME ZONE 'Europe/Rome')::date;
 
 COMMENT ON VIEW sys.v_mandato_revisione_scaduta IS
   'ADR-0050 D4 (mig 000475): concessioni di mandato con un atto la cui data di revisione è passata. Pretende zero: si riconferma o si revoca. Sola lettura.';

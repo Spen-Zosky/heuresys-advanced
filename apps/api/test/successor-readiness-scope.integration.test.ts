@@ -72,17 +72,20 @@ async function login(t: TestApp, email: string): Promise<S> {
   return { cookies, csrfToken: body.csrfToken, userId: body.user.userId };
 }
 
-/** A real RTL position owned by paolo → the pool's required position FK + its tenant. */
-async function paoloPosition(paoloUserId: string): Promise<{ positionId: string; tenantId: string }> {
+/** Il posto di una persona sotto paolo: dal 2027-01-02 (ADR-0069 D4) un capo legge i candidati dei posti
+ *  sotto di sé, non quelli al proprio (caso negato: `capo-unico.integration.test.ts`). */
+async function postoDi(userId: string): Promise<{ positionId: string; tenantId: string }> {
   const res = await pool.query<{ position_id: string; position_tenant_id: string }>(
-    `SELECT position_id, position_tenant_id
-       FROM sys.sys_positions
-      WHERE position_owner_user_id = $1
+    `SELECT p.position_id, p.position_tenant_id
+       FROM sys.sys_user_position_assignments a
+       JOIN sys.sys_positions p ON p.position_id = a.user_position_assignment_position_id
+      WHERE a.user_position_assignment_user_id = $1 AND a.user_position_assignment_status = 'ACTIVE'
+        AND a.user_position_assignment_kind = 'PRIMARY'
       LIMIT 1`,
-    [paoloUserId],
+    [userId],
   );
   const row = res.rows[0];
-  if (!row) throw new Error("fixture precondition failed: paolo owns no position");
+  if (!row) throw new Error("fixture precondition failed: il sottoposto non ha un posto attivo");
   return { positionId: row.position_id, tenantId: row.position_tenant_id };
 }
 
@@ -159,7 +162,7 @@ describe("/v1/successor-readiness — F3 org-axis isolation (ADR-0027, D-50)", (
 
     // Deterministic fixtures (self-contained; do not rely on pre-existing seed rows).
     // paolo, tommaso, antonio all live in the same RTL tenant (the pool's position tenant).
-    const { positionId, tenantId } = await paoloPosition(paolo.userId);
+    const { positionId, tenantId } = await postoDi(tommaso.userId);
     const poolId = await seedPool(positionId, tenantId);
 
     tommasoCandidateId = await seedCandidate(poolId, tenantId, tommaso.userId);

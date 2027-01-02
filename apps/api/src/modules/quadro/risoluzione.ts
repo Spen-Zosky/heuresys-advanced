@@ -9,6 +9,7 @@
 import type { ElementoRisoluzione, RisoluzioneResponse } from "@heuresys/shared";
 import { pool } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
+import { personaAttesa } from "../../lib/scope/incarichi-in-attesa.js";
 import { userHasPermission } from "../../middleware/rbac.js";
 import { LENTI, PP, testoPer, type Lingua, type Testo } from "./lenti.js";
 import { perimetroQuadro } from "./service.js";
@@ -45,6 +46,7 @@ const PERSONE_SENZA_POSIZIONE: Cerca = (c, p) =>
            FROM pp JOIN sys.sys_users u ON u.user_id = pp.user_id
           WHERE NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
                              WHERE a.user_position_assignment_user_id = u.user_id AND a.user_position_assignment_status = 'ACTIVE')
+            AND NOT ${personaAttesa("u")}
           ORDER BY 2 LIMIT 50`, [c, p]);
 
 const APPROVAZIONI_MIE: Cerca = (c, _p, attore) =>

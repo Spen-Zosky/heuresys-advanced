@@ -39,6 +39,7 @@ export interface MessaggioAvviso {
     | "TERMINATION_CANCELLED_SUPERATA"
     | "TERMINATION_CANCELLED_DATA"
     | "TERMINATION_CANCELLED_ANNULLATA"
+    | "TERMINATION_EARLY"
     | "CANCELLATION_TOO_LATE"
     | "CANCELLATION_PERSON_LEFT"
     | "REQUEST_SUBJECT_GONE";
@@ -242,6 +243,22 @@ function messaggioChiusura(body: string): MessaggioAvviso | null {
     : null;
 }
 
+// Una chiusura approvata che è arrivata prima del suo giorno, perché l'utenza è stata disattivata.
+const OGGETTO_ANTICIPATA = "Incarico chiuso prima della data approvata";
+const CORPO_ANTICIPATA = /^L'incarico di «(.*)» sulla posizione «(.*)», con ultimo giorno approvato (\d{4}-\d{2}-\d{2}), è finito il (\d{4}-\d{2}-\d{2}): l'utenza della persona è stata disattivata\.$/;
+
+export function testoChiusuraAnticipata(persona: string, posizione: string, approvato: string, finito: string): { subject: string; body: string } {
+  return {
+    subject: OGGETTO_ANTICIPATA,
+    body: `L'incarico di «${persona}» sulla posizione «${posizione}», con ultimo giorno approvato ${approvato}, è finito il ${finito}: l'utenza della persona è stata disattivata.`,
+  };
+}
+
+function messaggioAnticipata(body: string): MessaggioAvviso | null {
+  const m = CORPO_ANTICIPATA.exec(body);
+  return m ? { code: "TERMINATION_EARLY", params: { person: m[1]!, position: m[2]!, from: m[3]!, to: m[4]! } } : null;
+}
+
 // Un annullamento approvato che non si può fare: la decisione non aspetta più, o la persona intanto è uscita.
 const OGGETTO_TARDI = "Annullamento non riuscito";
 const CAUSE_TARDI = {
@@ -330,6 +347,7 @@ export function messaggioDellAvviso(type: string, subject: string, body: string 
   if (type === "SYSTEM" && subject === OGGETTO_TRASFERIMENTO && body !== null) return messaggioTrasferimento(body);
   if (type === "SYSTEM" && subject === OGGETTO_ASSEGNAZIONE && body !== null) return messaggioAssegnazione(body);
   if (type === "SYSTEM" && subject === OGGETTO_CHIUSURA && body !== null) return messaggioChiusura(body);
+  if (type === "SYSTEM" && subject === OGGETTO_ANTICIPATA && body !== null) return messaggioAnticipata(body);
   if (type === "SYSTEM" && subject === OGGETTO_TARDI && body !== null) return messaggioTardi(body);
   if (type === "SYSTEM" && subject === SENZA_OGGETTO.subject && body === SENZA_OGGETTO.body) return { code: "REQUEST_SUBJECT_GONE", params: {} };
   if (type === "SYSTEM" && subject.startsWith("Segnalazione: ") && body !== null) {

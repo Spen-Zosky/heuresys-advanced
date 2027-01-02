@@ -35,14 +35,17 @@ trap 'rm -rf -- "$TMP"' EXIT
 
 pacchetto() {
   local nome=$1 repo=$HOME/$1 dest=$REMOTE/$1 file=$1.bundle locale=$TMP/$1.bundle
-  local atteso nel_pacchetto peso in_carica impronta riletta
+  local riferimenti atteso nel_pacchetto peso in_carica impronta riletta
 
   git -C "$repo" fetch origin --quiet || { log "$nome: fetch fallita"; return 1; }
   git -C "$repo" bundle create --quiet "$locale" HEAD --branches --tags --remotes || { log "$nome: costruzione fallita"; return 1; }
   git -C "$repo" bundle verify --quiet "$locale" 2>> "$LOG" || { log "$nome: verifica fallita"; return 1; }
 
   # niente stash o altri riferimenti di lavoro: il pacchetto sta in chiaro su Drive
-  if git bundle list-heads "$locale" | grep -qvE ' (HEAD|refs/(heads|tags|remotes)/.*)$'; then
+  # (prima tutto l'elenco, poi il confronto: con una pipe `grep -q` esce al primo riscontro, git muore di
+  # SIGPIPE, `pipefail` rende falsa la condizione e il riferimento di troppo passa)
+  riferimenti=$(git bundle list-heads "$locale") || { log "$nome: elenco dei riferimenti illeggibile"; return 1; }
+  if grep -qvE ' (HEAD|refs/(heads|tags|remotes)/.*)$' <<< "$riferimenti"; then
     log "$nome: riferimenti fuori dagli ammessi nel pacchetto"
     return 1
   fi

@@ -71,11 +71,28 @@ if ($files.Count -eq 0) {
 $ForceAll = ($env:MIGRATE_FORCE_ALL -eq '1')
 $Ledger = @{}
 if (-not $ForceAll) {
-    # Su un database nuovo la tabella non esiste ancora: non e' un errore, il
-    # registro resta vuoto e nulla viene saltato.
-    $rows = & $Psql -h $env:POSTGRES_HOST -p $env:POSTGRES_PORT -U $env:POSTGRES_USER `
-                    -d $env:POSTGRES_DB -tA -F '|' `
-                    -c "SELECT file_name, sha256 FROM sys.sys_schema_migrations" 2>$null
+    # Un registro che non si legge non e' un registro vuoto: con il registro vuoto ogni
+    # una-tantum verrebbe riapplicata. Vuoto lo e' solo dove la tabella non esiste ancora.
+    # Gli errori di psql si lasciano a video: in PowerShell 5.1 `2>$null` con
+    # ErrorActionPreference Stop li trasformerebbe in un'eccezione senza spiegazione.
+    $Connessione = @('-h', $env:POSTGRES_HOST, '-p', $env:POSTGRES_PORT, '-U', $env:POSTGRES_USER, '-d', $env:POSTGRES_DB, '-v', 'ON_ERROR_STOP=1')
+    $c_e = & $Psql @Connessione -tA -c "SELECT to_regclass('sys.sys_schema_migrations') IS NOT NULL"
+    if ($LASTEXITCODE -ne 0) {
+        Write-Error "[migrate] FERMO: il registro delle migrazioni non si legge, non so che cosa saltare."
+        exit 1
+    }
+    $c_e = "$c_e".Trim()
+    $rows = @()
+    if ($c_e -eq 't') {
+        $rows = & $Psql @Connessione -tA -F '|' -c "SELECT file_name, sha256 FROM sys.sys_schema_migrations"
+        if ($LASTEXITCODE -ne 0) {
+            Write-Error "[migrate] FERMO: il registro delle migrazioni non si legge, non so che cosa saltare."
+            exit 1
+        }
+    } elseif ($c_e -ne 'f') {
+        Write-Error "[migrate] FERMO: risposta inattesa sul registro delle migrazioni ($c_e)."
+        exit 1
+    }
     foreach ($r in $rows) {
         $parts = $r -split '\|'
         if ($parts.Count -ge 2 -and $parts[0]) { $Ledger[$parts[0].Trim()] = $parts[1].Trim() }

@@ -20,6 +20,8 @@
  *      dev'essere nata nel frattempo. Se la realta' e' cambiata, l'atto si ferma: il referto
  *      firmato non descrive piu' cio' che accadrebbe;
  *   4. l'iniezione (T7): persona STANDARD + incarico PRIMARY ACTIVE + competenze dichiarate;
+ *      se la data di assunzione deve ancora venire l'incarico non nasce adesso: aspetta quel giorno
+ *      come ogni assegnazione approvata in anticipo, e lo apre il rito orario;
  *      il SEGNAPOSTO, se c'era, cede il posto — `SUPERSEDED` nel registro, `DEACTIVATED` come
  *      utente, incarico `ENDED`: mai cancellato (ADR-0035);
  *   5. il registro dell'origine: la POSIZIONE e la sua unita' passano a `CONFIRMED` — la
@@ -36,7 +38,9 @@ import type { PoolClient } from "pg";
 import type { ApprovalRequestRow } from "../repository.js";
 import { ConflictError } from "../../../errors/index.js";
 import type { TenantImportRow } from "@heuresys/shared";
-import { OGGI_A_ROMA_SQL } from "../../../lib/date-only.js";
+import { OGGI_A_ROMA_SQL, oggiARoma } from "../../../lib/date-only.js";
+import { posizionePrenotata } from "../../user-position-assignments/repository.js";
+import { USER_POSITION_ASSIGNMENT, type AssignMeta } from "./position-assignment.js";
 
 export const TENANT_IMPORT_RUN = "TENANT_IMPORT_RUN";
 
@@ -71,10 +75,40 @@ interface CandidataRow {
 
 export interface EsitoIniezione {
   iniettate: number;
+  /** Fra le iniettate, quelle il cui incarico comincia più avanti. */
+  programmate: number;
   segnapostiSostituiti: number;
   posizioniConfermate: number;
   unitaConfermate: number;
   escluse: number;
+}
+
+/**
+ * L'incarico di chi sarà assunto più avanti: una richiesta già approvata da chi ha firmato la corsa, con la decisione
+ * in attesa della sua data. Da lì in poi è un'assegnazione programmata come le altre: si vede sulla posizione, si può
+ * annullare, e se quel giorno non si può fare lo sanno chi ha chiesto la corsa e chi l'ha firmata.
+ * È nata quando è nata la corsa da firmare: una decisione non può avere la stessa ora della domanda (controllo G4 dello storico).
+ */
+async function programmaIncarico(
+  client: PoolClient, tenantId: string, persona: string, meta: AssignMeta, firma: ApprovalRequestRow, firmatario: string | null,
+): Promise<void> {
+  const r = await client.query<{ id: string }>(
+    `INSERT INTO sys.sys_approval_requests
+       (approval_request_tenant_id, approval_request_title, approval_request_resource_type, approval_request_decision_policy,
+        approval_request_status, approval_request_resolved_at, approval_request_applied_at, approval_request_metadata, created_by, created_at)
+     VALUES ($1, $2, '${USER_POSITION_ASSIGNMENT}', 'ANY_OF', 'APPLIED', now(), now(), $3::jsonb, $4, $5)
+     RETURNING approval_request_id AS id`,
+    [tenantId, `Assegnazione — ${persona} (dal ${meta.startDate})`,
+     JSON.stringify({ ...meta, importApprovalRequestId: firma.approvalRequestId, programmata: meta }), firma.createdBy, firma.createdAt],
+  );
+  if (!firmatario) return;
+  await client.query(
+    `INSERT INTO sys.sys_approval_steps
+       (approval_step_request_id, approval_step_tenant_id, approval_step_approver_user_id, approval_step_approver_snapshot,
+        approval_step_status, approval_step_decided_by, approval_step_decided_by_snapshot, approval_step_decided_at, created_at)
+     SELECT $1, $2, u.user_id, u.user_email, 'APPROVED', u.user_id, u.user_email, now(), $4 FROM sys.sys_users u WHERE u.user_id = $3`,
+    [r.rows[0]!.id, tenantId, firmatario, firma.createdAt],
+  );
 }
 
 export async function applyTenantImportRun(client: PoolClient, request: ApprovalRequestRow): Promise<EsitoIniezione> {
@@ -128,7 +162,7 @@ export async function applyTenantImportRun(client: PoolClient, request: Approval
     [runId],
   );
 
-  const esito: EsitoIniezione = { iniettate: 0, segnapostiSostituiti: 0, posizioniConfermate: 0, unitaConfermate: 0, escluse: 0 };
+  const esito: EsitoIniezione = { iniettate: 0, programmate: 0, segnapostiSostituiti: 0, posizioniConfermate: 0, unitaConfermate: 0, escluse: 0 };
   const posizioniToccate = new Set<string>();
 
   for (const c of candidate.rows) {
@@ -154,6 +188,11 @@ export async function applyTenantImportRun(client: PoolClient, request: Approval
     const occupante = occ.rows[0] ?? null;
     if (occupante && occupante.user_id !== p.placeholderUserId) {
       throw new ConflictError(`La posizione ${p.positionCode} e' stata occupata nel frattempo (${occupante.user_type}): riapri la corsa`, "APPLY_EFFECT_FAILED");
+    }
+
+    const prenotata = await posizionePrenotata(client, tenantId, p.positionId);
+    if (prenotata) {
+      throw new ConflictError(`La posizione ${p.positionCode} ha gia' un incarico approvato dal ${prenotata}: riapri la corsa`, "APPLY_EFFECT_FAILED");
     }
 
     // --- 4. l'iniezione (T7). Prima il segnaposto cede il posto, poi la persona entra.
@@ -203,14 +242,20 @@ export async function applyTenantImportRun(client: PoolClient, request: Approval
       [tenantId, externalCode, p.email, display, nome || null, cognome || null],
     );
     const userId = persona.rows[0]!.user_id;
-    await client.query(
+    const importazione = { tenantImportRunId: runId, sourceExportId };
+    if (p.hireDate && p.hireDate > oggiARoma()) {
+      await programmaIncarico(client, tenantId, [cognome, nome].filter(Boolean).join(", ") || display, {
+        action: "ASSIGN", userId, positionId: p.positionId, kind: "PRIMARY", fte: 1, startDate: p.hireDate, notes: null, importazione,
+      }, request, firmatario);
+      esito.programmate++;
+    } else await client.query(
       `INSERT INTO sys.sys_user_position_assignments
          (user_position_assignment_tenant_id, user_position_assignment_user_id, user_position_assignment_position_id,
           user_position_assignment_kind, user_position_assignment_fte, user_position_assignment_start_date,
           user_position_assignment_status, user_position_assignment_metadata, origine_dato)
        VALUES ($1, $2, $3, 'PRIMARY', 1.000, coalesce($4::date, ${OGGI_A_ROMA_SQL}), 'ACTIVE',
-               jsonb_build_object('tenantImportRunId', $5::text, 'sourceExportId', $6::text), 'IMPORT')`,
-      [tenantId, userId, p.positionId, p.hireDate, runId, sourceExportId],
+               $5::jsonb, 'IMPORT')`,
+      [tenantId, userId, p.positionId, p.hireDate, JSON.stringify(importazione)],
     );
     // Le competenze DICHIARATE dal cliente: solo quelle che il catalogo conosce, come
     // dichiarazione (non verificate). E' cio' che la vista di E25 leggera' domani.

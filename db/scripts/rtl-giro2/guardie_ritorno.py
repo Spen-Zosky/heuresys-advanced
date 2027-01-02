@@ -20,6 +20,9 @@ transazione e si annulla per intero):
    riferimenti»), nessuna riga di un'altra tabella le riferisce con una chiave esterna che cancella o azzera a
    cascata (ON DELETE CASCADE, SET NULL, SET DEFAULT). Le chiavi senza azione fermano già il DELETE da sé. Le
    righe che lo stesso ritorno ha tolto prima (le foglie prima della radice) non ci sono più e non contano.
+   Non contano nemmeno i vettori di ricerca delle mansioni (sys_job_role_embeddings): li calcola la piattaforma
+   dal testo della mansione, non sono lavoro di nessuno, e senza la mansione non servono. Il 2/1/2027 fermavano
+   il ritorno di 2c (10 vettori calcolati dopo l'onda).
 
 Il blocco si rigenera con questo script dopo ogni modifica di un ritorno; la CI non lo lancia, la prova su copia sì
 (prova-su-copia.sh esegue i ritorni così come sono committati).
@@ -160,6 +163,7 @@ BEGIN
       JOIN pg_attribute b ON b.attrelid = c.confrelid AND b.attnum = c.confkey[1]
      WHERE c.contype = 'f' AND c.confrelid = tab AND cardinality(c.conkey) = 1 AND b.attname = col
        AND c.confdeltype IN ('c', 'n', 'd')
+       AND c.conrelid <> ALL (ARRAY['sys.sys_job_role_embeddings']::regclass[])
   LOOP
     IF k.figlia = tab THEN
       EXECUTE format('SELECT count(*) FROM %s x WHERE x.%I = ANY($1) AND NOT (x.%I = ANY($1))', k.figlia, k.fk, col) INTO n USING chiavi;

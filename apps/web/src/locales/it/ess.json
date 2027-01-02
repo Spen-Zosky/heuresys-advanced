@@ -514,6 +514,10 @@
         "subject": "Chiusura annullata",
         "body": "La chiusura dell'incarico di «{{person}}» sulla posizione «{{position}}», con ultimo giorno {{from}}, non si fa: la decisione è stata annullata. L'incarico continua."
       },
+      "TERMINATION_EARLY": {
+        "subject": "Incarico chiuso prima della data approvata",
+        "body": "L'incarico di «{{person}}» sulla posizione «{{position}}», con ultimo giorno approvato {{from}}, è finito il {{to}}: l'utenza della persona è stata disattivata."
+      },
       "REQUEST_SUBJECT_GONE": {
         "subject": "Richiesta chiusa",
         "body": "Ciò che si doveva approvare non esiste più: la richiesta si è chiusa senza una decisione."

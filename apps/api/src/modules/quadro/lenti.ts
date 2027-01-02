@@ -17,6 +17,7 @@
  */
 import { nelRegistroCritiche } from "../../lib/posizioni-critiche.js";
 import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
+import { personaAttesa } from "../../lib/scope/incarichi-in-attesa.js";
 import type { AreaQuadro, Insight } from "@heuresys/shared";
 import { pool } from "../../db/client.js";
 import { contaSegnalazioniAperte } from "../whistleblowing/repository.js";
@@ -220,6 +221,7 @@ export const LENTI: Lente[] = [
            WHERE NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
                               WHERE a.user_position_assignment_user_id = pp.user_id
                                 AND a.user_position_assignment_status = 'ACTIVE')
+             AND NOT ${personaAttesa("pp")}
              AND EXISTS (SELECT 1 FROM sys.sys_user_contracts c WHERE c.user_contract_user_id = pp.user_id)`,
     leggi: (v, _p, L) =>
       v === 0

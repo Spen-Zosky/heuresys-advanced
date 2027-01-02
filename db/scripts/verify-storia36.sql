@@ -4333,7 +4333,7 @@ BEGIN
   FROM sys.sys_overtime
   WHERE overtime_tenant_id = c_rtl
     AND overtime_status = 'PENDING'
-    AND overtime_date < (current_date - 60);
+    AND overtime_date < ((now() AT TIME ZONE 'Europe/Rome')::date - 60);
   IF v_cnt > 0 THEN
     BEGIN
       RAISE EXCEPTION 'C12b: % straordinari in attesa da oltre 60 giorni (il piu'' vecchio del %): la coda non e'' mai stata lavorata',

@@ -29,6 +29,7 @@
  * impone nessuna (T2), e ogni fallimento ha QUI un nome e una riga.
  */
 import type { DbConnector } from "../tenant-materialization/build-source.js";
+import { posizionePrenotata } from "../user-position-assignments/repository.js";
 import type { E19Esito, TenantImportRow, TenantImportRuleCode } from "@heuresys/shared";
 
 export type StatoRegola = "PASSED" | "FAILED" | "WARNING" | "SKIPPED";
@@ -197,8 +198,12 @@ export async function valutaPersona(db: DbConnector, tenantId: string, riga: Ten
     // Vacante: si entra. Occupata da un SEGNAPOSTO: si entra e il segnaposto cede il posto
     // (SUPERSEDED, T7). Occupata da una PERSONA: non si entra — non e' P4 a decidere chi
     // lascia una posizione.
+    // Prenotata da chi comincerà più avanti: vale come occupata da una persona.
     const occ = posizione.occupante;
-    if (!occ) {
+    const prenotata = await posizionePrenotata(db, tenantId, posizione.positionId);
+    if (prenotata) {
+      regole.push({ ruleCode: "POSITION_VACANT", status: "FAILED", message: `ha gia' un incarico approvato dal ${prenotata}: l'importazione non sostituisce persone`, payload: { reservedFrom: prenotata } });
+    } else if (!occ) {
       regole.push({ ruleCode: "POSITION_VACANT", status: "PASSED", message: null, payload: {} });
     } else if (occ.userType === "GENERATED_INCUMBENT") {
       regole.push({ ruleCode: "POSITION_VACANT", status: "WARNING", message: `occupata dal segnaposto ${occ.email}: cedera' il posto (SUPERSEDED)`, payload: { placeholderUserId: occ.userId, placeholderEmail: occ.email } });

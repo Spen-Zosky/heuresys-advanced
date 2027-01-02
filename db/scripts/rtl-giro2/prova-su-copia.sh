@@ -18,6 +18,8 @@
 #      la copia ha la 000096 emendata (PR #821) registrata, che l'onda 2c pretende;
 #   2b. se la copia ha già le onde (la produzione di dopo il 13/12/2026), le toglie con i ritorni committati, dall'ultima:
 #      il «prima» diventa lo stato senza onde, e i ritorni si provano anche sui dati veri di oggi;
+#      Se nel frattempo sono uscite buste dopo novembre 2026 (dal 1/1/2027 è così) e fra le onde c'è la 2a0, la prova
+#      finisce qui, verde sui ritorni: la 2a0 è misurata su novembre e si rifiuta di riscrivere sopra buste più recenti;
 #   3. per ogni onda: guardie prima, corsa, guardie dopo (ogni riga a 0; la V10 non sopra il prima);
 #   4. seconda corsa di tutte le onde: il giornale staging.rtl_giro2_undo non cambia, e nemmeno l'impronta md5 delle
 #      tabelle che i ritorni toccano (idempotenza);
@@ -347,6 +349,11 @@ case "$G0" in
     done
     G0="$(giornale)"
     case "$G0" in 0\|*) ;; *) die "dopo i ritorni ereditati il giornale non è vuoto: $G0" ;; esac
+    recenti="$(PSQL -At -c "SELECT count(*) FROM sys.sys_user_pay_slips WHERE user_pay_slip_period > '2026-11'")"
+    if [ "$recenti" != 0 ] && [[ ",$ONDE," == *",2a0,"* ]]; then
+      log "ESITO: VERDE SUI RITORNI — tutti i ritorni girano sui dati di oggi e il giornale è vuoto; le onde NON sono state rifatte: ci sono $recenti buste dopo novembre 2026, su cui la 2a0 si rifiuta di scrivere"
+      exit 0
+    fi
     ;;
 esac
 

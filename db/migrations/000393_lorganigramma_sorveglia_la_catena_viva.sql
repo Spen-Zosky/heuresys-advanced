@@ -92,7 +92,12 @@ AS $function$
            AND u.user_type IS DISTINCT FROM 'SERVICE'
            AND NOT EXISTS (SELECT 1 FROM sys.sys_user_position_assignments a
                             WHERE a.user_position_assignment_user_id = u.user_id
-                              AND a.user_position_assignment_status = 'ACTIVE');
+                              AND a.user_position_assignment_status = 'ACTIVE')
+           -- (2027-01-02) chi comincia piu' avanti non e' stato dimenticato: l'incarico e' gia' approvato
+           -- e aspetta il suo giorno sulla richiesta (assegnazioni programmate, importazioni)
+           AND NOT EXISTS (SELECT 1 FROM sys.sys_approval_requests q
+                            WHERE q.approval_request_resource_type = 'USER_POSITION_ASSIGNMENT'
+                              AND q.approval_request_metadata #>> '{programmata,userId}' = u.user_id::text);
 $function$;
 
 COMMENT ON FUNCTION sys.fn_organization_integrity_violations() IS

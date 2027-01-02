@@ -165,6 +165,12 @@ export async function decisioniInAttesa(
   return r.rows;
 }
 
+/** Il giorno in cui comincia su questa posizione un incarico principale già approvato, o `null`. */
+export async function posizionePrenotata(db: DbConnector, tenantId: string, positionId: string): Promise<string | null> {
+  const attese = await decisioniInAttesa(db, tenantId, { positionId });
+  return attese.find((d) => d.action !== "TERMINATE" && d.kind === "PRIMARY" && d.positionId === positionId)?.date ?? null;
+}
+
 /** L'incarico su cui aspetta la decisione di una richiesta, e la fine che riprenderebbe se la si annullasse. */
 export async function incaricoDellaDecisione(
   db: DbConnector, approvalRequestId: string,

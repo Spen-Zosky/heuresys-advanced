@@ -58,12 +58,12 @@ const haAccessi = async (p: Persona) =>
   (await activeDomainsOf(pool, { userId: p.userId, tenantId, roles: ["USER"] })).has("process_owner");
 
 /** L'avviso arriva a chi ha proposto e a chi ha approvato, e la posta lo sa dire nelle due lingue. */
-async function sannoTutti(code: string, richiesta = prova): Promise<void> {
+async function sannoTutti(code: string, richiesta = prova, params: Record<string, string> = { from: g(10) }): Promise<void> {
   const r = await pool.query<{ uid: string; oggetto: string; corpo: string }>(
     `DELETE FROM sys.sys_inbox_notifications WHERE notification_action_url = $1
      RETURNING notification_user_id AS uid, notification_subject AS oggetto, notification_body AS corpo`, [`/approvals/${richiesta}`]);
   expect(r.rows.map((x) => x.uid).sort()).toEqual([persone[0]!.userId, persone[1]!.userId].sort());
-  for (const x of r.rows) expect(messaggioDellAvviso("SYSTEM", x.oggetto, x.corpo)).toMatchObject({ code, params: { from: g(10) } });
+  for (const x of r.rows) expect(messaggioDellAvviso("SYSTEM", x.oggetto, x.corpo)).toMatchObject({ code, params });
 }
 
 /** Una richiesta già approvata da un'altra persona, com'è quando l'effetto parte. */
@@ -186,6 +186,7 @@ describe("chiudere un incarico vale dalla data scelta", () => {
     expect(await applicaIncarichiProgrammati()).toEqual({ trovati: 1, applicati: 1, falliti: 0 });
     expect((await righe(p.userId))[0]).toMatchObject({ stato: "ENDED", al: g(0), programmato: false });
     expect((await righe(p.userId))[0]!.note).toContain(`Ultimo giorno approvato: ${g(20)}`);
+    await sannoTutti("TERMINATION_EARLY", prova, { from: g(20), to: g(0) });
   });
 
   it("fra due chiusure vale quella proposta dopo, in qualunque ordine si approvino", async () => {

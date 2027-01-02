@@ -7,6 +7,8 @@
  * giorno della sessione, sbaglia a qualunque ora la prova giri.
  */
 import { randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { closePool, pool } from "../src/db/client.js";
 import { OGGI_A_ROMA_SQL, oggiARoma } from "../src/lib/date-only.js";
@@ -68,8 +70,17 @@ describe("il giorno di oggi è uno solo", () => {
         UNION ALL
        SELECT p.proname FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
         WHERE n.nspname IN ('sys', 'staging') AND p.prosrc ~* $1
-          AND p.proname <> 'storia36_check_c12b' -- guarda due mesi indietro: un giorno non cambia l'esito
+          -- i controlli dello storico li crea la custodia dal suo file, non la catena: la prova qui sotto legge il file
+          AND p.proname NOT LIKE 'storia36_check_%'
         ORDER BY 1`, [sbagliato]);
     expect(r.rows.map((x) => x.nome), "usa (now() AT TIME ZONE 'Europe/Rome')::date nel file che le crea").toEqual([]);
+  });
+
+  it("nemmeno i controlli dello storico, nel file da cui la custodia li crea", () => {
+    const file = readFileSync(fileURLToPath(new URL("../../../db/scripts/verify-storia36.sql", import.meta.url)), "utf8");
+    const controlli = [...file.matchAll(/CREATE OR REPLACE FUNCTION staging\.(storia36_check_\w+)[\s\S]*?\nEND \$fn\$;/g)];
+    expect(controlli.length, "i controlli si riconoscono nel file").toBeGreaterThan(50);
+    const senzaCommenti = (sql: string) => sql.replace(/--.*$/gm, "");
+    expect(controlli.filter((c) => /\bcurrent_date\b|\bnow\(\)::date/i.test(senzaCommenti(c[0]))).map((c) => c[1])).toEqual([]);
   });
 });

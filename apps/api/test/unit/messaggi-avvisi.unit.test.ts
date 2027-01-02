@@ -13,7 +13,7 @@ import {
   testoScadenzaApprovazione,
   testoSegnalazioneAmpiezza,
   testoSegnalazioneBuco,
-  testoAnnullamentoImpossibile, testoAssegnazioneAnnullata, testoChiusuraAnnullata,
+  testoAnnullamentoImpossibile, testoAssegnazioneAnnullata, testoChiusuraAnnullata, testoChiusuraAnticipata,
   testoTrasferimentoAnnullato,
   testoSegnalazioneInAttesa,
   testoSegnalazioneNonRilevate,
@@ -141,6 +141,14 @@ describe("messaggio strutturato degli avvisi", () => {
       const t = testoAnnullamentoImpossibile("Rossi, Alice", causa);
       expect(messaggioDellAvviso("SYSTEM", t.subject, t.body)).toEqual({ code, params: { person: "Rossi, Alice" } });
     }
+  });
+
+  it("una chiusura arrivata prima del suo giorno dice i due giorni, quello approvato e quello vero", () => {
+    const t = testoChiusuraAnticipata("Rossi, Alice", "Analista Rischio", "2027-02-01", "2027-01-10");
+    expect(messaggioDellAvviso("SYSTEM", t.subject, t.body)).toEqual({
+      code: "TERMINATION_EARLY", params: { person: "Rossi, Alice", position: "Analista Rischio", from: "2027-02-01", to: "2027-01-10" },
+    });
+    expect(messaggioDellAvviso("SYSTEM", t.subject, `${t.body} aggiunta a mano`)).toBeNull();
   });
 
   it("un avviso di un altro tipo, o con un testo che non e' quello atteso, resta com'e' (null)", () => {

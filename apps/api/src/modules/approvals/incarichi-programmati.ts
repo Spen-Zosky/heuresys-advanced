@@ -18,7 +18,7 @@ import type { CausaAssegnazioneAnnullata } from "../../lib/notifications/messagg
 import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 import { personaInForza } from "../../lib/scope/persone.js";
 import {
-  applicaAdesso, applicaIncaricoOChiudi, avvisaAssegnazioneAnnullata, avvisaTrasferimentoAnnullato, concludiDecisione, parseMeta, rinunciaAllaDecisione,
+  applicaAdesso, applicaIncaricoOChiudi, avvisaAssegnazioneAnnullata, avvisaChiusuraAnticipata, avvisaTrasferimentoAnnullato, concludiDecisione, parseMeta, rinunciaAllaDecisione,
   PRIMARY_GIA_ATTIVO, PRINCIPALE_SOVRAPPOSTO, USER_POSITION_ASSIGNMENT,
 } from "./effects/position-assignment.js";
 import { chiudiSenzaEffetto, markApplied } from "./repository.js";
@@ -90,6 +90,7 @@ async function applica(id: string, oggi: string | null): Promise<Esito> {
         WHERE user_position_assignment_id = $1`,
       [id, `Ultimo giorno approvato: ${meta.endDate}. Chiuso prima perché l'utenza è disattivata.`],
     );
+    await avvisaChiusuraAnticipata(client, riga.tenant_id, riga.programmato, riga.ultimo);
     return "applicato";
   });
 }

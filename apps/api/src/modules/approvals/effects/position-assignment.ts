@@ -45,7 +45,7 @@ import { cognomeNomeSql } from "../../../lib/nome-persona-sql.js";
 import { personaInForza } from "../../../lib/scope/persone.js";
 import { emitNotification } from "../../../lib/notifications/emit.js";
 import {
-  testoAnnullamentoImpossibile, testoAssegnazioneAnnullata, testoChiusuraAnnullata, testoTrasferimentoAnnullato,
+  testoAnnullamentoImpossibile, testoAssegnazioneAnnullata, testoChiusuraAnnullata, testoChiusuraAnticipata, testoTrasferimentoAnnullato,
   type CausaAssegnazioneAnnullata, type CausaChiusuraAnnullata, type CausaTrasferimentoAnnullato,
 } from "../../../lib/notifications/messaggi.js";
 
@@ -71,6 +71,8 @@ export interface AssignMeta {
   fte: number;
   startDate: string;
   notes: string | null;
+  /** Presente quando la persona arriva da un'importazione firmata: la riga porta quell'origine, non «nativa». */
+  importazione?: { tenantImportRunId: string; sourceExportId: string };
 }
 interface TerminateMeta {
   action: "TERMINATE";
@@ -98,7 +100,11 @@ export function parseMeta(m: Record<string, unknown>): Meta {
     if (typeof userId !== "string" || typeof positionId !== "string") fail("metadata.userId/positionId missing");
     if (typeof kind !== "string" || typeof fte !== "number" || typeof startDate !== "string") fail("metadata.kind/fte/startDate missing");
     // il contratto accetta gli identificativi anche in maiuscolo, il database li scrive in minuscolo
-    return { action, userId: userId.toLowerCase(), positionId: positionId.toLowerCase(), kind, fte, startDate, notes: typeof m["notes"] === "string" ? m["notes"] : null };
+    const imp = m["importazione"] as AssignMeta["importazione"];
+    return {
+      action, userId: userId.toLowerCase(), positionId: positionId.toLowerCase(), kind, fte, startDate,
+      notes: typeof m["notes"] === "string" ? m["notes"] : null, ...(imp ? { importazione: imp } : {}),
+    };
   }
   if (action === "TERMINATE") {
     const { assignmentId, endDate } = m;
@@ -218,9 +224,10 @@ async function assign(
     `INSERT INTO sys.sys_user_position_assignments
        (user_position_assignment_tenant_id, user_position_assignment_user_id, user_position_assignment_position_id,
         user_position_assignment_kind, user_position_assignment_fte, user_position_assignment_start_date,
-        user_position_assignment_status, user_position_assignment_notes, origine_dato)
-     VALUES ($1, $2, $3, $4, $5, $6, 'ACTIVE', $7, 'NATIVO')`,
-    [tenantId, meta.userId, meta.positionId, meta.kind, meta.fte, meta.startDate, meta.notes],
+        user_position_assignment_status, user_position_assignment_notes, origine_dato, user_position_assignment_metadata)
+     VALUES ($1, $2, $3, $4, $5, $6, 'ACTIVE', $7, $8, $9::jsonb)`,
+    [tenantId, meta.userId, meta.positionId, meta.kind, meta.fte, meta.startDate, meta.notes,
+     meta.importazione ? "IMPORT" : "NATIVO", JSON.stringify(meta.importazione ?? {})],
   );
 }
 
@@ -281,6 +288,14 @@ async function nonSiFa(
   client: PoolClient, tenantId: string, richiesta: unknown, testo: { subject: string; body: string },
 ): Promise<string> {
   await concludiDecisione(client, richiesta, { esito: "ANNULLATA", oggetto: testo.subject, motivo: testo.body });
+  await avvisaChiHaDeciso(client, tenantId, richiesta, testo);
+  return testo.body;
+}
+
+/** Lo sanno chi ha proposto la decisione e chi l'ha approvata. */
+async function avvisaChiHaDeciso(
+  client: PoolClient, tenantId: string, richiesta: unknown, testo: { subject: string; body: string },
+): Promise<void> {
   const r = await client.query<{ user_id: string }>(
     `SELECT created_by AS user_id FROM sys.sys_approval_requests WHERE approval_request_id = $1 AND created_by IS NOT NULL
       UNION
@@ -294,7 +309,15 @@ async function nonSiFa(
       tenantId, userId: user_id, type: "SYSTEM", ...testo, priority: "HIGH", actionUrl: `/approvals/${String(richiesta)}`,
     });
   }
-  return testo.body;
+}
+
+/** La chiusura si è fatta, ma prima del giorno approvato: la decisione vale, e chi l'ha presa sa quando è finita. */
+export async function avvisaChiusuraAnticipata(
+  client: PoolClient, tenantId: string, programmato: Record<string, unknown>, finito: string,
+): Promise<void> {
+  const { persona, posizione } = await titolareE(client, programmato["assignmentId"], null);
+  await avvisaChiHaDeciso(client, tenantId, programmato["approvalRequestId"],
+    testoChiusuraAnticipata(persona, posizione, String(programmato["endDate"]), finito));
 }
 
 export async function avvisaAssegnazioneAnnullata(

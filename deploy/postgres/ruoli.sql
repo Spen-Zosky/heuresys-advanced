@@ -69,7 +69,7 @@ ALTER DEFAULT PRIVILEGES FOR ROLE heuresys IN SCHEMA sys, audit, staging, refere
 ALTER DEFAULT PRIVILEGES FOR ROLE heuresys IN SCHEMA sys, audit
   GRANT SELECT ON TABLES TO heuresys_ro;
 
--- Le sei superfici che #220 W1.2 ha chiuso a `codex_auditor` e `gov_worker`
+-- Le superfici che #220 W1.2 (000338) ha chiuso a `codex_auditor` e `gov_worker`
 -- restano chiuse anche alla sola lettura: `heuresys_ro` serve a interrogare il
 -- business, non a leggere credenziali e buste paga. L'APPLICAZIONE invece deve
 -- poterle usare — e' lei che autentica le persone e mostra le buste paga a chi
@@ -79,7 +79,8 @@ REVOKE ALL ON sys.sys_auth_credentials,
               sys.sys_auth_password_reset_tokens,
               sys.sys_user_bank_details,
               sys.sys_user_pay_slips,
-              sys.v_mfa_secrets_in_cleartext
+              sys.v_mfa_secrets_in_cleartext,
+              sys.v_payslip_contract_mismatch
   FROM heuresys_ro;
 
 -- ---------------------------------------------------------------------------

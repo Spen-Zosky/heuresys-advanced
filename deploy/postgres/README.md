@@ -19,7 +19,7 @@ configurata la produzione.
 |---|---|---|
 | `heuresys` | **tutto**: possiede gli oggetti, applica le migrazioni | `migrate.sh`, `verify_gate`, il PC di sviluppo |
 | `heuresys_app` | legge e scrive le **righe**; nessun `CREATE` su alcuno schema | l'API in produzione |
-| `heuresys_ro` | legge e basta, e **non** vede le sei superfici sensibili | interrogazioni manuali |
+| `heuresys_ro` | legge e basta, e **non** vede le superfici sensibili elencate nella migrazione 000338 | interrogazioni manuali |
 
 Il codice sceglie da sé: `apps/api/src/db/client.ts` usa `POSTGRES_APP_USER` dove
 c'è, e ricade su `POSTGRES_USER` dove non c'è. Per questo il PC di sviluppo, i

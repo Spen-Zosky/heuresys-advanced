@@ -34,6 +34,7 @@ BEGIN
       JOIN pg_attribute b ON b.attrelid = c.confrelid AND b.attnum = c.confkey[1]
      WHERE c.contype = 'f' AND c.confrelid = tab AND cardinality(c.conkey) = 1 AND b.attname = col
        AND c.confdeltype IN ('c', 'n', 'd')
+       AND c.conrelid <> ALL (ARRAY['sys.sys_job_role_embeddings']::regclass[])
   LOOP
     IF k.figlia = tab THEN
       EXECUTE format('SELECT count(*) FROM %s x WHERE x.%I = ANY($1) AND NOT (x.%I = ANY($1))', k.figlia, k.fk, col) INTO n USING chiavi;

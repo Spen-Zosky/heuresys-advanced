@@ -72,7 +72,7 @@ cat > "$UT/bin/psql" <<'PSQL'
 [ "${FINTO_ROTTO:-}" = 1 ] && { echo "connessione rifiutata" >&2; exit 2; }
 case "$*" in
   *to_regclass*) echo "${FINTO_REGISTRO:-t}" ;;
-  *file_name*) [ "${FINTO_REGISTRO:-t}" = t ] && cat "$UT_ALBERO/registro" || { echo "relation does not exist" >&2; exit 1; } ;;
+  *"SELECT file_name"*) [ "${FINTO_REGISTRO:-t}" = t ] && cat "$UT_ALBERO/registro" || { echo "relation does not exist" >&2; exit 1; } ;;
   *) echo toccato >> "$UT_ALBERO/toccato"; cat > /dev/null ;;
 esac
 PSQL
@@ -107,6 +107,50 @@ o="$(DRY=0 corsa una "$UT/bin-awk")"; r=$?
 if [ $r != 0 ] && [ ! -e "$UT/una/toccato" ] && printf '%s' "$o" | grep 'FERMO: 100001_x.sql' >/dev/null; then ok "segno letto in due modi diversi: si ferma prima di toccare il database"; else fail "segno discorde: exit $r ($o)"; fi
 echo '-- cambiata' >> "$UT/una/db/migrations/100001_x.sql"; o="$(corsa una)"
 if printf '%s' "$o" | grep 'applicherebbe 1 file, salterebbe 0' >/dev/null; then ok "una-tantum cambiata dopo l'applicazione: torna ad applicarsi"; else fail "una-tantum cambiata: $o"; fi
+
+# Il gemello PowerShell, che si usa da Windows: stesse quattro risposte, con lo stesso psql finto.
+section "migrate.ps1 — un registro che non si legge ferma la catena"
+if command -v pwsh >/dev/null 2>&1; then
+  cp "$UT/bin/psql" "$UT/bin/psql.exe"; cp db/scripts/migrate.ps1 "$UT/una/db/scripts/"
+  cp "$UT/modello.sql" "$UT/una/db/migrations/100001_x.sql"
+  corsa_ps() { rm -f "$UT/una/toccato"; UT_ALBERO="$UT/una" PATH="$UT/bin:$PATH" pwsh -NoProfile -File "$UT/una/db/scripts/migrate.ps1" -EnvFile "$UT/una/.env" 2>&1; }
+  for caso in "FINTO_ROTTO=1" "FINTO_REGISTRO=boh"; do
+    o="$(export "${caso?}"; corsa_ps)"; r=$?
+    if [ $r != 0 ] && [ ! -e "$UT/una/toccato" ] && printf '%s' "$o" | grep 'FERMO' >/dev/null; then ok "$caso: si ferma senza toccare il database"; else fail "$caso: exit $r ($o)"; fi
+  done
+  o="$(FINTO_REGISTRO=f corsa_ps)"; r=$?
+  if [ $r = 0 ] && [ -e "$UT/una/toccato" ]; then ok "database nuovo, senza registro: applica"; else fail "database nuovo: exit $r ($o)"; fi
+  o="$(corsa_ps)"; r=$?
+  if [ $r = 0 ] && [ ! -e "$UT/una/toccato" ] && printf '%s' "$o" | grep 'SALTATA 100001_x.sql' >/dev/null; then ok "gia' applicata: si salta"; else fail "gia' applicata: exit $r ($o)"; fi
+else
+  printf '  \033[33mskip\033[0m pwsh not installed here\n'
+fi
+
+# ------------------------------------------- B3. copia dei rami su Drive
+# Il pacchetto sta in chiaro su Drive: un riferimento fuori elenco (uno stash) deve fermarlo SEMPRE. Con
+# `git ... | grep -q` e pipefail, con molti rami passava quasi sempre. git e rclone sono finti.
+section "pacchetti-git-drive.sh — un riferimento di troppo ferma la copia"
+PG="$RUN_TMP/pacchetti"; mkdir -p "$PG/bin" "$PG/base/log" "$PG/base/locks"
+cat > "$PG/bin/git" <<'GIT'
+#!/usr/bin/env bash
+case "$*" in
+  *"bundle create"*) for a in "$@"; do case "$a" in *.bundle) echo pacchetto > "$a" ;; esac; done ;;
+  *"list-heads"*refs/remotes/origin/main) echo "abc refs/remotes/origin/main" ;;
+  *"list-heads"*) [ "${DI_TROPPO:-}" = 1 ] && echo "abc refs/stash"
+                  for i in $(seq 1 20000); do echo "abc refs/heads/ramo-$i"; done ;;
+  *rev-parse*) echo abc ;;
+esac
+GIT
+cat > "$PG/bin/rclone" <<'RCLONE'
+#!/usr/bin/env bash
+echo "$1" >> "$PG_USI"
+case "$1" in copyto) cp "$2" "$PG_USI.copia" ;; cat) cat "$PG_USI.copia" ;; esac
+RCLONE
+chmod +x "$PG/bin/git" "$PG/bin/rclone"
+pacchetti() { PG_USI="$PG/usi" BASE_HR="$PG/base" PACCHETTI_REPOS=finto PATH="$PG/bin:$PATH" bash scripts/pacchetti-git-drive.sh; }
+PG_PASSATI=0; for _ in $(seq 1 10); do DI_TROPPO=1 pacchetti && PG_PASSATI=$((PG_PASSATI+1)); done
+if [ "$PG_PASSATI" = 0 ] && [ ! -e "$PG/usi" ]; then ok "uno stash nel pacchetto: fermo 10 volte su 10, niente su Drive"; else fail "uno stash e' passato $PG_PASSATI volte su 10"; fi
+if pacchetti && grep '^copyto' "$PG/usi" >/dev/null; then ok "solo rami, etichette e remoti: la copia parte"; else fail "un pacchetto in regola non parte: $(tail -2 "$PG/base/log/pacchetti_git.log")"; fi
 
 # ------------------------------------- C. env-key-merge.sh merge core (fixtures)
 section "env-key-merge.sh — merge_env_into fixtures (ENV_MERGE_LOCAL)"

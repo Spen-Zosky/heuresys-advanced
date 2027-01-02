@@ -34,7 +34,11 @@
 -- una decisione di Enzo, dichiarata bloccata su di lui nel documento di ritiro.
 -- Qui si riduce cio' che il ruolo puo' leggere; non si tocca la sua esistenza.
 --
--- ELENCO ESPLICITO, MAI UN JOLLY: sei oggetti e due ruoli, nominati uno per uno.
+-- (2027-01-02) SETTIMA SUPERFICIE E TERZO RUOLO. `v_payslip_contract_mismatch` (000390) ricava dalle buste
+-- paga email, lordo e annuo: chi non legge `sys_user_pay_slips` li leggeva da li'. Vale anche per
+-- `heuresys_ro`, a cui `deploy/postgres/ruoli.sql` (fuori dalla catena) chiude le stesse superfici.
+--
+-- ELENCO ESPLICITO, MAI UN JOLLY: sette oggetti e tre ruoli, nominati uno per uno.
 -- Un `REVOKE ALL ON ALL TABLES` avrebbe spento anche l'audit legittimo di Codex,
 -- che e' un servizio voluto e sotto contratto.
 --
@@ -51,14 +55,15 @@ DO $$
 DECLARE
   ruolo    text;
   oggetto  text;
-  ruoli    text[] := ARRAY['codex_auditor', 'gov_worker'];
+  ruoli    text[] := ARRAY['codex_auditor', 'gov_worker', 'heuresys_ro'];
   oggetti  text[] := ARRAY[
     'sys_auth_credentials',
     'sys_auth_mfa_recovery_codes',
     'sys_auth_password_reset_tokens',
     'sys_user_bank_details',
     'sys_user_pay_slips',
-    'v_mfa_secrets_in_cleartext'
+    'v_mfa_secrets_in_cleartext',
+    'v_payslip_contract_mismatch'
   ];
 BEGIN
   FOREACH ruolo IN ARRAY ruoli LOOP
@@ -88,11 +93,12 @@ DECLARE rimasti int; superstiti int;
 BEGIN
   SELECT count(*) INTO rimasti
     FROM information_schema.role_table_grants
-   WHERE grantee IN ('codex_auditor', 'gov_worker')
+   WHERE grantee IN ('codex_auditor', 'gov_worker', 'heuresys_ro')
      AND table_schema = 'sys'
      AND table_name IN ('sys_auth_credentials', 'sys_auth_mfa_recovery_codes',
                         'sys_auth_password_reset_tokens', 'sys_user_bank_details',
-                        'sys_user_pay_slips', 'v_mfa_secrets_in_cleartext');
+                        'sys_user_pay_slips', 'v_mfa_secrets_in_cleartext',
+                        'v_payslip_contract_mismatch');
   IF rimasti > 0 THEN
     RAISE EXCEPTION '000338: % privilegi ancora concessi sulle superfici sensibili', rimasti;
   END IF;

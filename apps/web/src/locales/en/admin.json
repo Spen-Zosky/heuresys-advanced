@@ -73,7 +73,7 @@
       "apply": "Apply the decision",
       "ledgerTitle": "Approval steps",
       "decideSuccess": "Decision recorded.",
-      "notAppliedTitle": "This decision had no effect",
+      "notAppliedTitle": "This request had no effect",
       "applySuccess": "Request applied.",
       "agent": {
         "title": "Assistant on this request",

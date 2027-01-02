@@ -73,7 +73,7 @@
       "apply": "Applica la decisione",
       "ledgerTitle": "Passi di approvazione",
       "decideSuccess": "Decisione registrata.",
-      "notAppliedTitle": "Questa decisione non ha avuto effetto",
+      "notAppliedTitle": "Questa richiesta non ha avuto effetto",
       "applySuccess": "Richiesta applicata.",
       "agent": {
         "title": "Assistente su questa richiesta",

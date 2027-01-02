@@ -40,7 +40,8 @@ export interface MessaggioAvviso {
     | "TERMINATION_CANCELLED_DATA"
     | "TERMINATION_CANCELLED_ANNULLATA"
     | "CANCELLATION_TOO_LATE"
-    | "CANCELLATION_PERSON_LEFT";
+    | "CANCELLATION_PERSON_LEFT"
+    | "REQUEST_SUBJECT_GONE";
   params: Record<string, string | number>;
 }
 
@@ -259,6 +260,15 @@ function messaggioTardi(body: string): MessaggioAvviso | null {
   return m && causa ? { code: causa.code, params: { person: m[1]! } } : null;
 }
 
+// Una richiesta chiusa da sola, perché ciò di cui parlava è stato cancellato.
+const SENZA_OGGETTO = {
+  subject: "Richiesta chiusa",
+  body: "Ciò che si doveva approvare non esiste più: la richiesta si è chiusa senza una decisione.",
+};
+export function testoRichiestaSenzaOggetto(): { subject: string; body: string } {
+  return SENZA_OGGETTO;
+}
+
 function messaggioSegnalazione(subject: string, body: string): MessaggioAvviso | null {
   if (subject === OGGETTO_NON_RILEVATE) {
     const m = CORPO_NON_RILEVATE.exec(body);
@@ -321,6 +331,7 @@ export function messaggioDellAvviso(type: string, subject: string, body: string 
   if (type === "SYSTEM" && subject === OGGETTO_ASSEGNAZIONE && body !== null) return messaggioAssegnazione(body);
   if (type === "SYSTEM" && subject === OGGETTO_CHIUSURA && body !== null) return messaggioChiusura(body);
   if (type === "SYSTEM" && subject === OGGETTO_TARDI && body !== null) return messaggioTardi(body);
+  if (type === "SYSTEM" && subject === SENZA_OGGETTO.subject && body === SENZA_OGGETTO.body) return { code: "REQUEST_SUBJECT_GONE", params: {} };
   if (type === "SYSTEM" && subject.startsWith("Segnalazione: ") && body !== null) {
     return messaggioSegnalazione(subject, body);
   }

@@ -514,6 +514,10 @@
         "subject": "Chiusura annullata",
         "body": "La chiusura dell'incarico di «{{person}}» sulla posizione «{{position}}», con ultimo giorno {{from}}, non si fa: la decisione è stata annullata. L'incarico continua."
       },
+      "REQUEST_SUBJECT_GONE": {
+        "subject": "Richiesta chiusa",
+        "body": "Ciò che si doveva approvare non esiste più: la richiesta si è chiusa senza una decisione."
+      },
       "CANCELLATION_PERSON_LEFT": {
         "subject": "Annullamento non riuscito",
         "body": "La decisione su «{{person}}» non si può più annullare: la persona non è più in forza."

@@ -488,6 +488,10 @@
         "subject": "Assignment end cancelled",
         "body": "The end of the assignment of “{{person}}” to the position “{{position}}”, with last day {{from}}, will not take place: the decision was cancelled. The assignment goes on."
       },
+      "REQUEST_SUBJECT_GONE": {
+        "subject": "Request closed",
+        "body": "What had to be approved no longer exists: the request was closed without a decision."
+      },
       "CANCELLATION_PERSON_LEFT": {
         "subject": "Cancellation not possible",
         "body": "The decision about “{{person}}” can no longer be cancelled: the person is no longer employed."

@@ -4,7 +4,7 @@
 > Le descrizioni gia' curate sono preservate a ogni rigenerazione; per gli ADR che non
 > ne avevano una, la colonna riporta il titolo ed e' marcata *(dal titolo)*.
 
-**64 ADR** in `docs/architecture/adr/`.
+**65 ADR** in `docs/architecture/adr/`.
 
 | # | Titolo | Status | Descrizione | Data |
 |---|---|---|---|---|
@@ -72,6 +72,7 @@
 | [0066](adr/0066_un_profilo_alla_volta.md) | Un profilo alla volta: chi ha più ruoli sceglie con quale lavorare | ACCETTATO il 2026-12-01 da Enzo Spenuso, alle 02:34 UTC | Un profilo alla volta: chi ha più ruoli sceglie con quale lavorare *(dal titolo)* | 2026-12-01 |
 | [0067](adr/0067_amministratore_tenant_fuori_dai_mandati_hr.md) | Amministratore tenant fuori dai mandati HR | ACCETTATO il 2026-12-01 da Enzo Spenuso. Alle 13:21 UTC | Amministratore tenant fuori dai mandati HR *(dal titolo)* | 2026-12-01 |
 | [0068](adr/0068_l_anteprima_dal_vivo.md) | L'anteprima dal vivo: si prova prima, la CI alla fine | ACCETTATO il 2026-12-01 da Enzo Spenuso, alle 15:54 UTC | L'anteprima dal vivo: si prova prima, la CI alla fine *(dal titolo)* | 2026-12-01 |
+| [0069](adr/0069_il_punto_di_vista.md) | Il punto di vista: chi guarda, chi è il capo, chi vede la successione | PROPOSTO il 2026-12-14. Per diventare accettato serve la scelta di Enzo sulla scheda del thread «Ripensare il ragionamento della piattaforma». | Il punto di vista: chi guarda, chi è il capo, chi vede la successione *(dal titolo)* | 2026-12-14 |
 
 Numeri mai usati (nessun file, nessuna decisione): 0019, 0022, 0058, 0064.
 

@@ -12,7 +12,7 @@ Ramo `claude/project-thread-7k9uv9`, piano in `PIANO.md`. Produzione non toccata
 
 ## 1. La catena delle migrazioni
 
-`bash db/scripts/ci-rehearsal.sh --from-prod --keep --migrations-from claude/project-thread-7k9uv9` (17:10-17:16): verde, due passate su una copia fatta al momento, 76 sentinelle su 76 a zero. Dopo quella corsa la `000568` è cambiata due volte (famiglie di competenze; competenze della piattaforma senza codice ESCO): le due versioni nuove sono state applicate più volte di fila sul banco, e la catena intera si rifà prima del rilascio (guardia G5).
+`bash db/scripts/ci-rehearsal.sh --from-prod --keep --migrations-from claude/project-thread-7k9uv9` (17:10-17:16): verde, due passate su una copia fatta al momento, 76 sentinelle su 76 a zero. Dopo quella corsa la `000568` è cambiata due volte (famiglie di competenze; competenze della piattaforma senza codice ESCO); la catena intera rifatta sulla versione finale, su una copia nuova, è di nuovo verde con 76 sentinelle su 76.
 
 ## 2. Che cosa vede RTL (`docs/kb/tools/check_perimetro_tenant.py`, copia della produzione)
 
@@ -35,11 +35,14 @@ Banco isolato `scripts/banco-verifica.sh` con la copia notturna della produzione
 - Competenze: 2.403 voci invece di 14.032; «pasticceria» non trova niente, «rischio» e «vendit» trovano voci da banca; la piattaforma continua a vedere tutto.
 - Navigatore dei cataloghi: fra i settori resta solo «Attività finanziarie e assicurative».
 - Tassonomia: mostrava «Costruzione», «Lavorare con macchinari e attrezzature specializzate» e «Movimentazione e spostamento». Il piano diceva che nessuna pagina mostra le famiglie: era sbagliato, ora sono filtrate.
+- Ricerca senza risultati: «Fra le competenze del tuo tipo di azienda nessuna corrisponde a «pasticceria»». Pagine controllate anche in inglese.
 
 ## 4. Le prove automatiche
 
 - `apps/api/test/perimetro-tipo-azienda.integration.test.ts`: verde con la regola, rossa in sette punti con la regola spenta.
 - La suite intera ha trovato due cose da sistemare, sistemate: la prova delle professioni si aspettava la classificazione intera anche per un'azienda; una competenza comune nuova, scritta dalla piattaforma senza codice ESCO, non la vedeva nessuna azienda.
+- Suite intera dell'API (397 file, due metà sul banco): oltre ai casi qui sopra, rilanciati verdi, restano rossi sette file che dipendono dal banco e non dal filtro. Il banco porta i dati di produzione di oggi, mentre quelle prove contano i dati del modello della CI (`goals-okrs-mask`, `reconciliation-registry`, `reconciliation-f3-imports`, `sdbi-perf-feedback`, `user-timeline`, `scenari-sotto-vincoli`), e al suo cluster manca un'estensione di misura (`observability`). La CI sulla PR lo conferma o lo smentisce.
+- Prove unitarie dell'API 524 su 524, del frontend 560 su 560.
 - Tempi a caldo sul banco: elenco competenze 35 ms (erano 8), ricerca per vicinanza 76 ms con scansione esatta (erano 6).
 
 ## 5. Che cosa resta

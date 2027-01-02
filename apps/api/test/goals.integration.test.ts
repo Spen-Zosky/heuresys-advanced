@@ -3,6 +3,7 @@ import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
 import { loginRaw } from "./helpers/login.js";
 import { pool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
+import { attoriDiScena } from "./helpers/attori-di-scena.js";
 
 // Goals API (/v1/goals/*). Real login + live DB (SSH tunnel). Reads need goal:read (6 roles);
 // writes need goal:{create,update,delete}. Live baseline: sys_goals ~1067 (RTL tenant).
@@ -26,7 +27,8 @@ beforeAll(async () => {
   suite = await buildTestApp();
   admin = await login(suite, "platform-test-admin@collaudo.invalid");
   tenantAdmin = await login(suite, "responsabile-hr@collaudo.invalid");
-  plainUser = await login(suite, "tommaso.fiore@rtl-bank.org");
+  // Un utente senza incarichi, scelto dal dato: chi guida un ufficio o una filiale ha goal:read (000567).
+  plainUser = await login(suite, (await attoriDiScena()).sottoposto.email);
   const t = await pool.query<{ id: string }>("SELECT tenant_id AS id FROM sys.sys_tenancies WHERE tenant_code = 'RTL_BANK'");
   rtlTenantId = t.rows[0]!.id;
   const c = await pool.query<{ n: string }>("SELECT count(*)::text AS n FROM sys.sys_goals WHERE goal_tenant_id = $1", [rtlTenantId]);

@@ -4576,6 +4576,12 @@
      "path": "/:id",
      "permission": "user_position_assignment:read"
     },
+    "get_scheduled": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/scheduled",
+     "permission": "user_position_assignment:list"
+    },
     "post": {
      "classe": "C",
      "method": "POST",
@@ -4592,6 +4598,12 @@
      "classe": "C",
      "method": "POST",
      "path": "/:id/transfer",
+     "permission": "user_position_assignment:update"
+    },
+    "post_scheduled_by_id_cancel": {
+     "classe": "C",
+     "method": "POST",
+     "path": "/scheduled/:id/cancel",
      "permission": "user_position_assignment:update"
     }
    },
@@ -4677,6 +4689,12 @@
      "method": "GET",
      "path": "/:id",
      "permission": "user:read"
+    },
+    "get_by_id_access": {
+     "classe": "A",
+     "method": "GET",
+     "path": "/:id/access",
+     "permission": "user:update"
     },
     "get_by_id_roles": {
      "classe": "A",

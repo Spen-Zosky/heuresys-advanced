@@ -13,6 +13,10 @@ import { applyPositionAssignment } from "../src/modules/approvals/effects/positi
 import { applyTenantImportRun, TENANT_IMPORT_RUN, type EsitoIniezione } from "../src/modules/approvals/effects/tenant-import-run.js";
 import { applicaIncarichiProgrammati } from "../src/modules/approvals/incarichi-programmati.js";
 import type { ApprovalRequestRow } from "../src/modules/approvals/repository.js";
+import { posizioniScoperte } from "../src/modules/agent-signals/repository.js";
+import { qualitaService } from "../src/modules/dashboard/qualita.js";
+import { LENTI } from "../src/modules/quadro/lenti.js";
+import { leggiRisoluzione } from "../src/modules/quadro/risoluzione.js";
 import { tenantImportRunsService } from "../src/modules/tenant-import-runs/service.js";
 import { decisioniInAttesa } from "../src/modules/user-position-assignments/repository.js";
 import { platformAdmin } from "./helpers/actors.js";
@@ -38,6 +42,18 @@ const incarichi = async (positionId: string) =>
       WHERE a.user_position_assignment_position_id = $1 AND u.user_type = 'STANDARD'`,
     [positionId],
   )).rows;
+
+/** Le mancanze che la piattaforma vede nell'azienda di prova. */
+async function mancanze() {
+  const hr: ActorContext = { userId: attore.userId, tenantId: az.tenantId, roles: ["HRMS_MANAGER"] };
+  const qualita = (await qualitaService.panoramica(hr)).misure.find((m) => m.code === "persone-con-posizione")!.anomalie;
+  const lente = LENTI.find((l) => l.chiave === "persone-senza-posizione")!;
+  const quadro = (await pool.query<{ valore: number }>(lente.sql, [[az.tenantId], null])).rows[0]!.valore;
+  const elenco = (await leggiRisoluzione(hr, lente.chiave, "it"))!.elementi.map((e) => e.etichetta);
+  const mie = [az.posizioni.capo, az.posizioni.extra];
+  const scoperte = (await posizioniScoperte(pool, -1)).map((p) => p.position_id).filter((id) => mie.includes(id));
+  return { qualita, quadro, elenco, scoperte };
+}
 
 /** Una fonte nuova con queste righe, e la sua corsa aperta. */
 async function apri(nome: string, rows: ReturnType<typeof righeDelCliente>) {
@@ -108,6 +124,13 @@ describe("importare chi sarà assunto più avanti", () => {
     for (const r of nate) expect(r).toMatchObject({ inOrdine: true, firmatario: attore.userId, firma: expect.stringContaining("@") });
   });
 
+  it("né la persona né il posto risultano mancanti: qualità dei dati, quadro e segnale di posizione scoperta", async () => {
+    await pool.query(
+      `INSERT INTO sys.sys_user_contracts (user_contract_user_id, user_contract_tenant_id)
+       SELECT user_id, user_tenant_id FROM sys.sys_users WHERE user_tenant_id = $1 AND user_type = 'STANDARD'`, [az.tenantId]);
+    expect(await mancanze()).toEqual({ qualita: 0, quadro: 0, elenco: [], scoperte: [] });
+  });
+
   it("si vede sulla posizione e si può annullare, come ogni decisione in attesa", async () => {
     expect(await decisioniInAttesa(pool, az.tenantId, { positionId: az.posizioni.extra })).toMatchObject([
       { action: "ASSIGN", userDisplayName: "Bianchi, Carla", date: GIORNO, kind: "PRIMARY", canCancel: true },
@@ -131,6 +154,8 @@ describe("importare chi sarà assunto più avanti", () => {
     } as unknown as ApprovalRequestRow));
     expect(await decisioniInAttesa(pool, az.tenantId, { positionId: az.posizioni.capo })).toEqual([]);
     expect(await incarichi(az.posizioni.capo)).toEqual([]);
+    expect(await mancanze(), "adesso manca davvero").toEqual({
+      qualita: 1, quadro: 1, elenco: [expect.stringContaining("Neri")], scoperte: [az.posizioni.capo] });
     const avvisi = await pool.query<{ oggetto: string; corpo: string }>(
       `SELECT notification_subject AS oggetto, notification_body AS corpo FROM sys.sys_inbox_notifications
         WHERE notification_action_url = $1 AND notification_user_id = $2`, [`/approvals/${attesa!.approvalRequestId}`, attore.userId]);

@@ -122,6 +122,22 @@ describe("le persone di un progetto", () => {
     expect(await membro(persone[5]!)).toMatchObject([{ role: "CONTRIBUTOR", startsOn: "2024-02-01", endsOn: traUnMese }]);
   });
 
+  it("nell'ultimo giorno previsto cambiare solo il ruolo non prolunga nessuno; tolto e rimesso, invece, resta", async () => {
+    const scade = () => pool.query(
+      `UPDATE sys.sys_project_members SET project_member_ends_on = $3 WHERE project_member_project_id = $1 AND project_member_user_id = $2`,
+      [progetto, persone[5], oggi]);
+    await scade();
+    await metti(persone[5]!, { role: "OBSERVER" });
+    expect(await membro(persone[5]!), "la data di uscita resta").toMatchObject([{ role: "OBSERVER", endsOn: oggi, isLastDay: true }]);
+
+    await projectsService.removeMember(attore, progetto, persone[5]!); // tolta proprio oggi, che era già l'ultimo giorno
+    await metti(persone[5]!, { role: "CONTRIBUTOR" });
+    expect(await membro(persone[5]!)).toMatchObject([{ role: "CONTRIBUTOR", endsOn: null }]);
+    await scade(); // la decisione di togliere non vale due volte
+    await metti(persone[5]!, { role: "MEMBER" });
+    expect(await membro(persone[5]!)).toMatchObject([{ role: "MEMBER", endsOn: oggi }]);
+  });
+
   it("chi ha già cominciato non si sposta nel futuro: la sua storia si perderebbe", async () => {
     for (const startsOn of [traUnMese, oggi]) {
       await expect(metti(persone[4]!, { role: "LEAD", startsOn })).rejects.toMatchObject({ code: "VALIDATION_ERROR" });

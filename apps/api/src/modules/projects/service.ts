@@ -133,7 +133,20 @@ export const projectsService = {
     if (body.startsOn && body.endsOn && body.endsOn < body.startsOn) {
       throw new ValidationError("La data di fine precede quella di inizio");
     }
-    const id = await repo.insertProject(pool, tenantId, body, a.userId);
+    // Chi non vede tutti i progetti vede solo quelli a cui partecipa: senza guidarlo, chi crea un progetto
+    // non lo vedrebbe, e riceverebbe un errore per qualcosa che è stato creato.
+    const loGuida = !(await haVistaPiena(a));
+    const id = await withTransaction(async (client) => {
+      if (loGuida && !(await repo.personaDelCliente(client, a.userId, tenantId, true))) {
+        throw new ForbiddenError("Un progetto lo guida una persona in forza", "PERMISSION_DENIED");
+      }
+      const nuovo = await repo.insertProject(client, tenantId, body, a.userId);
+      if (loGuida) {
+        const startsOn = await repo.bloccaMembri(client, nuovo);
+        await repo.scriviMembro(client, nuovo, a.userId, tenantId, { memberId: null, role: "LEAD", startsOn, endsOn: null }, a.userId);
+      }
+      return nuovo;
+    });
     return this.getById(a, id);
   },
 
@@ -169,10 +182,10 @@ export const projectsService = {
       // la riga, anche per chi e' stato tolto oggi. Dei ruoli passati non si tiene la storia.
       const ora = await repo.appartenenzaAperta(client, id, userId);
       const startsOn = body.startsOn ?? ora?.startsOn ?? oggi;
-      // Una fine non nominata resta com'è: cambiare ruolo non prolunga nessuno. Quella di oggi no:
-      // è di chi è appena stato tolto, e rimetterlo vuol dire che resta.
+      // Una fine non nominata resta com'è, anche nell'ultimo giorno previsto: cambiare ruolo non prolunga
+      // nessuno. Quella di chi è stato tolto oggi no: rimetterlo vuol dire che resta.
       // Chi diventa capo perde la scadenza che aveva: un progetto non resta senza guida da solo.
-      const conserva = body.role !== "LEAD" && ora?.endsOn && ora.endsOn > oggi;
+      const conserva = body.role !== "LEAD" && ora?.endsOn && !ora.toltaOggi;
       const endsOn = body.endsOn !== undefined ? body.endsOn : conserva ? ora.endsOn : null;
 
       if (endsOn && endsOn < startsOn) throw rifiuto("La data di fine precede quella di inizio");

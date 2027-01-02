@@ -296,6 +296,25 @@ describe("/v1/projects/* integration (#143 F4)", () => {
     await pool.query(`DELETE FROM sys.sys_projects WHERE project_id = $1`, [p.projectId]);
   });
 
+  it("chi non vede tutti i progetti e ne crea uno lo vede e lo guida; chi li vede tutti non ne diventa il capo", async () => {
+    const crea = (s: typeof leadS, nome: string) => suite.app.inject({
+      method: "POST", url: "/v1/projects", headers: { cookie: ch(s.cookies), "x-csrf-token": s.csrfToken },
+      payload: { code: `TEST-G3-${nome}-${Date.now().toString(36).toUpperCase()}`, name: "Progetto di chi lo crea" },
+    });
+    type Creato = { projectId: string; canManage: boolean; members: Array<{ userId: string; role: string; endsOn: string | null }> };
+    const r = await crea(leadS, "CAPO");
+    expect(r.statusCode, r.body).toBe(201);
+    const p = r.json() as Creato;
+    const io = await pool.query<{ id: string }>(`SELECT user_id AS id FROM sys.sys_users WHERE user_email = $1`, [leadEmail]);
+    expect(p).toMatchObject({ canManage: true, members: [{ userId: io.rows[0]!.id, role: "LEAD", endsOn: null }] });
+    const letto = await suite.app.inject({ method: "GET", url: `/v1/projects/${p.projectId}`, headers: { cookie: ch(leadS.cookies) } });
+    expect(letto.statusCode).toBe(200);
+
+    const delMandato = await crea(tenantS, "HR");
+    expect(delMandato.statusCode).toBe(201);
+    expect((delMandato.json() as Creato).members).toEqual([]);
+  });
+
   it("il mandato aggiunge una persona al progetto, le cambia ruolo e la toglie, dalle rotte", async () => {
     // Le regole stanno in `progetti-persone.integration.test.ts`; qui il giro HTTP intero, che
     // rispondeva 500 a ogni aggiunta e che nessuna prova chiamava.

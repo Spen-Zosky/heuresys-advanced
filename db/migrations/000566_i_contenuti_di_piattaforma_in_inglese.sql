@@ -1,5 +1,5 @@
 -- ============================================================================
--- Migration 000520 — I contenuti di piattaforma hanno l'inglese (ADR-0062, seguito del passo 3; ADR-0029).
+-- Migration 000566 — I contenuti di piattaforma hanno l'inglese (ADR-0062, seguito del passo 3; ADR-0029).
 --
 -- Fatto misurato il 2026-11-26, in sola lettura sulla produzione: sulle coppie tabella-campo
 -- registrate dalla 000516 e dalla 000517 restano 497 righe con testo italiano e senza
@@ -782,16 +782,16 @@ UNION ALL
     LEFT JOIN sys.sys_reference_translations tr
       ON tr.entity_table = 'sys_ui_interfaces' AND tr.entity_id = r.ui_interface_id AND tr.field = 'ui_interface_label' AND tr.locale = 'en'
   LOOP
-    RAISE NOTICE '000520: %.% — % valori, % righe, % con inglese', esito.tabella, esito.colonna, esito.valori, esito.righe, esito.tradotte;
+    RAISE NOTICE '000566: %.% — % valori, % righe, % con inglese', esito.tabella, esito.colonna, esito.valori, esito.righe, esito.tradotte;
     IF esito.tradotte <> esito.righe THEN
-      RAISE EXCEPTION '000520: %.% ha % righe senza inglese', esito.tabella, esito.colonna, esito.righe - esito.tradotte;
+      RAISE EXCEPTION '000566: %.% ha % righe senza inglese', esito.tabella, esito.colonna, esito.righe - esito.tradotte;
     END IF;
   END LOOP;
   SELECT count(*) INTO orfani
     FROM sys.v_reference_translation_orphans o
    WHERE o.entity_table IN (SELECT DISTINCT tabella FROM _piattaforma_en);
   IF orfani > 0 THEN
-    RAISE EXCEPTION '000520: % traduzioni orfane nelle tabelle toccate', orfani;
+    RAISE EXCEPTION '000566: % traduzioni orfane nelle tabelle toccate', orfani;
   END IF;
 END $$;
 

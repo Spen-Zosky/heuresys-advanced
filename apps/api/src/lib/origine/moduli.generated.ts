@@ -1761,6 +1761,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "/v1/user-position-assignments"
     ],
     "tabelle": [
+      "sys_approval_requests",
       "sys_auth_permissions",
       "sys_auth_role_permissions",
       "sys_positions",
@@ -1792,6 +1793,7 @@ export const MODULI_DELLE_TABELLE: Readonly<Record<string, ModuloDelleTabelle>> 
       "/v1/users"
     ],
     "tabelle": [
+      "sys_auth_login_events",
       "sys_auth_roles",
       "sys_branches",
       "sys_organization_units",

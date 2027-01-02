@@ -4599,6 +4599,12 @@
      "method": "POST",
      "path": "/:id/transfer",
      "permission": "user_position_assignment:update"
+    },
+    "post_scheduled_by_id_cancel": {
+     "classe": "C",
+     "method": "POST",
+     "path": "/scheduled/:id/cancel",
+     "permission": "user_position_assignment:update"
     }
    },
    "solaLettura": false

@@ -73,6 +73,7 @@
       "apply": "Applica la decisione",
       "ledgerTitle": "Passi di approvazione",
       "decideSuccess": "Decisione registrata.",
+      "notAppliedTitle": "Questa richiesta non ha avuto effetto",
       "applySuccess": "Richiesta applicata.",
       "agent": {
         "title": "Assistente su questa richiesta",
@@ -853,7 +854,7 @@
       "vietato": "Non hai il permesso di proporre questo cambiamento.",
       "conflitto": "C'è già una proposta o un incarico che lo impedisce.",
       "posizioneSpenta": "La posizione non è attiva: scegline un'altra.",
-      "personaUscita": "La persona non è più in forza: non si può trasferire. Per chiudere l'incarico usa «Termina».",
+      "personaUscita": "La persona non è più in forza: si può solo chiudere il suo incarico, con «Termina».",
       "inAttesa": "Già approvati, in attesa della data",
       "attesaErrore": "Non riesco a leggere i cambiamenti già approvati. Riprova.",
       "attesa": {
@@ -862,6 +863,18 @@
         "TRANSFER": "arriva dal {{data}}, oggi è in «{{da}}»",
         "TRANSFER_OUT": "passa dal {{data}} a «{{posizione}}»"
       },
+      "annullaDecisione": "Annulla la decisione",
+      "motivo": "Motivo",
+      "proponiAnnullamento": "Proponi l'annullamento",
+      "chiudi": "Chiudi",
+      "annullamentoInAttesa": "Annullamento proposto, da approvare",
+      "primaDellInizio": "La data viene prima dell'inizio dell'incarico. Un trasferimento comincia dal giorno dopo il primo.",
+      "principaleAttivo": "La persona ha già un incarico principale in quei giorni: trasferiscila, oppure proponi prima la chiusura.",
+      "principaleSovrapposto": "In quei giorni la persona ha già avuto un altro incarico principale: scegli una data successiva.",
+      "incaricoFinito": "Questo incarico è già finito. Ricarica la pagina.",
+      "successivoApprovato": "La persona ha già un nuovo incarico principale approvato, che comincia dopo questo: annulla prima quello.",
+      "annullamentoProposto": "L'annullamento è già stato proposto e aspetta una decisione.",
+      "nonPiuInAttesa": "Questa decisione non è più in attesa: è già stata applicata o annullata.",
       "programmato": "Questo incarico ha già una chiusura o un trasferimento approvati, che aspettano la loro data.",
       "errore": "Invio non riuscito. Riprova."
     }

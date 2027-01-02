@@ -9,11 +9,12 @@
  */
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import Link from "next/link";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Card, CardContent, CardHeader, CardTitle, Input } from "@heuresys/ui";
 import type {
-  PositionAssignmentProposalSubmitted, ScheduledPositionDecisionList, User, UserPositionAssignment, UserPositionAssignmentListResponse,
+  PositionAssignmentProposalSubmitted, ScheduledPositionDecision, ScheduledPositionDecisionList, User, UserPositionAssignment, UserPositionAssignmentListResponse,
 } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
 import { isApiError } from "@/lib/api/errors";
@@ -28,12 +29,25 @@ const SELECT_CLASS =
   "w-full rounded-control border border-border bg-card px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const TIPI = ["PRIMARY", "SECONDARY", "INTERIM", "ACTING"] as const;
 
+const RIFIUTI: Record<string, string> = {
+  POSITION_NOT_ACTIVE: "posizioneSpenta",
+  POSITION_ASSIGNMENT_PERSON_LEFT: "personaUscita",
+  POSITION_ASSIGNMENT_SCHEDULED: "programmato",
+  POSITION_ASSIGNMENT_BEFORE_START: "primaDellInizio",
+  POSITION_ASSIGNMENT_PRIMARY_ACTIVE: "principaleAttivo",
+  POSITION_ASSIGNMENT_OVERLAP: "principaleSovrapposto",
+  POSITION_ASSIGNMENT_ENDED: "incaricoFinito",
+  POSITION_ASSIGNMENT_NEXT_SCHEDULED: "successivoApprovato",
+  CANCELLATION_PENDING: "annullamentoProposto",
+  SCHEDULED_DECISION_NOT_FOUND: "nonPiuInAttesa",
+  POSITION_ASSIGNMENT_NOT_SCHEDULED: "nonPiuInAttesa",
+};
+
 function messaggio(err: unknown, t: (k: string) => string): string {
   if (isApiError(err)) {
     if (err.status === 403) return t("positions.titolari.vietato");
-    if (err.code === "POSITION_NOT_ACTIVE") return t("positions.titolari.posizioneSpenta");
-    if (err.code === "POSITION_ASSIGNMENT_PERSON_LEFT") return t("positions.titolari.personaUscita");
-    if (err.code === "POSITION_ASSIGNMENT_SCHEDULED") return t("positions.titolari.programmato");
+    const noto = RIFIUTI[err.code];
+    if (noto) return t(`positions.titolari.${noto}`);
     if (err.status === 409) return t("positions.titolari.conflitto");
   }
   return t("positions.titolari.errore");
@@ -107,8 +121,42 @@ function AzioniIncarico({ incarico, onEsito }: { incarico: UserPositionAssignmen
   );
 }
 
+/** Annullare una decisione già approvata è un'altra proposta: serve un motivo, e la firma un'altra persona. */
+function AnnullaDecisione({ decisione, onEsito }: { decisione: ScheduledPositionDecision; onEsito: (r: PositionAssignmentProposalSubmitted) => void }) {
+  const { t } = useTranslation("admin");
+  const qc = useQueryClient();
+  const [aperto, setAperto] = useState(false);
+  const [motivo, setMotivo] = useState("");
+  const invia = useMutation({
+    mutationFn: () => apiFetch<PositionAssignmentProposalSubmitted>(
+      `/v1/user-position-assignments/scheduled/${decisione.approvalRequestId}/cancel`, { method: "POST", body: { reason: motivo.trim() } }),
+    onSuccess: (r) => { setAperto(false); onEsito(r); },
+    onSettled: () => void qc.invalidateQueries({ queryKey: ["user-position-assignments"] }),
+  });
+  if (!aperto) {
+    return (
+      <Button type="button" size="sm" variant="outline" data-testid="scheduled-cancel-open" onClick={() => setAperto(true)}>{t("positions.titolari.annullaDecisione")}</Button>
+    );
+  }
+  return (
+    <form className="flex flex-wrap items-end gap-2" data-testid="scheduled-cancel-form" onSubmit={(e) => { e.preventDefault(); invia.mutate(); }}>
+      <label className="text-xs text-muted-foreground">
+        {t("positions.titolari.motivo")}
+        <Input value={motivo} maxLength={500} autoFocus className="w-64" onChange={(e) => setMotivo(e.target.value)} data-testid="scheduled-cancel-reason" />
+      </label>
+      <Button type="submit" size="sm" data-testid="scheduled-cancel-submit" disabled={motivo.trim().length < 3 || invia.isPending}>
+        {invia.isPending ? t("common:saving") : t("positions.titolari.proponiAnnullamento")}
+      </Button>
+      <Button type="button" size="sm" variant="outline" onClick={() => setAperto(false)}>{t("positions.titolari.chiudi")}</Button>
+      {invia.isError && <span data-testid="scheduled-cancel-error" className="text-xs text-danger">{messaggio(invia.error, t)}</span>}
+    </form>
+  );
+}
+
 /** Ciò che è già approvato e aspetta la sua data: chi arriva, chi lascia, chi si sposta. */
-function InAttesa({ positionId }: { positionId: string }) {
+function InAttesa({ positionId, puoCambiare, onEsito }: {
+  positionId: string; puoCambiare: boolean; onEsito: (r: PositionAssignmentProposalSubmitted) => void;
+}) {
   const { t } = useTranslation("admin");
   const fmt = useFormat();
   const attese = useQuery({
@@ -123,12 +171,17 @@ function InAttesa({ positionId }: { positionId: string }) {
       <h3 className="text-sm font-medium">{t("positions.titolari.inAttesa")}</h3>
       <ul className="divide-y divide-border rounded-card border border-border">
         {righe.map((d) => (
-          <li key={d.approvalRequestId} data-testid="position-scheduled-row" className="px-4 py-2 text-sm">
-            <span className="font-medium"><NomeOppure nome={d.userDisplayName} id={d.userId} /></span>
-            <span className="text-xs text-muted-foreground">
-              {" · "}{t(`positions.titolari.attesa.${d.action === "TRANSFER" && d.fromPositionId === positionId ? "TRANSFER_OUT" : d.action}`, {
-                data: fmt.data(d.date), posizione: d.positionTitle ?? "", da: d.fromPositionTitle ?? "" })}
+          <li key={d.approvalRequestId} data-testid="position-scheduled-row" className="flex flex-wrap items-center justify-between gap-3 px-4 py-2 text-sm">
+            <span>
+              <span className="font-medium"><NomeOppure nome={d.userDisplayName} id={d.userId} /></span>
+              <span className="text-xs text-muted-foreground">
+                {" · "}{t(`positions.titolari.attesa.${d.action === "TRANSFER" && d.fromPositionId === positionId ? "TRANSFER_OUT" : d.action}`, {
+                  data: fmt.data(d.date), posizione: d.positionTitle ?? "", da: d.fromPositionTitle ?? "" })}
+              </span>
             </span>
+            {d.cancelRequestId
+              ? <Link href={`/approvals/${d.cancelRequestId}`} data-testid="scheduled-cancel-pending" className="text-xs text-warning hover:underline">{t("positions.titolari.annullamentoInAttesa")}</Link>
+              : puoCambiare && d.canCancel && <AnnullaDecisione decisione={d} onEsito={onEsito} />}
           </li>
         ))}
       </ul>
@@ -187,7 +240,7 @@ export function TitolariPosizione({ positionId }: { positionId: string }) {
             ))}
           </ul>
         )}
-        <InAttesa positionId={positionId} />
+        <InAttesa positionId={positionId} puoCambiare={puoCambiare} onEsito={setEsito} />
         {puoProporre && (
           <div data-testid="assignment-propose" className="grid grid-cols-1 gap-3 md:grid-cols-4">
             <div className="md:col-span-4">

@@ -15,6 +15,7 @@ import {
   PositionAssignmentProposalSubmittedSchema,
   ScheduledPositionDecisionListSchema,
   ScheduledPositionDecisionQuerySchema,
+  CancelScheduledDecisionBodySchema,
 } from "@heuresys/shared";
 import { actorFromRequest as actor } from "../../lib/actor.js";
 import { requirePermission } from "../../middleware/rbac.js";
@@ -41,6 +42,18 @@ export const userPositionAssignmentsRoutes: FastifyPluginAsyncZod = async (app) 
     schema: { body: AssignPositionBodySchema, response: { 201: PositionAssignmentProposalSubmittedSchema } },
   }, async (req, reply) => {
     const r = await svc.proposeAssign(actor(req), req.body);
+    reply.code(201).send(r);
+  });
+
+  app.post("/scheduled/:id/cancel", {
+    preHandler: [app.verifyCsrf, requirePermission("user_position_assignment:update")],
+    schema: {
+      params: UserPositionAssignmentIdParamSchema,
+      body: CancelScheduledDecisionBodySchema,
+      response: { 201: PositionAssignmentProposalSubmittedSchema },
+    },
+  }, async (req, reply) => {
+    const r = await svc.proposeCancel(actor(req), req.params.id, req.body);
     reply.code(201).send(r);
   });
 

@@ -8,11 +8,12 @@ import { useTranslation } from "react-i18next";
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from "@heuresys/ui";
 import { PageHeader } from "@/components/intestazione-pagina";
 import { StatoCaricamento, StatoErrore } from "@/components/stato-pagina";
-import type { ApprovalRequestDetail, ApprovalStatus, ApprovalStepStatus, ApprovalStepDetail } from "@heuresys/shared";
+import type { ApprovalRequest, ApprovalRequestDetail, ApprovalStatus, ApprovalStepStatus, ApprovalStepDetail } from "@heuresys/shared";
 import { apiFetch } from "@/lib/api/fetch";
 import { useCan, useCurrentUser } from "@/lib/api/auth";
 import { useContestoAgente } from "@/lib/agente/contesto";
 import { useFormat } from "@/lib/format";
+import { useTestoDelMessaggio } from "@/lib/testo-messaggio";
 import { LavoroInCorso } from "@/components/lavoro-in-corso";
 import { NomePersona } from "@/components/nome-persona";
 
@@ -39,6 +40,7 @@ function stepStatusVariant(s: ApprovalStepStatus): "success" | "secondary" | "de
 export default function ApprovalDetailPage() {
   const { t } = useTranslation("admin");
   const fmt = useFormat();
+  const testoDelMessaggio = useTestoDelMessaggio();
   const qc = useQueryClient();
   const params = useParams<{ id: string }>();
   const id = params.id;
@@ -69,11 +71,12 @@ export default function ApprovalDetailPage() {
   });
 
   const apply = useMutation({
-    mutationFn: () => apiFetch<unknown>(`/v1/approvals/${id}/apply`, { method: "POST" }),
-    onSuccess: () => {
+    mutationFn: () => apiFetch<ApprovalRequest>(`/v1/approvals/${id}/apply`, { method: "POST" }),
+    onSuccess: (r) => {
       void qc.invalidateQueries({ queryKey: ["approvals", "detail", id] });
       void qc.invalidateQueries({ queryKey: ["approvals", "list"] });
-      setFeedback({ kind: "ok", msg: t("approvals.detail.applySuccess") });
+      // Ciò che non si può più fare si chiude: il perché lo dice il riquadro, non un «applicata» falso.
+      setFeedback(r.status === "APPLIED" ? { kind: "ok", msg: t("approvals.detail.applySuccess") } : null);
     },
     onError: (err) => setFeedback({ kind: "err", msg: err instanceof Error ? err.message : t("approvals.create.errorUnexpected") }),
   });
@@ -123,6 +126,15 @@ export default function ApprovalDetailPage() {
               </div>
             }
           />
+
+          {d.notApplied && (
+            <Card data-testid="approval-not-applied">
+              <CardHeader>
+                <CardTitle as="h2">{t("approvals.detail.notAppliedTitle")}</CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm">{testoDelMessaggio(d.notApplied.message) ?? d.notApplied.text}</CardContent>
+            </Card>
+          )}
 
           {/* My pending action (approver of an open step) */}
           {canDecide && myPendingStep && (

@@ -51,8 +51,9 @@ async function creaPosto(unitId: string, nome: string): Promise<string> {
   expect(r.statusCode, r.body).toBe(201);
   return (r.json() as { positionId: string }).positionId;
 }
+// secondario: chi ha già un incarico principale non ne prende un altro negli stessi giorni
 const assegna = (userId: string, positionId: string) =>
-  suite.app.inject({ method: "POST", url: "/v1/user-position-assignments", headers: H(), payload: { userId, positionId, startDate: "2026-11-01" } });
+  suite.app.inject({ method: "POST", url: "/v1/user-position-assignments", headers: H(), payload: { userId, positionId, kind: "SECONDARY", startDate: "2026-11-01" } });
 
 describe.skipIf(!schemaPresente)("avvisi gerarchia-livelli nelle risposte di modifica (#265 F3)", () => {
   beforeAll(async () => {

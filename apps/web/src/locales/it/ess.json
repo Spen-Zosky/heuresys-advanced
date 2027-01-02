@@ -478,6 +478,54 @@
         "subject": "Assegnazione annullata",
         "body": "L'assegnazione di «{{person}}» alla posizione «{{position}}», prevista dal {{from}}, non si fa: la posizione non è più attiva."
       },
+      "TRANSFER_CANCELLED_FINITO": {
+        "subject": "Trasferimento annullato",
+        "body": "Il trasferimento di «{{person}}» sulla posizione «{{position}}», previsto dal {{from}}, non si fa: l'incarico che la persona lasciava è già finito."
+      },
+      "TRANSFER_CANCELLED_DATA": {
+        "subject": "Trasferimento annullato",
+        "body": "Il trasferimento di «{{person}}» sulla posizione «{{position}}», previsto dal {{from}}, non si fa: deve cominciare dopo il primo giorno dell'incarico che la persona lascia."
+      },
+      "TRANSFER_CANCELLED_ANNULLATA": {
+        "subject": "Trasferimento annullato",
+        "body": "Il trasferimento di «{{person}}» sulla posizione «{{position}}», previsto dal {{from}}, non si fa: la decisione è stata annullata. La persona resta dov'è."
+      },
+      "ASSIGNMENT_CANCELLED_SOVRAPPOSTO": {
+        "subject": "Assegnazione annullata",
+        "body": "L'assegnazione di «{{person}}» alla posizione «{{position}}», prevista dal {{from}}, non si fa: in quei giorni la persona ha già avuto un altro incarico principale."
+      },
+      "ASSIGNMENT_CANCELLED_ANNULLATA": {
+        "subject": "Assegnazione annullata",
+        "body": "L'assegnazione di «{{person}}» alla posizione «{{position}}», prevista dal {{from}}, non si fa: la decisione è stata annullata."
+      },
+      "TERMINATION_CANCELLED_FINITO": {
+        "subject": "Chiusura annullata",
+        "body": "La chiusura dell'incarico di «{{person}}» sulla posizione «{{position}}», con ultimo giorno {{from}}, non si fa: l'incarico è già finito."
+      },
+      "TERMINATION_CANCELLED_SUPERATA": {
+        "subject": "Chiusura annullata",
+        "body": "La chiusura dell'incarico di «{{person}}» sulla posizione «{{position}}», con ultimo giorno {{from}}, non si fa: un'altra chiusura, proposta dopo, è già approvata."
+      },
+      "TERMINATION_CANCELLED_DATA": {
+        "subject": "Chiusura annullata",
+        "body": "La chiusura dell'incarico di «{{person}}» sulla posizione «{{position}}», con ultimo giorno {{from}}, non si fa: l'incarico comincia dopo quel giorno."
+      },
+      "TERMINATION_CANCELLED_ANNULLATA": {
+        "subject": "Chiusura annullata",
+        "body": "La chiusura dell'incarico di «{{person}}» sulla posizione «{{position}}», con ultimo giorno {{from}}, non si fa: la decisione è stata annullata. L'incarico continua."
+      },
+      "REQUEST_SUBJECT_GONE": {
+        "subject": "Richiesta chiusa",
+        "body": "Ciò che si doveva approvare non esiste più: la richiesta si è chiusa senza una decisione."
+      },
+      "CANCELLATION_PERSON_LEFT": {
+        "subject": "Annullamento non riuscito",
+        "body": "La decisione su «{{person}}» non si può più annullare: la persona non è più in forza."
+      },
+      "CANCELLATION_TOO_LATE": {
+        "subject": "Annullamento non riuscito",
+        "body": "La decisione su «{{person}}» non si può più annullare: non è in attesa della sua data."
+      },
       "ASSIGNMENT_CANCELLED_INCARICO": {
         "subject": "Assegnazione annullata",
         "body": "L'assegnazione di «{{person}}» alla posizione «{{position}}», prevista dal {{from}}, non si fa: la persona ha già un altro incarico principale."

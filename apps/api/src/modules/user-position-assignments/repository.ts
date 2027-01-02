@@ -6,7 +6,8 @@
 import type { Pool, PoolClient } from "pg";
 import { cognomeNomeSql } from "../../lib/nome-persona-sql.js";
 import type { ScheduledPositionDecision, UserPositionAssignmentListQuery } from "@heuresys/shared";
-import { toDateOnly } from "../../lib/date-only.js";
+import { FINE_DA_RIMETTERE } from "../approvals/effects/position-assignment.js";
+import { OGGI_A_ROMA_SQL, toDateOnly } from "../../lib/date-only.js";
 import { personaInForza } from "../../lib/scope/persone.js";
 
 export type DbConnector = Pool | PoolClient;
@@ -126,7 +127,9 @@ export async function findApproversInTenant(db: DbConnector, tenantId: string, e
 
 /** Le decisioni approvate che aspettano la loro data: le chiusure e i trasferimenti stanno sull'incarico
  *  che cambiano, le assegnazioni nuove sulla richiesta. Un trasferimento si vede dalle due posizioni. */
-export async function decisioniInAttesa(db: DbConnector, tenantId: string | null, positionId: string): Promise<ScheduledPositionDecision[]> {
+export async function decisioniInAttesa(
+  db: DbConnector, tenantId: string | null, di: { positionId: string } | { approvalRequestId: string },
+): Promise<ScheduledPositionDecision[]> {
   const r = await db.query<ScheduledPositionDecision>(
     `WITH attese AS (
        SELECT a.user_position_assignment_tenant_id AS tenant, x.p ->> 'approvalRequestId' AS richiesta, x.p ->> 'action' AS azione,
@@ -145,16 +148,34 @@ export async function decisioniInAttesa(db: DbConnector, tenantId: string | null
         WHERE q.approval_request_resource_type = 'USER_POSITION_ASSIGNMENT' AND x.p IS NOT NULL)
      SELECT t.richiesta AS "approvalRequestId", t.azione AS action, t.persona AS "userId", ${cognomeNomeSql("u")} AS "userDisplayName",
             t.posizione AS "positionId", p.position_title AS "positionTitle",
-            t.da AS "fromPositionId", d.position_title AS "fromPositionTitle", t.tipo AS kind, t.data AS date
+            t.da AS "fromPositionId", d.position_title AS "fromPositionTitle", t.tipo AS kind, t.data AS date,
+            CASE WHEN t.azione = 'TERMINATE' THEN t.data::date >= ${OGGI_A_ROMA_SQL} ELSE t.data::date > ${OGGI_A_ROMA_SQL} END AS "canCancel",
+            (SELECT c.approval_request_id FROM sys.sys_approval_requests c
+              WHERE c.approval_request_resource_type = 'USER_POSITION_ASSIGNMENT' AND c.approval_request_status IN ('PENDING', 'APPROVED')
+                AND c.approval_request_metadata ->> 'action' = 'CANCEL' AND c.approval_request_metadata ->> 'scheduledRequestId' = t.richiesta
+              ORDER BY c.created_at LIMIT 1) AS "cancelRequestId"
        FROM attese t
        LEFT JOIN sys.sys_users u ON u.user_id = t.persona
        LEFT JOIN sys.sys_positions p ON p.position_id = t.posizione
        LEFT JOIN sys.sys_positions d ON d.position_id = t.da
-      WHERE ($1::uuid IS NULL OR t.tenant = $1) AND $2::uuid IN (t.posizione, t.da)
+      WHERE ($1::uuid IS NULL OR t.tenant = $1) AND ($2::uuid IN (t.posizione, t.da) OR $3::uuid = t.richiesta::uuid)
       ORDER BY t.data, "userDisplayName"`,
-    [tenantId, positionId],
+    [tenantId, "positionId" in di ? di.positionId : null, "approvalRequestId" in di ? di.approvalRequestId : null],
   );
   return r.rows;
+}
+
+/** L'incarico su cui aspetta la decisione di una richiesta, e la fine che riprenderebbe se la si annullasse. */
+export async function incaricoDellaDecisione(
+  db: DbConnector, approvalRequestId: string,
+): Promise<{ assignmentId: string; finePrecedente: string | null } | null> {
+  const r = await db.query<{ assignmentId: string; finePrecedente: string | null }>(
+    `SELECT user_position_assignment_id AS "assignmentId", to_char(${FINE_DA_RIMETTERE}, 'YYYY-MM-DD') AS "finePrecedente"
+       FROM sys.sys_user_position_assignments a
+      WHERE user_position_assignment_status = 'ACTIVE' AND user_position_assignment_metadata #>> '{programmato,approvalRequestId}' = lower($1)`,
+    [approvalRequestId],
+  );
+  return r.rows[0] ?? null;
 }
 
 /** La decisione gia' approvata che aspetta il suo giorno su questo incarico, con la sua data. */
@@ -169,6 +190,24 @@ export async function decisioneProgrammata(db: DbConnector, assignmentId: string
   return r.rows[0] ?? null;
 }
 
+/** L'incarico principale di adesso, se un nuovo principale dal giorno `dal` gli starebbe sopra: nessuno l'ha chiuso
+ *  prima di quel giorno, né ha proposto di farlo. */
+export async function principaleDaChiudere(db: DbConnector, userId: string, dal: string): Promise<boolean> {
+  const r = await db.query(
+    `SELECT 1 FROM sys.sys_user_position_assignments a
+      WHERE a.user_position_assignment_user_id = $1 AND a.user_position_assignment_kind = 'PRIMARY' AND a.user_position_assignment_status = 'ACTIVE'
+        AND NOT (a.user_position_assignment_metadata #>> '{programmato,action}' IS NOT DISTINCT FROM 'TERMINATE'
+                 AND a.user_position_assignment_end_date < $2::date)
+        AND NOT EXISTS (SELECT 1 FROM sys.sys_approval_requests q
+                         WHERE q.approval_request_resource_type = 'USER_POSITION_ASSIGNMENT' AND q.approval_request_status IN ('PENDING', 'APPROVED')
+                           AND q.approval_request_metadata ->> 'action' = 'TERMINATE'
+                           AND lower(q.approval_request_metadata ->> 'assignmentId') = a.user_position_assignment_id::text
+                           AND (q.approval_request_metadata ->> 'endDate')::date < $2::date)`,
+    [userId, dal],
+  );
+  return (r.rowCount ?? 0) > 0;
+}
+
 export async function posizioneAttiva(db: DbConnector, positionId: string): Promise<boolean> {
   const r = await db.query(`SELECT 1 FROM sys.sys_positions WHERE position_id = $1 AND position_is_active`, [positionId]);
   return r.rowCount === 1;
@@ -177,6 +216,11 @@ export async function posizioneAttiva(db: DbConnector, positionId: string): Prom
 export async function inForza(db: DbConnector, userId: string): Promise<boolean> {
   const r = await db.query(`SELECT 1 FROM sys.sys_users u WHERE u.user_id = $1 AND ${personaInForza("u")}`, [userId]);
   return r.rowCount === 1;
+}
+
+export async function findUserTenant(db: DbConnector, userId: string): Promise<string | null> {
+  const r = await db.query<{ t: string | null }>(`SELECT user_tenant_id AS t FROM sys.sys_users WHERE user_id = $1`, [userId]);
+  return r.rows[0]?.t ?? null;
 }
 
 export async function findPositionTenant(db: DbConnector, positionId: string): Promise<string | null> {

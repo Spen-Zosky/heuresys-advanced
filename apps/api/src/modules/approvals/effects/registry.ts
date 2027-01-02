@@ -17,7 +17,10 @@ import type { PoolClient } from "pg";
 import type { ApprovalRequestRow } from "../repository.js";
 import { dichiaraRegola, type RegolaRichiesta } from "../regole.js";
 
-export type ApplyEffectHandler = (client: PoolClient, request: ApprovalRequestRow) => Promise<void>;
+/** `CHIUSA`: la decisione non si può più fare e non si potrà mai. La richiesta si chiude senza effetto, e il
+ *  perché lo scrive l'effetto sulla richiesta. Un rifiuto che si può sciogliere si lancia, come prima. */
+export type EsitoEffetto = void | "CHIUSA";
+export type ApplyEffectHandler = (client: PoolClient, request: ApprovalRequestRow) => Promise<EsitoEffetto>;
 
 const registry = new Map<string, ApplyEffectHandler>();
 

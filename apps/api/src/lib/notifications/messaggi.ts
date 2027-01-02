@@ -29,7 +29,19 @@ export interface MessaggioAvviso {
     | "TRANSFER_CANCELLED_CHIUSURA"
     | "ASSIGNMENT_CANCELLED_PERSONA"
     | "ASSIGNMENT_CANCELLED_POSIZIONE"
-    | "ASSIGNMENT_CANCELLED_INCARICO";
+    | "ASSIGNMENT_CANCELLED_INCARICO"
+    | "TRANSFER_CANCELLED_FINITO"
+    | "TRANSFER_CANCELLED_DATA"
+    | "TRANSFER_CANCELLED_ANNULLATA"
+    | "ASSIGNMENT_CANCELLED_SOVRAPPOSTO"
+    | "ASSIGNMENT_CANCELLED_ANNULLATA"
+    | "TERMINATION_CANCELLED_FINITO"
+    | "TERMINATION_CANCELLED_SUPERATA"
+    | "TERMINATION_CANCELLED_DATA"
+    | "TERMINATION_CANCELLED_ANNULLATA"
+    | "CANCELLATION_TOO_LATE"
+    | "CANCELLATION_PERSON_LEFT"
+    | "REQUEST_SUBJECT_GONE";
   params: Record<string, string | number>;
 }
 
@@ -149,6 +161,9 @@ const CAUSE_TRASFERIMENTO = {
   PERSONA: "la persona non è più in forza. La posizione che lasciava è libera.",
   POSIZIONE: "la posizione non è più attiva. La persona resta dov'è.",
   CHIUSURA: "l'incarico che la persona lasciava ha ora una chiusura approvata.",
+  FINITO: "l'incarico che la persona lasciava è già finito.",
+  DATA: "deve cominciare dopo il primo giorno dell'incarico che la persona lascia.",
+  ANNULLATA: "la decisione è stata annullata. La persona resta dov'è.",
 } as const;
 export type CausaTrasferimentoAnnullato = keyof typeof CAUSE_TRASFERIMENTO;
 const CORPO_TRASFERIMENTO = /^Il trasferimento di «(.*)» sulla posizione «(.*)», previsto dal (\d{4}-\d{2}-\d{2}), non si fa: (.+)$/;
@@ -176,6 +191,8 @@ const CAUSE_ASSEGNAZIONE = {
   PERSONA: "la persona non è più in forza.",
   POSIZIONE: "la posizione non è più attiva.",
   INCARICO: "la persona ha già un altro incarico principale.",
+  SOVRAPPOSTO: "in quei giorni la persona ha già avuto un altro incarico principale.",
+  ANNULLATA: "la decisione è stata annullata.",
 } as const;
 export type CausaAssegnazioneAnnullata = keyof typeof CAUSE_ASSEGNAZIONE;
 const CORPO_ASSEGNAZIONE = /^L'assegnazione di «(.*)» alla posizione «(.*)», prevista dal (\d{4}-\d{2}-\d{2}), non si fa: (.+)$/;
@@ -195,6 +212,61 @@ function messaggioAssegnazione(body: string): MessaggioAvviso | null {
   return m && causa
     ? { code: `ASSIGNMENT_CANCELLED_${causa}`, params: { person: m[1]!, position: m[2]!, from: m[3]! } }
     : null;
+}
+
+// Una chiusura approvata che non si farà: l'incarico era già finito, o qualcuno l'ha annullata.
+const OGGETTO_CHIUSURA = "Chiusura annullata";
+const CAUSE_CHIUSURA = {
+  FINITO: "l'incarico è già finito.",
+  SUPERATA: "un'altra chiusura, proposta dopo, è già approvata.",
+  DATA: "l'incarico comincia dopo quel giorno.",
+  ANNULLATA: "la decisione è stata annullata. L'incarico continua.",
+} as const;
+export type CausaChiusuraAnnullata = keyof typeof CAUSE_CHIUSURA;
+const CORPO_CHIUSURA = /^La chiusura dell'incarico di «(.*)» sulla posizione «(.*)», con ultimo giorno (\d{4}-\d{2}-\d{2}), non si fa: (.+)$/;
+
+export function testoChiusuraAnnullata(
+  persona: string, posizione: string, al: string, causa: CausaChiusuraAnnullata,
+): { subject: string; body: string } {
+  return {
+    subject: OGGETTO_CHIUSURA,
+    body: `La chiusura dell'incarico di «${persona}» sulla posizione «${posizione}», con ultimo giorno ${al}, non si fa: ${CAUSE_CHIUSURA[causa]}`,
+  };
+}
+
+function messaggioChiusura(body: string): MessaggioAvviso | null {
+  const m = CORPO_CHIUSURA.exec(body);
+  const causa = (Object.keys(CAUSE_CHIUSURA) as CausaChiusuraAnnullata[]).find((c) => CAUSE_CHIUSURA[c] === m?.[4]);
+  return m && causa
+    ? { code: `TERMINATION_CANCELLED_${causa}`, params: { person: m[1]!, position: m[2]!, from: m[3]! } }
+    : null;
+}
+
+// Un annullamento approvato che non si può fare: la decisione non aspetta più, o la persona intanto è uscita.
+const OGGETTO_TARDI = "Annullamento non riuscito";
+const CAUSE_TARDI = {
+  TARDI: { code: "CANCELLATION_TOO_LATE", testo: "non è in attesa della sua data." },
+  PERSONA: { code: "CANCELLATION_PERSON_LEFT", testo: "la persona non è più in forza." },
+} as const;
+const CORPO_TARDI = /^La decisione su «(.*)» non si può più annullare: (.+)$/;
+
+export function testoAnnullamentoImpossibile(persona: string, causa: keyof typeof CAUSE_TARDI): { subject: string; body: string } {
+  return { subject: OGGETTO_TARDI, body: `La decisione su «${persona}» non si può più annullare: ${CAUSE_TARDI[causa].testo}` };
+}
+
+function messaggioTardi(body: string): MessaggioAvviso | null {
+  const m = CORPO_TARDI.exec(body);
+  const causa = Object.values(CAUSE_TARDI).find((c) => c.testo === m?.[2]);
+  return m && causa ? { code: causa.code, params: { person: m[1]! } } : null;
+}
+
+// Una richiesta chiusa da sola, perché ciò di cui parlava è stato cancellato.
+const SENZA_OGGETTO = {
+  subject: "Richiesta chiusa",
+  body: "Ciò che si doveva approvare non esiste più: la richiesta si è chiusa senza una decisione.",
+};
+export function testoRichiestaSenzaOggetto(): { subject: string; body: string } {
+  return SENZA_OGGETTO;
 }
 
 function messaggioSegnalazione(subject: string, body: string): MessaggioAvviso | null {
@@ -257,6 +329,9 @@ export function messaggioDellAvviso(type: string, subject: string, body: string 
   }
   if (type === "SYSTEM" && subject === OGGETTO_TRASFERIMENTO && body !== null) return messaggioTrasferimento(body);
   if (type === "SYSTEM" && subject === OGGETTO_ASSEGNAZIONE && body !== null) return messaggioAssegnazione(body);
+  if (type === "SYSTEM" && subject === OGGETTO_CHIUSURA && body !== null) return messaggioChiusura(body);
+  if (type === "SYSTEM" && subject === OGGETTO_TARDI && body !== null) return messaggioTardi(body);
+  if (type === "SYSTEM" && subject === SENZA_OGGETTO.subject && body === SENZA_OGGETTO.body) return { code: "REQUEST_SUBJECT_GONE", params: {} };
   if (type === "SYSTEM" && subject.startsWith("Segnalazione: ") && body !== null) {
     return messaggioSegnalazione(subject, body);
   }

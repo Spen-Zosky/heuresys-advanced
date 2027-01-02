@@ -287,7 +287,7 @@ export async function bloccaMembri(db: Eseguibile, projectId: string): Promise<s
   return r.rows[0]!.oggi;
 }
 
-export interface Appartenenza { memberId: string; role: string; startsOn: string; endsOn: string | null }
+export interface Appartenenza { memberId: string; role: string; startsOn: string; endsOn: string | null; toltaOggi: boolean }
 
 /** L'appartenenza non ancora finita di una persona, in corso o futura: la prima che comincia. Se i
  *  dati ne portano due, quella che finisce oggi viene per ultima. */
@@ -297,7 +297,8 @@ export async function appartenenzaAperta(
   const r = await db.query<Appartenenza>(
     `SELECT project_member_id AS "memberId", project_member_role AS role,
             to_char(project_member_starts_on, 'YYYY-MM-DD') AS "startsOn",
-            to_char(project_member_ends_on, 'YYYY-MM-DD') AS "endsOn"
+            to_char(project_member_ends_on, 'YYYY-MM-DD') AS "endsOn",
+            project_member_metadata ->> 'toltaIl' IS NOT DISTINCT FROM to_char(${OGGI_A_ROMA_SQL}, 'YYYY-MM-DD') AS "toltaOggi"
        FROM sys.sys_project_members
       WHERE project_member_project_id = $1 AND project_member_user_id = $2
         AND (project_member_ends_on IS NULL OR project_member_ends_on >= ${OGGI_A_ROMA_SQL})
@@ -323,6 +324,7 @@ export async function scriviMembro(
     await db.query(
       `UPDATE sys.sys_project_members
           SET project_member_role = $2, project_member_starts_on = $3, project_member_ends_on = $4,
+              project_member_metadata = project_member_metadata - 'toltaIl',
               updated_at = now(), updated_by = $5
         WHERE project_member_id = $1`,
       [m.memberId, m.role, m.startsOn, m.endsOn, actorId]);
@@ -347,16 +349,19 @@ export async function personaDelCliente(db: Eseguibile, userId: string, tenantId
 }
 
 /** Chiude l'appartenenza invece di cancellarla: la finestra temporale esiste per sapere
- *  «chi c'era quando», e una DELETE butterebbe via proprio quel dato (F2). */
+ *  «chi c'era quando», e una DELETE butterebbe via proprio quel dato (F2). `toltaIl` distingue chi è stato
+ *  tolto oggi da chi aveva oggi come ultimo giorno previsto: la data è la stessa, la decisione no. */
 export async function closeMember(
   db: Eseguibile, projectId: string, userId: string, actorId: string,
 ): Promise<boolean> {
   const r = await db.query(
     `UPDATE sys.sys_project_members
-        SET project_member_ends_on = ${OGGI_A_ROMA_SQL}, updated_at = now(), updated_by = $3
+        SET project_member_ends_on = ${OGGI_A_ROMA_SQL}, updated_at = now(), updated_by = $3,
+            project_member_metadata = project_member_metadata || jsonb_build_object('toltaIl', to_char(${OGGI_A_ROMA_SQL}, 'YYYY-MM-DD'))
       WHERE project_member_project_id = $1 AND project_member_user_id = $2
         AND project_member_starts_on <= ${OGGI_A_ROMA_SQL}
-        AND (project_member_ends_on IS NULL OR project_member_ends_on > ${OGGI_A_ROMA_SQL})`,
+        AND (project_member_ends_on IS NULL OR project_member_ends_on >= ${OGGI_A_ROMA_SQL})
+        AND project_member_metadata ->> 'toltaIl' IS DISTINCT FROM to_char(${OGGI_A_ROMA_SQL}, 'YYYY-MM-DD')`,
     [projectId, userId, actorId]);
   return (r.rowCount ?? 0) > 0;
 }

@@ -2,7 +2,7 @@
 dominio: consolidamento-tenant
 natura: riferimento
 stato: vivo
-aggiornato_il: 2026-11-25
+aggiornato_il: 2027-01-02
 sintesi: Allineamento e consolidamento del tenant con le corse del datastore
 fonti: [docs/architecture/adr/0059_allineamento_e_consolidamento_due_modi.md, apps/api/src/modules/tenant-consolidation]
 concetti: [consolidamento, corsa, tenant, fascicolo]
@@ -14,7 +14,7 @@ concetti: [consolidamento, corsa, tenant, fascicolo]
 
 - Allineamento e consolidamento sono due modi dello stesso motore (ADR-0059), in `apps/api/src/modules/tenant-consolidation/`.
 - Il fascicolo del tenant ha un contratto: consegna per file, identità della versione, versione fissata sull'attivazione (ADR-0047); le personalizzazioni sopravvivono a una versione nuova del modello secondo ADR-0048; ricerche, liste e agente leggono solo dentro il fascicolo (ADR-0046).
-- Il confronto di RTL con una corsa del datastore produce decisioni in bozza; solo il pulsante rosso scrive nel database, e decide l'`HRMS_MANAGER` del tenant.
+- Il confronto di RTL con una corsa del datastore produce decisioni in bozza; solo il pulsante rosso le rende decisioni approvate, e lo preme chi ha il permesso `consolidation:decide` (l'`HRMS_MANAGER` del tenant). Nel modo allineamento il pulsante non cambia i dati del tenant: scrive le decisioni; i dati vivi li cambia solo il consolidamento (ADR-0059).
 
 ## Decisioni in vigore
 

@@ -6,6 +6,7 @@
 import type { Pool, PoolClient } from "pg";
 import { cognomeNomeSql } from "../../lib/nome-persona-sql.js";
 import type { ScheduledPositionDecision, UserPositionAssignmentListQuery } from "@heuresys/shared";
+import { FINE_DA_RIMETTERE } from "../approvals/effects/position-assignment.js";
 import { toDateOnly } from "../../lib/date-only.js";
 import { personaInForza } from "../../lib/scope/persone.js";
 
@@ -168,8 +169,8 @@ export async function incaricoDellaDecisione(
   db: DbConnector, approvalRequestId: string,
 ): Promise<{ assignmentId: string; finePrecedente: string | null } | null> {
   const r = await db.query<{ assignmentId: string; finePrecedente: string | null }>(
-    `SELECT user_position_assignment_id AS "assignmentId", user_position_assignment_metadata #>> '{programmato,finePrecedente}' AS "finePrecedente"
-       FROM sys.sys_user_position_assignments
+    `SELECT user_position_assignment_id AS "assignmentId", to_char(${FINE_DA_RIMETTERE}, 'YYYY-MM-DD') AS "finePrecedente"
+       FROM sys.sys_user_position_assignments a
       WHERE user_position_assignment_status = 'ACTIVE' AND user_position_assignment_metadata #>> '{programmato,approvalRequestId}' = lower($1)`,
     [approvalRequestId],
   );

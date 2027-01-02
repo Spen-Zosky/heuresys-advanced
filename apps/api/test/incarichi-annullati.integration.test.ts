@@ -253,6 +253,31 @@ describe("una decisione che aspetta la sua data si annulla, con la firma di un'a
     expect([dopo.statusCode, codice(dopo)]).toEqual([404, "SCHEDULED_DECISION_NOT_FOUND"]);
   }, 60_000);
 
+  it("chi intanto è uscito non torna in servizio, e una fine già passata non nasconde l'incarico che segue", async () => {
+    const p = persone[7]!;
+    const chiusura = await decidi(`${URL}/${p.assignmentId}/terminate`, { endDate: g(10) });
+    const id = await proponi(`${URL}/scheduled/${chiusura}/cancel`, { reason: "La persona resta" });
+    await approva(id);
+    await stato(p, "DEACTIVATED");
+    expect((await applica(id)).json()).toMatchObject({ status: "REJECTED" });
+    expect((await dettaglio(id)).notApplied?.message?.code).toBe("CANCELLATION_PERSON_LEFT");
+    expect(await incarico(p.assignmentId), "la chiusura resta").toMatchObject({ al: g(10), programmato: true });
+    const no = await post(propone, `${URL}/scheduled/${chiusura}/cancel`, { reason: "La persona resta" });
+    expect([no.statusCode, codice(no)]).toEqual([409, "POSITION_ASSIGNMENT_PERSON_LEFT"]);
+    await stato(p, "ACTIVE");
+
+    // la fine di prima, rimasta in attesa, intanto è passata: l'incarico riaperto non avrebbe una fine
+    await pool.query(
+      `UPDATE sys.sys_user_position_assignments SET user_position_assignment_metadata =
+          jsonb_set(user_position_assignment_metadata, '{programmato,finePrecedente}', to_jsonb($2::text)) WHERE user_position_assignment_id = $1`,
+      [p.assignmentId, g(-1)]);
+    const nuovo = await decidi(URL, { userId: p.userId, positionId: libere[0], startDate: g(11) });
+    const ancoraNo = await post(propone, `${URL}/scheduled/${chiusura}/cancel`, { reason: "La persona resta" });
+    expect([ancoraNo.statusCode, codice(ancoraNo)]).toEqual([409, "POSITION_ASSIGNMENT_NEXT_SCHEDULED"]);
+    await decidi(`${URL}/scheduled/${nuovo}/cancel`, { reason: "La persona resta" });
+    await decidi(`${URL}/scheduled/${chiusura}/cancel`, { reason: "La persona resta" });
+  }, 60_000);
+
   it("la persona di cui si decide non è fra chi può firmare", async () => {
     const p = persone[7]!;
     const chiusura = await decidi(`${URL}/${p.assignmentId}/terminate`, { endDate: g(10) });

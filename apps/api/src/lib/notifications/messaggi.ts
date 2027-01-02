@@ -39,7 +39,8 @@ export interface MessaggioAvviso {
     | "TERMINATION_CANCELLED_SUPERATA"
     | "TERMINATION_CANCELLED_DATA"
     | "TERMINATION_CANCELLED_ANNULLATA"
-    | "CANCELLATION_TOO_LATE";
+    | "CANCELLATION_TOO_LATE"
+    | "CANCELLATION_PERSON_LEFT";
   params: Record<string, string | number>;
 }
 
@@ -240,17 +241,22 @@ function messaggioChiusura(body: string): MessaggioAvviso | null {
     : null;
 }
 
-// Un annullamento approvato quando la decisione non aspettava più: già applicata, o già annullata.
-const OGGETTO_TARDI = "Annullamento arrivato tardi";
-const CORPO_TARDI = /^La decisione su «(.*)» non si può più annullare: non è in attesa della sua data\.$/;
+// Un annullamento approvato che non si può fare: la decisione non aspetta più, o la persona intanto è uscita.
+const OGGETTO_TARDI = "Annullamento non riuscito";
+const CAUSE_TARDI = {
+  TARDI: { code: "CANCELLATION_TOO_LATE", testo: "non è in attesa della sua data." },
+  PERSONA: { code: "CANCELLATION_PERSON_LEFT", testo: "la persona non è più in forza." },
+} as const;
+const CORPO_TARDI = /^La decisione su «(.*)» non si può più annullare: (.+)$/;
 
-export function testoAnnullamentoTardivo(persona: string): { subject: string; body: string } {
-  return { subject: OGGETTO_TARDI, body: `La decisione su «${persona}» non si può più annullare: non è in attesa della sua data.` };
+export function testoAnnullamentoImpossibile(persona: string, causa: keyof typeof CAUSE_TARDI): { subject: string; body: string } {
+  return { subject: OGGETTO_TARDI, body: `La decisione su «${persona}» non si può più annullare: ${CAUSE_TARDI[causa].testo}` };
 }
 
 function messaggioTardi(body: string): MessaggioAvviso | null {
   const m = CORPO_TARDI.exec(body);
-  return m ? { code: "CANCELLATION_TOO_LATE", params: { person: m[1]! } } : null;
+  const causa = Object.values(CAUSE_TARDI).find((c) => c.testo === m?.[2]);
+  return m && causa ? { code: causa.code, params: { person: m[1]! } } : null;
 }
 
 function messaggioSegnalazione(subject: string, body: string): MessaggioAvviso | null {

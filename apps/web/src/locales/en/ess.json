@@ -488,8 +488,12 @@
         "subject": "Assignment end cancelled",
         "body": "The end of the assignment of “{{person}}” to the position “{{position}}”, with last day {{from}}, will not take place: the decision was cancelled. The assignment goes on."
       },
+      "CANCELLATION_PERSON_LEFT": {
+        "subject": "Cancellation not possible",
+        "body": "The decision about “{{person}}” can no longer be cancelled: the person is no longer employed."
+      },
       "CANCELLATION_TOO_LATE": {
-        "subject": "Cancellation came too late",
+        "subject": "Cancellation not possible",
         "body": "The decision about “{{person}}” can no longer be cancelled: it is not waiting for its date."
       },
       "ASSIGNMENT_CANCELLED_INCARICO": {

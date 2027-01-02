@@ -514,8 +514,12 @@
         "subject": "Chiusura annullata",
         "body": "La chiusura dell'incarico di «{{person}}» sulla posizione «{{position}}», con ultimo giorno {{from}}, non si fa: la decisione è stata annullata. L'incarico continua."
       },
+      "CANCELLATION_PERSON_LEFT": {
+        "subject": "Annullamento non riuscito",
+        "body": "La decisione su «{{person}}» non si può più annullare: la persona non è più in forza."
+      },
       "CANCELLATION_TOO_LATE": {
-        "subject": "Annullamento arrivato tardi",
+        "subject": "Annullamento non riuscito",
         "body": "La decisione su «{{person}}» non si può più annullare: non è in attesa della sua data."
       },
       "ASSIGNMENT_CANCELLED_INCARICO": {

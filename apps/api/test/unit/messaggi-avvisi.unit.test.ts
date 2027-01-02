@@ -13,7 +13,7 @@ import {
   testoScadenzaApprovazione,
   testoSegnalazioneAmpiezza,
   testoSegnalazioneBuco,
-  testoAnnullamentoTardivo, testoAssegnazioneAnnullata, testoChiusuraAnnullata,
+  testoAnnullamentoImpossibile, testoAssegnazioneAnnullata, testoChiusuraAnnullata,
   testoTrasferimentoAnnullato,
   testoSegnalazioneInAttesa,
   testoSegnalazioneNonRilevate,
@@ -137,8 +137,10 @@ describe("messaggio strutturato degli avvisi", () => {
       });
       expect(messaggioDellAvviso("SYSTEM", t.subject, `${t.body} aggiunta a mano`)).toBeNull();
     }
-    const tardi = testoAnnullamentoTardivo("Rossi, Alice");
-    expect(messaggioDellAvviso("SYSTEM", tardi.subject, tardi.body)).toEqual({ code: "CANCELLATION_TOO_LATE", params: { person: "Rossi, Alice" } });
+    for (const [causa, code] of [["TARDI", "CANCELLATION_TOO_LATE"], ["PERSONA", "CANCELLATION_PERSON_LEFT"]] as const) {
+      const t = testoAnnullamentoImpossibile("Rossi, Alice", causa);
+      expect(messaggioDellAvviso("SYSTEM", t.subject, t.body)).toEqual({ code, params: { person: "Rossi, Alice" } });
+    }
   });
 
   it("un avviso di un altro tipo, o con un testo che non e' quello atteso, resta com'e' (null)", () => {

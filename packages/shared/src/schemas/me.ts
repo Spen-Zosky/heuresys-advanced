@@ -869,6 +869,7 @@ export const StructuredMessageSchema = z
       "TERMINATION_CANCELLED_DATA",
       "TERMINATION_CANCELLED_ANNULLATA",
       "CANCELLATION_TOO_LATE",
+      "CANCELLATION_PERSON_LEFT",
     ]),
     params: z.record(z.string(), z.union([z.string(), z.number()])),
   });

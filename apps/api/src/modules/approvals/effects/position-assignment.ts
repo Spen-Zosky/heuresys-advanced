@@ -45,7 +45,7 @@ import { cognomeNomeSql } from "../../../lib/nome-persona-sql.js";
 import { personaInForza } from "../../../lib/scope/persone.js";
 import { emitNotification } from "../../../lib/notifications/emit.js";
 import {
-  testoAnnullamentoTardivo, testoAssegnazioneAnnullata, testoChiusuraAnnullata, testoTrasferimentoAnnullato,
+  testoAnnullamentoImpossibile, testoAssegnazioneAnnullata, testoChiusuraAnnullata, testoTrasferimentoAnnullato,
   type CausaAssegnazioneAnnullata, type CausaChiusuraAnnullata, type CausaTrasferimentoAnnullato,
 } from "../../../lib/notifications/messaggi.js";
 
@@ -445,22 +445,26 @@ async function programma(
   if (upd.rowCount !== 1) fail("la data precede l'inizio dell'incarico", PRIMA_DELL_INIZIO);
 }
 
+/** La fine che l'incarico `a` aveva prima della decisione programmata. Una fine gia' passata non si rimette: chi
+ *  resta ne uscirebbe senza che nessuno l'abbia chiuso. */
+export const FINE_DA_RIMETTERE = `CASE WHEN (a.user_position_assignment_metadata #>> '{programmato,finePrecedente}')::date >= ${OGGI_A_ROMA_SQL}
+  THEN (a.user_position_assignment_metadata #>> '{programmato,finePrecedente}')::date END`;
+
 /** Una decisione che non si fa: esce dalla coda e il motivo resta nelle note. Chi non e' piu' in forza
  *  lascia comunque la posizione (`chiudiAl`); chi lo e' resta dov'e', con la fine che aveva. */
 export async function rinunciaAllaDecisione(
   client: PoolClient, tenantId: string, assignmentId: string, motivo: string, chiudiAl: string | null,
 ): Promise<void> {
-  const { programmato } = await loadActive(client, tenantId, assignmentId);
+  await loadActive(client, tenantId, assignmentId);
   await client.query(
-    `UPDATE sys.sys_user_position_assignments
+    `UPDATE sys.sys_user_position_assignments a
         SET user_position_assignment_status = CASE WHEN $3::date IS NULL THEN 'ACTIVE' ELSE 'ENDED' END,
-            -- una fine gia' passata non si rimette: chi resta ne uscirebbe senza che nessuno l'abbia chiuso
-            user_position_assignment_end_date = coalesce($3::date, CASE WHEN $4::date >= ${OGGI_A_ROMA_SQL} THEN $4::date END),
+            user_position_assignment_end_date = coalesce($3::date, ${FINE_DA_RIMETTERE}),
             user_position_assignment_notes = concat_ws(' | ', user_position_assignment_notes, $2::text),
             user_position_assignment_metadata = user_position_assignment_metadata - 'programmato',
             updated_at = now()
       WHERE user_position_assignment_id = $1`,
-    [assignmentId, motivo, chiudiAl, programmato?.["finePrecedente"] ?? null],
+    [assignmentId, motivo, chiudiAl],
   );
 }
 
@@ -507,7 +511,13 @@ async function annulla(client: PoolClient, tenantId: string, richiesta: unknown)
     const { user_position_assignment_id: id, programmato } = await loadActive(client, tenantId, incarico.rows[0].id);
     // fra la ricerca e il lock può essere arrivata una decisione nuova
     if (programmato?.["approvalRequestId"] !== richiesta || !(await dataFutura(client, parseMeta(programmato)))) return tardi();
-    await nonScavalca(client, id, (programmato["finePrecedente"] as string | null | undefined) ?? null);
+    // Chi intanto è uscito non torna in servizio perché la sua uscita si annulla.
+    const r = await client.query<{ in_forza: boolean; fine: string | null }>(
+      `SELECT ${personaInForza("u")} AS in_forza, to_char(${FINE_DA_RIMETTERE}, 'YYYY-MM-DD') AS fine
+         FROM sys.sys_user_position_assignments a JOIN sys.sys_users u ON u.user_id = a.user_position_assignment_user_id
+        WHERE a.user_position_assignment_id = $1`, [id]);
+    if (!r.rows[0]!.in_forza) fail("la persona non e' piu' in forza", PERSONA_USCITA);
+    await nonScavalca(client, id, r.rows[0]!.fine);
     const motivo = programmato.action === "TERMINATE"
       ? await avvisaChiusuraAnnullata(client, tenantId, programmato, "ANNULLATA")
       : await avvisaTrasferimentoAnnullato(client, tenantId, programmato, "ANNULLATA");
@@ -538,10 +548,11 @@ const DEFINITIVI = {
 async function chiudiSenzaEffetto(client: PoolClient, tenantId: string, request: ApprovalRequestRow, codice: string): Promise<boolean> {
   const richiesta = request.approvalRequestId;
   if (request.metadata["action"] === "CANCEL") {
-    if (codice !== NON_IN_ATTESA) return false;
+    const causa = codice === NON_IN_ATTESA ? "TARDI" : codice === PERSONA_USCITA ? "PERSONA" : null;
+    if (!causa) return false;
     const chi = await client.query<{ persona: string | null }>(
       `SELECT ${cognomeNomeSql("u")} AS persona FROM sys.sys_users u WHERE u.user_id = $1`, [request.metadata["userId"]]);
-    await nonSiFa(client, tenantId, richiesta, testoAnnullamentoTardivo(chi.rows[0]?.persona ?? ""));
+    await nonSiFa(client, tenantId, richiesta, testoAnnullamentoImpossibile(chi.rows[0]?.persona ?? "", causa));
     return true;
   }
   const meta = parseMeta(request.metadata);

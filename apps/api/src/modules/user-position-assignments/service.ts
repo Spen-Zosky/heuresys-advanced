@@ -202,6 +202,7 @@ export const userPositionAssignmentsService = {
     if (!d) throw new NotFoundError("Nessuna decisione in attesa con questa richiesta", "SCHEDULED_DECISION_NOT_FOUND");
     if (d.cancelRequestId) throw new ConflictError("L'annullamento e' gia' stato proposto", "CANCELLATION_PENDING");
     const incarico = d.action === "ASSIGN" ? null : await repo.incaricoDellaDecisione(pool, approvalRequestId);
+    if (incarico && !(await repo.inForza(pool, d.userId))) throw new ConflictError("La persona non e' piu' in forza", PERSONA_USCITA);
     const segue = incarico && (await principaleCheSegue(pool, incarico.assignmentId, incarico.finePrecedente));
     if (segue) throw new ConflictError(`Dal ${segue} la persona ha un nuovo incarico principale approvato: si annulla prima quello`, SUCCESSIVO_APPROVATO);
     const approvatori = await approversFor(tenantId, actor);

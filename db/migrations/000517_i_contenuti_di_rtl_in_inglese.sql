@@ -596,7 +596,7 @@ INSERT INTO _rtl_en (tabella, colonna, it, en) VALUES
   ('sys_positions','position_title','Direttore Crediti','Chief Credit Officer'),
   ('sys_positions','position_title','Direttore di Filiale','Branch Manager'),
   ('sys_positions','position_title','Direttore Finanza e Tesoreria','Director of Finance and Treasury'),
-  ('sys_positions','position_title','Direttore Generale','CEO'),
+  ('sys_positions','position_title','Direttore Generale','General Manager'),
   ('sys_positions','position_title','Direttore IT e Digital','IT Director'),
   ('sys_positions','position_title','Direttore Operations','Operations Director'),
   ('sys_positions','position_title','Direttore Retail Banking','Retail Director'),

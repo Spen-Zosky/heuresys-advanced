@@ -20,14 +20,17 @@
 -- il trigger trg_togli_traduzioni contro gli orfani (000517). I codici citati nelle regole
 -- di derivazione (per esempio DI_PROCESSO) restano come sono.
 -- Due posizioni dei blueprint («Direttore Generale», «Addetto Amministrazione del Personale»)
--- avevano già un inglese LLM diverso da quello dato allo stesso testo dalla 000517: si allineano.
+-- avevano già un inglese LLM: qui si usa quello, così il file aggiunge soltanto e non cambia
+-- nessuna traduzione esistente.
 --
 -- Idempotenza: ON CONFLICT; si aggiornano solo le righe 'LLM' con testo diverso, quindi
 -- una seconda passata non modifica niente. Le traduzioni di altra fonte restano.
 --
--- Come annullare: cancellare le righe di sys.sys_reference_translations con locale 'en',
--- source = 'LLM' e created_at uguale al momento in cui questo file è stato applicato la
--- prima volta, sulle coppie elencate più sotto.
+-- Come annullare: (1) togliere questo file dalla catena, altrimenti il rilascio successivo
+-- riscrive tutto; (2) cancellare le righe di sys.sys_reference_translations con locale 'en',
+-- source = 'LLM' e created_at uguale al momento della prima applicazione, sulle coppie elencate
+-- più sotto. Quel momento si legge in audit.catalog_changes (000339): il registro delle
+-- migrazioni tiene solo l'ultima applicazione.
 -- ============================================================================
 
 DROP TABLE IF EXISTS pg_temp._piattaforma_en;
@@ -179,7 +182,7 @@ INSERT INTO _piattaforma_en (tabella, colonna, it, en) VALUES
   ('sys_blueprint_content_kpis','blueprint_content_kpi_reference_text','VaR calcolato con probabilità 99% su orizzonte di un giorno di trading (prassi di settore).','VaR calculated at 99% probability over a one-trading-day horizon (industry practice).'),
   ('sys_blueprint_content_kpis','blueprint_content_kpi_reference_text','cut-off operativo tipico delle banche italiane fissato alle 16:00 nei giorni lavorativi','Typical operating cut-off of Italian banks set at 16:00 on business days'),
   ('sys_blueprint_content_kpis','blueprint_content_kpi_reference_text','soglia regolamentare minima 100%; media banche italiane 195% nel 2024','Regulatory minimum threshold 100%; average of Italian banks 195% in 2024'),
-  ('sys_blueprint_content_positions','blueprint_content_position_title','Addetto Amministrazione del Personale','Payroll and HR Administration Officer'),
+  ('sys_blueprint_content_positions','blueprint_content_position_title','Addetto Amministrazione del Personale','Personnel Administration Officer'),
   ('sys_blueprint_content_positions','blueprint_content_position_title','Amministratore Delegato','Chief Executive Officer'),
   ('sys_blueprint_content_positions','blueprint_content_position_title','Analista Bilancio e Segnalazioni','Financial Reporting Analyst'),
   ('sys_blueprint_content_positions','blueprint_content_position_title','Analista Crediti','Credit Analyst'),
@@ -192,7 +195,7 @@ INSERT INTO _piattaforma_en (tabella, colonna, it, en) VALUES
   ('sys_blueprint_content_positions','blueprint_content_position_title','Direttore Divisione Crediti','Head of Credit'),
   ('sys_blueprint_content_positions','blueprint_content_position_title','Direttore Divisione Retail','Head of Retail Division'),
   ('sys_blueprint_content_positions','blueprint_content_position_title','Direttore Finanza e Amministrazione','Finance Director'),
-  ('sys_blueprint_content_positions','blueprint_content_position_title','Direttore Generale','CEO'),
+  ('sys_blueprint_content_positions','blueprint_content_position_title','Direttore Generale','General Manager'),
   ('sys_blueprint_content_positions','blueprint_content_position_title','Direttore IT e Digital','IT Director'),
   ('sys_blueprint_content_positions','blueprint_content_position_title','Direttore Operations','Operations Director'),
   ('sys_blueprint_content_positions','blueprint_content_position_title','Direttore Risorse Umane e Organizzazione','Director of Human Resources and Organisation'),

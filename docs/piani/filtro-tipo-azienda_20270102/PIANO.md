@@ -1,7 +1,7 @@
 ---
-dominio: catalogo
+dominio: tassonomie-conoscenza
 natura: piano
-stato: in corso
+stato: vivo
 aggiornato_il: 2027-01-02
 sintesi: Dentro un tenant gli elenchi mostrano solo le voci del suo tipo di azienda (ADR-0046), con la garanzia che nessuna voce già usata sparisca.
 ---

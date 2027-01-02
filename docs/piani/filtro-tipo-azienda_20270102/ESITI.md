@@ -1,6 +1,6 @@
 ---
-dominio: catalogo
-natura: rapporto
+dominio: tassonomie-conoscenza
+natura: esito
 stato: vivo
 aggiornato_il: 2027-01-02
 sintesi: Che cosa ha mostrato la prova del filtro per tipo di azienda sulla copia della produzione e sul banco isolato, e che cosa resta.

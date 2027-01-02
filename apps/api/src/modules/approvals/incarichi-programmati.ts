@@ -13,11 +13,13 @@
  * (`metadata.programmata`). Vengono per ultime, così chi finisce ieri e comincia oggi trova libero il posto.
  */
 import { pool, withTransaction } from "../../db/client.js";
+import { ConflictError } from "../../errors/index.js";
+import type { CausaAssegnazioneAnnullata } from "../../lib/notifications/messaggi.js";
 import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 import { personaInForza } from "../../lib/scope/persone.js";
 import {
   applicaAdesso, avvisaAssegnazioneAnnullata, avvisaTrasferimentoAnnullato, concludiAssegnazione, parseMeta, rinunciaAlTrasferimento,
-  USER_POSITION_ASSIGNMENT,
+  PRIMARY_GIA_ATTIVO, USER_POSITION_ASSIGNMENT,
 } from "./effects/position-assignment.js";
 
 export interface EsitoProgrammati { trovati: number; applicati: number; falliti: number }
@@ -117,13 +119,21 @@ async function applicaAssegnazione(richiesta: string, oggi: string | null): Prom
     if (!riga) return "superato";
     const meta = parseMeta(riga.programmata);
     if (meta.action !== "ASSIGN") throw new Error("la decisione in attesa non è un'assegnazione");
-    if (!riga.in_forza || !riga.attiva) {
-      const motivo = await avvisaAssegnazioneAnnullata(client, riga.tenant_id, meta, richiesta, riga.in_forza ? "POSIZIONE" : "PERSONA");
+    const rinuncia = async (causa: CausaAssegnazioneAnnullata): Promise<Esito> => {
+      const motivo = await avvisaAssegnazioneAnnullata(client, riga.tenant_id, meta, richiesta, causa);
       await concludiAssegnazione(client, richiesta, { esito: "ANNULLATA", motivo });
-      console.error(`assegnazione programmata ${richiesta}: annullata, ${riga.in_forza ? "posizione non attiva" : "persona non in forza"}`);
+      console.error(`assegnazione programmata ${richiesta}: annullata, causa ${causa}`);
       return "rinunciato";
+    };
+    if (!riga.in_forza) return rinuncia("PERSONA");
+    if (!riga.attiva) return rinuncia("POSIZIONE");
+    try {
+      await applicaAdesso(client, riga.tenant_id, meta, { richiesta });
+    } catch (err) {
+      // Il controllo precede ogni scrittura: la transazione è ancora buona. Gli altri rifiuti si riprovano.
+      if (err instanceof ConflictError && err.code === PRIMARY_GIA_ATTIVO) return rinuncia("INCARICO");
+      throw err;
     }
-    await applicaAdesso(client, riga.tenant_id, meta, { richiesta });
     await concludiAssegnazione(client, richiesta, { esito: "APPLICATA" });
     return "applicato";
   });

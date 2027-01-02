@@ -326,33 +326,21 @@ export async function setUserStatus(client: PoolClient, userId: string, status: 
   await client.query(`UPDATE sys.sys_users SET user_status = $2, updated_at = now() WHERE user_id = $1`, [userId, status]);
 }
 
-/** La traccia sta nel registro degli accessi: `ACCOUNT_LOCKED` con `action` nei dettagli. Gli eventi
- *  senza `action` sono i blocchi che la piattaforma fa da sé. */
-const CAMBI_DI_ACCESSO = `FROM sys.sys_auth_login_events e
-   WHERE e.auth_login_event_user_id = $1 AND e.auth_login_event_type = 'ACCOUNT_LOCKED'
-     AND e.auth_login_event_details ? 'action'`;
-
+/** La traccia sta nel registro degli accessi: `ACCOUNT_LOCKED` con `action` nei dettagli (gli eventi
+ *  senza `action` sono i blocchi che la piattaforma fa da sé). `auth-housekeeping.sh` non la pota. */
 export async function listAccessChanges(q: DbConnector, userId: string): Promise<UserAccess["items"]> {
   const r = await q.query<{ action: "REMOVED" | "RESTORED"; reason: string; at: string; by_name: string | null }>(
     `SELECT e.auth_login_event_details ->> 'action' AS action, e.auth_login_event_details ->> 'reason' AS reason,
             e.auth_login_event_details ->> 'at' AS at,
             (SELECT ${cognomeNomeSql("a")} FROM sys.sys_users a
               WHERE a.user_id::text = e.auth_login_event_details ->> 'actorUserId') AS by_name
-       ${CAMBI_DI_ACCESSO}
+       FROM sys.sys_auth_login_events e
+      WHERE e.auth_login_event_user_id = $1 AND e.auth_login_event_type = 'ACCOUNT_LOCKED'
+        AND e.auth_login_event_details ? 'action'
       ORDER BY e.auth_login_event_details ->> 'at' DESC LIMIT 50`,
     [userId],
   );
   return r.rows.map((x) => ({ action: x.action, reason: x.reason, at: x.at, byName: x.by_name }));
-}
-
-/** Lo stato che l'utenza aveva quando le sono stati tolti gli accessi; attiva, se non è scritto. */
-export async function statusBeforeRemoval(client: PoolClient, userId: string): Promise<UserStatus> {
-  const r = await client.query<{ s: UserStatus | null }>(
-    `SELECT e.auth_login_event_details ->> 'previousStatus' AS s ${CAMBI_DI_ACCESSO}
-       AND e.auth_login_event_details ->> 'action' = 'REMOVED'
-      ORDER BY e.auth_login_event_details ->> 'at' DESC LIMIT 1`, [userId]);
-  const s = r.rows[0]?.s;
-  return s && s !== "SUSPENDED" && s !== "DEACTIVATED" ? s : "ACTIVE";
 }
 
 /* === Hard delete (revoca di creazione) ================================= */

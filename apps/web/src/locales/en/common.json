@@ -54,7 +54,7 @@
       "errors": {
         "invalid": "Invalid email or password",
         "rateLimited": "Too many attempts. Try again in a few minutes.",
-        "tenantSuspended": "Access for your company is suspended. Please contact its administrator.",
+        "tenantSuspended": "Access for your company is suspended. To reactivate it, the company should contact Heuresys.",
         "network": "Unable to reach the server"
       },
       "mfa": {

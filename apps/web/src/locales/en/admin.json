@@ -352,7 +352,8 @@
         "saved": "Saved",
         "required": "Required field",
         "saveError": "Save failed.",
-        "forbidden": "You do not have permission to edit these fields."
+        "forbidden": "You do not have permission to edit these fields.",
+        "accessRemoved": "This person’s access was removed: it can only be given back with “Give access back”, further down this page. Reload the page to save the other details."
       },
       "roles": {
         "cardTitle": "Roles",
@@ -851,7 +852,7 @@
       "avviso": "Level hierarchy warning in unit {{unita}}: {{posto}}. It does not block the proposal.",
       "vietato": "You are not allowed to propose this change.",
       "conflitto": "Another proposal or assignment prevents it.",
-      "posizioneSpenta": "The new position is not active: choose another one.",
+      "posizioneSpenta": "The position is not active: choose another one.",
       "personaUscita": "This person is no longer employed: they cannot be transferred. To end the assignment use “End”.",
       "inAttesa": "Already approved, waiting for their date",
       "attesaErrore": "The changes already approved could not be read. Try again.",

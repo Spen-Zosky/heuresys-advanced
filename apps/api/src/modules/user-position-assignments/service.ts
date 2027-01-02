@@ -71,6 +71,9 @@ export const userPositionAssignmentsService = {
     if (!posizioneTenant || posizioneTenant !== tenantId) {
       throw new NotFoundError("Posizione non trovata", "POSITION_NOT_FOUND");
     }
+    if (!(await repo.posizioneAttiva(pool, body.positionId))) {
+      throw new ConflictError("La posizione non e' attiva", "POSITION_NOT_ACTIVE");
+    }
     const approvatori = await approversFor(tenantId, actor);
     const richiesta = await approvalService.createRequest(actor, {
       title: `Assegnazione — persona → posizione (dal ${body.startDate})`,

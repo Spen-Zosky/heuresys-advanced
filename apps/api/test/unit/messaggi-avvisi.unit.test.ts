@@ -120,7 +120,7 @@ describe("messaggio strutturato degli avvisi", () => {
   });
 
   it("un'assegnazione annullata si riconosce con la sua causa", () => {
-    for (const causa of ["PERSONA", "POSIZIONE"] as const) {
+    for (const causa of ["PERSONA", "POSIZIONE", "INCARICO"] as const) {
       const t = testoAssegnazioneAnnullata("Rossi, Alice", "Analista Rischio", "2027-02-01", causa);
       expect(messaggioDellAvviso("SYSTEM", t.subject, t.body)).toEqual({
         code: `ASSIGNMENT_CANCELLED_${causa}`, params: { person: "Rossi, Alice", position: "Analista Rischio", from: "2027-02-01" },

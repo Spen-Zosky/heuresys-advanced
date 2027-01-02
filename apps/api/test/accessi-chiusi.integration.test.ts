@@ -12,7 +12,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { COOKIES } from "../src/config/constants.js";
 import { closePool, pool } from "../src/db/client.js";
 import { buildTestApp, type TestApp } from "./helpers/build-test-app.js";
-import { loginRaw } from "./helpers/login.js";
+import { loginRaw, totpFor } from "./helpers/login.js";
 import { passwordFor } from "./helpers/personas.js";
 import { senzaCacheDiSessione } from "./helpers/session-cache.js";
 import { tenantAdmin } from "./helpers/actors.js";
@@ -85,6 +85,7 @@ describe("un'azienda sospesa non fa entrare le sue persone", () => {
       const dopo = await entra(PERSONA);
       expect((await chiama(dopo, "GET", "/v1/me/permissions")).statusCode, "riattivata, si rientra").toBe(200);
       expect((await chiama(s, "POST", "/v1/auth/refresh")).statusCode, "le sessioni di prima restano chiuse").toBe(401);
+      expect((await chiama(s, "GET", "/v1/me/permissions")).statusCode, "anche per il gettone non ancora scaduto").toBe(401);
     });
   }
 
@@ -106,6 +107,26 @@ describe("un'azienda sospesa non fa entrare le sue persone", () => {
     expect((await chiama(prima, "POST", "/v1/auth/refresh")).statusCode, "il rinnovo").toBe(200);
     const nuova = await entra(PIATTAFORMA);
     expect((await chiama(nuova, "PATCH", `/v1/tenants/${casa}`, { tenantStatus: "ACTIVE" })).statusCode).toBe(200);
+  });
+
+  it("chi stava scegliendo il profilo quando l'azienda è stata sospesa non entra", async () => {
+    const multi = (await pool.query<{ email: string }>(
+      `SELECT u.user_email AS email FROM sys.sys_users u
+         JOIN sys.sys_user_auth_roles ur ON ur.user_auth_role_user_id = u.user_id AND ur.user_auth_role_revoked_at IS NULL
+         JOIN sys.sys_auth_roles r ON r.auth_role_id = ur.user_auth_role_role_id AND r.auth_role_code <> 'USER'
+        WHERE u.user_tenant_id = $1 AND u.user_status = 'ACTIVE' AND u.user_email LIKE '%@rtl-bank.org'
+        GROUP BY 1 HAVING count(DISTINCT r.auth_role_code) > 1 ORDER BY 1 LIMIT 1`, [rtl])).rows[0]!.email;
+    const primo = await accesso(multi);
+    const b1 = primo.json() as { status: string; challengeToken?: string };
+    const scelta = b1.status !== "mfa_required" ? primo : await t.app.inject({
+      method: "POST", url: "/v1/auth/login",
+      payload: { email: multi, password: passwordFor(multi), challengeToken: b1.challengeToken, mfaCode: totpFor(multi) },
+    });
+    const b = scelta.json() as { status: string; csrfToken: string; profiles: string[] };
+    expect(b.status).toBe("role_selection_required");
+    await pool.query(`UPDATE sys.sys_tenancies SET tenant_status = 'SUSPENDED' WHERE tenant_id = $1`, [rtl]);
+    const s = { cookies: Object.fromEntries(scelta.cookies.map((c) => [c.name, c.value])), csrf: b.csrfToken };
+    expect(codice(await chiama(s, "POST", "/v1/auth/active-role", { roleCode: b.profiles[0] }))).toBe("TENANT_SUSPENDED");
   });
 
   it("un'azienda in attesa di attivazione non è chiusa", async () => {
@@ -143,6 +164,17 @@ describe("togliere subito gli accessi a una persona", () => {
     const dopo = await entra(PERSONA);
     expect((await chiama(dopo, "GET", "/v1/me/permissions")).statusCode).toBe(200);
     expect((await chiama(s, "POST", "/v1/auth/refresh")).statusCode, "la sessione di prima resta chiusa").toBe(401);
+    expect((await chiama(s, "GET", "/v1/me/permissions")).statusCode, "anche per il gettone non ancora scaduto").toBe(401);
+  });
+
+  it("salvare l'anagrafica da un modulo aperto prima non ridà gli accessi", async () => {
+    const admin = await entra((await tenantAdmin({ tenantId: rtl })).email);
+    await togli(admin, persona);
+    const r = await chiama(admin, "PATCH", `/v1/users/${persona}`, { lastName: "Cambiato", status: "ACTIVE" });
+    expect([r.statusCode, codice(r)]).toEqual([409, "ACCESS_REMOVED"]);
+    expect(await statoUtenza()).toBe("SUSPENDED");
+    expect((await chiama(admin, "PATCH", `/v1/users/${persona}`, { timezone: "Europe/Rome" })).statusCode, "gli altri dati sì").toBe(200);
+    expect(await statoUtenza()).toBe("SUSPENDED");
   });
 
   it("senza motivo non si fa", async () => {
@@ -185,7 +217,7 @@ describe("togliere subito gli accessi a una persona", () => {
     expect(codice(await ridai(admin, persona))).toBe("ACCESS_NOT_REMOVED");
     await pool.query(`UPDATE sys.sys_users SET user_status = 'DEACTIVATED' WHERE user_id = $1`, [persona]);
     expect(codice(await ridai(admin, persona))).toBe("ACCESS_NOT_REMOVED");
-    expect(codice(await togli(admin, persona))).toBe("USER_ALREADY_DEACTIVATED");
+    expect(codice(await togli(admin, persona))).toBe("ACCESS_NOT_ACTIVE");
     expect(await statoUtenza()).toBe("DEACTIVATED");
   });
 

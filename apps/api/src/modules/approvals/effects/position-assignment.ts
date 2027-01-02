@@ -124,6 +124,9 @@ const ASSEGNAZIONI_IN_ATTESA = `sys.sys_approval_requests q
   WHERE q.approval_request_resource_type = '${USER_POSITION_ASSIGNMENT}'
     AND q.approval_request_metadata #>> '{programmata,userId}' = $1 AND q.approval_request_metadata #>> '{programmata,kind}' = 'PRIMARY'`;
 
+/** La persona ha un incarico principale che nessuno ha chiuso: aspettare non serve. */
+export const PRIMARY_GIA_ATTIVO = "POSITION_ASSIGNMENT_PRIMARY_ACTIVE";
+
 type Quando = "PER_DOPO" | "SUBITO" | "IL_GIORNO";
 
 /**
@@ -161,7 +164,7 @@ async function verificaAssegnazione(
     [meta.userId, meta.startDate],
   );
   for (const { chiusura, prima } of gia.rows) {
-    if (!chiusura) fail("l'utente ha gia' un incarico PRIMARY attivo: usa TRANSFER, non ASSIGN");
+    if (!chiusura) fail("l'utente ha gia' un incarico PRIMARY attivo: usa TRANSFER, non ASSIGN", PRIMARY_GIA_ATTIVO);
     // Finito ma non ancora chiuso dal rito orario: si riprova al giro dopo.
     if (!prima || quando !== "PER_DOPO") fail(`l'incarico PRIMARY di adesso finisce il ${chiusura}: quello nuovo comincia dal giorno dopo`, "POSITION_ASSIGNMENT_ENDING");
   }
@@ -409,6 +412,10 @@ export async function rinunciaAlTrasferimento(
 /** Spostare in avanti la fine di un incarico principale oltre l'inizio del nuovo, gia' approvato, ne
  *  lascerebbe due negli stessi giorni, e il nuovo non partirebbe mai. */
 async function nonScavalca(client: PoolClient, meta: TerminateMeta): Promise<void> {
+  // lo stesso lock di chi assegna (`verificaAssegnazione`): le due decisioni si vedono una dopo l'altra
+  await client.query(
+    `SELECT 1 FROM sys.sys_users WHERE user_id = (SELECT user_position_assignment_user_id FROM sys.sys_user_position_assignments
+      WHERE user_position_assignment_id = $1) FOR NO KEY UPDATE`, [meta.assignmentId]);
   const r = await client.query<{ dal: string }>(
     `SELECT q.approval_request_metadata #>> '{programmata,startDate}' AS dal
        FROM sys.sys_user_position_assignments a

@@ -28,7 +28,8 @@ export interface MessaggioAvviso {
     | "TRANSFER_CANCELLED_POSIZIONE"
     | "TRANSFER_CANCELLED_CHIUSURA"
     | "ASSIGNMENT_CANCELLED_PERSONA"
-    | "ASSIGNMENT_CANCELLED_POSIZIONE";
+    | "ASSIGNMENT_CANCELLED_POSIZIONE"
+    | "ASSIGNMENT_CANCELLED_INCARICO";
   params: Record<string, string | number>;
 }
 
@@ -174,6 +175,7 @@ const OGGETTO_ASSEGNAZIONE = "Assegnazione annullata";
 const CAUSE_ASSEGNAZIONE = {
   PERSONA: "la persona non è più in forza.",
   POSIZIONE: "la posizione non è più attiva.",
+  INCARICO: "la persona ha già un altro incarico principale.",
 } as const;
 export type CausaAssegnazioneAnnullata = keyof typeof CAUSE_ASSEGNAZIONE;
 const CORPO_ASSEGNAZIONE = /^L'assegnazione di «(.*)» alla posizione «(.*)», prevista dal (\d{4}-\d{2}-\d{2}), non si fa: (.+)$/;

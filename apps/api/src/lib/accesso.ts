@@ -20,16 +20,26 @@ export async function aziendaChiusa(db: Db, tenantId: string): Promise<boolean> 
   return r.rowCount === 1;
 }
 
-/** Se la sessione di questa persona vale ancora. `diAzienda` è falso per una sessione di piattaforma. */
-export async function sessioneConsentita(db: Db, userId: string, diAzienda: boolean): Promise<boolean> {
-  const r = await db.query<{ attiva: boolean; chiusa: boolean }>(
-    `SELECT u.user_status = 'ACTIVE' AS attiva, ${AZIENDA_CHIUSA} AS chiusa
+/**
+ * Se la sessione di questa persona vale ancora. `diAzienda` è falso per una sessione di piattaforma.
+ * Una famiglia chiusa d'autorità (accessi tolti, sessioni chiuse da chi amministra, azienda sospesa)
+ * resta chiusa anche quando l'utenza o l'azienda tornano attive. Le altre chiusure (uscita, cambio di
+ * profilo, rinnovo ripetuto) lasciano scadere il gettone come prima.
+ */
+export async function sessioneConsentita(
+  db: Db, userId: string, familyId: string | null, diAzienda: boolean,
+): Promise<boolean> {
+  const r = await db.query<{ attiva: boolean; chiusa: boolean; revocata: boolean }>(
+    `SELECT u.user_status = 'ACTIVE' AS attiva, ${AZIENDA_CHIUSA} AS chiusa,
+            EXISTS (SELECT 1 FROM sys.sys_auth_refresh_tokens s
+                     WHERE s.auth_refresh_token_user_id = u.user_id AND s.auth_refresh_token_family_id = $2::uuid
+                       AND s.auth_refresh_token_revoke_reason IN ('REVOKED_BY_ADMIN', 'TENANT_SUSPENDED')) AS revocata
        FROM sys.sys_users u JOIN sys.sys_tenancies t ON t.tenant_id = u.user_tenant_id
       WHERE u.user_id = $1`,
-    [userId],
+    [userId, familyId],
   );
   const stato = r.rows[0];
-  return stato !== undefined && stato.attiva && !(diAzienda && stato.chiusa);
+  return stato !== undefined && stato.attiva && !stato.revocata && !(diAzienda && stato.chiusa);
 }
 
 /** Chiude le sessioni aperte di un'azienda, tranne quelle di piattaforma di chi ci ha casa. */

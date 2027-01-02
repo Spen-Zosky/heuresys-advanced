@@ -477,6 +477,10 @@
       "ASSIGNMENT_CANCELLED_POSIZIONE": {
         "subject": "Assegnazione annullata",
         "body": "L'assegnazione di «{{person}}» alla posizione «{{position}}», prevista dal {{from}}, non si fa: la posizione non è più attiva."
+      },
+      "ASSIGNMENT_CANCELLED_INCARICO": {
+        "subject": "Assegnazione annullata",
+        "body": "L'assegnazione di «{{person}}» alla posizione «{{position}}», prevista dal {{from}}, non si fa: la persona ha già un altro incarico principale."
       }
     },
     "approvals": {

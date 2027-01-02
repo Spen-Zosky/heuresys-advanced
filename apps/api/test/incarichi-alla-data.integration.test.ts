@@ -477,6 +477,22 @@ describe("assegnare una posizione vale dalla data scelta", () => {
     await sannoTutti("ASSIGNMENT_CANCELLED_PERSONA", id);
   });
 
+  it("se quel giorno la persona ha già un altro incarico principale, non si riprova per sempre: lo si dice", async () => {
+    const p = persone[2]!;
+    await pool.query(`UPDATE sys.sys_user_position_assignments SET user_position_assignment_status = 'ENDED',
+        user_position_assignment_end_date = greatest(user_position_assignment_start_date, $2::date)
+      WHERE user_position_assignment_user_id = $1 AND user_position_assignment_status = 'ACTIVE'`, [p.userId, g(0)]);
+    const id = await assegna(p, libere[0]!, g(10), "PRIMARY");
+    await pool.query( // arrivato da un'altra strada, per esempio un'importazione
+      `INSERT INTO sys.sys_user_position_assignments
+         (user_position_assignment_tenant_id, user_position_assignment_user_id, user_position_assignment_position_id, user_position_assignment_kind,
+          user_position_assignment_fte, user_position_assignment_start_date, user_position_assignment_status, origine_dato)
+       VALUES ($1, $2, $3, 'PRIMARY', 1, $4, 'ACTIVE', 'IMPORT')`, [tenantId, p.userId, conAccessi, g(1)]);
+    expect(await applicaIncarichiProgrammati(g(10))).toEqual({ trovati: 1, applicati: 0, falliti: 1 });
+    expect(await applicaIncarichiProgrammati(g(11))).toEqual({ trovati: 0, applicati: 0, falliti: 0 });
+    await sannoTutti("ASSIGNMENT_CANCELLED_INCARICO", id);
+  });
+
   it("una posizione disattivata non riceve nessuno: né alla firma, né quel giorno", async () => {
     const attiva = (si: boolean) => pool.query(`UPDATE sys.sys_positions SET position_is_active = $2 WHERE position_id = $1`, [libere[1], si]);
     await attiva(false);

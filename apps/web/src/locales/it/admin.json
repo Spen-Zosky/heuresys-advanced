@@ -352,7 +352,8 @@
         "saved": "Salvato",
         "required": "Campo obbligatorio",
         "saveError": "Salvataggio non riuscito.",
-        "forbidden": "Non hai i permessi per modificare questi campi."
+        "forbidden": "Non hai i permessi per modificare questi campi.",
+        "accessRemoved": "Gli accessi di questa persona sono stati tolti: si ridanno solo con «Ridai gli accessi», più in basso in questa pagina. Ricarica la pagina per salvare gli altri dati."
       },
       "roles": {
         "cardTitle": "Ruoli",
@@ -851,7 +852,7 @@
       "avviso": "Avviso sulla gerarchia dei livelli nell'unità {{unita}}: {{posto}}. Non blocca la proposta.",
       "vietato": "Non hai il permesso di proporre questo cambiamento.",
       "conflitto": "C'è già una proposta o un incarico che lo impedisce.",
-      "posizioneSpenta": "La nuova posizione non è attiva: scegline un'altra.",
+      "posizioneSpenta": "La posizione non è attiva: scegline un'altra.",
       "personaUscita": "La persona non è più in forza: non si può trasferire. Per chiudere l'incarico usa «Termina».",
       "inAttesa": "Già approvati, in attesa della data",
       "attesaErrore": "Non riesco a leggere i cambiamenti già approvati. Riprova.",

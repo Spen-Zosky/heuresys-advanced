@@ -168,7 +168,7 @@ async function utenzaDaAmministrare(actor: ActorContext, id: string): Promise<Us
 /** La traccia: un evento del registro degli accessi, che dice il gesto, il motivo e chi l'ha fatto. */
 async function registraAccesso(
   client: PoolClient, target: User, actor: ActorContext,
-  details: { action: "REMOVED" | "RESTORED"; reason: string; previousStatus?: string | null },
+  details: { action: "REMOVED" | "RESTORED"; reason: string },
 ): Promise<void> {
   await insertLoginEvent(client, {
     userId: target.userId, tenantId: target.tenantId, type: "ACCOUNT_LOCKED", ip: null, userAgent: null,
@@ -380,7 +380,15 @@ export const usersService = {
       }
     }
 
-    const updated = await repo.updateUserPartial(pool, id, patch);
+    const updated = await withTransaction(async (client) => {
+      // Gli accessi tolti non tornano da qui: un modulo aperto prima rimanderebbe lo stato di allora, e la
+      // persona rientrerebbe senza che nessuno l'abbia deciso. Riletto sotto lock, non da `target`.
+      if (patch.status !== undefined && patch.status !== "SUSPENDED" && patch.status !== "DEACTIVATED" &&
+          (await repo.lockUserStatus(client, id)) === "SUSPENDED") {
+        throw new ConflictError("The access of this user was removed: give it back with its own command", "ACCESS_REMOVED");
+      }
+      return repo.updateUserPartial(client, id, patch);
+    });
     if (!updated) throw new NotFoundError("User");
     return updated;
   },
@@ -389,7 +397,7 @@ export const usersService = {
   async access(actor: ActorContext, id: string): Promise<UserAccess> {
     const target = await utenzaVisibile(actor, id);
     if (!amministraUtenze(actor)) return { status: target.status, canChange: false, items: [] };
-    const canChange = target.status !== "DEACTIVATED" && await utenzaDaAmministrare(actor, id).then(() => true, (e: unknown) => {
+    const canChange = (target.status === "ACTIVE" || target.status === "SUSPENDED") && await utenzaDaAmministrare(actor, id).then(() => true, (e: unknown) => {
       if (e instanceof ForbiddenError || e instanceof ConflictError) return false;
       throw e;
     });
@@ -404,24 +412,25 @@ export const usersService = {
   async removeAccess(actor: ActorContext, id: string, reason: string): Promise<UserAccess> {
     const target = await utenzaDaAmministrare(actor, id);
     await withTransaction(async (client) => {
-      const prima = await repo.lockUserStatus(client, id);
-      if (prima === "DEACTIVATED") throw new ConflictError("User already deactivated", "USER_ALREADY_DEACTIVATED");
+      if ((await repo.lockUserStatus(client, id)) !== "ACTIVE") {
+        throw new ConflictError("This account has no access to remove", "ACCESS_NOT_ACTIVE");
+      }
       await repo.setUserStatus(client, id, "SUSPENDED");
       await revokeAllRefreshTokensForUser(client, id, "REVOKED_BY_ADMIN");
-      await registraAccesso(client, target, actor, { action: "REMOVED", reason,
-        previousStatus: prima === "SUSPENDED" ? await repo.statusBeforeRemoval(client, id) : prima });
+      await registraAccesso(client, target, actor, { action: "REMOVED", reason });
     });
     return this.access(actor, id);
   },
 
-  /** Ridà gli accessi a chi li ha sospesi, con lo stato che l'utenza aveva. Le sessioni di prima restano chiuse. */
+  /** Ridà gli accessi a chi li ha sospesi: è la sola strada, così il ritorno ha sempre un motivo e una
+   *  traccia. Le sessioni di prima restano chiuse. */
   async restoreAccess(actor: ActorContext, id: string, reason: string): Promise<UserAccess> {
     const target = await utenzaDaAmministrare(actor, id);
     await withTransaction(async (client) => {
       if ((await repo.lockUserStatus(client, id)) !== "SUSPENDED") {
         throw new ConflictError("The access of this user was not removed", "ACCESS_NOT_REMOVED");
       }
-      await repo.setUserStatus(client, id, await repo.statusBeforeRemoval(client, id));
+      await repo.setUserStatus(client, id, "ACTIVE");
       // anche se la sospensione è arrivata dalla scheda, che le sessioni non le chiude
       await revokeAllRefreshTokensForUser(client, id, "REVOKED_BY_ADMIN");
       await registraAccesso(client, target, actor, { action: "RESTORED", reason });

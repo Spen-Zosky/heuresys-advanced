@@ -451,6 +451,10 @@
       "ASSIGNMENT_CANCELLED_POSIZIONE": {
         "subject": "Assignment cancelled",
         "body": "The assignment of “{{person}}” to the position “{{position}}”, due from {{from}}, will not take place: the position is no longer active."
+      },
+      "ASSIGNMENT_CANCELLED_INCARICO": {
+        "subject": "Assignment cancelled",
+        "body": "The assignment of “{{person}}” to the position “{{position}}”, due from {{from}}, will not take place: the person already has another primary assignment."
       }
     },
     "approvals": {

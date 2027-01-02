@@ -403,7 +403,8 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
       },
     },
   }, async (req, reply) => {
-    const userId = req.user!.userId;
+    const { userId, familyId = null, tenantId } = req.user!;
+    const diAzienda = tenantId !== null;
 
     // Senza hijack Fastify considera la risposta conclusa al ritorno dell'handler e
     // chiude il socket: il client vedrebbe «other side closed» invece del flusso.
@@ -433,7 +434,7 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
     // Il flusso resta aperto più a lungo del gettone: a ogni battito si guarda se la persona può
     // ancora stare dentro. Un guasto del database non chiude niente: decide il battito dopo.
     const heartbeat = setInterval(() => {
-      sessioneConsentita(pool, userId, req.user!.tenantId !== null).then(
+      sessioneConsentita(pool, userId, familyId, diAzienda).then(
         (si) => { if (si) reply.raw.write(": battito\n\n"); else reply.raw.end(); },
         () => reply.raw.write(": battito\n\n"),
       );

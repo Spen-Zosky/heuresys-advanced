@@ -40,7 +40,8 @@ interface MeNotification {
       | "TRANSFER_CANCELLED_POSIZIONE"
       | "TRANSFER_CANCELLED_CHIUSURA"
       | "ASSIGNMENT_CANCELLED_PERSONA"
-      | "ASSIGNMENT_CANCELLED_POSIZIONE";
+      | "ASSIGNMENT_CANCELLED_POSIZIONE"
+      | "ASSIGNMENT_CANCELLED_INCARICO";
     params: Record<string, string | number>;
   } | null;
   status: string;

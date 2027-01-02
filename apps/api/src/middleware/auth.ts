@@ -244,13 +244,14 @@ const plugin: FastifyPluginAsync = async (app) => {
       req.log.debug({ err }, "JWT verify failed");
     }
     // Utenza sospesa o azienda chiusa dopo l'emissione del gettone: la sessione non vale più, da
-    // questa richiesta. Fuori dal try: un guasto del database è un errore, non un'uscita. Chi sta
-    // ancora scegliendo il profilo non ha permessi, e l'azienda la controlla la scelta.
-    if (
-      req.user &&
-      !(await sessioneConsentita(pool, req.user.userId, req.user.tenantId !== null && !req.user.roleSelectionPending))
-    ) {
-      req.user = null;
+    // questa richiesta. Fuori dal try: un guasto del database è un errore, non un'uscita. Le sessioni
+    // a metà (scelta del profilo, iscrizione al secondo fattore) non hanno permessi, e l'azienda la
+    // guarda il passo dopo: così chi è della piattaforma ci arriva anche se la sua azienda è chiusa.
+    if (req.user) {
+      const aMeta = req.user.roleSelectionPending === true || req.user.enrollmentOnly === true;
+      const vale = await sessioneConsentita(
+        pool, req.user.userId, req.user.familyId ?? null, req.user.tenantId !== null && !aMeta);
+      if (!vale) req.user = null;
     }
     // OUTSIDE the try/catch (the catch above swallows verify failures and must
     // never swallow this): A-3, l'agente resta fuori dall'autenticazione.

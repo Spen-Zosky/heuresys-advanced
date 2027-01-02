@@ -38,6 +38,7 @@ CATALOGHI = {
     "professioni ISCO e CP": ("fn_perimetro_classi_professione", "occupation_classification_id", "sys_occupation_classifications", "true"),
     "attività economiche": ("fn_perimetro_classi_attivita", "activity_classification_id", "sys_activity_classifications", "true"),
     "indicatori": ("fn_perimetro_indicatori", "kpi_definition_id", "sys_kpi_definitions", "kpi_definition_is_global"),
+    "famiglie di competenze": ("fn_perimetro_famiglie_competenze", "skill_family_id", "sys_skill_families", "true"),
     "corsi": ("fn_perimetro_corsi", "learning_module_id", "sys_learning_modules", "learning_module_is_global"),
 }
 

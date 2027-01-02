@@ -12,6 +12,7 @@
 
 import { pool } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
+import { tenantDelPerimetro, voceNelPerimetro } from "../../lib/scope/perimetro.js";
 import { haMandatoPiattaforma } from "../../lib/scope/mandati.js";
 import { localize, localizeOne } from "../../lib/i18n/localize.js";
 import type { Locale } from "../../middleware/locale.js";
@@ -42,15 +43,19 @@ function ensurePlatformAdmin(actor: ActorContext): void {
 }
 
 export const skillFamiliesService = {
-  async list(_actor: ActorContext, query: SkillFamilyListQuery, locale: Locale = "it") {
-    const res = await repo.listSkillFamilies(pool, query);
+  // ADR-0046: un'azienda vede le famiglie del suo settore, la piattaforma tutte.
+  async list(actor: ActorContext, query: SkillFamilyListQuery, locale: Locale = "it") {
+    const res = await repo.listSkillFamilies(pool, query, tenantDelPerimetro(actor));
     await localize(pool, locale, "sys_skill_families", res.items, (s) => s.skillFamilyId, SKILL_FAMILY_I18N);
     return res;
   },
 
-  async getById(_actor: ActorContext, id: string, locale: Locale = "it"): Promise<SkillFamily> {
+  async getById(actor: ActorContext, id: string, locale: Locale = "it"): Promise<SkillFamily> {
     const target = await repo.findSkillFamilyById(pool, id);
-    if (!target) throw new NotFoundError("SkillFamily");
+    const tenantId = tenantDelPerimetro(actor);
+    if (!target || (tenantId && !(await voceNelPerimetro(pool, "famiglie_competenze", id, tenantId)))) {
+      throw new NotFoundError("SkillFamily");
+    }
     await localizeOne(pool, locale, "sys_skill_families", target, (s) => s.skillFamilyId, SKILL_FAMILY_I18N);
     return target;
   },

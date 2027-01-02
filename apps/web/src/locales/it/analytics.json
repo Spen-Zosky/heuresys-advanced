@@ -226,7 +226,7 @@
   },
   "skillsGraph": {
     "title": "Grafo delle competenze",
-    "description": "Il vicinato di una competenza: i legami dichiarati fra competenze e l'appartenenza alla tassonomia ESCO. Si parte sempre da una competenza — il catalogo intero conta oltre 18.000 archi e disegnarlo per intero non sarebbe una vista.",
+    "description": "Il vicinato di una competenza: i legami dichiarati fra competenze e l'appartenenza alla tassonomia ESCO. Si parte sempre da una competenza: disegnare insieme tutti i legami del catalogo non sarebbe una vista.",
     "searchLabel": "Cerca una competenza",
     "searchPlaceholder": "almeno due caratteri…",
     "depth": "{{count}} salti",

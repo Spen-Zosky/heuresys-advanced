@@ -51,7 +51,7 @@ const USATE = `(SELECT user_skill_skill_id FROM sys.sys_user_skills WHERE user_s
       UNION SELECT user_skill_evidence_skill_id FROM sys.sys_user_skill_evidence WHERE user_skill_evidence_tenant_id = $1
       UNION SELECT skill_id FROM sys.sys_position_skill_requirements WHERE position_skill_requirement_tenant_id = $1
       UNION SELECT position_skill_requirement_history_skill_id FROM sys.sys_position_skill_requirement_history WHERE position_skill_requirement_history_tenant_id = $1
-      UNION SELECT learning_gap_skill_id FROM sys.sys_learning_gaps WHERE learning_gap_tenant_id = $1)`;
+      UNION SELECT learning_gap_skill_id FROM sys.sys_learning_gaps WHERE learning_gap_tenant_id = $1 AND learning_gap_skill_id IS NOT NULL)`;
 
 beforeAll(async () => {
   rtl = (await uno<{ id: string }>(`SELECT tenant_id AS id FROM sys.sys_tenancies WHERE tenant_code = 'RTL_BANK'`)).id;
@@ -151,6 +151,18 @@ describe("1 — una voce estranea non si vede", () => {
     expect((lista.json() as { items: { code: string }[] }).items.map((x) => x.code)).not.toContain("OEE");
   });
 
+  it("famiglie di competenze: «Costruzione» e le altre manuali non si vedono, il dettaglio è 404", async () => {
+    const f = await uno<{ id: string; nome: string }>(
+      `SELECT skill_family_id AS id, skill_family_name AS nome FROM sys.sys_skill_families WHERE skill_family_name = 'Costruzione'`);
+    const nomi = async (h: Record<string, string>) =>
+      ((await get("/v1/skill-families?limit=200", h)).json() as { items: { name: string }[] }).items.map((x) => x.name);
+    expect(await nomi(piattaforma)).toContain(f.nome);
+    const banca = await nomi(hr);
+    expect(banca).not.toContain(f.nome);
+    expect(banca).toContain("Risk management");
+    expect((await get(`/v1/skill-families/${f.id}`, hr)).statusCode).toBe(404);
+  });
+
   it("ricerca per significato: il filtro sta prima dell'ordinamento, quindi il numero chiesto arriva tutto", async () => {
     // il vettore di una voce estranea: senza filtro la prima vicina è lei
     const v = await pool.query<{ v: string }>(`SELECT embedding::text AS v FROM sys.sys_skill_embeddings WHERE skill_id = $1`, [estranea.id]);
@@ -206,7 +218,7 @@ describe("le scritture si fermano al perimetro", () => {
       `SELECT position_id AS id FROM sys.sys_positions WHERE position_tenant_id = $1 AND position_is_active ORDER BY position_code LIMIT 1`, [rtl]);
     const r = await suite.app.inject({
       method: "POST", url: `/v1/positions/${p.id}/skills`, headers: hr,
-      payload: { skillId: estranea.id, requiredProficiency: "INTERMEDIATE" },
+      payload: { skillId: estranea.id, requiredProficiency: "COMPETENT" },
     });
     expect(r.statusCode, r.body).toBe(422);
     expect((r.json() as { error: { code: string } }).error.code).toBe("FUORI_PERIMETRO");

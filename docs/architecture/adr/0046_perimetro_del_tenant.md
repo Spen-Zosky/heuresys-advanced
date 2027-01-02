@@ -118,3 +118,11 @@ Le prove devono poter fallire: ognuna si mostra rossa prima del cambio.
 3. Una scrittura con una competenza fuori perimetro risponde `422 FUORI_PERIMETRO`; con una competenza del perimetro risponde come oggi.
 4. Il cancello di avvio fallisce se una rotta di una risorsa di `RISORSE_DI_CATALOGO` non dichiara, o dichiara `platform` senza la restrizione a `PLATFORM_ADMIN` (prova di mutazione nel test del cancello).
 5. `build_agent_operations.py` rifiuta un'operazione costruita apposta su una rotta `platform`.
+
+## Attuazione (2027-01-02)
+
+Costruita con la migrazione `000568` e `apps/api/src/lib/scope/perimetro.ts`, piano `docs/piani/filtro-tipo-azienda_20270102/PIANO.md` (approvato da Enzo il 2027-01-02). Tre scelte si scostano dal testo qui sopra, tutte dalla parte della prudenza:
+
+1. **Le voci già in uso sono sempre visibili.** Il perimetro di un tenant è quello del suo tipo di azienda, più le voci proprie, più quelle che persone, posizioni, obiettivi e corsi usano già. Il filtro può nascondere solo ciò che nessuno usa.
+2. **Lo stato `TRANSITORIO` si ricava dalle righe**, schema per schema: un tenant la cui versione non ha righe per uno schema vede quel catalogo intero. Non c'è un campo di stato che possa divergere.
+3. **Il perimetro dei due tipi di azienda con un tenant lo compone advanced** (`origine_dato = 'COMPOSTO'`), non il pacchetto del datastore, che per la banca conteneva professioni di altri settori. Un perimetro arrivato dal datastore ha la precedenza: la migrazione non lo tocca e non lo mescola.

@@ -4,6 +4,7 @@
  */
 
 import type { Pool, PoolClient } from "pg";
+import { nelPerimetroSql } from "../../lib/scope/perimetro.js";
 import type {
   SkillFamily,
   SkillFamilyListQuery,
@@ -41,12 +42,17 @@ function toSf(r: Row): SkillFamily {
 export async function listSkillFamilies(
   q: DbConnector,
   query: SkillFamilyListQuery,
+  tenantId?: string,
 ): Promise<{ items: SkillFamily[]; total: number }> {
   const where: string[] = [];
   const params: unknown[] = [];
   if (query.search) {
     params.push(`%${query.search}%`);
     where.push(`(skill_family_name ILIKE $${params.length} OR skill_family_code ILIKE $${params.length})`);
+  }
+  if (tenantId) {
+    params.push(tenantId);
+    where.push(nelPerimetroSql("famiglie_competenze", "skill_family_id", params.length));
   }
   const whereClause = where.length > 0 ? `WHERE ${where.join(" AND ")}` : "";
 

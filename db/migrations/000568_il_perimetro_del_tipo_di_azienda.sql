@@ -8,7 +8,8 @@
 --   1. Compone il perimetro dei due tipi di azienda che hanno un tenant (banca retail e consulenza) nelle
 --      righe di sys.sys_blueprint_content_perimeters della versione PUBLISHED, con origine 'COMPOSTO'.
 --      Un perimetro arrivato dal datastore (altra origine) non si tocca e non si mescola.
---   2. Dichiara il settore dei tre indicatori di fabbrica e dei tre corsi di produzione del catalogo comune.
+--   2. Dichiara il settore dei tre indicatori di fabbrica, dei tre corsi di produzione e delle tre famiglie di
+--      competenze manuali del catalogo comune.
 --   3. Crea le funzioni che rispondono alla domanda «quali voci vede questo tenant»: una per catalogo,
 --      usate da apps/api/src/lib/scope/perimetro.ts. La regola è una sola: il perimetro, PIÙ ciò che il
 --      tenant usa già, PIÙ le voci proprie. Una voce in uso non può sparire.
@@ -633,7 +634,7 @@ INSERT INTO sys.sys_blueprint_content_perimeters
 SELECT versione, schema_voce, codice, uri, 'COMPOSTO' FROM _voci
 ON CONFLICT ON CONSTRAINT sys_blueprint_content_perimeters_uq DO NOTHING;
 
--- ─── 3. il settore degli indicatori e dei corsi comuni ───────────────────────────────────────────────
+-- ─── 3. il settore degli indicatori, dei corsi e delle famiglie di competenze comuni ─────────────────
 -- Qui il verso è l'opposto: una voce è di tutti finché non dichiara il suo settore. Chi amministra la
 -- piattaforma la può cambiare dai metadati: la migrazione scrive solo dove la chiave manca.
 UPDATE sys.sys_kpi_definitions
@@ -644,6 +645,13 @@ UPDATE sys.sys_learning_modules
    SET learning_module_metadata = learning_module_metadata || '{"settori": ["MANUFACTURING"]}'::jsonb
  WHERE learning_module_tenant_id IS NULL AND learning_module_code IN ('LEAD-PROD-001', 'PROD-SUP-001', 'SENS-001')
    AND NOT learning_module_metadata ? 'settori';
+UPDATE sys.sys_skill_families
+   SET skill_family_metadata = skill_family_metadata || '{"settori": ["MANUFACTURING", "CONSTRUCTION"]}'::jsonb
+ WHERE skill_family_code IN (
+       'OLDDB::esco_skill_groups::925d2120-1457-4ada-b363-f1738a397ee4',  -- Costruzione
+       'OLDDB::esco_skill_groups::228c32f7-5a65-459a-8408-8ff9ea934ef1',  -- Lavorare con macchinari e attrezzature specializzate
+       'OLDDB::esco_skill_groups::3b44d362-3990-4f69-b25c-336e5b8b7257')  -- Movimentazione e spostamento
+   AND NOT skill_family_metadata ? 'settori';
 
 -- ─── 4. le funzioni: una per catalogo ────────────────────────────────────────────────────────────────
 -- La versione in vigore è la stessa di apps/api/src/lib/scope/profilo.ts (VERSIONE_IN_VIGORE_SQL).
@@ -778,6 +786,19 @@ RETURNS TABLE (learning_module_id uuid) LANGUAGE sql STABLE AS $f$
 $f$;
 COMMENT ON FUNCTION sys.fn_perimetro_corsi(uuid) IS
   'I corsi che un tenant vede: i comuni senza settore o del suo settore, quelli che usa già, quelli propri (ADR-0046).';
+
+CREATE OR REPLACE FUNCTION sys.fn_perimetro_famiglie_competenze(p_tenant uuid)
+RETURNS TABLE (skill_family_id uuid) LANGUAGE sql STABLE AS $f$
+  WITH famiglie AS MATERIALIZED (SELECT coalesce(array_agg(DISTINCT famiglia::text), '{}') AS f FROM sys.fn_perimetro_versioni(p_tenant))
+  SELECT s.skill_family_id
+    FROM sys.sys_skill_families s, famiglie
+   WHERE NOT s.skill_family_metadata ? 'settori' OR f = '{}' OR s.skill_family_metadata -> 'settori' ?| f
+      OR EXISTS (SELECT 1 FROM sys.sys_skill_categories c JOIN sys.sys_skills k ON k.skill_category_id = c.skill_category_id
+                  WHERE c.skill_category_family_id = s.skill_family_id
+                    AND k.skill_id IN (SELECT p.skill_id FROM sys.fn_perimetro_competenze(p_tenant) p))
+$f$;
+COMMENT ON FUNCTION sys.fn_perimetro_famiglie_competenze(uuid) IS
+  'Le famiglie di competenze che un tenant vede: quelle senza settore o del suo settore, e quelle che contengono una competenza visibile (ADR-0046).';
 
 -- ─── 5. post-condizioni ──────────────────────────────────────────────────────────────────────────────
 DO $$

@@ -35,6 +35,7 @@ const CATALOGHI = {
   classi_attivita: { funzione: "sys.fn_perimetro_classi_attivita", chiave: "activity_classification_id", tipo: "uuid" },
   indicatori: { funzione: "sys.fn_perimetro_indicatori", chiave: "kpi_definition_id", tipo: "uuid" },
   corsi: { funzione: "sys.fn_perimetro_corsi", chiave: "learning_module_id", tipo: "uuid" },
+  famiglie_competenze: { funzione: "sys.fn_perimetro_famiglie_competenze", chiave: "skill_family_id", tipo: "uuid" },
 } as const;
 
 export type CatalogoDiPerimetro = keyof typeof CATALOGHI;

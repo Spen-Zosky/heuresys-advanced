@@ -72,7 +72,9 @@ export const defaultDeps: SemanticMatchingDeps = {
 export const semanticMatchingService = {
   /** Caller's own person-profile → top-N ESCO occupations. */
   async myOccupations(a: ActorContext, q: MatchQuery) {
-    return repo.knnOccupationsForUser(pool, a.userId, q.limit, q.lingua);
+    // Le professioni del tipo di azienda della persona, anche per un mandato di piattaforma che guarda sé stesso.
+    const casa = a.tenantId ?? (await repo.findUserTenant(pool, a.userId)) ?? undefined;
+    return repo.knnOccupationsForUser(pool, a.userId, q.limit, q.lingua, casa);
   },
 
   /**
@@ -86,7 +88,8 @@ export const semanticMatchingService = {
     if (tenant === null) throw new NotFoundError("User");
     if (!isPlatform(a) && (a.tenantId === null || tenant !== a.tenantId)) throw new NotFoundError("User");
     if (!(await canReadOrgTarget(pool, a, userId, tenant))) throw new NotFoundError("User");
-    return repo.knnOccupationsForUser(pool, userId, q.limit, q.lingua);
+    // Il perimetro è quello dell'azienda del BERSAGLIO, chiunque guardi.
+    return repo.knnOccupationsForUser(pool, userId, q.limit, q.lingua, tenant);
   },
 
   /** A skill → top-N similar skills (catalog dedup/discovery), tenant-scoped (I5). */
@@ -208,7 +211,7 @@ export const semanticMatchingService = {
     if (!vec) throw new FreeTextDisabledError();
     const skillTenant = isPlatform(a) ? undefined : (a.tenantId ?? ZERO_UUID);
     const [occupations, skills] = await Promise.all([
-      repo.knnOccupationsByVector(pool, vec, q.limit, q.lingua),
+      repo.knnOccupationsByVector(pool, vec, q.limit, q.lingua, skillTenant),
       repo.knnSkillsByVector(pool, vec, skillTenant, q.limit),
     ]);
     return { occupations, skills };

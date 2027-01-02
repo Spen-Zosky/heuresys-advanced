@@ -11,7 +11,8 @@
   },
   "skills": {
     "title": "Skill Catalog",
-    "description": "Skills visible in the catalog, both global and tenant-scoped.",
+    "description": "Every skill in the catalog, shared and company-specific.",
+    "descriptionTenant": "The skills that belong to your type of company, those your company already uses and those you created.",
     "count": "{{count}} skills visible",
     "count_one": "{{count}} skill visible",
     "errorMessage": "Unable to load the skills.",

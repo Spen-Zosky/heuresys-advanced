@@ -35,19 +35,19 @@ export const skillsRoutes: FastifyPluginAsyncZod = async (app) => {
    * altro dato, e sta dietro `skill:read:self` e la catena organizzativa.
    */
   app.get("/graph", {
-    config: { orgGate: "catalog", tenantGate: "service" },
+    config: { catalogGate: "perimeter", orgGate: "catalog", tenantGate: "service" },
     preHandler: [requirePermission("skill:read")],
     schema: { querystring: SkillGraphQuerySchema, response: { 200: SkillGraphResponseSchema } },
   }, async (req) => skillsService.graph(actor(req), req.query));
 
   app.get("/", {
-    config: { orgGate: "catalog", tenantGate: "service" },
+    config: { catalogGate: "perimeter", orgGate: "catalog", tenantGate: "service" },
     preHandler: [requirePermission("skill:read")],
     schema: { querystring: SkillListQuerySchema, response: { 200: SkillListResponseSchema } },
   }, async (req) => skillsService.list(actor(req), req.query, req.locale));
 
   app.get("/:id", {
-    config: { orgGate: "catalog", tenantGate: "service" },
+    config: { catalogGate: "perimeter", orgGate: "catalog", tenantGate: "service" },
     preHandler: [requirePermission("skill:read")],
     schema: { params: SkillIdParamSchema, response: { 200: SkillSchema } },
   }, async (req) => skillsService.getById(actor(req), req.params.id, req.locale));

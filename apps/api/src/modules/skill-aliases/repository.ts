@@ -13,6 +13,8 @@ import type {
   UpdateSkillAliasBody,
 } from "@heuresys/shared";
 
+import { nelPerimetroSql } from "../../lib/scope/perimetro.js";
+
 export type DbConnector = Pool | PoolClient;
 
 interface Row {
@@ -69,7 +71,7 @@ export interface ListFilter {
 function visibilityClause(params: unknown[], tenantId: string | undefined): string {
   if (!tenantId) return "";
   params.push(tenantId);
-  return `(s.skill_is_global OR s.skill_tenant_id = $${params.length})`;
+  return nelPerimetroSql("competenze", "s.skill_id", params.length);
 }
 
 export async function listAliases(

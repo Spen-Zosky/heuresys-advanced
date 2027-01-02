@@ -13,6 +13,8 @@ import type {
   SkillEdgeKind,
 } from "@heuresys/shared";
 
+import { nelPerimetroSql } from "../../lib/scope/perimetro.js";
+
 export type DbConnector = Pool | PoolClient;
 
 interface Row {
@@ -46,7 +48,7 @@ function toEdge(r: Row): SkillTaxonomyEdge {
 }
 
 export interface ListFilter {
-  /** When defined, restrict edges where both endpoints are global OR own tenant. */
+  /** When defined, restrict edges where both endpoints are in that tenant's perimeter (ADR-0046). */
   tenantId?: string;
   query: SkillTaxonomyEdgeListQuery;
 }
@@ -55,8 +57,8 @@ function visibilityClause(params: unknown[], tenantId: string | undefined): stri
   if (!tenantId) return "";
   params.push(tenantId);
   const idx = params.length;
-  return `(sp.skill_is_global OR sp.skill_tenant_id = $${idx})
-       AND (sc.skill_is_global OR sc.skill_tenant_id = $${idx})`;
+  return `${nelPerimetroSql("competenze", "sp.skill_id", idx)}
+       AND ${nelPerimetroSql("competenze", "sc.skill_id", idx)}`;
 }
 
 export async function listEdges(

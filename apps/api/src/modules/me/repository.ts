@@ -20,6 +20,7 @@ import { ME_PREFERENCE_DEFAULTS } from "@heuresys/shared";
 import type { z } from "zod";
 import { OGGI_A_ROMA_SQL, toDateOnly } from "../../lib/date-only.js";
 import type { DataClass } from "../../lib/scope/data-classes.js";
+import { nelPerimetroSql } from "../../lib/scope/perimetro.js";
 import { normalizzaCompetenze } from "../learning-gaps/repository.js";
 import { CRESCITA_SQL, GUIDA_CARRIERA_SQL, MIA_POSIZIONE_SQL } from "../../lib/carriera/crescita.js";
 import { PARTECIPANTI_OGGI_SQL } from "../../lib/scope/functional.js";
@@ -937,7 +938,7 @@ export async function insertSelfAssessment(
 export async function skillVisibleToTenant(q: DbConnector, skillId: string, tenantId: string): Promise<boolean> {
   const res = await q.query<{ x: number }>(
     `SELECT 1 AS x FROM sys.sys_skills
-      WHERE skill_id = $1 AND (skill_is_global = true OR skill_tenant_id = $2) LIMIT 1`,
+      WHERE skill_id = $1 AND ${nelPerimetroSql("competenze", "skill_id", 2)} LIMIT 1`,
     [skillId, tenantId],
   );
   return res.rows.length > 0;

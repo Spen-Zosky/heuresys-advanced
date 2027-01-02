@@ -9,6 +9,8 @@ import type {
   CreateOccupationClassificationBody, UpdateOccupationClassificationBody,
 } from "@heuresys/shared";
 
+import { nelPerimetroSql } from "../../lib/scope/perimetro.js";
+
 export type DbConnector = Pool | PoolClient;
 
 interface Row {
@@ -45,9 +47,10 @@ function toOc(r: Row): OccupationClassification {
 }
 
 export async function listOc(
-  q: DbConnector, query: OccupationClassificationListQuery,
+  q: DbConnector, query: OccupationClassificationListQuery, tenantId?: string,
 ): Promise<{ items: OccupationClassification[]; total: number }> {
   const where: string[] = []; const params: unknown[] = [];
+  if (tenantId) { params.push(tenantId); where.push(nelPerimetroSql("classi_professione", "occupation_classification_id", params.length)); }
   if (query.scheme) { params.push(query.scheme); where.push(`occupation_classification_scheme = $${params.length}`); }
   if (query.parentCode) { params.push(query.parentCode); where.push(`occupation_classification_parent_code = $${params.length}`); }
   if (query.search) { params.push(`%${query.search}%`); where.push(`(occupation_classification_name ILIKE $${params.length} OR occupation_classification_code ILIKE $${params.length})`); }

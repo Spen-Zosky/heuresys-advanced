@@ -13,6 +13,8 @@ import type {
   UpdateLearningGapBody,
 } from "@heuresys/shared";
 
+import { nelPerimetroSql } from "../../lib/scope/perimetro.js";
+
 export type DbConnector = Pool | PoolClient;
 
 interface Row {
@@ -227,7 +229,7 @@ export async function skillVisibleToTenant(
   const res = await q.query<{ x: number }>(
     `SELECT 1 AS x FROM sys.sys_skills
        WHERE skill_id = $1
-         AND (skill_is_global = true OR skill_tenant_id = $2)
+         AND ${nelPerimetroSql("competenze", "skill_id", 2)}
        LIMIT 1`,
     [skillId, tenantId],
   );

@@ -17,10 +17,14 @@ import { requirePermission } from "../../middleware/rbac.js";
 
 export const processKpiTemplatesRoutes: FastifyPluginAsyncZod = async (app) => {
   app.get("/", {
+    // indicatori dei processi dei modelli: aperti come i processi a cui appartengono (blueprint-processes)
+    config: { catalogGate: "open" },
     preHandler: [requirePermission("process_kpi_template:read")],
     schema: { querystring: ProcessKpiTemplateListQuerySchema, response: { 200: ProcessKpiTemplateListResponseSchema } },
   }, async (req) => processKpiTemplatesService.list(actor(req), req.query));
   app.get("/:id", {
+    // indicatori dei processi dei modelli: aperti come i processi a cui appartengono (blueprint-processes)
+    config: { catalogGate: "open" },
     preHandler: [requirePermission("process_kpi_template:read")],
     schema: { params: ProcessKpiTemplateIdParamSchema, response: { 200: ProcessKpiTemplateSchema } },
   }, async (req) => processKpiTemplatesService.getById(actor(req), req.params.id));

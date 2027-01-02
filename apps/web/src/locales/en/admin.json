@@ -2493,6 +2493,7 @@
   },
   "tassonomie": {
     "titolo": "Taxonomies",
+    "descrizioneAzienda": "The occupations and economic activities that belong to your type of company, with size bands and operating models. Ask the platform administrator for an entry of another sector.",
     "descrizionePagina": "The catalogs shared by every tenant that describe occupations and enterprises: ISCO and CP occupations, ATECO and NACE economic activities with their correspondences, size bands and operating models. An entry is not removed: it is corrected.",
     "professioni": "Occupations",
     "schema": "Classification",

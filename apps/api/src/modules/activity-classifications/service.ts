@@ -1,9 +1,11 @@
 /**
  * apps/api/src/modules/activity-classifications/service.ts
- * Global catalog: read for everyone (no tenant filter), write PLATFORM_ADMIN only.
+ * Global catalog: un tenant legge le voci del suo settore (ADR-0046), la piattaforma e chi
+ * costruisce un'azienda nuova tutte; write PLATFORM_ADMIN only.
  */
 import { pool } from "../../db/client.js";
 import { isPlatform, type ActorContext } from "../../lib/actor.js";
+import { tenantDelPerimetroAttivita, voceNelPerimetro } from "../../lib/scope/perimetro.js";
 
 export type { ActorContext };
 import { NotFoundError, ConflictError, ForbiddenError } from "../../errors/index.js";
@@ -14,12 +16,15 @@ import type {
 import * as repo from "./repository.js";
 
 export const activityClassificationsService = {
-  async list(_actor: ActorContext, query: ActivityClassificationListQuery) {
-    return repo.listAc(pool, query);
+  async list(actor: ActorContext, query: ActivityClassificationListQuery) {
+    return repo.listAc(pool, query, tenantDelPerimetroAttivita(actor));
   },
-  async getById(_actor: ActorContext, id: string): Promise<ActivityClassification> {
+  async getById(actor: ActorContext, id: string): Promise<ActivityClassification> {
     const t = await repo.findAcById(pool, id);
-    if (!t) throw new NotFoundError("ActivityClassification");
+    const tenant = tenantDelPerimetroAttivita(actor);
+    if (!t || (tenant && !(await voceNelPerimetro(pool, "classi_attivita", id, tenant)))) {
+      throw new NotFoundError("ActivityClassification");
+    }
     return t;
   },
   async create(actor: ActorContext, body: CreateActivityClassificationBody): Promise<ActivityClassification> {

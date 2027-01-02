@@ -3,6 +3,7 @@
  */
 import { pool } from "../../db/client.js";
 import { isPlatform, type ActorContext } from "../../lib/actor.js";
+import { tenantDelPerimetroAttivita, voceNelPerimetro } from "../../lib/scope/perimetro.js";
 
 export type { ActorContext };
 import { NotFoundError, ConflictError, ForbiddenError } from "../../errors/index.js";
@@ -12,12 +13,16 @@ import type {
 import * as repo from "./repository.js";
 
 export const activityMappingsService = {
-  async list(_actor: ActorContext, query: ActivityMappingListQuery) {
-    return repo.listMappings(pool, query);
+  async list(actor: ActorContext, query: ActivityMappingListQuery) {
+    return repo.listMappings(pool, query, tenantDelPerimetroAttivita(actor));
   },
-  async getById(_actor: ActorContext, id: string): Promise<ActivityClassificationMapping> {
+  async getById(actor: ActorContext, id: string): Promise<ActivityClassificationMapping> {
     const t = await repo.findMappingById(pool, id);
-    if (!t) throw new NotFoundError("ActivityClassificationMapping");
+    const tenant = tenantDelPerimetroAttivita(actor);
+    if (!t || (tenant && !(await voceNelPerimetro(pool, "classi_attivita", t.sourceId, tenant)
+                           && await voceNelPerimetro(pool, "classi_attivita", t.targetId, tenant)))) {
+      throw new NotFoundError("ActivityClassificationMapping");
+    }
     return t;
   },
   async create(actor: ActorContext, body: CreateActivityMappingBody): Promise<ActivityClassificationMapping> {

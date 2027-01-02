@@ -1,0 +1,238 @@
+chief executive officer
+chief operating officer
+accounting manager
+budget manager
+corporate treasurer
+financial manager
+corporate training manager
+employee volunteering programme coordinator
+equality and inclusion manager
+human resources manager
+talent acquisition manager
+branch manager
+business manager
+director of compliance and information security
+policy manager
+procurement department manager
+programme manager
+strategic planning manager
+sustainability manager
+business service manager
+corporate social responsibility manager
+department manager
+facilities manager
+project manager
+quality services manager
+security manager
+bid manager
+category manager
+chief marketing officer
+commercial director
+digital marketing manager
+marketing manager
+online sales channel manager
+promotion manager
+sales manager
+advertising manager
+communication manager
+public relations manager
+chief product officer
+innovation officer
+product manager
+research manager
+purchasing manager
+resource manager
+ICT documentation manager
+ICT environmental manager
+ICT information and knowledge manager
+ICT operations manager
+ICT product manager
+ICT project manager
+ICT vendor relationship manager
+chief data officer
+chief information officer
+chief technology officer
+digital transformation manager
+software manager
+telecommunications manager
+document management officer
+legal service manager
+service manager
+archive manager
+call centre manager
+contact centre manager
+statistician
+telecommunications analyst
+graphic designer
+web designer
+health and safety officer
+ICT trainer
+e-learning developer
+instructional designer
+accountant
+accounting analyst
+audit supervisor
+budget analyst
+cost analyst
+financial auditor
+financial controller
+tax advisor
+investor relations manager
+risk manager
+financial analyst
+business analyst
+business consultant
+business intelligence manager
+process officer
+compensation analyst
+human resources officer
+labour relations officer
+occupational analyst
+recruitment consultant
+business coach
+corporate trainer
+advertising copywriter
+advertising media planner
+advertising specialist
+brand manager
+business developer
+client relations manager
+creative director
+customer experience manager
+eBusiness manager
+employer branding manager
+market research analyst
+marketing assistant
+online marketer
+pricing specialist
+product and services manager
+promotion assistant
+marketeer
+online community manager
+public affairs consultant
+public relations officer
+spokesperson
+ICT account manager
+ICT business analysis manager
+ICT business analyst
+ICT consultant
+ICT research consultant
+ICT system analyst
+ICT system architect
+ICT system developer
+ICT system integration consultant
+IT auditor
+data analyst
+data engineer
+data scientist
+enterprise architect
+green ICT consultant
+integration engineer
+user experience analyst
+ICT intelligent systems designer
+cloud DevOps engineer
+cloud architect
+cloud engineer
+cloud software developer
+software analyst
+software architect
+software developer
+user interface developer
+search engine optimisation expert
+user interface designer
+web content manager
+web developer
+ICT application configurator
+ICT application developer
+cloud identity manager
+mobile application developer
+ICT accessibility tester
+ICT auditor manager
+ICT change and configuration manager
+ICT disaster recovery analyst
+ICT integration tester
+ICT quality assurance manager
+ICT system tester
+ICT test analyst
+ICT usability tester
+data quality specialist
+software tester
+data warehouse designer
+database administrator
+database designer
+database developer
+database integrator
+ICT network administrator
+ICT system administrator
+system configurator
+ICT capacity planner
+ICT network architect
+ICT network engineer
+ICT resilience manager
+ICT security administrator
+chief ICT security officer
+digital forensics expert
+ethical hacker
+knowledge engineer
+ICT security consultant
+ICT security manager
+corporate lawyer
+contract manager
+data protection officer
+legal consultant
+regulatory affairs manager
+information manager
+technical communicator
+translator
+accounting assistant
+bookkeeper
+statistical assistant
+ICT buyer
+purchase planner
+purchaser
+event manager
+employment agent
+intellectual property consultant
+call centre analyst
+call centre quality auditor
+call centre supervisor
+contact centre supervisor
+data entry supervisor
+office manager
+legal administrative assistant
+administrative assistant
+executive assistant
+management assistant
+procurement support officer
+project support officer
+tax compliance officer
+legal assistant
+data centre operator
+ICT help desk agent
+ICT help desk manager
+ICT security technician
+ICT technician
+ICT network technician
+webmaster
+office clerk
+secretary
+typist
+data entry clerk
+customer contact centre information clerk
+live chat operator
+telephone switchboard operator
+customer service representative
+receptionist
+market research interviewer
+billing clerk
+sales support assistant
+auditing clerk
+back office specialist
+payroll clerk
+mail clerk
+proofreader
+file clerk
+human resources assistant
+advertising assistant
+foreign language correspondence clerk
+security guard

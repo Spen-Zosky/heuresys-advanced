@@ -11,7 +11,8 @@
   },
   "skills": {
     "title": "Catalogo skill",
-    "description": "Skill visibili nel catalogo, globali e di tenant.",
+    "description": "Tutte le competenze del catalogo, comuni e delle aziende.",
+    "descriptionTenant": "Le competenze proprie del tuo tipo di azienda, quelle che l'azienda usa già e quelle create da voi.",
     "count": "{{count}} skill visibili",
     "count_one": "{{count}} skill visibile",
     "errorMessage": "Impossibile caricare le skill.",

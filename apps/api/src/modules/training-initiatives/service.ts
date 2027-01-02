@@ -26,6 +26,7 @@ import type {
   UpdateTrainingInitiativeBody,
 } from "@heuresys/shared";
 import * as repo from "./repository.js";
+import { esigiNelPerimetro } from "../../lib/scope/perimetro.js";
 
 function visible(actor: ActorContext, t: TrainingInitiative): boolean {
   if (isPlatform(actor)) return true;
@@ -41,6 +42,7 @@ async function ensureModuleUsable(moduleId: string, tenantId: string): Promise<v
       "LEARNING_MODULE_NOT_IN_TENANT",
     );
   }
+  await esigiNelPerimetro(pool, "corsi", moduleId, tenantId);
 }
 
 async function ensureFacilitatorInTenant(facilitatorUserId: string, tenantId: string): Promise<void> {

@@ -8,6 +8,8 @@ import type {
   UpsertOrganizationUnitKpiTemplateBody,
 } from "@heuresys/shared";
 
+import { nelPerimetroSql } from "../../lib/scope/perimetro.js";
+
 export type DbConnector = Pool | PoolClient;
 
 interface Row {
@@ -76,7 +78,7 @@ export async function getUnitTenant(q: DbConnector, unitId: string): Promise<str
 export async function kpiVisibleToTenant(q: DbConnector, kpiId: string, tenantId: string): Promise<boolean> {
   const res = await q.query<{ x: number }>(
     `SELECT 1 AS x FROM sys.sys_kpi_definitions
-      WHERE kpi_definition_id = $1 AND (kpi_definition_is_global = true OR kpi_definition_tenant_id = $2)
+      WHERE kpi_definition_id = $1 AND ${nelPerimetroSql("indicatori", "kpi_definition_id", 2)}
       LIMIT 1`, [kpiId, tenantId],
   );
   return res.rows.length > 0;

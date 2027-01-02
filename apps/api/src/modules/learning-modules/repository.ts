@@ -10,6 +10,8 @@ import type {
   UpdateLearningModuleBody,
 } from "@heuresys/shared";
 
+import { nelPerimetroSql } from "../../lib/scope/perimetro.js";
+
 export type DbConnector = Pool | PoolClient;
 
 interface Row {
@@ -57,7 +59,7 @@ export async function listLearningModules(
   const params: unknown[] = [];
   if (filter.tenantId) {
     params.push(filter.tenantId);
-    where.push(`(learning_module_is_global = true OR learning_module_tenant_id = $${params.length})`);
+    where.push(nelPerimetroSql("corsi", "learning_module_id", params.length));
   }
   if (filter.query.isGlobal !== undefined) {
     params.push(filter.query.isGlobal);

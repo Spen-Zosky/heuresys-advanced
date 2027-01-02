@@ -10,6 +10,7 @@ import type {
   CreateSkillBody,
   UpdateSkillBody,
 } from "@heuresys/shared";
+import { nelPerimetroSql } from "../../lib/scope/perimetro.js";
 
 export type DbConnector = Pool | PoolClient;
 
@@ -48,9 +49,8 @@ function toSkill(r: Row): Skill {
 }
 
 /**
- * Visibility filter: returns skills where
- *   skill_is_global = true  (visible to all authenticated)
- *   OR skill_tenant_id = $tenantId (own tenant)
+ * Visibility filter: il perimetro del tipo di azienda, più le competenze che il tenant usa già,
+ * più le sue (ADR-0046, lib/scope/perimetro.ts).
  * For PLATFORM_ADMIN, pass tenantId=undefined → no tenant filter.
  */
 export interface ListFilter {
@@ -66,7 +66,7 @@ export async function listSkills(
   const params: unknown[] = [];
   if (filter.tenantId) {
     params.push(filter.tenantId);
-    where.push(`(skill_is_global = true OR skill_tenant_id = $${params.length})`);
+    where.push(nelPerimetroSql("competenze", "skill_id", params.length));
   }
   if (filter.query.isGlobal !== undefined) {
     params.push(filter.query.isGlobal);
@@ -101,10 +101,11 @@ export async function listSkills(
   return { items: res.rows.map(toSkill), total };
 }
 
-export async function findSkillById(q: DbConnector, id: string): Promise<Skill | null> {
+/** `tenantId` restringe al perimetro di quel tenant; senza, la voce si legge comunque (scritture, piattaforma). */
+export async function findSkillById(q: DbConnector, id: string, tenantId?: string): Promise<Skill | null> {
   const res = await q.query<Row>(
-    `SELECT ${COLS} FROM sys.sys_skills WHERE skill_id = $1`,
-    [id],
+    `SELECT ${COLS} FROM sys.sys_skills WHERE skill_id = $1${tenantId ? ` AND ${nelPerimetroSql("competenze", "skill_id", 2)}` : ""}`,
+    tenantId ? [id, tenantId] : [id],
   );
   return res.rows[0] ? toSkill(res.rows[0]) : null;
 }
@@ -237,11 +238,24 @@ export async function fetchSkillGraph(
   depth: number,
   kinds: string[] | null,
   includeGroups: boolean,
+  tenantId?: string,
 ): Promise<{ nodes: GraphNodeRow[]; edges: GraphEdgeRow[] }> {
+  // Con un tenant restano le competenze del suo perimetro e i soli gruppi che ne contengono almeno una,
+  // a qualunque profondità: un gruppo «agricoltura» senza voci visibili direbbe che esistono (ADR-0046).
+  const filtro = tenantId === undefined ? "" : `
+        WHERE n.node_id IN (SELECT skill_id FROM visibili) OR n.node_id IN (SELECT id FROM gruppi)`;
+  const con = tenantId === undefined ? "" : `
+      WITH RECURSIVE visibili AS (SELECT pv.skill_id FROM sys.fn_perimetro_competenze($4::uuid) pv),
+      gruppi AS (
+        SELECT s.skill_group_id AS id FROM sys.sys_skills s JOIN visibili v ON v.skill_id = s.skill_id
+         WHERE s.skill_group_id IS NOT NULL
+        UNION
+        SELECT g.skill_group_parent_id FROM gruppi x JOIN sys.sys_skill_groups g ON g.skill_group_id = x.id
+         WHERE g.skill_group_parent_id IS NOT NULL)`;
   const [nodes, edges] = await Promise.all([
     q.query<GraphNodeRow>(
-      `SELECT * FROM sys.fn_skill_graph_nodes($1::uuid, $2::integer, $3::boolean)`,
-      [root, depth, includeGroups],
+      `${con} SELECT n.* FROM sys.fn_skill_graph_nodes($1::uuid, $2::integer, $3::boolean) n${filtro}`,
+      tenantId === undefined ? [root, depth, includeGroups] : [root, depth, includeGroups, tenantId],
     ),
     q.query<GraphEdgeRow>(
       `SELECT * FROM sys.fn_skill_graph_edges($1::uuid, $2::integer, $3::text[], $4::boolean)`,

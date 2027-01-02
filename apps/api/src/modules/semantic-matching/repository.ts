@@ -7,6 +7,7 @@ import { COMPATIBILE_AMMESSA_SQL, CRESCITA_SQL, GUIDA_CARRIERA_SQL } from "../..
 import type { Pool, PoolClient } from "pg";
 import type { OccupationMatch, SkillMatch, PositionMatch, JobRoleMatch, SimilarUserMatch } from "@heuresys/shared";
 import type { PerimetroDiCatalogo } from "../../lib/scope/profilo.js";
+import { nelPerimetroSql } from "../../lib/scope/perimetro.js";
 import { etichettaOccupazioneSql, type LinguaMatching } from "./etichetta.js";
 
 export type DbConnector = Pool | PoolClient;
@@ -158,20 +159,41 @@ export async function deriveUserProfiles(q: DbConnector, modelId: string): Promi
 }
 
 // ── kNN queries (cosine; ORDER BY <=> ASC = nearest) ──
-export async function knnOccupationsForUser(q: DbConnector, userId: string, limit: number, lingua?: LinguaMatching): Promise<{ items: OccupationMatch[]; evidenceCount: number }> {
+/**
+ * Le professioni più vicine a un vettore. Con un tenant il perimetro restringe i candidati PRIMA
+ * dell'ordinamento, e `OFFSET 0` tiene fuori l'indice approssimato, che filtrerebbe dopo e renderebbe
+ * meno risultati del dovuto (stessa ragione di `knnSimilarSkills`). Il limite è sempre $2.
+ */
+function vicineSql(vettore: string, paramTenant: number | null): string {
+  if (paramTenant === null) {
+    return `
+       SELECT oe.esco_uri, oe.label_text, oe.isco_code, (1 - (oe.embedding <=> ${vettore})) AS s
+       FROM sys.sys_esco_occupation_embeddings oe
+       ORDER BY oe.embedding <=> ${vettore}
+       LIMIT $2`;
+  }
+  return `
+       SELECT x.esco_uri, x.label_text, x.isco_code, (1 - x.dist) AS s
+       FROM (
+         SELECT oe.esco_uri, oe.label_text, oe.isco_code, oe.embedding <=> ${vettore} AS dist
+         FROM sys.sys_esco_occupation_embeddings oe
+         WHERE ${nelPerimetroSql("professioni_esco", "oe.esco_uri::text", paramTenant)}
+         OFFSET 0
+       ) x
+       ORDER BY x.dist, x.esco_uri
+       LIMIT $2`;
+}
+
+/** `tenantId`: solo le professioni del tipo di azienda di quel tenant (ADR-0046); senza, tutte (piattaforma). */
+export async function knnOccupationsForUser(q: DbConnector, userId: string, limit: number, lingua?: LinguaMatching, tenantId?: string): Promise<{ items: OccupationMatch[]; evidenceCount: number }> {
   const prof = await q.query<{ derived_from_evidence_count: number }>(
     `SELECT derived_from_evidence_count FROM sys.sys_user_profile_embeddings WHERE user_id = $1`, [userId]);
   if (prof.rowCount === 0) return { items: [], evidenceCount: 0 };
   const r = await q.query<{ esco_uri: string; label_text: string | null; isco_code: string | null; score: string }>(
     `WITH me AS (SELECT embedding FROM sys.sys_user_profile_embeddings WHERE user_id = $1),
-     vicine AS (
-       SELECT oe.esco_uri, oe.label_text, oe.isco_code,
-              (1 - (oe.embedding <=> (SELECT embedding FROM me))) AS s
-       FROM sys.sys_esco_occupation_embeddings oe
-       ORDER BY oe.embedding <=> (SELECT embedding FROM me)
-       LIMIT $2)
+     vicine AS (${vicineSql("(SELECT embedding FROM me)", tenantId === undefined ? null : 3)})
      SELECT v.esco_uri, ${etichettaOccupazioneSql(lingua)} AS label_text, v.isco_code, v.s::text AS score
-       FROM vicine v ORDER BY v.s DESC`, [userId, limit]);
+       FROM vicine v ORDER BY v.s DESC`, tenantId === undefined ? [userId, limit] : [userId, limit, tenantId]);
   return {
     items: r.rows.map((x) => ({ escoUri: x.esco_uri, label: x.label_text, iscoCode: x.isco_code, score: num(x.score) })),
     evidenceCount: prof.rows[0]!.derived_from_evidence_count,
@@ -179,14 +201,14 @@ export async function knnOccupationsForUser(q: DbConnector, userId: string, limi
 }
 
 /**
- * A skill → top-N similar skills, TENANT-SCOPED (I5): a skill is visible iff global
- * OR owned by `tenantId`. PLATFORM_ADMIN passes tenantId=undefined → no filter (sees all).
+ * A skill → top-N similar skills, TENANT-SCOPED: a skill is visible iff in the perimeter of
+ * `tenantId` (ADR-0046: tipo di azienda, voci in uso, voci proprie). PLATFORM_ADMIN passes tenantId=undefined → no filter (sees all).
  * The visibility predicate guards BOTH the input-skill existence (return [] when the actor
  * can't see it → no cross-tenant existence oracle) AND the result set.
  */
 export async function knnSimilarSkills(q: DbConnector, skillId: string, tenantId: string | undefined, limit: number): Promise<SkillMatch[]> {
   const vis = (paramIdx: number): string =>
-    tenantId === undefined ? "" : ` AND (sk.skill_is_global = true OR sk.skill_tenant_id = $${paramIdx})`;
+    tenantId === undefined ? "" : ` AND ${nelPerimetroSql("competenze", "sk.skill_id", paramIdx)}`;
 
   // Input skill must be visible to the actor.
   const existsParams: unknown[] = tenantId === undefined ? [skillId] : [skillId, tenantId];
@@ -282,11 +304,8 @@ export async function knnPositionsForUser(
  * Ora la domanda è una sola e sta in `lib/scope/profilo.ts`: il profilo del cliente più le sue
  * voci proprie; il catalogo intero solo a chi amministra la piattaforma.
  *
- * ⚠ IL CANCELLO NON COPRE QUESTE ROTTE, ed è dichiarato invece che sperato: la risorsa RBAC del
- * modulo è `matching`, non `job_role`, quindi `RISORSE_DI_CATALOGO` in `lib/scope/gate.ts` non
- * le raggiunge e `catalogGate` non si accende qui. Il filtro è nel servizio e questa nota è ciò
- * che tiene il fatto visibile: allargare l'insieme del cancello a `matching` sarebbe un
- * cambiamento di popolazione, da dichiarare in un blocco suo.
+ * Dal 2027-01-02 il cancello di avvio copre anche queste rotte: `matching` è fra le
+ * `RISORSE_DI_CATALOGO` di `lib/scope/gate.ts` (ADR-0046 §4).
  *
  * Mirrors the occupations/positions empty-state: evidenceCount=0 → honest empty items.
  */
@@ -375,35 +394,40 @@ export async function knnSimilarUsers(
 
 /**
  * Free-text kNN (AI ②·Fase 2): rank occupations by an externally-supplied query VECTOR
- * (embedded at request time). No tenant filter — the ESCO occupation corpus is global.
+ * (embedded at request time). Con un tenant, solo le professioni del suo tipo di azienda (ADR-0046).
  */
-export async function knnOccupationsByVector(q: DbConnector, vec: number[], limit: number, lingua?: LinguaMatching): Promise<OccupationMatch[]> {
+export async function knnOccupationsByVector(q: DbConnector, vec: number[], limit: number, lingua?: LinguaMatching, tenantId?: string): Promise<OccupationMatch[]> {
   const r = await q.query<{ esco_uri: string; label_text: string | null; isco_code: string | null; score: string }>(
-    `WITH vicine AS (
-       SELECT oe.esco_uri, oe.label_text, oe.isco_code, (1 - (oe.embedding <=> $1::vector)) AS s
-       FROM sys.sys_esco_occupation_embeddings oe
-       ORDER BY oe.embedding <=> $1::vector
-       LIMIT $2)
+    `WITH vicine AS (${vicineSql("$1::vector", tenantId === undefined ? null : 3)})
      SELECT v.esco_uri, ${etichettaOccupazioneSql(lingua)} AS label_text, v.isco_code, v.s::text AS score
-       FROM vicine v ORDER BY v.s DESC`, [toVectorLiteral(vec), limit]);
+       FROM vicine v ORDER BY v.s DESC`, tenantId === undefined ? [toVectorLiteral(vec), limit] : [toVectorLiteral(vec), limit, tenantId]);
   return r.rows.map((x) => ({ escoUri: x.esco_uri, label: x.label_text, iscoCode: x.isco_code, score: num(x.score) }));
 }
 
 /**
  * Free-text kNN (AI ②·Fase 2): rank skills by an externally-supplied query VECTOR.
- * Tenant-scoped (I5): a non-platform actor sees only global skills or skills owned by `tenantId`.
+ * Tenant-scoped: a non-platform actor sees only the perimeter of `tenantId` (ADR-0046).
  */
 export async function knnSkillsByVector(q: DbConnector, vec: number[], tenantId: string | undefined, limit: number): Promise<SkillMatch[]> {
   const params: unknown[] = tenantId === undefined ? [toVectorLiteral(vec), limit] : [toVectorLiteral(vec), limit, tenantId];
-  const vis = tenantId === undefined ? "" : ` AND (sk.skill_is_global = true OR sk.skill_tenant_id = $3)`;
   const r = await q.query<{ skill_id: string; skill_name: string | null; score: string }>(
-    `SELECT se.skill_id, sk.skill_name,
-            (1 - (se.embedding <=> $1::vector))::text AS score
-     FROM sys.sys_skill_embeddings se
-     JOIN sys.sys_skills sk ON sk.skill_id = se.skill_id
-     WHERE true${vis}
-     ORDER BY se.embedding <=> $1::vector
-     LIMIT $2`, params);
+    tenantId === undefined
+      ? `SELECT se.skill_id, sk.skill_name, (1 - (se.embedding <=> $1::vector))::text AS score
+           FROM sys.sys_skill_embeddings se
+           JOIN sys.sys_skills sk ON sk.skill_id = se.skill_id
+          ORDER BY se.embedding <=> $1::vector
+          LIMIT $2`
+      // scansione esatta, per la ragione scritta in `knnSimilarSkills`
+      : `SELECT x.skill_id, x.skill_name, (1 - x.dist)::text AS score
+           FROM (
+             SELECT se.skill_id, sk.skill_name, se.embedding <=> $1::vector AS dist
+               FROM sys.sys_skill_embeddings se
+               JOIN sys.sys_skills sk ON sk.skill_id = se.skill_id
+              WHERE ${nelPerimetroSql("competenze", "sk.skill_id", 3)}
+             OFFSET 0
+           ) x
+          ORDER BY x.dist, x.skill_id
+          LIMIT $2`, params);
   return r.rows.map((x) => ({ skillId: x.skill_id, skillName: x.skill_name, score: num(x.score) }));
 }
 

@@ -20,6 +20,7 @@ import type {
   UpdateLearningPathStepBody,
 } from "@heuresys/shared";
 import * as repo from "./repository.js";
+import { esigiNelPerimetro } from "../../lib/scope/perimetro.js";
 import { findPathById } from "../learning-paths/repository.js";
 import type { LearningPath } from "@heuresys/shared";
 
@@ -59,10 +60,11 @@ export const learningPathStepsService = {
   },
 
   async create(actor: ActorContext, body: CreateLearningPathStepBody): Promise<LearningPathStep> {
-    await ensurePathEditable(actor, body.pathId);
+    const percorso = await ensurePathEditable(actor, body.pathId);
     if (!(await repo.moduleExists(pool, body.moduleId))) {
       throw new NotFoundError("LearningModule");
     }
+    if (percorso.tenantId) await esigiNelPerimetro(pool, "corsi", body.moduleId, percorso.tenantId);
     const dup = await repo.findStepByPathOrdinal(pool, body.pathId, body.ordinal);
     if (dup) {
       throw new ConflictError(
@@ -76,11 +78,12 @@ export const learningPathStepsService = {
   async update(actor: ActorContext, id: string, patch: UpdateLearningPathStepBody): Promise<LearningPathStep> {
     const target = await repo.findStepById(pool, id);
     if (!target) throw new NotFoundError("LearningPathStep");
-    await ensurePathEditable(actor, target.pathId);
+    const percorso = await ensurePathEditable(actor, target.pathId);
     if (patch.moduleId !== undefined) {
       if (!(await repo.moduleExists(pool, patch.moduleId))) {
         throw new NotFoundError("LearningModule");
       }
+      if (percorso.tenantId) await esigiNelPerimetro(pool, "corsi", patch.moduleId, percorso.tenantId);
     }
     if (patch.ordinal !== undefined && patch.ordinal !== target.ordinal) {
       const dup = await repo.findStepByPathOrdinal(pool, target.pathId, patch.ordinal);

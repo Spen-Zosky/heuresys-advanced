@@ -1,7 +1,7 @@
 /**
  * apps/api/src/modules/occupation-classifications/service.ts
- * Global catalog (ISCO-08 + CP2021): read for everyone holding the permission
- * (no tenant filter), write PLATFORM_ADMIN only — platform taxonomy, come
+ * Global catalog (ISCO-08 + CP2021): un tenant legge le voci del suo tipo di azienda
+ * (ADR-0046), la piattaforma tutte; write PLATFORM_ADMIN only — platform taxonomy, come
  * job-families/skill-taxonomy (000199) e activity-classifications.
  * i18n ADR-0029: name IT-canonico in-row, overlay EN via localize.
  */
@@ -9,6 +9,7 @@ import { pool } from "../../db/client.js";
 import { isPlatform, type ActorContext } from "../../lib/actor.js";
 import { localize, localizeOne } from "../../lib/i18n/localize.js";
 import type { Locale } from "../../middleware/locale.js";
+import { tenantDelPerimetro, voceNelPerimetro } from "../../lib/scope/perimetro.js";
 
 export type { ActorContext };
 import { NotFoundError, ConflictError, ForbiddenError } from "../../errors/index.js";
@@ -24,14 +25,17 @@ const OCCUPATION_CLASS_I18N = {
 };
 
 export const occupationClassificationsService = {
-  async list(_actor: ActorContext, query: OccupationClassificationListQuery, locale: Locale = "it") {
-    const res = await repo.listOc(pool, query);
+  async list(actor: ActorContext, query: OccupationClassificationListQuery, locale: Locale = "it") {
+    const res = await repo.listOc(pool, query, tenantDelPerimetro(actor));
     await localize(pool, locale, "sys_occupation_classifications", res.items, (o) => o.occupationClassificationId, OCCUPATION_CLASS_I18N);
     return res;
   },
-  async getById(_actor: ActorContext, id: string, locale: Locale = "it"): Promise<OccupationClassification> {
+  async getById(actor: ActorContext, id: string, locale: Locale = "it"): Promise<OccupationClassification> {
     const t = await repo.findOcById(pool, id);
-    if (!t) throw new NotFoundError("OccupationClassification");
+    const tenant = tenantDelPerimetro(actor);
+    if (!t || (tenant && !(await voceNelPerimetro(pool, "classi_professione", id, tenant)))) {
+      throw new NotFoundError("OccupationClassification");
+    }
     await localizeOne(pool, locale, "sys_occupation_classifications", t, (o) => o.occupationClassificationId, OCCUPATION_CLASS_I18N);
     return t;
   },

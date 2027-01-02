@@ -8,6 +8,8 @@ import type {
   CreateActivityClassificationBody, UpdateActivityClassificationBody,
 } from "@heuresys/shared";
 
+import { nelPerimetroSql } from "../../lib/scope/perimetro.js";
+
 export type DbConnector = Pool | PoolClient;
 
 interface Row {
@@ -44,9 +46,10 @@ function toAc(r: Row): ActivityClassification {
 }
 
 export async function listAc(
-  q: DbConnector, query: ActivityClassificationListQuery,
+  q: DbConnector, query: ActivityClassificationListQuery, tenantId?: string,
 ): Promise<{ items: ActivityClassification[]; total: number }> {
   const where: string[] = []; const params: unknown[] = [];
+  if (tenantId) { params.push(tenantId); where.push(nelPerimetroSql("classi_attivita", "activity_classification_id", params.length)); }
   if (query.scheme) { params.push(query.scheme); where.push(`activity_classification_scheme = $${params.length}`); }
   if (query.parentCode) { params.push(query.parentCode); where.push(`activity_classification_parent_code = $${params.length}`); }
   if (query.search) { params.push(`%${query.search}%`); where.push(`(activity_classification_name ILIKE $${params.length} OR activity_classification_code ILIKE $${params.length})`); }

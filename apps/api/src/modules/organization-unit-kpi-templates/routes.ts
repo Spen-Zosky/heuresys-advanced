@@ -16,10 +16,12 @@ import { requirePermission } from "../../middleware/rbac.js";
 
 export const organizationUnitKpiTemplatesRoutes: FastifyPluginAsyncZod = async (app) => {
   app.get("/", {
+    config: { catalogGate: "tenant" },
     preHandler: [requirePermission("organization_unit_kpi_template:read")],
     schema: { querystring: OrganizationUnitKpiTemplateListQuerySchema, response: { 200: OrganizationUnitKpiTemplateListResponseSchema } },
   }, async (req) => organizationUnitKpiTemplatesService.list(actor(req), req.query));
   app.get("/:id", {
+    config: { catalogGate: "tenant" },
     preHandler: [requirePermission("organization_unit_kpi_template:read")],
     schema: { params: OrganizationUnitKpiTemplateIdParamSchema, response: { 200: OrganizationUnitKpiTemplateSchema } },
   }, async (req) => organizationUnitKpiTemplatesService.getById(actor(req), req.params.id));

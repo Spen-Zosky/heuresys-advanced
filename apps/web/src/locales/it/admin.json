@@ -2493,6 +2493,7 @@
   },
   "tassonomie": {
     "titolo": "Tassonomie",
+    "descrizioneAzienda": "Le professioni e le attività economiche proprie del tuo tipo di azienda, con le fasce dimensionali e i modelli operativi. Una voce di un altro settore si chiede a chi amministra la piattaforma.",
     "descrizionePagina": "I cataloghi validi per tutti i tenant con cui si descrivono professioni e imprese: professioni ISCO e CP, attività economiche ATECO e NACE con le loro corrispondenze, fasce dimensionali e modelli operativi. Una voce non si toglie: si corregge.",
     "professioni": "Professioni",
     "schema": "Classificazione",

@@ -66,7 +66,7 @@ function CatalogoCompetenze() {
       titleTestId="skills-title"
       countTestId="skills-count"
       title={t("skills.title")}
-      description={t("skills.description")}
+      description={t(puoGlobali ? "skills.description" : "skills.descriptionTenant")}
       count={skills.query.data ? t("skills.count", { count: skills.total }) : undefined}
       isLoading={skills.query.isLoading}
       isError={skills.query.isError}

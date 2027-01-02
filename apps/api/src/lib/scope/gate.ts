@@ -73,12 +73,20 @@ export const RISORSE_DI_CATALOGO: ReadonlyMap<string, string> = new Map([
   ["blueprint", "famiglie, varianti, versioni e contenuto dei modelli d'azienda"],
   ["enterprise_typing", "bande dimensionali e classificazioni di attività: tassonomie (I21)"],
   ["operating_model", "catalogo dei modelli operativi"],
+  // ADR-0046 §4, 2027-01-02: le risorse che espongono un catalogo filtrato dal tipo di azienda.
+  ["skill", "competenze ESCO e della piattaforma"],
+  ["occupation_classification", "professioni ISCO-08 e CP 2021"],
+  ["kpi", "indicatori comuni"],
+  ["learning", "corsi e percorsi comuni"],
+  ["matching", "ricerca per significato e proposte su competenze, ruoli e professioni"],
+  ["process_kpi_template", "indicatori dei processi del modello"],
+  ["organization_unit_kpi_template", "indicatori delle unità del tenant"],
 ]);
 
 /** Closed set of catalog-gate declarations (ADR-0039). */
-export type CatalogGateDeclaration = "profile" | "platform" | "open" | "tenant";
+export type CatalogGateDeclaration = "perimeter" | "profile" | "platform" | "open" | "tenant";
 
-const CATALOG_GATE_VALUES: ReadonlySet<string> = new Set(["profile", "platform", "open", "tenant"]);
+const CATALOG_GATE_VALUES: ReadonlySet<string> = new Set(["perimeter", "profile", "platform", "open", "tenant"]);
 
 /** Closed set of org-gate declarations a sensitive read route may carry. */
 export type OrgGateDeclaration = "service" | "catalog" | "aggregate";
@@ -101,8 +109,10 @@ declare module "fastify" {
     tenantGate?: TenantGateDeclaration;
     /**
      * ADR-0039: obbligatoria su ogni rotta di lettura la cui risorsa è in `RISORSE_DI_CATALOGO`.
+     *   "perimeter" — la rotta restituisce le voci del tipo di azienda del tenant, quelle che usa
+     *                già e quelle proprie (ADR-0046, lib/scope/perimetro.ts), mai il catalogo intero.
      *   "profile"  — la rotta restituisce il profilo del cliente (più le sue voci proprie),
-     *                mai il catalogo intero. È la regola 4 dell'ADR.
+     *                mai il catalogo intero. È la regola 4 dell'ADR: resta per i ruoli professionali.
      *   "platform" — la rotta serve il catalogo INTERO, ed è ristretta a chi amministra la
      *                piattaforma o costruisce un cliente nuovo.
      *   "open"     — catalogo aperto a ogni cliente PER DISEGNO: tassonomie e classificazioni
@@ -265,8 +275,8 @@ export function registerOrgGateAssertion(app: FastifyInstance): OrgGateStats {
         `CATALOG_GATE_MISSING: ${stats.catalogViolations.length} rotta/e di lettura su un ` +
           `CATALOGO di piattaforma non dicono se restituiscono il catalogo intero o il ` +
           `profilo del cliente (ADR-0039, B22).\n${list}\n` +
-          `Rimedio: filtra per il profilo del cliente (lib/scope/profilo.ts) e dichiara ` +
-          `config: { catalogGate: "profile" } — oppure "platform" se la rotta serve chi ` +
+          `Rimedio: filtra per il tipo di azienda del tenant (lib/scope/perimetro.ts) e dichiara ` +
+          `config: { catalogGate: "perimeter" } — oppure "platform" se la rotta serve chi ` +
           `costruisce un cliente ed è ristretta a chi amministra la piattaforma, oppure ` +
           `"open" se è una tassonomia aperta a ogni settore per disegno (I21), scrivendo ` +
           `accanto la ragione.`,

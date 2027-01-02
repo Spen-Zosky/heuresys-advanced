@@ -11,6 +11,8 @@ import type {
   UpdateKpiDefinitionBody,
 } from "@heuresys/shared";
 
+import { nelPerimetroSql } from "../../lib/scope/perimetro.js";
+
 export type DbConnector = Pool | PoolClient;
 
 interface Row {
@@ -58,7 +60,7 @@ export async function listKpiDefinitions(
   const params: unknown[] = [];
   if (filter.tenantId) {
     params.push(filter.tenantId);
-    where.push(`(kpi_definition_is_global = true OR kpi_definition_tenant_id = $${params.length})`);
+    where.push(nelPerimetroSql("indicatori", "kpi_definition_id", params.length));
   }
   if (filter.query.isGlobal !== undefined) {
     params.push(filter.query.isGlobal);

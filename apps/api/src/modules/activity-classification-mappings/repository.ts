@@ -7,6 +7,8 @@ import type {
   CreateActivityMappingBody,
 } from "@heuresys/shared";
 
+import { nelPerimetroSql } from "../../lib/scope/perimetro.js";
+
 export type DbConnector = Pool | PoolClient;
 
 interface Row {
@@ -38,9 +40,14 @@ function toMap(r: Row): ActivityClassificationMapping {
 }
 
 export async function listMappings(
-  q: DbConnector, query: ActivityMappingListQuery,
+  q: DbConnector, query: ActivityMappingListQuery, tenantId?: string,
 ): Promise<{ items: ActivityClassificationMapping[]; total: number }> {
   const where: string[] = []; const params: unknown[] = [];
+  if (tenantId) {
+    params.push(tenantId);
+    where.push(nelPerimetroSql("classi_attivita", "activity_class_mapping_source_id", params.length));
+    where.push(nelPerimetroSql("classi_attivita", "activity_class_mapping_target_id", params.length));
+  }
   if (query.sourceId) { params.push(query.sourceId); where.push(`activity_class_mapping_source_id = $${params.length}`); }
   if (query.targetId) { params.push(query.targetId); where.push(`activity_class_mapping_target_id = $${params.length}`); }
   if (query.kind) { params.push(query.kind); where.push(`activity_class_mapping_kind = $${params.length}`); }

@@ -6,6 +6,7 @@
 import { pool, withTransaction } from "../../db/client.js";
 import { deleteInboxNotificationsForResource } from "../../lib/notifications/cleanup.js";
 import { isPlatform, type ActorContext } from "../../lib/actor.js";
+import { tenantDelPerimetro, voceNelPerimetro } from "../../lib/scope/perimetro.js";
 
 export type { ActorContext };
 import { NotFoundError, ConflictError, ForbiddenError } from "../../errors/index.js";
@@ -17,10 +18,11 @@ import type {
 } from "@heuresys/shared";
 import * as repo from "./repository.js";
 
-function visible(actor: ActorContext, m: LearningModule): boolean {
-  if (m.isGlobal) return true;
+/** Il perimetro del tipo di azienda, le voci in uso e quelle proprie (ADR-0046); la piattaforma vede tutto. */
+async function visible(actor: ActorContext, m: LearningModule): Promise<boolean> {
   if (isPlatform(actor)) return true;
-  return actor.tenantId !== null && m.tenantId === actor.tenantId;
+  const tenant = tenantDelPerimetro(actor);
+  return tenant === undefined ? m.isGlobal : voceNelPerimetro(pool, "corsi", m.learningModuleId, tenant);
 }
 
 export const learningModulesService = {
@@ -32,7 +34,7 @@ export const learningModulesService = {
   async getById(actor: ActorContext, id: string): Promise<LearningModule> {
     const target = await repo.findLmById(pool, id);
     if (!target) throw new NotFoundError("LearningModule");
-    if (!visible(actor, target)) throw new NotFoundError("LearningModule");
+    if (!(await visible(actor, target))) throw new NotFoundError("LearningModule");
     return target;
   },
 

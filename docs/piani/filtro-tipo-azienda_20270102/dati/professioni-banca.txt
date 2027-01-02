@@ -1,0 +1,81 @@
+bank treasurer
+banking products manager
+insurance product manager
+bank manager
+brokerage firm director
+credit union manager
+insurance agency manager
+insurance claims manager
+pension scheme manager
+actuarial consultant
+blockchain architect
+blockchain developer
+bankruptcy trustee
+dividend analyst
+financial fraud examiner
+business valuer
+corporate investment banker
+financial planner
+investment adviser
+investment fund management assistant
+investment fund manager
+investment manager
+personal trust officer
+programme funding manager
+public funding advisor
+relationship banking manager
+venture capitalist
+corporate banking manager
+insurance rating analyst
+investment analyst
+mergers and acquisitions analyst
+middle office analyst
+securities analyst
+financial risk analyst
+membership manager
+economic adviser
+economist
+business economics researcher
+tax policy analyst
+asset manager
+financial broker
+financial trader
+foreign exchange broker
+foreign exchange trader
+futures trader
+mutual fund broker
+securities broker
+securities trader
+securities underwriter
+stock broker
+stock trader
+bank account manager
+credit adviser
+credit analyst
+credit manager
+credit risk analyst
+loan officer
+mortgage broker
+mortgage loan underwriter
+actuarial assistant
+foreclosure specialist
+insurance claims handler
+insurance fraud investigator
+loss adjuster
+property appraiser
+insurance broker
+insurance risk consultant
+insurance underwriter
+property insurance underwriter
+real estate manager
+consumer rights advisor
+pensions administrator
+membership administrator
+bank teller
+debt collector
+insurance collector
+financial markets back office administrator
+foreign exchange cashier
+insurance clerk
+investment clerk
+tax clerk

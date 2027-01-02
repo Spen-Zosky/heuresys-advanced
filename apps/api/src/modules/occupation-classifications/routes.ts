@@ -14,10 +14,12 @@ import { requirePermission } from "../../middleware/rbac.js";
 
 export const occupationClassificationsRoutes: FastifyPluginAsyncZod = async (app) => {
   app.get("/", {
+    config: { catalogGate: "perimeter" },
     preHandler: [requirePermission("occupation_classification:read")],
     schema: { querystring: OccupationClassificationListQuerySchema, response: { 200: OccupationClassificationListResponseSchema } },
   }, async (req) => occupationClassificationsService.list(actor(req), req.query, req.locale));
   app.get("/:id", {
+    config: { catalogGate: "perimeter" },
     preHandler: [requirePermission("occupation_classification:read")],
     schema: { params: OccupationClassificationIdParamSchema, response: { 200: OccupationClassificationSchema } },
   }, async (req) => occupationClassificationsService.getById(actor(req), req.params.id, req.locale));

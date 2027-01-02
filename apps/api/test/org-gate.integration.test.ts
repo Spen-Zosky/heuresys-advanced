@@ -40,10 +40,10 @@ describe("scope/gate — org-gate boot assertion (D-51, ADR-0027 F2 prescriptive
       expect(["service", "platform"], `${r.method} ${r.url}`).toContain(r.tenantGate);
     }
     // ADR-0039: anche la popolazione dei cataloghi e' stata raccolta davvero, e ogni rotta
-    // porta una delle quattro dichiarazioni. Senza questo, un verde nascerebbe dal vuoto.
+    // porta una delle dichiarazioni ammesse. Senza questo, un verde nascerebbe dal vuoto.
     expect(stats.catalogReadRoutes.length).toBeGreaterThan(0);
     for (const r of stats.catalogReadRoutes) {
-      expect(["profile", "platform", "open", "tenant"], `${r.method} ${r.url}`)
+      expect(["perimeter", "profile", "platform", "open", "tenant"], `${r.method} ${r.url}`)
         .toContain(r.catalogGate);
     }
     await app.close();

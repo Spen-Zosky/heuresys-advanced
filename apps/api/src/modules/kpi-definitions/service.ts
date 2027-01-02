@@ -7,6 +7,7 @@
 import { pool, withTransaction } from "../../db/client.js";
 import { deleteInboxNotificationsForResource } from "../../lib/notifications/cleanup.js";
 import { isPlatform, type ActorContext } from "../../lib/actor.js";
+import { tenantDelPerimetro, voceNelPerimetro } from "../../lib/scope/perimetro.js";
 import { masksUnderPlatformMandate, maskFields } from "../../lib/scope/mask.js";
 import { localize, localizeOne } from "../../lib/i18n/localize.js";
 import type { Locale } from "../../middleware/locale.js";
@@ -29,10 +30,11 @@ import type {
 import * as repo from "./repository.js";
 import { resolveOrgReadScope } from "../../lib/scope/resolver.js";
 
-function visible(actor: ActorContext, k: KpiDefinition): boolean {
-  if (k.isGlobal) return true;
+/** Il perimetro del tipo di azienda, le voci in uso e quelle proprie (ADR-0046); la piattaforma vede tutto. */
+async function visible(actor: ActorContext, k: KpiDefinition): Promise<boolean> {
   if (isPlatform(actor)) return true;
-  return actor.tenantId !== null && k.tenantId === actor.tenantId;
+  const tenant = tenantDelPerimetro(actor);
+  return tenant === undefined ? k.isGlobal : voceNelPerimetro(pool, "indicatori", k.kpiDefinitionId, tenant);
 }
 
 export const kpiDefinitionsService = {
@@ -46,7 +48,7 @@ export const kpiDefinitionsService = {
   async getById(actor: ActorContext, id: string, locale: Locale = "it"): Promise<KpiDefinition> {
     const target = await repo.findKpiById(pool, id);
     if (!target) throw new NotFoundError("KpiDefinition");
-    if (!visible(actor, target)) throw new NotFoundError("KpiDefinition");
+    if (!(await visible(actor, target))) throw new NotFoundError("KpiDefinition");
     await localizeOne(pool, locale, "sys_kpi_definitions", target, (k) => k.kpiDefinitionId, KPI_DEF_I18N);
     return target;
   },

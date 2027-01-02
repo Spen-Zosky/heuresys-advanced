@@ -14,6 +14,7 @@ import { ACTIVITY_CLASS_SCHEME_VALUES, OCCUPATION_CLASS_SCHEME_VALUES } from "@h
 import { PageHeader } from "@/components/intestazione-pagina";
 import { StatoCaricamento, StatoNegato } from "@/components/stato-pagina";
 import { useCurrentUserPermissions } from "@/lib/api/auth";
+import { useHaMandatoPiattaforma } from "@/lib/scrive-in-piattaforma";
 import { CatalogoClassi, type Catalogo } from "./catalogo-classi";
 import { Corrispondenze } from "./corrispondenze";
 import { FasceDimensionali, ModelliOperativi } from "./cataloghi-impresa";
@@ -22,6 +23,8 @@ export default function TassonomiePage() {
   const { t } = useTranslation("admin");
   const permessi = useCurrentUserPermissions();
   const perms = permessi.data?.permissions ?? [];
+  // ADR-0046: la piattaforma vede i cataloghi interi, un'azienda le voci del proprio tipo.
+  const tutto = useHaMandatoPiattaforma();
   const professioni: Catalogo = {
     chiave: "occupation-classifications", percorso: "/v1/occupation-classifications",
     schemi: OCCUPATION_CLASS_SCHEME_VALUES, dominioEnum: "occupationClassScheme",
@@ -40,7 +43,7 @@ export default function TassonomiePage() {
   };
   return (
     <div data-testid="tassonomie-page" className="mx-auto max-w-6xl space-y-6 px-6 pb-8">
-      <PageHeader title={t("tassonomie.titolo")} description={t("tassonomie.descrizionePagina")} />
+      <PageHeader title={t("tassonomie.titolo")} description={t(tutto ? "tassonomie.descrizionePagina" : "tassonomie.descrizioneAzienda")} />
       {permessi.isLoading && <StatoCaricamento />}
       {permessi.isSuccess && ![professioni.permessi.leggi, attivita.permessi.leggi, "operating_model:read"].some((p) => perms.includes(p)) && (
         <StatoNegato motivo={t("tassonomie.negato")} />

@@ -390,10 +390,10 @@
   "totale": 2
  },
  "modules/skills/service.ts": {
-  "predicati": 4,
+  "predicati": 3,
   "stringhe_ruolo": 0,
   "roles_includes": 0,
-  "totale": 4
+  "totale": 3
  },
  "modules/succession-pools/service.ts": {
   "predicati": 4,

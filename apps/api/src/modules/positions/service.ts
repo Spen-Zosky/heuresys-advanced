@@ -32,6 +32,7 @@ import { activeDomainsOf } from "../../lib/scope/domains.js";
 import { modalitaDellaVista } from "../../lib/scope/matrix.js";
 import { maskFields, type Masked } from "../../lib/scope/mask.js";
 import * as repo from "./repository.js";
+import { esigiNelPerimetro } from "../../lib/scope/perimetro.js";
 
 /**
  * S-7 del piano interfacce (docs/piani/PIANO_interfacce_20261103.md; analisi V4 D-03,
@@ -283,6 +284,7 @@ export const positionsService = {
         "POSITION_SKILL_DUPLICATE",
       );
     }
+    await esigiNelPerimetro(pool, "competenze", body.skillId, pos.tenantId);
     return repo.insertSkillRequirement(pool, pos.positionId, pos.tenantId, body, actor.userId);
   },
 
@@ -348,6 +350,7 @@ export const positionsService = {
         "POSITION_KPI_DUPLICATE",
       );
     }
+    await esigiNelPerimetro(pool, "indicatori", body.kpiDefinitionId, pos.tenantId);
     return repo.insertKpiRequirement(pool, pos.positionId, pos.tenantId, body, actor.userId);
   },
 

@@ -6,6 +6,7 @@
 import { pool } from "../../db/client.js";
 import { isPlatform, type ActorContext } from "../../lib/actor.js";
 import { haMandatoPiattaforma } from "../../lib/scope/mandati.js";
+import { tenantDelPerimetro } from "../../lib/scope/perimetro.js";
 import { localize, localizeOne } from "../../lib/i18n/localize.js";
 import type { Locale } from "../../middleware/locale.js";
 
@@ -27,12 +28,6 @@ import type {
 } from "@heuresys/shared";
 import * as repo from "./repository.js";
 
-function visible(actor: ActorContext, skill: Skill): boolean {
-  if (skill.isGlobal) return true;
-  if (isPlatform(actor)) return true;
-  return actor.tenantId !== null && skill.tenantId === actor.tenantId;
-}
-
 export const skillsService = {
   /**
    * Il grafo delle competenze (#50 F2, S1083).
@@ -51,8 +46,11 @@ export const skillsService = {
       query.depth,
       query.kinds ?? null,
       query.includeGroups,
+      tenantDelPerimetro(actor),
     );
 
+    // Il filtro del tenant sta nella query (perimetro + voci proprie); un attore senza tenant che non è
+    // la piattaforma non ha un perimetro e non deve vedere le voci di un'azienda.
     const visibili = isPlatform(actor)
       ? nodes
       : nodes.filter((n) => n.node_tenant === null || n.node_tenant === actor.tenantId);
@@ -85,18 +83,16 @@ export const skillsService = {
   },
 
   async list(actor: ActorContext, query: SkillListQuery, locale: Locale = "it") {
-    // PLATFORM_ADMIN: no tenant filter. Others: tenant filter limits to
-    // (global OR own tenant) at SQL level.
-    const tenantId = isPlatform(actor) ? undefined : actor.tenantId ?? undefined;
-    const res = await repo.listSkills(pool, { tenantId, query });
+    // PLATFORM_ADMIN: no tenant filter. Gli altri: il perimetro del loro tipo di azienda (ADR-0046), in SQL.
+    const res = await repo.listSkills(pool, { tenantId: tenantDelPerimetro(actor), query });
     await localize(pool, locale, "sys_skills", res.items, (s) => s.skillId, SKILL_I18N);
     return res;
   },
 
   async getById(actor: ActorContext, id: string, locale: Locale = "it"): Promise<Skill> {
-    const target = await repo.findSkillById(pool, id);
+    const target = await repo.findSkillById(pool, id, tenantDelPerimetro(actor));
     if (!target) throw new NotFoundError("Skill");
-    if (!visible(actor, target)) throw new NotFoundError("Skill");
+    if (!target.isGlobal && !isPlatform(actor) && target.tenantId !== actor.tenantId) throw new NotFoundError("Skill");
     await localizeOne(pool, locale, "sys_skills", target, (s) => s.skillId, SKILL_I18N);
     return target;
   },

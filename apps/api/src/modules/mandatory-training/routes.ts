@@ -13,7 +13,7 @@ import { mandatoryTrainingService as svc } from "./service.js";
 export const mandatoryTrainingRoutes: FastifyPluginAsyncZod = async (app) => {
   app.get("/", {
     preHandler: [requirePermission("learning:read")],
-    config: { orgGate: "service", tenantGate: "service" },
+    config: { catalogGate: "tenant", orgGate: "service", tenantGate: "service" },
     schema: { querystring: MandatoryTrainingQuerySchema, response: { 200: MandatoryTrainingResponseSchema } },
   }, async (req) => svc.list(actor(req), req.query));
 };

@@ -14,7 +14,10 @@ let ruoliBersaglio: string[] = [];
 const updateUserPartial = vi.fn(async () => ({ userId: "bersaglio" }));
 const deactivateUser = vi.fn(async () => true);
 const hardDeleteUser = vi.fn(async () => true);
-vi.mock("../../src/db/client.js", () => ({ pool: {} }));
+vi.mock("../../src/db/client.js", () => ({
+  pool: {},
+  withTransaction: async (fn: (client: unknown) => unknown) => fn({}),
+}));
 vi.mock("../../src/lib/scope/resolver.js", async (orig) => ({
   ...(await orig<typeof import("../../src/lib/scope/resolver.js")>()),
   canReadOrgTarget: vi.fn(async () => true),

@@ -83,6 +83,8 @@ import { successioneService } from "../successione/service.js";
 import { requirePermission, userPermissionCodes } from "../../middleware/rbac.js";
 import { ForbiddenError, UnauthorizedError } from "../../errors/index.js";
 import { subscribeInbox, type InboxEvent } from "../../lib/inbox-stream.js";
+import { sessioneConsentita } from "../../lib/accesso.js";
+import { pool } from "../../db/client.js";
 import { z } from "zod";
 
 /**
@@ -401,7 +403,8 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
       },
     },
   }, async (req, reply) => {
-    const userId = req.user!.userId;
+    const { userId, familyId = null, tenantId } = req.user!;
+    const diAzienda = tenantId !== null;
 
     // Senza hijack Fastify considera la risposta conclusa al ritorno dell'handler e
     // chiude il socket: il client vedrebbe «other side closed» invece del flusso.
@@ -428,7 +431,14 @@ export const meRoutes: FastifyPluginAsyncZod = async (app) => {
 
     // Battito periodico: tiene viva la connessione attraverso proxy e NAT che chiudono
     // le connessioni inattive, e fa accorgere il client di una caduta.
-    const heartbeat = setInterval(() => reply.raw.write(": battito\n\n"), INBOX_HEARTBEAT_MS);
+    // Il flusso resta aperto più a lungo del gettone: a ogni battito si guarda se la persona può
+    // ancora stare dentro. Un guasto del database non chiude niente: decide il battito dopo.
+    const heartbeat = setInterval(() => {
+      sessioneConsentita(pool, userId, familyId, diAzienda).then(
+        (si) => { if (si) reply.raw.write(": battito\n\n"); else reply.raw.end(); },
+        () => reply.raw.write(": battito\n\n"),
+      );
+    }, INBOX_HEARTBEAT_MS);
 
     const close = (): void => {
       clearInterval(heartbeat);

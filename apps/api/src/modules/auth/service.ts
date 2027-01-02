@@ -17,6 +17,7 @@ import {
 } from "../../config/constants.js";
 import { UnauthorizedError, NotFoundError, ForbiddenError, ApiError } from "../../errors/index.js";
 import { pool, withTransaction } from "../../db/client.js";
+import { aziendaChiusa } from "../../lib/accesso.js";
 import { puoAmministrareRuoliDi, ruoliHannoMandatoPiattaforma, ruoliPortanoMandato } from "../../lib/scope/mandati.js";
 
 import { hashPassword, verifyPassword } from "./password.js";
@@ -276,6 +277,19 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
     return ruoliPortanoMandato(grants.map((g) => g.roleCode));
   }
 
+  /**
+   * Le concessioni che valgono oggi: in un'azienda sospesa o archiviata restano solo quelle di
+   * piattaforma, con cui la si può riattivare. Nessuna: la persona non entra.
+   */
+  async function concessioniDiOggi(userId: string, tenantId: string): Promise<repo.UserRoleGrant[]> {
+    const grants = await repo.getUserRoleGrants(pool, userId);
+    if (!(await aziendaChiusa(pool, tenantId))) return grants;
+    return grants.filter((g) => g.isPlatform && g.tenantId === null);
+  }
+
+  const aziendaSospesa = () =>
+    new ForbiddenError("The company is suspended: its people cannot sign in until it is reactivated", "TENANT_SUSPENDED");
+
   async function issueLoginBundle(args: {
     userId: string;
     userEmail: string;
@@ -456,6 +470,20 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
         });
       }
 
+      // Dopo la parola d'ordine, così chi non la sa non scopre lo stato dell'azienda.
+      const grants = await concessioniDiOggi(candidate.userId, candidate.userTenantId);
+      if (grants.length === 0) {
+        await repo.insertLoginEvent(pool, {
+          userId: candidate.userId,
+          tenantId: candidate.userTenantId,
+          type: "LOGIN_FAILED",
+          ip: input.ip,
+          userAgent: input.userAgent,
+          details: { reason: "TENANT_SUSPENDED" },
+        });
+        throw aziendaSospesa();
+      }
+
       // 3b. MFA gate (MVP-3 Tappa E). Composed AFTER password verification so
       //     the second factor only applies to otherwise-valid credentials.
       //     - First step (no challengeToken): if the account has a verified
@@ -543,7 +571,6 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
         // obbligatoria anche senza una politica del tenant che la chieda.
         const policy = await repo.findMfaPolicyForTenant(pool, candidate.userTenantId);
         if (mandato || policy?.enabled) {
-          const grants = await repo.getUserRoleGrants(pool, candidate.userId);
           const roleCodes = [...new Set(grants.map((g) => g.roleCode))];
           const inScope =
             mandato ||
@@ -579,7 +606,6 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
       }
 
       // 4. Resolve roles + issue tokens.
-      const grants = await repo.getUserRoleGrants(pool, candidate.userId);
       const bundle = await sessioneOScelta({
         userId: candidate.userId,
         userEmail: candidate.userEmail,
@@ -608,7 +634,8 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
       if (!me) {
         throw new UnauthorizedError("User no longer active", "USER_INACTIVE");
       }
-      const grants = await repo.getUserRoleGrants(pool, input.userId);
+      const grants = await concessioniDiOggi(me.userId, me.userTenantId);
+      if (grants.length === 0) throw aziendaSospesa();
       const bundle = await sessioneOScelta({
         userId: me.userId,
         userEmail: me.email,
@@ -702,7 +729,11 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
         );
         throw new UnauthorizedError("User no longer active", "USER_INACTIVE");
       }
-      const grants = await repo.getUserRoleGrants(pool, row.userId);
+      const grants = await concessioniDiOggi(me.userId, me.userTenantId);
+      if (grants.length === 0) {
+        await repo.revokeRefreshFamily(pool, row.familyId, "TENANT_SUSPENDED");
+        throw new UnauthorizedError("The company is suspended", "TENANT_SUSPENDED");
+      }
 
       // ADR-0066 D3: il rinnovo porta avanti il profilo della sessione dopo aver ricontrollato
       // che la concessione ci sia ancora. Se manca (revocata, o sessione nata prima di 000549 per
@@ -749,7 +780,8 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
     async selectActiveRole(input) {
       const me = await repo.findUserForMe(pool, input.userId);
       if (!me) throw new UnauthorizedError("User no longer active", "USER_INACTIVE");
-      const grants = await repo.getUserRoleGrants(pool, input.userId);
+      const grants = await concessioniDiOggi(me.userId, me.userTenantId);
+      if (grants.length === 0) throw aziendaSospesa();
       if (!profiliDi(grants).includes(input.roleCode)) {
         throw new ForbiddenError("This profile is not among your roles", "ROLE_NOT_GRANTED");
       }

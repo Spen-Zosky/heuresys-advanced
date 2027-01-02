@@ -352,7 +352,8 @@
         "saved": "Salvato",
         "required": "Campo obbligatorio",
         "saveError": "Salvataggio non riuscito.",
-        "forbidden": "Non hai i permessi per modificare questi campi."
+        "forbidden": "Non hai i permessi per modificare questi campi.",
+        "accessRemoved": "Gli accessi di questa persona sono stati tolti: si ridanno solo con «Ridai gli accessi», più in basso in questa pagina. Ricarica la pagina per salvare gli altri dati."
       },
       "roles": {
         "cardTitle": "Ruoli",
@@ -405,6 +406,25 @@
         "history": "Storia",
         "manage": "Gestione"
       }
+    },
+    "accessi": {
+      "titolo": "Accessi",
+      "attivi": "Questa persona può entrare.",
+      "tolti": "Gli accessi sono tolti: questa persona non entra e le pagine aperte non funzionano più.",
+      "altro": "Questa utenza non è attiva.",
+      "spiega": "Togliere gli accessi vale subito: chiude le sessioni aperte e impedisce di entrare. Incarichi e rapporto di lavoro non cambiano.",
+      "togli": "Togli subito gli accessi",
+      "ridai": "Ridai gli accessi",
+      "motivo": "Motivo",
+      "motivoAiuto": "Resta nella traccia, con il tuo nome e l'ora.",
+      "conferma": "Conferma",
+      "annulla": "Annulla",
+      "storia": "Chi ha tolto o ridato gli accessi",
+      "REMOVED": "Accessi tolti",
+      "RESTORED": "Accessi ridati",
+      "riga": "{{data}}, {{chi}}: {{motivo}}",
+      "ignoto": "persona non indicata",
+      "errore": "Operazione non riuscita. Riprova."
     },
     "sessioni": {
       "titolo": "Sessioni aperte ({{count}})",
@@ -811,7 +831,7 @@
     },
     "titolari": {
       "titolo": "Chi occupa la posizione",
-      "spiegazione": "Assegnare, terminare o trasferire un incarico crea una richiesta di approvazione: l'incarico cambia solo quando è approvata. Una chiusura o un trasferimento valgono dalla data scelta.",
+      "spiegazione": "Assegnare, terminare o trasferire un incarico crea una richiesta di approvazione: l'incarico cambia solo quando è approvata. Ogni cambiamento vale dalla data scelta.",
       "vuoto": "Nessun incarico attivo su questa posizione.",
       "fte": "quota {{fte}}",
       "dal": "dal {{data}}",
@@ -832,8 +852,16 @@
       "avviso": "Avviso sulla gerarchia dei livelli nell'unità {{unita}}: {{posto}}. Non blocca la proposta.",
       "vietato": "Non hai il permesso di proporre questo cambiamento.",
       "conflitto": "C'è già una proposta o un incarico che lo impedisce.",
-      "posizioneSpenta": "La nuova posizione non è attiva: scegline un'altra.",
+      "posizioneSpenta": "La posizione non è attiva: scegline un'altra.",
       "personaUscita": "La persona non è più in forza: non si può trasferire. Per chiudere l'incarico usa «Termina».",
+      "inAttesa": "Già approvati, in attesa della data",
+      "attesaErrore": "Non riesco a leggere i cambiamenti già approvati. Riprova.",
+      "attesa": {
+        "ASSIGN": "prende la posizione dal {{data}}",
+        "TERMINATE": "lascia la posizione, ultimo giorno {{data}}",
+        "TRANSFER": "arriva dal {{data}}, oggi è in «{{da}}»",
+        "TRANSFER_OUT": "passa dal {{data}} a «{{posizione}}»"
+      },
       "programmato": "Questo incarico ha già una chiusura o un trasferimento approvati, che aspettano la loro data.",
       "errore": "Invio non riuscito. Riprova."
     }

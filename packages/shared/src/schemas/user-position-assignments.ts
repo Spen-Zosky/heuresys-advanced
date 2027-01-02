@@ -51,6 +51,27 @@ export const UserPositionAssignmentListResponseSchema = z.object({
 });
 export type UserPositionAssignmentListResponse = z.infer<typeof UserPositionAssignmentListResponseSchema>;
 
+/** GET /v1/user-position-assignments/scheduled — le decisioni già approvate che aspettano la loro data. */
+export const ScheduledPositionDecisionQuerySchema = z.object({ positionId: z.uuid() });
+export const ScheduledPositionDecisionSchema = z.object({
+  approvalRequestId: z.uuid(),
+  action: z.enum(["ASSIGN", "TERMINATE", "TRANSFER"]),
+  userId: z.uuid(),
+  userDisplayName: z.string().nullable(),
+  /** La posizione che si prende, o quella che si lascia per una chiusura. */
+  positionId: z.uuid(),
+  positionTitle: z.string().nullable(),
+  /** Solo per un trasferimento: la posizione che si lascia. */
+  fromPositionId: z.uuid().nullable(),
+  fromPositionTitle: z.string().nullable(),
+  kind: z.string(),
+  /** L'ultimo giorno per una chiusura, il primo per le altre. */
+  date: z.string(),
+});
+export type ScheduledPositionDecision = z.infer<typeof ScheduledPositionDecisionSchema>;
+export const ScheduledPositionDecisionListSchema = z.object({ items: z.array(ScheduledPositionDecisionSchema) });
+export type ScheduledPositionDecisionList = z.infer<typeof ScheduledPositionDecisionListSchema>;
+
 /** POST /v1/user-position-assignments — propone una nuova assegnazione (nessuna preesistente). */
 export const AssignPositionBodySchema = z.object({
   userId: z.uuid(),

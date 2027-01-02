@@ -7,7 +7,8 @@
  * Per API_IMPLEMENTATION_PLAN §6.2.
  */
 
-import { pool } from "../../db/client.js";
+import { pool, withTransaction } from "../../db/client.js";
+import { aziendaChiusa, chiudiSessioniAzienda } from "../../lib/accesso.js";
 import type { ActorContext } from "../../lib/actor.js";
 import { isPlatform, perimetroClienti, puoVedereCliente } from "../../lib/actor.js";
 import { haMandatoPiattaforma } from "../../lib/scope/mandati.js";
@@ -127,7 +128,11 @@ export const tenantsService = {
     if (patch.tenantIndustryCode !== undefined) {
       await assertIndustryCode(patch.tenantIndustryCode);
     }
-    const updated = await repo.updateTenantPartial(pool, id, modifiche);
+    const updated = await withTransaction(async (client) => {
+      const t = await repo.updateTenantPartial(client, id, modifiche);
+      if (modifiche.tenantStatus !== undefined && (await aziendaChiusa(client, id))) await chiudiSessioniAzienda(client, id);
+      return t;
+    });
     if (!updated) throw new NotFoundError("Tenant");
     return updated;
   },
@@ -139,7 +144,11 @@ export const tenantsService = {
     // longer "deletable").
     const existing = await repo.findTenantById(pool, id);
     if (!existing) throw new NotFoundError("Tenant");
-    const archived = await repo.archiveTenant(pool, id);
+    const archived = await withTransaction(async (client) => {
+      const fatto = await repo.archiveTenant(client, id);
+      if (fatto) await chiudiSessioniAzienda(client, id);
+      return fatto;
+    });
     if (!archived) {
       throw new ConflictError(
         "Tenant is already archived",

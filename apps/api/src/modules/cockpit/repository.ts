@@ -89,8 +89,8 @@ export async function loadCatalog(
           WHERE x.cockpit_threshold_tenant_id = $1
             AND x.cockpit_threshold_indicator_id = i.cockpit_indicator_id
             AND x.cockpit_threshold_status IN ('APPROVATA', 'PROPOSTA')
-            AND x.cockpit_threshold_valid_from <= current_date
-            AND (x.cockpit_threshold_valid_to IS NULL OR x.cockpit_threshold_valid_to >= current_date)
+            AND x.cockpit_threshold_valid_from <= ${OGGI_A_ROMA_SQL}
+            AND (x.cockpit_threshold_valid_to IS NULL OR x.cockpit_threshold_valid_to >= ${OGGI_A_ROMA_SQL})
           ORDER BY (x.cockpit_threshold_status = 'APPROVATA') DESC, x.cockpit_threshold_valid_from DESC
           LIMIT 1) s ON true
       WHERE i.cockpit_indicator_is_active
@@ -152,7 +152,7 @@ function quota(r: RawMeasure | undefined): Measure {
 const IN_FORZA = `u.user_type IS DISTINCT FROM 'SERVICE' AND u.user_status IS DISTINCT FROM 'DEACTIVATED'
   AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment ce
                    WHERE ce.user_employment_user_id = u.user_id
-                     AND ce.user_employment_termination_date <= current_date)`;
+                     AND ce.user_employment_termination_date <= ${OGGI_A_ROMA_SQL})`;
 
 /**
  * Il perimetro di un cockpit di unità (C1 della costruzione, 2026-12-08): l'elenco delle unità
@@ -225,11 +225,11 @@ const exitRate12m: Calculator = async (q, t, s) => {
         WHERE e.user_employment_tenant_id = $1 AND u.user_type IS DISTINCT FROM 'SERVICE'
           AND ${ULTIMO_INCARICO_IN("u.user_id")})
      SELECT (SELECT count(*) FROM rapporti
-              WHERE al > current_date - 365 AND al <= current_date) AS num,
+              WHERE al > ${OGGI_A_ROMA_SQL} - 365 AND al <= ${OGGI_A_ROMA_SQL}) AS num,
             ((SELECT count(*) FROM rapporti
-               WHERE (dal IS NULL OR dal <= current_date - 365) AND (al IS NULL OR al > current_date - 365))
+               WHERE (dal IS NULL OR dal <= ${OGGI_A_ROMA_SQL} - 365) AND (al IS NULL OR al > ${OGGI_A_ROMA_SQL} - 365))
            + (SELECT count(*) FROM rapporti
-               WHERE (dal IS NULL OR dal <= current_date) AND (al IS NULL OR al > current_date))) / 2.0 AS den`,
+               WHERE (dal IS NULL OR dal <= ${OGGI_A_ROMA_SQL}) AND (al IS NULL OR al > ${OGGI_A_ROMA_SQL}))) / 2.0 AS den`,
     [t, s]);
   return quota(r.rows[0]);
 };
@@ -245,8 +245,8 @@ const reviewCycleCompletion: Calculator = async (q, t) => {
          FROM sys.sys_review_cycles c
         WHERE c.review_cycle_tenant_id = $1 AND c.review_cycle_type = 'ANNUAL'
           AND c.review_cycle_status NOT IN ('DRAFT', 'CANCELLED')
-          AND c.review_cycle_period_start <= current_date
-        ORDER BY (current_date BETWEEN c.review_cycle_period_start AND c.review_cycle_period_end) DESC,
+          AND c.review_cycle_period_start <= ${OGGI_A_ROMA_SQL}
+        ORDER BY (${OGGI_A_ROMA_SQL} BETWEEN c.review_cycle_period_start AND c.review_cycle_period_end) DESC,
                  c.review_cycle_period_start DESC
         LIMIT 1)
      SELECT count(pr.review_id) FILTER (WHERE pr.review_status IN ('FINALIZED', 'COMPLETED')) AS num,
@@ -265,7 +265,7 @@ const reviewCycleCompletion: Calculator = async (q, t) => {
     `SELECT review_cycle_name AS name, to_char(review_cycle_period_end, 'YYYY-MM-DD') AS period_end
        FROM sys.sys_review_cycles
       WHERE review_cycle_tenant_id = $1 AND review_cycle_type = 'ANNUAL' AND review_cycle_status = 'DRAFT'
-      ORDER BY (current_date BETWEEN review_cycle_period_start AND review_cycle_period_end) DESC,
+      ORDER BY (${OGGI_A_ROMA_SQL} BETWEEN review_cycle_period_start AND review_cycle_period_end) DESC,
                review_cycle_period_start DESC
       LIMIT 1`, [t]);
   const b = bozza.rows[0];
@@ -279,7 +279,7 @@ const reviewCycleCompletion: Calculator = async (q, t) => {
 /** Quota degli obiettivi aperti con la scadenza già passata. */
 const goalsOverdue: Calculator = async (q, t, s) => {
   const r = await q.query<RawMeasure>(
-    `SELECT count(*) FILTER (WHERE g.goal_due_date < current_date) AS num, count(*) AS den
+    `SELECT count(*) FILTER (WHERE g.goal_due_date < ${OGGI_A_ROMA_SQL}) AS num, count(*) AS den
        FROM sys.sys_goals g
       WHERE g.goal_tenant_id = $1 AND g.goal_status NOT IN ('COMPLETED', 'CANCELLED')
         AND ${PERSONA_IN("g.goal_owner_user_id")}`, [t, s]);
@@ -375,8 +375,8 @@ const criticalNoSuccessor: Calculator = async (q, t, s) => conto(await uno(q,
 
 /** Giorni dall'ultimo calcolo salvato della copertura dei ruoli critici. */
 const coverageCalcAge: Calculator = async (q, t) => media(await uno(q,
-  `SELECT (current_date - max(critical_role_coverage_computed_at)::date) AS val, count(*) AS den,
-          to_char(max(critical_role_coverage_computed_at), 'YYYY-MM-DD') AS as_of
+  `SELECT (${OGGI_A_ROMA_SQL} - (max(critical_role_coverage_computed_at) AT TIME ZONE 'Europe/Rome')::date) AS val, count(*) AS den,
+          to_char(max(critical_role_coverage_computed_at) AT TIME ZONE 'Europe/Rome', 'YYYY-MM-DD') AS as_of
      FROM sys.sys_critical_role_coverage_status WHERE critical_role_coverage_status_tenant_id = $1`, t), 0);
 
 /**
@@ -400,7 +400,7 @@ const nineBox = (prest: number, pot: number): Calculator => async (q, t) => cont
        JOIN sys.sys_users u ON u.user_id = r.review_subject_user_id
       WHERE r.review_tenant_id = $1 AND r.review_status IN ('COMPLETED', 'FINALIZED')
         AND r.review_performance_box IS NOT NULL AND r.review_potential_box IS NOT NULL
-        AND r.review_period_end <= current_date AND ${IN_FORZA}),
+        AND r.review_period_end <= ${OGGI_A_ROMA_SQL} AND ${IN_FORZA}),
    ultimo AS (SELECT max(fine) AS fine FROM concluse)
    SELECT count(DISTINCT c.chi) FILTER (WHERE c.pr = ${prest} AND c.po = ${pot}) AS num,
           count(DISTINCT c.chi) AS den,
@@ -422,7 +422,7 @@ const positionsWithoutRequirements: Calculator = async (q, t, s) => conto(await 
 
 /** Assegnazioni obbligatorie aperte, di persone in forza, oltre la scadenza. */
 const mandatoryOverdue: Calculator = async (q, t, s) => conto(await uno(q,
-  `SELECT count(*) FILTER (WHERE a.user_learning_assignment_deadline < current_date) AS num, count(*) AS den
+  `SELECT count(*) FILTER (WHERE a.user_learning_assignment_deadline < ${OGGI_A_ROMA_SQL}) AS num, count(*) AS den
      FROM sys.sys_user_learning_assignments a
      JOIN sys.sys_users u ON u.user_id = a.user_learning_assignment_user_id
     WHERE a.user_learning_assignment_tenant_id = $1 AND a.user_learning_assignment_is_mandatory
@@ -431,11 +431,11 @@ const mandatoryOverdue: Calculator = async (q, t, s) => conto(await uno(q,
 
 /** Certificazioni valide delle persone in forza che scadono nei prossimi 90 giorni. */
 const certExpiring90d: Calculator = async (q, t, s) => conto(await uno(q,
-  `SELECT count(*) FILTER (WHERE c.user_certification_expires_date <= current_date + 90) AS num, count(*) AS den
+  `SELECT count(*) FILTER (WHERE c.user_certification_expires_date <= ${OGGI_A_ROMA_SQL} + 90) AS num, count(*) AS den
      FROM sys.sys_user_certifications c
      JOIN sys.sys_users u ON u.user_id = c.user_certification_user_id
     WHERE c.user_certification_tenant_id = $1 AND ${IN_FORZA} AND ${PERSONA_IN("u.user_id")}
-      AND (c.user_certification_expires_date IS NULL OR c.user_certification_expires_date >= current_date)`, t, s));
+      AND (c.user_certification_expires_date IS NULL OR c.user_certification_expires_date >= ${OGGI_A_ROMA_SQL})`, t, s));
 
 /** Quota delle assegnazioni formative completate sul totale (annullate escluse). */
 const trainingCompletion: Calculator = async (q, t, s) => quota(await uno(q,
@@ -462,23 +462,23 @@ const kpiMeasured: Calculator = async (q, t, s) => quota(await uno(q,
                AND m.kpi_measurement_user_id IS NOT DISTINCT FROM k.kpi_target_user_id
                AND m.kpi_measurement_period_start <= k.kpi_target_period_end
                AND m.kpi_measurement_period_end >= k.kpi_target_period_start)) AS num,
-          count(*) AS den, to_char(current_date, 'YYYY') AS ref
+          count(*) AS den, to_char(${OGGI_A_ROMA_SQL}, 'YYYY') AS ref
      FROM sys.sys_kpi_targets k
     WHERE k.kpi_target_tenant_id = $1
-      AND k.kpi_target_period_start <= make_date(extract(year FROM current_date)::int, 12, 31)
-      AND k.kpi_target_period_end >= make_date(extract(year FROM current_date)::int, 1, 1)
+      AND k.kpi_target_period_start <= make_date(extract(year FROM ${OGGI_A_ROMA_SQL})::int, 12, 31)
+      AND k.kpi_target_period_end >= make_date(extract(year FROM ${OGGI_A_ROMA_SQL})::int, 1, 1)
       AND (${S} IS NULL OR ${POSIZIONE_IN("k.kpi_target_position_id")} OR ${PERSONA_IN("k.kpi_target_user_id")})`, t, s));
 
 /** Quota degli obiettivi chiave attivi il cui periodo comprende oggi. */
 const okrCurrent: Calculator = async (q, t) => quota(await uno(q,
-  `SELECT count(*) FILTER (WHERE current_date BETWEEN okr_period_start AND okr_period_end) AS num, count(*) AS den
+  `SELECT count(*) FILTER (WHERE ${OGGI_A_ROMA_SQL} BETWEEN okr_period_start AND okr_period_end) AS num, count(*) AS den
      FROM sys.sys_okrs WHERE okr_tenant_id = $1 AND okr_status = 'ACTIVE'`, t));
 
 // ── Selezione ──────────────────────────────────────────────────────────────────────────────
 
 /** Giorni medi dall'apertura delle richieste di personale ancora aperte. */
 const openRequisitionsAge: Calculator = async (q, t) => media(await uno(q,
-  `SELECT avg(current_date - requisition_opened_on) AS val, count(*) AS den
+  `SELECT avg(${OGGI_A_ROMA_SQL} - requisition_opened_on) AS val, count(*) AS den
      FROM sys.sys_job_requisitions
     WHERE requisition_tenant_id = $1 AND requisition_status = 'OPEN' AND requisition_opened_on IS NOT NULL`, t));
 
@@ -594,7 +594,7 @@ const overtime90dPerHead: Calculator = async (q, t, s) => media(await uno(q,
      SELECT u.user_id FROM sys.sys_users u WHERE u.user_tenant_id = $1 AND ${IN_FORZA} AND ${PERSONA_IN("u.user_id")})
    SELECT (SELECT COALESCE(sum(o.overtime_hours), 0) FROM sys.sys_overtime o JOIN persone pe ON pe.user_id = o.overtime_subject_user_id
             WHERE o.overtime_status IN ('APPROVED', 'EXPORTED', 'PAID')
-              AND o.overtime_date > current_date - 90 AND o.overtime_date <= current_date)
+              AND o.overtime_date > ${OGGI_A_ROMA_SQL} - 90 AND o.overtime_date <= ${OGGI_A_ROMA_SQL})
           / NULLIF((SELECT count(*) FROM persone), 0) AS val,
           (SELECT count(*) FROM persone) AS den`, t, s));
 
@@ -602,7 +602,7 @@ const overtime90dPerHead: Calculator = async (q, t, s) => media(await uno(q,
 
 /** Richieste di assenza ancora in attesa con la data di inizio già passata. */
 const leavePendingStarted: Calculator = async (q, t) => conto(await uno(q,
-  `SELECT count(*) FILTER (WHERE request_start_date < current_date) AS num, count(*) AS den
+  `SELECT count(*) FILTER (WHERE request_start_date < ${OGGI_A_ROMA_SQL}) AS num, count(*) AS den
      FROM sys.sys_time_off_requests WHERE request_tenant_id = $1 AND request_status = 'PENDING'`, t));
 
 /** Richieste approvate il cui effetto non è mai stato applicato. */
@@ -675,7 +675,7 @@ const absenceRate30d: Calculator = async (q, t, s) => quota(await uno(q,
   `SELECT count(*) FILTER (WHERE sa.attendance_status IN ('SICK', 'VACATION', 'PAID_LEAVE')) AS num, count(*) AS den,
           to_char(max(sa.attendance_date), 'YYYY-MM-DD') AS as_of
      FROM sys.sys_attendance sa
-    WHERE sa.attendance_tenant_id = $1 AND sa.attendance_date > current_date - 30 AND sa.attendance_date <= current_date
+    WHERE sa.attendance_tenant_id = $1 AND sa.attendance_date > ${OGGI_A_ROMA_SQL} - 30 AND sa.attendance_date <= ${OGGI_A_ROMA_SQL}
       AND ${PERSONA_IN("sa.attendance_subject_user_id")}`, t, s));
 
 /** I calcoli del cockpit HRMS_MANAGER: tutti i 39 strumenti del catalogo. */
@@ -784,7 +784,7 @@ export async function loadGhostScope(q: Queryable, t: string, ghostCode: string)
        SELECT o.organization_unit_id AS id, o.organization_unit_parent_id AS sopra
          FROM sys.sys_organization_units o
         WHERE o.organization_unit_tenant_id = $1 AND o.organization_unit_is_active
-          AND (o.organization_unit_effective_to IS NULL OR o.organization_unit_effective_to >= current_date)),
+          AND (o.organization_unit_effective_to IS NULL OR o.organization_unit_effective_to >= ${OGGI_A_ROMA_SQL})),
      albero AS (
        SELECT a.id, 0 AS prof FROM attive a JOIN radici r ON r.id = a.id
        UNION
@@ -903,7 +903,7 @@ export async function loadUnitKpis(
            FROM sys.sys_kpi_measurements m
           WHERE m.kpi_measurement_tenant_id = $1 AND m.kpi_measurement_kpi_id = k.kpi_target_kpi_id
             AND m.kpi_measurement_position_id = k.kpi_target_position_id
-            AND m.kpi_measurement_period_start <= current_date
+            AND m.kpi_measurement_period_start <= ${OGGI_A_ROMA_SQL}
           ORDER BY m.kpi_measurement_period_start DESC LIMIT 1) ul ON true
        LEFT JOIN LATERAL (
          SELECT json_agg(json_build_object('period', x.periodo, 'value', x.valore) ORDER BY x.periodo) AS history
@@ -911,10 +911,10 @@ export async function loadUnitKpis(
                    FROM sys.sys_kpi_measurements m
                   WHERE m.kpi_measurement_tenant_id = $1 AND m.kpi_measurement_kpi_id = k.kpi_target_kpi_id
                     AND m.kpi_measurement_position_id = k.kpi_target_position_id
-                    AND m.kpi_measurement_period_start <= current_date
+                    AND m.kpi_measurement_period_start <= ${OGGI_A_ROMA_SQL}
                   ORDER BY m.kpi_measurement_period_start DESC LIMIT 12) x) st ON true
       WHERE k.kpi_target_tenant_id = $1 AND k.kpi_target_position_id IS NOT NULL
-        AND k.kpi_target_period_start <= current_date AND k.kpi_target_period_end >= current_date
+        AND k.kpi_target_period_start <= ${OGGI_A_ROMA_SQL} AND k.kpi_target_period_end >= ${OGGI_A_ROMA_SQL}
         AND p.position_organization_unit_id = ANY($2::uuid[])
         AND (NOT $4::boolean OR ag.cockpit_deployment_kpi_id IS NOT NULL)
       ORDER BY sq.cockpit_squad_display_order NULLS LAST, ag.cockpit_deployment_kpi_order NULLS LAST,
@@ -946,7 +946,7 @@ export async function loadHeadcount(q: Queryable, t: string, s: Scope = null): P
           AND (u.user_status = 'DEACTIVATED'
                OR EXISTS (SELECT 1 FROM sys.sys_user_employment ce
                            WHERE ce.user_employment_user_id = u.user_id
-                             AND ce.user_employment_termination_date <= current_date))),
+                             AND ce.user_employment_termination_date <= ${OGGI_A_ROMA_SQL}))),
      pos AS (
        SELECT p.position_id, p.position_reports_to_position_id AS sopra,
               COALESCE(p.position_effective_from, (p.created_at AT TIME ZONE 'Europe/Rome')::date) AS dal
@@ -973,7 +973,7 @@ export async function loadHeadcount(q: Queryable, t: string, s: Scope = null): P
        SELECT o.organization_unit_id AS id, o.organization_unit_parent_id AS sopra
          FROM sys.sys_organization_units o
         WHERE o.organization_unit_tenant_id = $1 AND o.organization_unit_is_active
-          AND (o.organization_unit_effective_to IS NULL OR o.organization_unit_effective_to >= current_date)
+          AND (o.organization_unit_effective_to IS NULL OR o.organization_unit_effective_to >= ${OGGI_A_ROMA_SQL})
           AND ${UNITA_IN("o.organization_unit_id")}),
      albero AS (
        SELECT x.id, 1 AS livello FROM unita x
@@ -1002,8 +1002,8 @@ export async function loadHeadcount(q: Queryable, t: string, s: Scope = null): P
             (SELECT round(avg(n), 1) FROM riporti) AS reports_avg,
             (SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY n) FROM riporti) AS reports_median,
             (SELECT max(n) FROM riporti) AS reports_max,
-            (SELECT round(avg(extract(year FROM age(current_date, nascita)))::numeric, 1) FROM anagrafica WHERE nascita IS NOT NULL) AS age_avg,
-            (SELECT round(avg(extract(epoch FROM age(current_date, assunto)) / 31557600.0)::numeric, 1) FROM rapporti WHERE assunto IS NOT NULL) AS tenure_avg,
+            (SELECT round(avg(extract(year FROM age(${OGGI_A_ROMA_SQL}, nascita)))::numeric, 1) FROM anagrafica WHERE nascita IS NOT NULL) AS age_avg,
+            (SELECT round(avg(extract(epoch FROM age(${OGGI_A_ROMA_SQL}, assunto)) / 31557600.0)::numeric, 1) FROM rapporti WHERE assunto IS NOT NULL) AS tenure_avg,
             (SELECT count(*) FROM anagrafica WHERE genere IN ('MALE', 'M')) AS gender_male,
             (SELECT count(*) FROM anagrafica WHERE genere IN ('FEMALE', 'F')) AS gender_female,
             (SELECT count(*) FROM anagrafica WHERE genere IS NOT NULL AND genere <> '' AND genere NOT IN ('MALE', 'M', 'FEMALE', 'F')) AS gender_other,

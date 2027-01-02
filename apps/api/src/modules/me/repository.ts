@@ -18,7 +18,7 @@ import type {
 } from "@heuresys/shared";
 import { ME_PREFERENCE_DEFAULTS } from "@heuresys/shared";
 import type { z } from "zod";
-import { toDateOnly } from "../../lib/date-only.js";
+import { OGGI_A_ROMA_SQL, toDateOnly } from "../../lib/date-only.js";
 import type { DataClass } from "../../lib/scope/data-classes.js";
 import { normalizzaCompetenze } from "../learning-gaps/repository.js";
 import { CRESCITA_SQL, GUIDA_CARRIERA_SQL, MIA_POSIZIONE_SQL } from "../../lib/carriera/crescita.js";
@@ -701,7 +701,7 @@ export async function loadMyAnalytics(q: DbConnector, userId: string): Promise<M
         WHERE balance_subject_user_id = $1
           -- ferie dell'anno in corso: sommare tutti gli anni e tutti i tipi (malattia
           -- compresa, 180 giorni l'anno) dava 773 giorni "disponibili" (D2-03).
-          AND balance_leave_type = 'VACATION' AND balance_year = EXTRACT(year FROM CURRENT_DATE)::int`, [userId]),
+          AND balance_leave_type = 'VACATION' AND balance_year = EXTRACT(year FROM ${OGGI_A_ROMA_SQL})::int`, [userId]),
   ]);
   return {
     attendanceTrend: trend.rows.map((r) => ({

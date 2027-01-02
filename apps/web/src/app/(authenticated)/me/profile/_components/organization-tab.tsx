@@ -5,6 +5,7 @@ import { useFormat } from "@/lib/format";
 import type { MeProfileFull } from "@heuresys/shared";
 import { Field, ProfileSection, fmtDate, fmtDateTime, fmtMoney } from "./field";
 import { useEnumLabel } from "@/lib/enum-labels";
+import { oggiARoma } from "@/lib/oggi-a-roma";
 
 /** Organizzazione — role/position, lifecycle, compensation, SAP keys, auth summary. */
 export function OrganizationTab({ data }: { data: MeProfileFull }) {
@@ -28,7 +29,7 @@ export function OrganizationTab({ data }: { data: MeProfileFull }) {
         <Field label={t("profile.full.lifecycle.hireDate")} value={fmtDate(e?.hireDate ?? null)} />
         <Field label={t("profile.full.lifecycle.seniorityDate")} value={fmtDate(e?.seniorityDate ?? null)} />
         <Field label={t("profile.full.lifecycle.probationEnd")} value={fmtDate(e?.probationEndDate ?? null)} />
-        <Field label={t("profile.full.lifecycle.contractEnd")} value={e?.contractEndDate && e.status === "ACTIVE" && e.contractEndDate < new Date().toISOString().slice(0, 10) ? null : fmtDate(e?.contractEndDate ?? null)} />
+        <Field label={t("profile.full.lifecycle.contractEnd")} value={e?.contractEndDate && e.status === "ACTIVE" && e.contractEndDate < oggiARoma() ? null : fmtDate(e?.contractEndDate ?? null)} />
         <Field label={t("profile.full.lifecycle.status")} value={e?.status ? enumLabel("employeeStatus", e.status) : null} />
         <Field label={t("profile.full.lifecycle.terminationDate")} value={fmtDate(e?.terminationDate ?? null)} />
       </ProfileSection>

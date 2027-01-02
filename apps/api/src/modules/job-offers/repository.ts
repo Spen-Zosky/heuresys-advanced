@@ -20,6 +20,7 @@ import type {
   JobOfferListQuery,
   JobOfferUpdateBody,
 } from "@heuresys/shared";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
 type Db = Pool | PoolClient;
 
@@ -203,14 +204,14 @@ export async function updateOfferPartial(
     scrivi("offer_metadata = $?::jsonb", JSON.stringify(patch.metadata));
   }
 
-  // ⚠ `current_date`, non una data costruita qui: `toISOString()` è UTC e il database
+  // ⚠ Il giorno di Roma dal database, non una data costruita qui: `toISOString()` è UTC e il database
   // ragiona nel fuso del server. Dopo mezzanotte locale dicono giorni diversi, e il
   // `dates_check` respingerebbe una risposta «precedente» al proprio invio.
   if (date.sentOn === "oggi" && patch.sentOn === undefined) {
-    set.push("offer_sent_on = current_date");
+    set.push(`offer_sent_on = ${OGGI_A_ROMA_SQL}`);
   }
   if (date.respondedOn === "oggi" && patch.respondedOn === undefined) {
-    set.push("offer_responded_on = current_date");
+    set.push(`offer_responded_on = ${OGGI_A_ROMA_SQL}`);
   }
 
   if (set.length === 0) return findOfferById(db, id);

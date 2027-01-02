@@ -82,7 +82,7 @@ WITH RECURSIVE attive AS (
          u.organization_unit_manager_user_id
     FROM sys.sys_organization_units u
    WHERE u.organization_unit_is_active
-     AND (u.organization_unit_effective_to IS NULL OR u.organization_unit_effective_to >= current_date)
+     AND (u.organization_unit_effective_to IS NULL OR u.organization_unit_effective_to >= (now() AT TIME ZONE 'Europe/Rome')::date)
 ),
 albero AS (
   SELECT a.organization_unit_id, a.organization_unit_tenant_id, a.organization_unit_code,
@@ -119,7 +119,7 @@ WITH RECURSIVE attive AS (
          u.organization_unit_code, u.organization_unit_name, u.organization_unit_type
     FROM sys.sys_organization_units u
    WHERE u.organization_unit_is_active
-     AND (u.organization_unit_effective_to IS NULL OR u.organization_unit_effective_to >= current_date)
+     AND (u.organization_unit_effective_to IS NULL OR u.organization_unit_effective_to >= (now() AT TIME ZONE 'Europe/Rome')::date)
 ),
 albero AS (
   SELECT a.organization_unit_id, a.organization_unit_tenant_id,

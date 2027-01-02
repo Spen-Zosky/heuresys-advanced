@@ -15,6 +15,7 @@ import {
   SHADOW_ASSIGNMENT_KIND_VALUES,
   ScenarioSnapshotSchema,
 } from "@heuresys/shared";
+import { OGGI_A_ROMA_SQL } from "../src/lib/date-only.js";
 
 /**
  * F3a del piano Heuresys AI-driven (ADR-0063 D5, D6) — lo schema del motore degli scenari (000515).
@@ -151,9 +152,9 @@ describe("000515 — lo schema del motore degli scenari", () => {
     // le righe ombra sono quante le righe vere attive oggi
     const attese = await pool.query<{ u: number; p: number }>(
       `SELECT (SELECT count(*)::int FROM sys.sys_organization_units WHERE organization_unit_tenant_id = $1 AND organization_unit_is_active
-                 AND organization_unit_effective_from <= current_date AND (organization_unit_effective_to IS NULL OR organization_unit_effective_to >= current_date)) AS u,
+                 AND organization_unit_effective_from <= ${OGGI_A_ROMA_SQL} AND (organization_unit_effective_to IS NULL OR organization_unit_effective_to >= ${OGGI_A_ROMA_SQL})) AS u,
               (SELECT count(*)::int FROM sys.sys_positions WHERE position_tenant_id = $1 AND position_is_active
-                 AND position_effective_from <= current_date AND (position_effective_to IS NULL OR position_effective_to >= current_date)) AS p`,
+                 AND position_effective_from <= ${OGGI_A_ROMA_SQL} AND (position_effective_to IS NULL OR position_effective_to >= ${OGGI_A_ROMA_SQL})) AS p`,
       [tenantId],
     );
     expect(f.units).toBe(attese.rows[0]!.u);

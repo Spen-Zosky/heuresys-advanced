@@ -283,7 +283,7 @@ LANGUAGE sql STABLE AS $$
        AND u.user_status IS DISTINCT FROM 'DEACTIVATED'
        AND NOT EXISTS (SELECT 1 FROM sys.sys_user_employment ue
                         WHERE ue.user_employment_user_id = u.user_id
-                          AND ue.user_employment_termination_date <= current_date))
+                          AND ue.user_employment_termination_date <= (now() AT TIME ZONE 'Europe/Rome')::date))
 $$;
 COMMENT ON FUNCTION sys.sys_cockpit_persona_in_forza(uuid) IS
   '000528 (PR #623): vero se l''utenza è una persona in forza oggi (non SERVICE, non DEACTIVATED, non cessata). Chi approva, conferma, giudica, mette in coda o riconosce nel cockpit deve esserlo.';

@@ -11,6 +11,7 @@ import { personaInForza } from "../src/lib/scope/persone.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 import { unManagerConPosizioniAttive, unEstraneoOrganizzativo } from "./helpers/org-actors.js";
 import { M1 } from "../src/lib/scope/matrix.js";
+import { OGGI_A_ROMA_SQL } from "../src/lib/date-only.js";
 
 const PWD = TEST_PERSONA_PASSWORD;
 
@@ -107,7 +108,7 @@ describe("GET /v1/dashboard/widgets integration", () => {
     // Oracolo indipendente: le persone in forza alla fine della PRIMA settimana della serie,
     // contate dai rapporti di lavoro (assunte entro quella data e non ancora cessate). Con il
     // vecchio conteggio per data di caricamento questo numero non tornava.
-    const fine = `least((date_trunc('week', now()) - 7 * interval '1 week' + interval '6 days')::date, current_date)`;
+    const fine = `least((date_trunc('week', ${OGGI_A_ROMA_SQL}::timestamp) - 7 * interval '1 week' + interval '6 days')::date, ${OGGI_A_ROMA_SQL})`;
     const persone = await pool.query<{ n: number }>(
       `SELECT count(*)::int AS n FROM sys.sys_users t
         WHERE t.user_type IS DISTINCT FROM 'SERVICE' AND EXISTS (

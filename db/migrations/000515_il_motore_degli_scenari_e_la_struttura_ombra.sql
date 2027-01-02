@@ -743,8 +743,8 @@ BEGIN
   SELECT u.organization_unit_id, gen_random_uuid()
     FROM sys.sys_organization_units u
    WHERE u.organization_unit_tenant_id = v_tenant AND u.organization_unit_is_active
-     AND u.organization_unit_effective_from <= current_date
-     AND (u.organization_unit_effective_to IS NULL OR u.organization_unit_effective_to >= current_date);
+     AND u.organization_unit_effective_from <= (now() AT TIME ZONE 'Europe/Rome')::date
+     AND (u.organization_unit_effective_to IS NULL OR u.organization_unit_effective_to >= (now() AT TIME ZONE 'Europe/Rome')::date);
   INSERT INTO sys.sys_scenario_shadow_units
     (shadow_unit_id, shadow_unit_version_id, shadow_unit_tenant_id, shadow_unit_source_id, shadow_unit_parent_id,
      shadow_unit_code, shadow_unit_name, shadow_unit_type, shadow_unit_manager_user_id)
@@ -761,8 +761,8 @@ BEGIN
   SELECT p.position_id, gen_random_uuid()
     FROM sys.sys_positions p
    WHERE p.position_tenant_id = v_tenant AND p.position_is_active
-     AND p.position_effective_from <= current_date
-     AND (p.position_effective_to IS NULL OR p.position_effective_to >= current_date);
+     AND p.position_effective_from <= (now() AT TIME ZONE 'Europe/Rome')::date
+     AND (p.position_effective_to IS NULL OR p.position_effective_to >= (now() AT TIME ZONE 'Europe/Rome')::date);
   INSERT INTO sys.sys_scenario_shadow_positions
     (shadow_position_id, shadow_position_version_id, shadow_position_tenant_id, shadow_position_source_id,
      shadow_position_unit_id, shadow_position_code, shadow_position_title, shadow_position_job_role_id,
@@ -792,8 +792,8 @@ BEGIN
     JOIN _ombra_posizioni mp ON mp.source_id = a.user_position_assignment_position_id
    WHERE a.user_position_assignment_tenant_id = v_tenant
      AND a.user_position_assignment_status = 'ACTIVE'
-     AND a.user_position_assignment_start_date <= current_date
-     AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= current_date);
+     AND a.user_position_assignment_start_date <= (now() AT TIME ZONE 'Europe/Rome')::date
+     AND (a.user_position_assignment_end_date IS NULL OR a.user_position_assignment_end_date >= (now() AT TIME ZONE 'Europe/Rome')::date);
   GET DIAGNOSTICS n_a = ROW_COUNT;
 
   -- impronta della fotografia: le righe vere di partenza, in ordine stabile

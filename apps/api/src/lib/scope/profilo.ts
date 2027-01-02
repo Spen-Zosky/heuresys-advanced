@@ -49,6 +49,7 @@
 import type { Pool, PoolClient } from "pg";
 import type { ActorContext } from "../actor.js";
 import { isPlatform } from "../actor.js";
+import { OGGI_A_ROMA_SQL } from "../date-only.js";
 
 export type DbConnector = Pool | PoolClient;
 
@@ -110,9 +111,9 @@ export async function codiciDelProfilo(
        JOIN sys.sys_blueprint_activations a
          ON ${VERSIONE_IN_VIGORE_SQL}
         AND a.blueprint_activation_status = 'ACTIVE'
-        AND a.blueprint_activation_effective_from <= current_date
+        AND a.blueprint_activation_effective_from <= ${OGGI_A_ROMA_SQL}
         AND (a.blueprint_activation_effective_to IS NULL
-             OR a.blueprint_activation_effective_to >= current_date)
+             OR a.blueprint_activation_effective_to >= ${OGGI_A_ROMA_SQL})
       WHERE a.blueprint_activation_tenant_id = $1`,
     [tenantId],
   );

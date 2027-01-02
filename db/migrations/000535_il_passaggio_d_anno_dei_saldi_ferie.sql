@@ -86,8 +86,8 @@ LANGUAGE plpgsql AS $$
 DECLARE
   c_rtl  constant uuid := '86ba7a65-217f-48ba-8ce5-5c09b40a66b0';
   c_ns   constant uuid := '6ba7b810-9dad-11d1-80b4-00c04fd430c8';
-  v_tag  varchar(16) := 'SFR-' || to_char(CURRENT_DATE, 'YYYYMMDD');
-  v_anno int := extract(year FROM CURRENT_DATE)::int;
+  v_tag  varchar(16) := 'SFR-' || to_char((now() AT TIME ZONE 'Europe/Rome')::date, 'YYYYMMDD');
+  v_anno int := extract(year FROM (now() AT TIME ZONE 'Europe/Rome')::date)::int;
   v_anni int[];
   v_n    int := 0;
   v_doppi bigint;
@@ -102,7 +102,7 @@ BEGIN
       RAISE EXCEPTION 'saldi ferie: anno % fuori dal consentito (% o %)', p_anno, v_anno, v_anno + 1;
     END IF;
     v_anni := ARRAY[p_anno];
-  ELSIF extract(month FROM CURRENT_DATE) = 12 THEN
+  ELSIF extract(month FROM (now() AT TIME ZONE 'Europe/Rome')::date) = 12 THEN
     v_anni := ARRAY[v_anno, v_anno + 1];
   ELSE
     v_anni := ARRAY[v_anno];
@@ -223,9 +223,9 @@ SELECT u.user_id, y.y AS anno, t.lt AS tipo
   FROM sys.sys_users u
   JOIN sys.sys_user_employment e ON e.user_employment_user_id = u.user_id
  CROSS JOIN LATERAL unnest(
-         CASE WHEN extract(month FROM CURRENT_DATE) = 12
-              THEN ARRAY[extract(year FROM CURRENT_DATE)::int, extract(year FROM CURRENT_DATE)::int + 1]
-              ELSE ARRAY[extract(year FROM CURRENT_DATE)::int] END) AS y(y)
+         CASE WHEN extract(month FROM (now() AT TIME ZONE 'Europe/Rome')::date) = 12
+              THEN ARRAY[extract(year FROM (now() AT TIME ZONE 'Europe/Rome')::date)::int, extract(year FROM (now() AT TIME ZONE 'Europe/Rome')::date)::int + 1]
+              ELSE ARRAY[extract(year FROM (now() AT TIME ZONE 'Europe/Rome')::date)::int] END) AS y(y)
  CROSS JOIN (VALUES ('VACATION'), ('SICK'), ('PERSONAL')) AS t(lt)
  WHERE u.user_tenant_id = '86ba7a65-217f-48ba-8ce5-5c09b40a66b0'
    AND u.user_status = 'ACTIVE'

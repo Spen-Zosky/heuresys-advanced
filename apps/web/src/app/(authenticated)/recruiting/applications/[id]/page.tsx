@@ -24,6 +24,7 @@ import { cognomeNome, etichettaPersona } from "@/lib/person-label";
 import { NomeOppure } from "@/components/senza-nome";
 import { StatoCaricamento, StatoErrore, StatoVuoto } from "@/components/stato-pagina";
 import { CorreggiValutazione, DatiCandidato } from "./correzioni";
+import { oggiARoma } from "@/lib/oggi-a-roma";
 
 const SELECT_CLASS =
   "w-full rounded-control border border-border bg-card px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -341,7 +342,7 @@ function FeedbackBlock({
           recommendation: fb.recommendation,
           score: fb.score ? Number(fb.score) : null,
           notes: fb.notes.trim() || null,
-          submittedOn: new Date().toISOString().slice(0, 10),
+          submittedOn: oggiARoma(),
         },
       }),
     onSuccess: () => {

@@ -115,7 +115,7 @@ JOIN sys.sys_user_employment e  ON e.user_employment_user_id = c.user_contract_u
 WHERE c.user_contract_status = 'ACTIVE'
   AND c.user_contract_type   = 'fixed_term'
   AND e.user_employment_hire_date IS NOT NULL
-  AND age(current_date, e.user_employment_hire_date) > interval '12 months';
+  AND age((now() AT TIME ZONE 'Europe/Rome')::date, e.user_employment_hire_date) > interval '12 months';
 
 -- ── (b) IL GIORNALE, PRIMA DELLA SCRITTURA ──────────────────────────────────
 INSERT INTO staging.contratti_scaduti_undo
@@ -154,7 +154,7 @@ BEGIN
   WHERE c.user_contract_status = 'ACTIVE'
     AND c.user_contract_type   = 'fixed_term'
     AND e.user_employment_hire_date IS NOT NULL
-    AND age(current_date, e.user_employment_hire_date) > interval '12 months';
+    AND age((now() AT TIME ZONE 'Europe/Rome')::date, e.user_employment_hire_date) > interval '12 months';
   IF v_residui <> 0 THEN
     RAISE EXCEPTION '000375: restano % contratti a termine oltre i 12 mesi', v_residui;
   END IF;

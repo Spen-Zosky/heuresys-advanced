@@ -39,8 +39,8 @@ const ATTIVI = `attivi AS (
     JOIN sys.sys_users u ON u.user_id = c.user_contract_user_id AND u.user_tenant_id = $1 AND u.user_type <> 'SERVICE'
    WHERE c.user_contract_tenant_id = $1
      AND c.user_contract_status = 'ACTIVE'
-     AND (c.user_contract_start_date IS NULL OR c.user_contract_start_date <= current_date)
-     AND (c.user_contract_end_date IS NULL OR c.user_contract_end_date >= current_date)
+     AND (c.user_contract_start_date IS NULL OR c.user_contract_start_date <= ${OGGI_A_ROMA_SQL})
+     AND (c.user_contract_end_date IS NULL OR c.user_contract_end_date >= ${OGGI_A_ROMA_SQL})
      AND ($2::uuid[] IS NULL OR c.user_contract_user_id = ANY($2::uuid[]))
    GROUP BY c.user_contract_user_id
 )`;
@@ -134,8 +134,8 @@ export async function segnalazioni(db: Db, p: Perimetro) {
          FROM attivi a
          JOIN sys.sys_benefit_plans bp ON bp.benefit_plan_tenant_id = $1
         WHERE bp.benefit_plan_enrollment_rule = 'AUTOMATICA' AND bp.benefit_plan_status = 'ATTIVO'
-          AND bp.benefit_plan_valid_from <= current_date
-          AND (bp.benefit_plan_valid_to IS NULL OR bp.benefit_plan_valid_to >= current_date)
+          AND bp.benefit_plan_valid_from <= ${OGGI_A_ROMA_SQL}
+          AND (bp.benefit_plan_valid_to IS NULL OR bp.benefit_plan_valid_to >= ${OGGI_A_ROMA_SQL})
           AND NOT EXISTS (SELECT 1 FROM sys.sys_user_benefit_enrollments e
                            WHERE e.user_benefit_enrollment_user_id = a.user_id
                              AND e.user_benefit_enrollment_plan_id = bp.benefit_plan_id

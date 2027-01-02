@@ -236,7 +236,7 @@ export const LENTI: Lente[] = [
     aree: ["persone", "retribuzioni"],
     sql: `WITH ${PP} SELECT count(DISTINCT c.user_contract_user_id)::int AS valore, NULL::int AS prima
             FROM sys.sys_user_contracts c JOIN pp ON pp.user_id = c.user_contract_user_id
-           WHERE c.user_contract_end_date BETWEEN current_date AND current_date + 90`,
+           WHERE c.user_contract_end_date BETWEEN ${OGGI_A_ROMA_SQL} AND ${OGGI_A_ROMA_SQL} + 90`,
     leggi: (v, _p, L) =>
       v === 0
         ? null
@@ -254,7 +254,7 @@ export const LENTI: Lente[] = [
     aree: ["formazione", "persone"],
     sql: `WITH ${PP} SELECT count(*)::int AS valore, NULL::int AS prima
             FROM sys.sys_user_certifications c JOIN pp ON pp.user_id = c.user_certification_user_id
-           WHERE c.user_certification_expires_date BETWEEN current_date AND current_date + 60`,
+           WHERE c.user_certification_expires_date BETWEEN ${OGGI_A_ROMA_SQL} AND ${OGGI_A_ROMA_SQL} + 60`,
     leggi: (v, _p, L) =>
       v === 0
         ? null
@@ -270,7 +270,7 @@ export const LENTI: Lente[] = [
     chiave: "richieste-assenza-in-attesa",
     aree: ["assenze", "approvazioni"],
     sql: `WITH ${PP} SELECT count(*)::int AS valore,
-                 count(*) FILTER (WHERE r.request_start_date < current_date + 7)::int AS prima
+                 count(*) FILTER (WHERE r.request_start_date < ${OGGI_A_ROMA_SQL} + 7)::int AS prima
             FROM sys.sys_time_off_requests r JOIN pp ON pp.user_id = r.request_subject_user_id
            WHERE r.request_status = 'PENDING'`,
     leggi: (v, imminenti, L) =>
@@ -290,7 +290,7 @@ export const LENTI: Lente[] = [
     aree: ["assenze"],
     sql: `WITH ${PP} SELECT count(DISTINCT b.balance_subject_user_id)::int AS valore, NULL::int AS prima
             FROM sys.sys_time_off_balances b JOIN pp ON pp.user_id = b.balance_subject_user_id
-           WHERE b.balance_year = extract(year FROM current_date)::int
+           WHERE b.balance_year = extract(year FROM ${OGGI_A_ROMA_SQL})::int
              AND b.balance_leave_type IN ('VACATION', 'PERSONAL')
              AND coalesce(b.balance_total_days,0) + coalesce(b.balance_carryover_days,0)
                  + coalesce(b.balance_adjustment_days,0) - coalesce(b.balance_used_days,0) > 20`,
@@ -308,10 +308,10 @@ export const LENTI: Lente[] = [
     chiave: "giorni-di-assenza-30",
     aree: ["assenze"],
     sql: `WITH ${PP} SELECT
-            coalesce(sum(r.request_days_requested) FILTER (WHERE r.request_start_date >= current_date - 30), 0)::int AS valore,
-            coalesce(sum(r.request_days_requested) FILTER (WHERE r.request_start_date >= current_date - 60 AND r.request_start_date < current_date - 30), 0)::int AS prima
+            coalesce(sum(r.request_days_requested) FILTER (WHERE r.request_start_date >= ${OGGI_A_ROMA_SQL} - 30), 0)::int AS valore,
+            coalesce(sum(r.request_days_requested) FILTER (WHERE r.request_start_date >= ${OGGI_A_ROMA_SQL} - 60 AND r.request_start_date < ${OGGI_A_ROMA_SQL} - 30), 0)::int AS prima
             FROM sys.sys_time_off_requests r JOIN pp ON pp.user_id = r.request_subject_user_id
-           WHERE r.request_status = 'APPROVED' AND r.request_start_date <= current_date`,
+           WHERE r.request_status = 'APPROVED' AND r.request_start_date <= ${OGGI_A_ROMA_SQL}`,
     leggi: (v, prima, L) =>
       v === 0 && !prima
         ? null
@@ -327,7 +327,7 @@ export const LENTI: Lente[] = [
     chiave: "obiettivi-a-rischio",
     aree: ["obiettivi", "valutazioni"],
     sql: `WITH ${PP} SELECT count(*) FILTER (WHERE g.goal_status IN ('AT_RISK','BLOCKED'))::int AS valore,
-                 count(*) FILTER (WHERE g.goal_due_date < current_date)::int AS prima
+                 count(*) FILTER (WHERE g.goal_due_date < ${OGGI_A_ROMA_SQL})::int AS prima
             FROM sys.sys_goals g JOIN pp ON pp.user_id = coalesce(g.goal_subject_user_id, g.goal_owner_user_id)
            WHERE g.goal_status NOT IN ('COMPLETED','CANCELLED')`,
     leggi: (v, scaduti, L) =>
@@ -348,7 +348,7 @@ export const LENTI: Lente[] = [
     chiave: "valutazioni-aperte",
     aree: ["valutazioni"],
     sql: `WITH ${PP} SELECT count(*)::int AS valore,
-                 count(*) FILTER (WHERE r.review_period_end < current_date - 30)::int AS prima
+                 count(*) FILTER (WHERE r.review_period_end < ${OGGI_A_ROMA_SQL} - 30)::int AS prima
             FROM sys.sys_performance_reviews r JOIN pp ON pp.user_id = r.review_subject_user_id
            WHERE r.review_status IN ('DRAFT','IN_PROGRESS','SUBMITTED')`,
     leggi: (v, ritardo, L) =>
@@ -371,7 +371,7 @@ export const LENTI: Lente[] = [
                  count(*) FILTER (WHERE la.user_learning_assignment_is_mandatory)::int AS prima
             FROM sys.sys_user_learning_assignments la JOIN pp ON pp.user_id = la.user_learning_assignment_user_id
            WHERE la.user_learning_assignment_status = 'OVERDUE'
-              OR (la.user_learning_assignment_status IN ('ASSIGNED','IN_PROGRESS') AND la.user_learning_assignment_deadline < current_date)`,
+              OR (la.user_learning_assignment_status IN ('ASSIGNED','IN_PROGRESS') AND la.user_learning_assignment_deadline < ${OGGI_A_ROMA_SQL})`,
     leggi: (v, obbligatori, L) =>
       v === 0
         ? { tono: "positivo", titolo: L.t("Nessuna formazione in ritardo", "No training overdue"), dettaglio: L.t("Ogni percorso assegnato è nei tempi.", "Every assigned path is on schedule."), azione: null }
@@ -388,7 +388,7 @@ export const LENTI: Lente[] = [
   {
     chiave: "selezioni-lunghe",
     aree: ["selezione", "posizioni"],
-    sql: `SELECT count(*) FILTER (WHERE j.requisition_opened_on < current_date - 60)::int AS prima, count(*)::int AS valore
+    sql: `SELECT count(*) FILTER (WHERE j.requisition_opened_on < ${OGGI_A_ROMA_SQL} - 60)::int AS prima, count(*)::int AS valore
             FROM sys.sys_job_requisitions j
            WHERE j.requisition_status = 'OPEN' AND $2::uuid[] IS NULL
              AND ($1::uuid[] IS NULL OR j.requisition_tenant_id = ANY($1::uuid[]))`,
@@ -592,7 +592,7 @@ export const LENTI: Lente[] = [
     sql: `SELECT coalesce(sum(coalesce(b.balance_total_days,0) + coalesce(b.balance_carryover_days,0)
                  + coalesce(b.balance_adjustment_days,0) - coalesce(b.balance_used_days,0)), 0)::int AS valore, NULL::int AS prima
             FROM sys.sys_time_off_balances b
-           WHERE b.balance_subject_user_id = ($1::uuid[])[1] AND b.balance_year = extract(year FROM current_date)::int
+           WHERE b.balance_subject_user_id = ($1::uuid[])[1] AND b.balance_year = extract(year FROM ${OGGI_A_ROMA_SQL})::int
              -- forense 16/11: ferie e permessi, non la malattia (175 giorni «da godere» di media)
              AND b.balance_leave_type IN ('VACATION', 'PERSONAL')`,
     leggi: (v, _p, L) => ({
@@ -608,7 +608,7 @@ export const LENTI: Lente[] = [
     chiave: "miei-obiettivi",
     aree: ["personale"],
     personale: true,
-    sql: `SELECT count(*) FILTER (WHERE g.goal_status IN ('AT_RISK','BLOCKED') OR g.goal_due_date < current_date)::int AS valore,
+    sql: `SELECT count(*) FILTER (WHERE g.goal_status IN ('AT_RISK','BLOCKED') OR g.goal_due_date < ${OGGI_A_ROMA_SQL})::int AS valore,
                  count(*)::int AS prima
             FROM sys.sys_goals g
            WHERE coalesce(g.goal_subject_user_id, g.goal_owner_user_id) = ($1::uuid[])[1]
@@ -629,7 +629,7 @@ export const LENTI: Lente[] = [
     chiave: "mia-formazione",
     aree: ["personale"],
     personale: true,
-    sql: `SELECT count(*) FILTER (WHERE la.user_learning_assignment_deadline < current_date + 30)::int AS valore, count(*)::int AS prima
+    sql: `SELECT count(*) FILTER (WHERE la.user_learning_assignment_deadline < ${OGGI_A_ROMA_SQL} + 30)::int AS valore, count(*)::int AS prima
             FROM sys.sys_user_learning_assignments la
            WHERE la.user_learning_assignment_user_id = ($1::uuid[])[1]
              AND la.user_learning_assignment_status IN ('ASSIGNED','IN_PROGRESS','OVERDUE')`,

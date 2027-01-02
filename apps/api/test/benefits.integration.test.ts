@@ -11,6 +11,7 @@ import { loginRaw } from "./helpers/login.js";
 import { closePool, pool } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 import type { BenefitsResponse } from "@heuresys/shared";
+import { OGGI_A_ROMA_SQL } from "../src/lib/date-only.js";
 
 const RTL_BANK = "86ba7a65-217f-48ba-8ce5-5c09b40a66b0";
 const HRMS_MANAGER_EMAIL = "maria.colombo@rtl-bank.org";
@@ -88,8 +89,8 @@ describe("/v1/compensation/benefits — welfare e benefit", () => {
       const contratti = await pool.query<{ n: string }>(
         `SELECT count(*)::text AS n FROM sys.sys_user_contracts
           WHERE user_contract_user_id = $1 AND user_contract_status = 'ACTIVE'
-            AND (user_contract_start_date IS NULL OR user_contract_start_date <= current_date)
-            AND (user_contract_end_date IS NULL OR user_contract_end_date >= current_date)`,
+            AND (user_contract_start_date IS NULL OR user_contract_start_date <= ${OGGI_A_ROMA_SQL})
+            AND (user_contract_end_date IS NULL OR user_contract_end_date >= ${OGGI_A_ROMA_SQL})`,
         [s.userId],
       );
       if (s.kind === "SENZA_PIANO_SPETTANTE") {

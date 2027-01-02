@@ -15,6 +15,7 @@ import type {
   DashboardTrend,
   DashboardTrendKey,
 } from "@heuresys/shared";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
 export type DbConnector = Pool | PoolClient;
 
@@ -527,10 +528,10 @@ export async function getDashboardTrends(
     const presente = e.presente.replaceAll("DATA", "wk.d");
     const r = await q.query<{ c: number }>(
       `WITH wk AS (
-         SELECT least((w + interval '6 days')::date, current_date) AS d
+         SELECT least((w + interval '6 days')::date, ${OGGI_A_ROMA_SQL}) AS d
            FROM generate_series(
-             date_trunc('week', now()) - ($1::int - 1) * interval '1 week',
-             date_trunc('week', now()),
+             date_trunc('week', ${OGGI_A_ROMA_SQL}::timestamp) - ($1::int - 1) * interval '1 week',
+             date_trunc('week', ${OGGI_A_ROMA_SQL}::timestamp),
              interval '1 week'
            ) AS w
        )

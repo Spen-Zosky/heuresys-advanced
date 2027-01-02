@@ -15,6 +15,7 @@ import { closePool, pool, withTransaction } from "../src/db/client.js";
 import { TEST_PERSONA_PASSWORD } from "./helpers/personas.js";
 import { decideStepGuarded } from "../src/modules/approvals/repository.js";
 import { runApprovalSla } from "../src/modules/approvals/sla.js";
+import { OGGI_A_ROMA_SQL } from "../src/lib/date-only.js";
 
 let suite: TestApp;
 async function cookieOf(email: string): Promise<string> {
@@ -58,7 +59,7 @@ describe("portale personale: rilievi D2 del controllo forense", () => {
       `SELECT (SELECT sum(b.balance_total_days + COALESCE(b.balance_carryover_days, 0) - COALESCE(b.balance_used_days, 0))
                  FROM sys.sys_time_off_balances b
                 WHERE b.balance_subject_user_id = u.user_id AND b.balance_leave_type = 'VACATION'
-                  AND b.balance_year = EXTRACT(year FROM CURRENT_DATE)::int)::text AS ferie,
+                  AND b.balance_year = EXTRACT(year FROM ${OGGI_A_ROMA_SQL})::int)::text AS ferie,
               (SELECT count(*) FROM sys.sys_user_skills s WHERE s.user_skill_user_id = u.user_id)::text AS comp
          FROM sys.sys_users u WHERE u.user_email = $1`, [email]);
     const r = await get(await cookieOf(email), "/v1/me/analytics");

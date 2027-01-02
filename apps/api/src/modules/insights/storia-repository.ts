@@ -13,6 +13,7 @@
  *  - prontezza: valutazioni successive dello stesso candidato in sys_successor_readiness.
  */
 import type { Pool, PoolClient } from "pg";
+import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 
 export type DbConnector = Pool | PoolClient;
 
@@ -31,7 +32,7 @@ export async function leggiTrimestriUscite(db: DbConnector, tenantId: string, da
     `WITH q AS (
        SELECT gs::date AS inizio, (gs + interval '3 months')::date AS fine
          FROM generate_series(date_trunc('quarter', $2::date),
-                              date_trunc('quarter', current_date) - interval '3 months',
+                              date_trunc('quarter', ${OGGI_A_ROMA_SQL}) - interval '3 months',
                               interval '3 months') AS gs
      )
      SELECT to_char(q.inizio, 'YYYY-MM-DD') AS inizio,

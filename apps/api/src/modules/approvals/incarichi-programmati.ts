@@ -18,9 +18,10 @@ import type { CausaAssegnazioneAnnullata } from "../../lib/notifications/messagg
 import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 import { personaInForza } from "../../lib/scope/persone.js";
 import {
-  applicaAdesso, avvisaAssegnazioneAnnullata, avvisaTrasferimentoAnnullato, concludiDecisione, parseMeta, rinunciaAllaDecisione,
+  applicaAdesso, applicaIncaricoOChiudi, avvisaAssegnazioneAnnullata, avvisaTrasferimentoAnnullato, concludiDecisione, parseMeta, rinunciaAllaDecisione,
   PRIMARY_GIA_ATTIVO, PRINCIPALE_SOVRAPPOSTO, USER_POSITION_ASSIGNMENT,
 } from "./effects/position-assignment.js";
+import { chiudiSenzaEffetto, markApplied } from "./repository.js";
 
 export interface EsitoProgrammati { trovati: number; applicati: number; falliti: number }
 
@@ -137,6 +138,20 @@ async function applicaAssegnazione(richiesta: string, oggi: string | null): Prom
   });
 }
 
+/**
+ * Gli annullamenti già firmati si applicano qui se nessuno l'ha fatto dalla pagina: altrimenti il giorno arriverebbe,
+ * e una decisione che due persone hanno annullato si farebbe lo stesso.
+ */
+async function applicaAnnullamento(richiesta: string): Promise<Esito> {
+  return withTransaction(async (client) => {
+    const r = await markApplied(client, richiesta);
+    if (!r) return "superato";
+    if ((await applicaIncaricoOChiudi(client, r)) !== "CHIUSA") return "applicato";
+    await chiudiSenzaEffetto(client, richiesta);
+    return "rinunciato";
+  });
+}
+
 export async function applicaIncarichiProgrammati(oggi: string | null = null): Promise<EsitoProgrammati> {
   const esito: EsitoProgrammati = { trovati: 0, applicati: 0, falliti: 0 };
   const giro = async (che: string, ids: string[], uno: (id: string, oggi: string | null) => Promise<Esito>) => {
@@ -152,6 +167,11 @@ export async function applicaIncarichiProgrammati(oggi: string | null = null): P
       }
     }
   };
+  const annullamenti = await pool.query<{ id: string }>(
+    `SELECT approval_request_id AS id FROM sys.sys_approval_requests
+      WHERE approval_request_resource_type = '${USER_POSITION_ASSIGNMENT}' AND approval_request_status = 'APPROVED'
+        AND approval_request_metadata ->> 'action' = 'CANCEL' ORDER BY approval_request_resolved_at, 1`);
+  await giro("annullamento", annullamenti.rows.map((x) => x.id), applicaAnnullamento);
   const righe = await pool.query<{ id: string }>(
     `SELECT a.user_position_assignment_id AS id FROM sys.sys_user_position_assignments a
       WHERE ${DOVUTE} ORDER BY a.user_position_assignment_end_date, 1`,

@@ -22,7 +22,7 @@ import type {
 import * as repo from "./repository.js";
 import { approvalService } from "../approvals/service.js";
 import {
-  INCARICO_FINITO, PERSONA_USCITA, POSIZIONE_SPENTA, PRIMA_DELL_INIZIO, PRIMARY_GIA_ATTIVO, PRINCIPALE_SOVRAPPOSTO, SUCCESSIVO_APPROVATO,
+  INCARICO_FINITO, NON_IN_ATTESA, PERSONA_USCITA, POSIZIONE_SPENTA, PRIMA_DELL_INIZIO, PRIMARY_GIA_ATTIVO, PRINCIPALE_SOVRAPPOSTO, SUCCESSIVO_APPROVATO,
   USER_POSITION_ASSIGNMENT, principaleCheSegue, principaleFinitoDopo,
 } from "../approvals/effects/position-assignment.js";
 import { avvisiDiUnaAssegnazione } from "../hierarchy-levels/service.js";
@@ -200,6 +200,7 @@ export const userPositionAssignmentsService = {
     const tenantId = tenantOf(actor);
     const [d] = await repo.decisioniInAttesa(pool, tenantId, { approvalRequestId });
     if (!d) throw new NotFoundError("Nessuna decisione in attesa con questa richiesta", "SCHEDULED_DECISION_NOT_FOUND");
+    if (!d.canCancel) throw new ConflictError("La data e' arrivata: la decisione non si annulla piu'", NON_IN_ATTESA);
     if (d.cancelRequestId) throw new ConflictError("L'annullamento e' gia' stato proposto", "CANCELLATION_PENDING");
     const incarico = d.action === "ASSIGN" ? null : await repo.incaricoDellaDecisione(pool, approvalRequestId);
     if (incarico && !(await repo.inForza(pool, d.userId))) throw new ConflictError("La persona non e' piu' in forza", PERSONA_USCITA);

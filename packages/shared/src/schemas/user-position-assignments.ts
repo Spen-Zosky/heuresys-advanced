@@ -69,6 +69,8 @@ export const ScheduledPositionDecisionSchema = z.object({
   date: z.string(),
   /** La richiesta di annullarla, se qualcuno l'ha già proposta e non è ancora decisa. */
   cancelRequestId: z.uuid().nullable(),
+  /** Falso quando la data è arrivata: la decisione si sta applicando, e non si annulla più. */
+  canCancel: z.boolean(),
 });
 export type ScheduledPositionDecision = z.infer<typeof ScheduledPositionDecisionSchema>;
 export const ScheduledPositionDecisionListSchema = z.object({ items: z.array(ScheduledPositionDecisionSchema) });

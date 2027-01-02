@@ -73,7 +73,7 @@
       "apply": "Applica la decisione",
       "ledgerTitle": "Passi di approvazione",
       "decideSuccess": "Decisione registrata.",
-      "notAppliedTitle": "Questa decisione non ha avuto effetto",
+      "notAppliedTitle": "Questa richiesta non ha avuto effetto",
       "applySuccess": "Richiesta applicata.",
       "agent": {
         "title": "Assistente su questa richiesta",
@@ -854,7 +854,7 @@
       "vietato": "Non hai il permesso di proporre questo cambiamento.",
       "conflitto": "C'è già una proposta o un incarico che lo impedisce.",
       "posizioneSpenta": "La posizione non è attiva: scegline un'altra.",
-      "personaUscita": "La persona non è più in forza: non si può trasferire. Per chiudere l'incarico usa «Termina».",
+      "personaUscita": "La persona non è più in forza: si può solo chiudere il suo incarico, con «Termina».",
       "inAttesa": "Già approvati, in attesa della data",
       "attesaErrore": "Non riesco a leggere i cambiamenti già approvati. Riprova.",
       "attesa": {

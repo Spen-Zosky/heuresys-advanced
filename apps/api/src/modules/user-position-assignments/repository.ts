@@ -7,7 +7,7 @@ import type { Pool, PoolClient } from "pg";
 import { cognomeNomeSql } from "../../lib/nome-persona-sql.js";
 import type { ScheduledPositionDecision, UserPositionAssignmentListQuery } from "@heuresys/shared";
 import { FINE_DA_RIMETTERE } from "../approvals/effects/position-assignment.js";
-import { toDateOnly } from "../../lib/date-only.js";
+import { OGGI_A_ROMA_SQL, toDateOnly } from "../../lib/date-only.js";
 import { personaInForza } from "../../lib/scope/persone.js";
 
 export type DbConnector = Pool | PoolClient;
@@ -149,6 +149,7 @@ export async function decisioniInAttesa(
      SELECT t.richiesta AS "approvalRequestId", t.azione AS action, t.persona AS "userId", ${cognomeNomeSql("u")} AS "userDisplayName",
             t.posizione AS "positionId", p.position_title AS "positionTitle",
             t.da AS "fromPositionId", d.position_title AS "fromPositionTitle", t.tipo AS kind, t.data AS date,
+            CASE WHEN t.azione = 'TERMINATE' THEN t.data::date >= ${OGGI_A_ROMA_SQL} ELSE t.data::date > ${OGGI_A_ROMA_SQL} END AS "canCancel",
             (SELECT c.approval_request_id FROM sys.sys_approval_requests c
               WHERE c.approval_request_resource_type = 'USER_POSITION_ASSIGNMENT' AND c.approval_request_status IN ('PENDING', 'APPROVED')
                 AND c.approval_request_metadata ->> 'action' = 'CANCEL' AND c.approval_request_metadata ->> 'scheduledRequestId' = t.richiesta

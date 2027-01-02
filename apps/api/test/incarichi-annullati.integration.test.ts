@@ -31,7 +31,7 @@ interface Dettaglio {
   steps: { approvalStepId: string; approverUserId: string }[];
   notApplied: { text: string; message: { code: string; params: Record<string, unknown> } | null } | null;
 }
-interface InAttesa { approvalRequestId: string; action: string; date: string; cancelRequestId: string | null }
+interface InAttesa { approvalRequestId: string; action: string; date: string; cancelRequestId: string | null; canCancel: boolean }
 
 let suite: TestApp;
 let propone: Sessione;
@@ -244,14 +244,39 @@ describe("una decisione che aspetta la sua data si annulla, con la firma di un'a
     const p = persone[6]!;
     const chiusura = await decidi(`${URL}/${p.assignmentId}/terminate`, { endDate: g(10) });
     const id = await proponi(`${URL}/scheduled/${chiusura}/cancel`, { reason: "La persona resta" });
-    await approva(id);
     await applicaIncarichiProgrammati(g(11));
+    await approva(id);
     expect((await applica(id)).json()).toMatchObject({ status: "REJECTED" });
     expect((await dettaglio(id)).notApplied?.message?.code).toBe("CANCELLATION_TOO_LATE");
     expect(await incarico(p.assignmentId)).toMatchObject({ stato: "ENDED", al: g(10) });
     const dopo = await post(propone, `${URL}/scheduled/${chiusura}/cancel`, { reason: "La persona resta" });
     expect([dopo.statusCode, codice(dopo)]).toEqual([404, "SCHEDULED_DECISION_NOT_FOUND"]);
   }, 60_000);
+
+  it("firmato e mai applicato, lo applica il rito: il giorno arriva e non succede niente", async () => {
+    const p = persone[7]!;
+    const spostamento = await decidi(`${URL}/${p.assignmentId}/transfer`, { newPositionId: libere[0], startDate: g(10) });
+    const id = await proponi(`${URL}/scheduled/${spostamento}/cancel`, { reason: "Progetto rinviato" });
+    await approva(id);
+    expect(await applicaIncarichiProgrammati(g(10))).toEqual({ trovati: 1, applicati: 1, falliti: 0 });
+    expect(await dettaglio(id)).toMatchObject({ status: "APPLIED", notApplied: null });
+    expect(await incarico(p.assignmentId)).toMatchObject({ stato: "ACTIVE", al: null, programmato: false });
+  }, 30_000);
+
+  it("il giorno arrivato, anche se il rito non è ancora passato, non si propone più di annullare", async () => {
+    const p = persone[7]!;
+    const spostamento = await decidi(`${URL}/${p.assignmentId}/transfer`, { newPositionId: libere[0], startDate: g(10) });
+    await pool.query(
+      `UPDATE sys.sys_user_position_assignments SET user_position_assignment_metadata =
+          jsonb_set(user_position_assignment_metadata, '{programmato,startDate}', to_jsonb($2::text)) WHERE user_position_assignment_id = $1`,
+      [p.assignmentId, g(0)]);
+    expect(await attese(p.positionId)).toMatchObject([{ approvalRequestId: spostamento, canCancel: false }]);
+    const no = await post(propone, `${URL}/scheduled/${spostamento}/cancel`, { reason: "Progetto rinviato" });
+    expect([no.statusCode, codice(no)]).toEqual([409, "POSITION_ASSIGNMENT_NOT_SCHEDULED"]);
+    await pool.query(
+      `UPDATE sys.sys_user_position_assignments SET user_position_assignment_end_date = NULL,
+          user_position_assignment_metadata = user_position_assignment_metadata - 'programmato' WHERE user_position_assignment_id = $1`, [p.assignmentId]);
+  }, 30_000);
 
   it("chi intanto è uscito non torna in servizio, e una fine già passata non nasconde l'incarico che segue", async () => {
     const p = persone[7]!;

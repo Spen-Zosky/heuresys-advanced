@@ -9,15 +9,17 @@ export function pulisci(s: string): string {
 }
 
 /** Come in `apps/api/src/modules/analytics/csv.ts` (F-004): una cella non diventa mai una formula. */
-function cella(s: string, separatore: string): string {
+function cella(s: string): string {
   const formula = /^[=+@\t\r]/u.test(s) || (s.startsWith("-") && !/^-[\d.,]+( ?[%€])?$/u.test(s));
   const v = formula ? `'${s}` : s;
-  return v.includes(separatore) || /["\r\n]/u.test(v) ? `"${v.replace(/"/gu, '""')}"` : v;
+  // Sempre tra virgolette: chi apre il file con un separatore diverso non deve poter spezzare una
+  // cella e trovarsi una formula all'inizio del pezzo che segue.
+  return `"${v.replace(/"/gu, '""')}"`;
 }
 
 export function testoCsv(righe: readonly (readonly string[])[], lingua: string | undefined): string {
   const separatore = (lingua ?? "it").startsWith("it") ? ";" : ",";
-  return "\uFEFF" + righe.map((r) => r.map((s) => cella(s, separatore)).join(separatore)).join("\r\n") + "\r\n";
+  return "\uFEFF" + righe.map((r) => r.map(cella).join(separatore)).join("\r\n") + "\r\n";
 }
 
 export function nomeFile(titolo: string, quando: Date): string {

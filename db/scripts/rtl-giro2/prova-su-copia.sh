@@ -8,6 +8,7 @@
 #
 #   bash db/scripts/rtl-giro2/prova-su-copia.sh                 # PROVA: copia fresca della produzione
 #   bash db/scripts/rtl-giro2/prova-su-copia.sh --keep          # PROVA, e la copia resta (per guardarla)
+#   bash db/scripts/rtl-giro2/prova-su-copia.sh --solo-storia   # PROVA senza le onde: copia, catena, custodia, avanzamento
 #   bash db/scripts/rtl-giro2/prova-su-copia.sh --produzione    # SCRIVE la produzione (vedi sotto)
 #   bash db/scripts/rtl-giro2/prova-su-copia.sh --produzione --onde 2a0,2a   # solo alcune onde
 #
@@ -27,6 +28,8 @@
 #      toccano ha la stessa impronta md5 di prima delle onde (giro 3, G3-6). L'impronta lascia fuori le colonne
 #      *updated_at e *updated_by: il giornale non le conserva e il ritorno non le rimette;
 #   7. la copia si elimina (anche se qualcosa fallisce), salvo --keep.
+#   Con --solo-storia (2/1/2027) si fermano al passo 2 le cose delle onde: sulla copia, con i dati di oggi, girano la
+#   custodia e poi l'avanzamento, cioè ciò che fa ogni notte heuresys-advanced-storia36-avanzamento, due volte.
 #   L'albero di lavoro deve contenere sia gli script di #820 sia la 000096 di #821 (per esempio il merge
 #   dei due rami in un worktree): lo script lo controlla prima di copiare.
 #
@@ -54,11 +57,12 @@ if [ ! -f "$ENV_FILE" ] && COMUNE="$(git -C "$ROOT" rev-parse --path-format=abso
   [ -f "$(dirname "$COMUNE")/.env" ] && ENV_FILE="$(dirname "$COMUNE")/.env"
 fi
 PGPORT_LOCAL="${REHEARSAL_PGPORT:-5432}"
-MODO="prova"; KEEP=0; ONDE="2a0,2a,2b,2c,2d,2e,2f,3d"
+MODO="prova"; KEEP=0; SOLO_STORIA=0; ONDE="2a0,2a,2b,2c,2d,2e,2f,3d"
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --keep)        KEEP=1 ;;
+    --solo-storia) SOLO_STORIA=1 ;;
     --produzione)  MODO="produzione" ;;
     --onde)        ONDE="${2:?--onde vuole un elenco, es. 2a0,2a}"; shift ;;
     -h|--help)     sed -n '2,44p' "$0"; exit 0 ;;
@@ -66,6 +70,8 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
+
+[ "$SOLO_STORIA" = 0 ] || [ "$MODO" = "prova" ] || { echo "--solo-storia è una prova: non si usa con --produzione" >&2; exit 1; }
 
 log()  { printf '\n=== %s ===\n' "$*"; }
 say()  { printf '[giro2] %s\n' "$*"; }
@@ -300,6 +306,28 @@ bash "${GIRO2_MIGRATE_SH:-$ROOT/db/scripts/migrate.sh}" "$ENV_TMP" > "$REG/caten
 reg="$(PSQL -At -c "SELECT sha256 FROM sys.sys_schema_migrations WHERE file_name = '000096_derive_position_skill_requirements.sql'")"
 [ "$reg" = "$SHA_ATTESA" ] || die "dopo la catena la copia non registra la 000096 emendata (${reg:0:12})"
 say "catena applicata, 000096 emendata registrata"
+
+if [ "$SOLO_STORIA" = 1 ]; then
+  ROSSO=0
+  # Il bersaglio è la copia (ENV_TMP) e i rapporti vanno nel registro della corsa, mai fra quelli della produzione.
+  storia() {
+    if ENV_FILE="$ENV_TMP" STORIA36_REPORT_DURABLE_DIR="$REG/storia36-$1" bash "$ROOT/db/scripts/storia36.sh" "${@:2}" > "$REG/$1.out" 2>&1; then
+      # Il rapporto ripete le righe nel log grezzo: si contano solo quelle prima di <details>.
+      say "$1: verde ($(sed '/<details>/,$d' "$REG/storia36-$1"/custodia-*.md | grep -c '\[OK\] ' || true) controlli e autotest [OK])"
+    else
+      ROSSO=1; say "ROSSO: $1 (vedi $REG/$1.out)"; tail -10 "$REG/$1.out" >&2
+      grep -h -E '\[ROSSO\]|ERROR' "$REG/storia36-$1"/custodia-*.md 2>/dev/null | sort -u | head -20 >&2 || true
+    fi
+  }
+  log "3. custodia della storia RTL sulla copia, con i dati di oggi"
+  storia custodia custodia
+  log "4. avanzamento notturno sulla copia, due volte"
+  storia avanzamento1 avanzamento --forza
+  storia avanzamento2 avanzamento --forza
+  if [ "$ROSSO" = 0 ]; then log "ESITO: VERDE — catena, custodia e avanzamento (due corse) sulla copia fresca della produzione"; exit 0; fi
+  log "ESITO: ROSSO — vedi $REG"
+  exit 1
+fi
 
 # Una copia della produzione di dopo il 13/12/2026 ha già le onde, con il loro giornale: il «prima» delle impronte
 # sarebbe lo stato con le onde e il ritorno finale lo smonterebbe senza poterlo confrontare con niente (prova del

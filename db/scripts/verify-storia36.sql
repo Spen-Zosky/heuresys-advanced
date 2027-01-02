@@ -8165,8 +8165,23 @@ BEGIN
     -- ST-C13d(agenda): un colloquio in agenda che si annulla
     v_fired := false;
     BEGIN
-      UPDATE sys.sys_interviews SET interview_status = 'CANCELLED'
-       WHERE interview_metadata->>'storia36' = 'C13' AND interview_status = 'SCHEDULED';
+      -- (2027-01-02) Si annullano solo i colloqui di chi è già in colloquio in
+      -- una selezione aperta e non ha ancora svolto il finale: sono i soli che
+      -- il controllo guarda. Un primo colloquio in agenda appartiene a una
+      -- candidatura in SCREENING (selezioni_in_corso.sql, passo 4): annullarlo
+      -- non costruisce nessuna violazione, e quando in agenda c'erano solo
+      -- quelli (1/1/2027) l'autotest falliva su dati sani.
+      UPDATE sys.sys_interviews i SET interview_status = 'CANCELLED'
+        FROM sys.sys_candidate_applications ap
+        JOIN sys.sys_job_postings jp ON jp.posting_id = ap.application_posting_id
+        JOIN sys.sys_job_requisitions rq ON rq.requisition_id = jp.posting_requisition_id
+       WHERE i.interview_application_id = ap.application_id
+         AND i.interview_status = 'SCHEDULED'
+         AND ap.application_stage = 'INTERVIEWING'
+         AND rq.requisition_metadata->>'storia36' = 'C13' AND rq.requisition_status = 'OPEN'
+         AND NOT EXISTS (SELECT 1 FROM sys.sys_interviews f
+                          WHERE f.interview_application_id = ap.application_id
+                            AND f.interview_kind = 'FINAL' AND f.interview_status = 'COMPLETED');
       IF NOT FOUND THEN
         -- (2026-12-13) Nessun colloquio in agenda è uno stato legittimo del
         -- ciclo notturno: quando tutti i candidati in gara hanno svolto il

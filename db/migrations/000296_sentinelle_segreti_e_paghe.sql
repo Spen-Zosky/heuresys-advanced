@@ -57,35 +57,66 @@ COMMENT ON VIEW sys.v_mfa_secrets_in_cleartext IS
 --    portano il periodo in un altro formato (`September 2025`) e ordinarle come
 --    testo insieme alle altre darebbe una «ultima busta» sbagliata.
 -- ───────────────────────────────────────────────────────────────────────────────
+-- (2027-01-02) Una busta non vale sempre una mensilita'. Il 1/1/2027, con la prima
+-- busta di dicembre scritta dall'avanzamento notturno, questa vista segnalava 158
+-- persone in regola e fermava la catena a ogni deploy (000362, b3). Prima del
+-- confronto la busta si riporta alla mensilita' ordinaria, con le stesse regole di
+-- chi la scrive (db/seeds/storia36/13_avanzamento.sql, sezione 3): a dicembre c'e'
+-- la tredicesima (due mensilita'), a giugno il premio variabile dell'anno prima,
+-- nel mese di assunzione si paga la quota dei giorni lavorati.
 CREATE OR REPLACE VIEW sys.v_payslip_contract_mismatch AS
 WITH ultima AS (
   SELECT DISTINCT ON (user_pay_slip_user_id)
          user_pay_slip_user_id     AS uid,
          user_pay_slip_gross_pay   AS lordo_mensile,
          user_pay_slip_period      AS periodo,
+         user_pay_slip_period_start AS inizio_periodo,
          user_pay_slip_period_end  AS fine_periodo
     FROM sys.sys_user_pay_slips
    WHERE user_pay_slip_period ~ '^[0-9]{4}-[0-9]{2}$'
      AND user_pay_slip_gross_pay IS NOT NULL
    ORDER BY user_pay_slip_user_id, user_pay_slip_period DESC
+), ordinaria AS (
+  SELECT x.*, q.quota,
+         (x.lordo_mensile - q.premio) / q.mensilita / q.quota AS mensilita_ordinaria
+    FROM ultima x
+    CROSS JOIN LATERAL (
+      SELECT CASE WHEN extract(month FROM x.inizio_periodo) = 12 THEN 2 ELSE 1 END AS mensilita,
+             CASE WHEN extract(month FROM x.inizio_periodo) = 6 THEN
+               coalesce((SELECT sum(v.variable_pay_calculation_amount_eur)
+                           FROM sys.sys_variable_pay_calculations v
+                          WHERE v.variable_pay_calculation_user_id = x.uid
+                            AND extract(year FROM v.variable_pay_calculation_period_start)
+                                = extract(year FROM x.inizio_periodo) - 1
+                            -- un premio registrato dopo la chiusura della busta non poteva esserci dentro
+                            AND v.created_at::date <= x.fine_periodo), 0)
+             ELSE 0 END AS premio,
+             coalesce((SELECT (x.fine_periodo + 1 - e.user_employment_hire_date)::numeric
+                              / (x.fine_periodo + 1 - x.inizio_periodo)
+                         FROM sys.sys_user_employment e
+                        WHERE e.user_employment_user_id = x.uid
+                          AND e.user_employment_hire_date > x.inizio_periodo
+                          AND e.user_employment_hire_date <= x.fine_periodo), 1) AS quota
+    ) q
 )
 SELECT u.user_email,
        x.periodo                              AS ultima_busta,
        x.lordo_mensile,
-       round(x.lordo_mensile * 13, 2)         AS annuo_dalle_buste,
+       round(x.mensilita_ordinaria * 13, 2)   AS annuo_dalle_buste,
        c.user_contract_gross_annual_salary    AS annuo_dal_contratto,
-       round(x.lordo_mensile * 13 - c.user_contract_gross_annual_salary, 2) AS scarto,
+       round(x.mensilita_ordinaria * 13 - c.user_contract_gross_annual_salary, 2) AS scarto,
        c.updated_at::date                     AS contratto_aggiornato_il,
        x.fine_periodo                         AS busta_chiusa_il
-  FROM ultima x
+  FROM ordinaria x
   JOIN sys.sys_user_contracts c ON c.user_contract_user_id = x.uid
   JOIN sys.sys_users u          ON u.user_id = x.uid
  WHERE c.user_contract_gross_annual_salary IS NOT NULL
-   AND abs(x.lordo_mensile * 13 - c.user_contract_gross_annual_salary) > 0.50
+   -- su un mese parziale l'arrotondamento al centesimo pesa di piu': la soglia segue la quota
+   AND abs(x.mensilita_ordinaria * 13 - c.user_contract_gross_annual_salary) > 0.50 / x.quota
    AND c.updated_at::date <= x.fine_periodo;
 
 COMMENT ON VIEW sys.v_payslip_contract_mismatch IS
-  'SENTINELLA: persone la cui ultima busta (x13) non vale la retribuzione contrattuale SENZA che il contratto sia piu'' recente della busta. Attesa: 0 righe. Uno scarto legittimo esiste solo finche'' la busta del mese dell''aumento non e'' stata emessa.';
+  'SENTINELLA: persone la cui ultima busta, riportata alla mensilita'' ordinaria (x13), non vale la retribuzione contrattuale SENZA che il contratto sia piu'' recente della busta. Attesa: 0 righe. Uno scarto legittimo esiste solo finche'' la busta del mese dell''aumento non e'' stata emessa.';
 
 -- ═══════════════════════════════════════════════════════════════════════════════
 -- DOVE VIVE L'ASSERZIONE DI STATO — e perche' NON e' qui.

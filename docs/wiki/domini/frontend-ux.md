@@ -2,7 +2,7 @@
 dominio: frontend-ux
 natura: riferimento
 stato: vivo
-aggiornato_il: 2026-11-25
+aggiornato_il: 2027-01-02
 sintesi: SPA Next.js e portale ESS su dati vivi, design system @heuresys/ui, regole d'interfaccia di Enzo
 fonti: [.claude/rules/design-system-ui.md, .claude/rules/frontend-live-data.md, apps/web]
 concetti: [design-system, dati-vivi, organigramma]
@@ -13,9 +13,9 @@ concetti: [design-system, dati-vivi, organigramma]
 ## Com'è oggi
 
 - `apps/web` è la SPA di amministrazione e il portale ESS; nessun mock, fixture o endpoint finto: ogni dato arriva da `/v1/*` ([frontend-live-data](../../../.claude/rules/frontend-live-data.md)).
-- I componenti riutilizzabili e le dipendenze UI di runtime vivono in `@heuresys/ui` ([design-system-ui](../../../.claude/rules/design-system-ui.md)).
+- I componenti riutilizzabili e le dipendenze UI di runtime (Radix, framer-motion, recharts…) vivono in `@heuresys/ui` ([design-system-ui](../../../.claude/rules/design-system-ui.md)); `apps/web` dichiara da sé solo la libreria di icone `lucide-react`.
 - Ogni pagina ha il selettore italiano/inglese, con l'italiano predefinito, ed è tutta nella lingua scelta.
-- La verifica forense di tutte le pagine ha il suo giro in `docs/piani/forense-frontend_20261123/`.
+- Ogni collaudo o verifica del frontend parte dalla skill `collaudo-frontend` e scrive in `docs/piani/collaudo-frontend_<AAAAMMGG>/`; `docs/piani/forense-frontend_20261123/` è un giro precedente.
 
 ## Decisioni in vigore
 

@@ -18,6 +18,8 @@
     "errorMessage": "Impossibile caricare le skill.",
     "emptyTitle": "Nessuna skill",
     "emptyDescription": "Non ci sono skill nel catalogo.",
+    "emptySearch": "Nessuna competenza corrisponde a «{{parola}}».",
+    "emptySearchTenant": "Fra le competenze del tuo tipo di azienda nessuna corrisponde a «{{parola}}».",
     "caption": "Elenco skill",
     "form": {
       "createTitle": "Nuova competenza",

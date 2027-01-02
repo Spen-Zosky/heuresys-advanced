@@ -18,6 +18,8 @@
     "errorMessage": "Unable to load the skills.",
     "emptyTitle": "No skills",
     "emptyDescription": "There are no skills in the catalog.",
+    "emptySearch": "No skill matches “{{parola}}”.",
+    "emptySearchTenant": "None of the skills for your type of company matches “{{parola}}”.",
     "caption": "Skill list",
     "form": {
       "createTitle": "New skill",

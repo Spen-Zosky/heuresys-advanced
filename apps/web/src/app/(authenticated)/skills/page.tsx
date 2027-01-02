@@ -79,7 +79,9 @@ function CatalogoCompetenze() {
       columns={columns}
       emptyTestId="skills-empty"
       emptyTitle={t("skills.emptyTitle")}
-      emptyDescription={t("skills.emptyDescription")}
+      emptyDescription={cerca.trim()
+        ? t(puoGlobali ? "skills.emptySearch" : "skills.emptySearchTenant", { parola: cerca.trim() })
+        : t("skills.emptyDescription")}
       caption={t("skills.caption")}
     >
       {/* #40 (S1018): semantic catalog search — live pgvector + query-time Voyage embedding */}

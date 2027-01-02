@@ -71,17 +71,31 @@ describe("/v1/occupation-classifications/* integration", () => {
     expect(body.items.every((i) => i.scheme === "ISCO_08")).toBe(true);
   });
 
-  it("LIST as TENANT_ADMIN (read audience is broad) → 200", async () => {
+  // ADR-0046 (2027-01-02): un'azienda non vede più tutta la classificazione, ma le voci del suo tipo.
+  // L'attesa si legge dalle righe del perimetro, non dalla funzione che si sta provando.
+  it("LIST as TENANT_ADMIN → 200, solo le professioni del tipo di azienda", async () => {
     const r = await suite.app.inject({
       method: "GET", url: "/v1/occupation-classifications?scheme=CP_2021&limit=5",
       headers: { cookie: ch(tenantS.cookies) },
     });
     expect(r.statusCode).toBe(200);
     const body = r.json() as { items: unknown[]; total: number };
-    const db = await pool.query<{ n: string }>(
-      `SELECT count(*)::text AS n FROM sys.sys_occupation_classifications WHERE occupation_classification_scheme = 'CP_2021'`,
+    const db = await pool.query<{ tutte: number; proprie: number }>(
+      `SELECT count(*)::int AS tutte,
+              count(*) FILTER (WHERE EXISTS (
+                SELECT 1 FROM sys.sys_blueprint_content_perimeters p
+                  JOIN sys.sys_blueprint_activations a
+                    ON a.blueprint_activation_variant_version_id = p.blueprint_content_perimeter_version_id
+                  JOIN sys.sys_tenancies t ON t.tenant_id = a.blueprint_activation_tenant_id
+                 WHERE t.tenant_code = 'RTL_BANK' AND a.blueprint_activation_status = 'ACTIVE'
+                   AND p.blueprint_content_perimeter_scheme = 'CP2021'
+                   AND p.blueprint_content_perimeter_code = c.occupation_classification_code))::int AS proprie
+         FROM sys.sys_occupation_classifications c WHERE occupation_classification_scheme = 'CP_2021'`,
     );
-    expect(body.total).toBe(Number(db.rows[0]!.n));
+    const { tutte, proprie } = db.rows[0]!;
+    expect(proprie).toBeGreaterThan(0);
+    expect(proprie).toBeLessThan(tutte);
+    expect(body.total).toBe(proprie);
   });
 
   it("tree navigation: parentCode filter returns exactly the DB children set", async () => {

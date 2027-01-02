@@ -226,7 +226,7 @@
   },
   "skillsGraph": {
     "title": "Skill graph",
-    "description": "The neighbourhood of a skill: declared links between skills plus membership in the ESCO taxonomy. You always start from one skill: drawing every link of the catalogue at once would not be a view.",
+    "description": "The neighbourhood of a skill: declared links between skills plus membership in the ESCO taxonomy. You always start from one skill: drawing every link of the catalog at once would not be a view.",
     "searchLabel": "Search a skill",
     "searchPlaceholder": "at least two characters…",
     "depth": "{{count}} hops",

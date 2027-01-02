@@ -50,8 +50,12 @@ export function EsportazioneTabella<T>({ colonne, righe, rowKey, grezza, leggi, 
         }),
       );
       const intestazioni = colonne.map((c) => pulisci(testoDi(c.header)));
-      const titolo = nome ?? document.querySelector("h1")?.textContent ?? "";
-      scaricaCsv(nomeFile(titolo, new Date()), testoCsv([intestazioni, ...corpo], i18n.language));
+      // una colonna senza niente da dire (comandi, dato assente ovunque) non entra nel file
+      const piene = intestazioni.map((_, j) => corpo.some((riga) => riga[j] !== "" && riga[j] !== "—"));
+      const file = [intestazioni, ...corpo].map((riga) => riga.filter((_, j) => piene[j]));
+      // il titolo della pagina, non la didascalia: quella può dire un ordine che non c'è più
+      const titolo = document.querySelector("h1")?.textContent ?? nome ?? "";
+      scaricaCsv(nomeFile(titolo, new Date()), testoCsv(file, i18n.language));
       setDaScrivere(null);
     }, 100);
     return () => clearTimeout(attesa);

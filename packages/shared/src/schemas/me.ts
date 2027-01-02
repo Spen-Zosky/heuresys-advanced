@@ -839,6 +839,41 @@ export type MeApprovalsResponse = z.infer<typeof MeApprovalsResponseSchema>;
 
 /* --- inbox ----------------------------------------------------------- */
 
+/** Il significato di un avviso scritto dall'API: un codice e i parametri, che il web compone in lingua. */
+export const StructuredMessageSchema = z
+  .object({
+    code: z.enum([
+      "APPROVAL_REMINDER",
+      "APPROVAL_OVERDUE",
+      "GAP_CLOSURE_DUE",
+      "AGENT_WEEKLY_SUMMARY",
+      "AGENT_SIGNAL_POSIZIONE_CRITICA_SENZA_SUCCESSORE",
+      "AGENT_SIGNAL_AMPIEZZA_DI_CONTROLLO",
+      "AGENT_SIGNAL_POSIZIONE_SCOPERTA",
+      "AGENT_SIGNAL_COMPETENZE_NON_RILEVATE",
+      "AGENT_SIGNAL_OBIETTIVO_DI_CARRIERA_IN_ATTESA",
+      "AGENT_SIGNAL_BUCO_A_CATENA",
+      "TRANSFER_CANCELLED_PERSONA",
+      "TRANSFER_CANCELLED_POSIZIONE",
+      "TRANSFER_CANCELLED_CHIUSURA",
+      "ASSIGNMENT_CANCELLED_PERSONA",
+      "ASSIGNMENT_CANCELLED_POSIZIONE",
+      "ASSIGNMENT_CANCELLED_INCARICO",
+      "TRANSFER_CANCELLED_FINITO",
+      "TRANSFER_CANCELLED_DATA",
+      "TRANSFER_CANCELLED_ANNULLATA",
+      "ASSIGNMENT_CANCELLED_SOVRAPPOSTO",
+      "ASSIGNMENT_CANCELLED_ANNULLATA",
+      "TERMINATION_CANCELLED_FINITO",
+      "TERMINATION_CANCELLED_SUPERATA",
+      "TERMINATION_CANCELLED_DATA",
+      "TERMINATION_CANCELLED_ANNULLATA",
+      "CANCELLATION_TOO_LATE",
+    ]),
+    params: z.record(z.string(), z.union([z.string(), z.number()])),
+  });
+export type StructuredMessage = z.infer<typeof StructuredMessageSchema>;
+
 export const MeInboxNotificationSchema = z.object({
   notificationId: z.uuid(),
   type: z.string(),
@@ -849,29 +884,7 @@ export const MeInboxNotificationSchema = z.object({
    * e i parametri, con cui il web compone la frase nella lingua di chi guarda. Null per gli avvisi che l'API
    * non scrive da se' (restano col testo salvato).
    */
-  message: z
-    .object({
-      code: z.enum([
-        "APPROVAL_REMINDER",
-        "APPROVAL_OVERDUE",
-        "GAP_CLOSURE_DUE",
-        "AGENT_WEEKLY_SUMMARY",
-        "AGENT_SIGNAL_POSIZIONE_CRITICA_SENZA_SUCCESSORE",
-        "AGENT_SIGNAL_AMPIEZZA_DI_CONTROLLO",
-        "AGENT_SIGNAL_POSIZIONE_SCOPERTA",
-        "AGENT_SIGNAL_COMPETENZE_NON_RILEVATE",
-        "AGENT_SIGNAL_OBIETTIVO_DI_CARRIERA_IN_ATTESA",
-        "AGENT_SIGNAL_BUCO_A_CATENA",
-        "TRANSFER_CANCELLED_PERSONA",
-        "TRANSFER_CANCELLED_POSIZIONE",
-        "TRANSFER_CANCELLED_CHIUSURA",
-        "ASSIGNMENT_CANCELLED_PERSONA",
-        "ASSIGNMENT_CANCELLED_POSIZIONE",
-        "ASSIGNMENT_CANCELLED_INCARICO",
-      ]),
-      params: z.record(z.string(), z.union([z.string(), z.number()])),
-    })
-    .nullable(),
+  message: StructuredMessageSchema.nullable(),
   actionUrl: z.string().nullable(),
   resourceType: z.string().nullable(),
   resourceId: z.uuid().nullable(),

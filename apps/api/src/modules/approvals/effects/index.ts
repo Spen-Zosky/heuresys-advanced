@@ -18,7 +18,7 @@ import {
 } from "./tenant-blueprint-application.js";
 import { TIME_OFF_REQUEST, applyTimeOffRequest } from "./time-off-request.js";
 import { TENANT_IMPORT_RUN, applyTenantImportRun } from "./tenant-import-run.js";
-import { USER_POSITION_ASSIGNMENT, applyPositionAssignment } from "./position-assignment.js";
+import { USER_POSITION_ASSIGNMENT, applicaIncaricoOChiudi } from "./position-assignment.js";
 import { KPI_DEFINITION, applyKpiDefinition } from "./kpi-definition.js";
 
 // Le aziende: le richieste si aprono anche dalla rotta generica, ma le apre e le applica solo la piattaforma,
@@ -44,7 +44,7 @@ registerApplyEffect(
 );
 // Mandato K, G-1 (D4=B) — assegna/termina/trasferisci: la riga nasce/si chiude SOLO
 // all'approvazione, mai da una rotta diretta (nessuna DELETE mai, I1).
-registerApplyEffect(USER_POSITION_ASSIGNMENT, applyPositionAssignment, {
+registerApplyEffect(USER_POSITION_ASSIGNMENT, applicaIncaricoOChiudi, {
   creazione: "MODULO", decisione: "UN_ALTRO", interessati: interessatiIncarico,
 });
 // HEURESYS-AI-20261212, O1 — la modifica di un indicatore proposta (anche dall'assistente) e decisa dalla persona:

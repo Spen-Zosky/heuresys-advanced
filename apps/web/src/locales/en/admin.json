@@ -73,6 +73,7 @@
       "apply": "Apply the decision",
       "ledgerTitle": "Approval steps",
       "decideSuccess": "Decision recorded.",
+      "notAppliedTitle": "This decision had no effect",
       "applySuccess": "Request applied.",
       "agent": {
         "title": "Assistant on this request",
@@ -862,6 +863,18 @@
         "TRANSFER": "arrives on {{data}}, now in “{{da}}”",
         "TRANSFER_OUT": "moves on {{data}} to “{{posizione}}”"
       },
+      "annullaDecisione": "Cancel the decision",
+      "motivo": "Reason",
+      "proponiAnnullamento": "Propose the cancellation",
+      "chiudi": "Close",
+      "annullamentoInAttesa": "Cancellation proposed, to be approved",
+      "primaDellInizio": "The date is before the assignment starts. A transfer can start from the day after the first.",
+      "principaleAttivo": "This person already has a primary assignment on those days: transfer them, or propose its end first.",
+      "principaleSovrapposto": "On those days this person already held another primary assignment: choose a later date.",
+      "incaricoFinito": "This assignment has already ended. Reload the page.",
+      "successivoApprovato": "This person already has a new approved primary assignment starting after this one: cancel that one first.",
+      "annullamentoProposto": "The cancellation has already been proposed and is waiting for a decision.",
+      "nonPiuInAttesa": "This decision is no longer waiting: it has already been applied or cancelled.",
       "programmato": "This assignment already has an approved end or transfer waiting for its date.",
       "errore": "Sending failed. Try again."
     }

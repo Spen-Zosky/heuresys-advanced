@@ -452,6 +452,46 @@
         "subject": "Assignment cancelled",
         "body": "The assignment of “{{person}}” to the position “{{position}}”, due from {{from}}, will not take place: the position is no longer active."
       },
+      "TRANSFER_CANCELLED_FINITO": {
+        "subject": "Transfer cancelled",
+        "body": "The transfer of “{{person}}” to the position “{{position}}”, due from {{from}}, will not take place: the assignment they were leaving has already ended."
+      },
+      "TRANSFER_CANCELLED_DATA": {
+        "subject": "Transfer cancelled",
+        "body": "The transfer of “{{person}}” to the position “{{position}}”, due from {{from}}, will not take place: it must start after the first day of the assignment they are leaving."
+      },
+      "TRANSFER_CANCELLED_ANNULLATA": {
+        "subject": "Transfer cancelled",
+        "body": "The transfer of “{{person}}” to the position “{{position}}”, due from {{from}}, will not take place: the decision was cancelled. The person stays where they are."
+      },
+      "ASSIGNMENT_CANCELLED_SOVRAPPOSTO": {
+        "subject": "Assignment cancelled",
+        "body": "The assignment of “{{person}}” to the position “{{position}}”, due from {{from}}, will not take place: on those days the person already held another primary assignment."
+      },
+      "ASSIGNMENT_CANCELLED_ANNULLATA": {
+        "subject": "Assignment cancelled",
+        "body": "The assignment of “{{person}}” to the position “{{position}}”, due from {{from}}, will not take place: the decision was cancelled."
+      },
+      "TERMINATION_CANCELLED_FINITO": {
+        "subject": "Assignment end cancelled",
+        "body": "The end of the assignment of “{{person}}” to the position “{{position}}”, with last day {{from}}, will not take place: the assignment has already ended."
+      },
+      "TERMINATION_CANCELLED_SUPERATA": {
+        "subject": "Assignment end cancelled",
+        "body": "The end of the assignment of “{{person}}” to the position “{{position}}”, with last day {{from}}, will not take place: another end, proposed later, is already approved."
+      },
+      "TERMINATION_CANCELLED_DATA": {
+        "subject": "Assignment end cancelled",
+        "body": "The end of the assignment of “{{person}}” to the position “{{position}}”, with last day {{from}}, will not take place: the assignment starts after that day."
+      },
+      "TERMINATION_CANCELLED_ANNULLATA": {
+        "subject": "Assignment end cancelled",
+        "body": "The end of the assignment of “{{person}}” to the position “{{position}}”, with last day {{from}}, will not take place: the decision was cancelled. The assignment goes on."
+      },
+      "CANCELLATION_TOO_LATE": {
+        "subject": "Cancellation came too late",
+        "body": "The decision about “{{person}}” can no longer be cancelled: it is not waiting for its date."
+      },
       "ASSIGNMENT_CANCELLED_INCARICO": {
         "subject": "Assignment cancelled",
         "body": "The assignment of “{{person}}” to the position “{{position}}”, due from {{from}}, will not take place: the person already has another primary assignment."

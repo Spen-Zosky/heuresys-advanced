@@ -12,6 +12,7 @@
  */
 import { z } from "zod";
 import { paginationFields } from "./_pagination.js";
+import { StructuredMessageSchema } from "./me.js";
 
 const META = z.record(z.string(), z.unknown());
 
@@ -85,6 +86,8 @@ export type ApprovalStepDetail = z.infer<typeof ApprovalStepDetailSchema>;
 export const ApprovalRequestDetailSchema = ApprovalRequestSchema.extend({
   createdByEmail: z.string().nullable(),
   steps: z.array(ApprovalStepDetailSchema),
+  /** Perché una decisione approvata non ha avuto effetto; null se l'ha avuto o se aspetta ancora. */
+  notApplied: z.object({ text: z.string(), message: StructuredMessageSchema.nullable() }).nullable(),
 });
 export type ApprovalRequestDetail = z.infer<typeof ApprovalRequestDetailSchema>;
 

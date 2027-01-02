@@ -14,6 +14,7 @@
  *   ANY_OF AND ≥1 step APPROVED             → APPROVED (terminal; PENDING siblings → SKIPPED)
  *   otherwise                               → stays PENDING
  *   APPROVED → APPLIED (explicit apply call only)
+ *   APPROVED → REJECTED when the effect says it can never take place (the reason is written on the request)
  */
 import { pool, withTransaction } from "../../db/client.js";
 import type { ActorContext } from "../../lib/actor.js";
@@ -37,6 +38,8 @@ import type {
 } from "@heuresys/shared";
 import * as repo from "./repository.js";
 import { getApplyEffect } from "./effects/index.js";
+import { decisioneSenzaEffetto } from "./effects/position-assignment.js";
+import { messaggioDellAvviso } from "../../lib/notifications/messaggi.js";
 import { regolaDi, personeCoinvolte } from "./regole.js";
 import { resolveActivityScope } from "../../lib/scope/resolver.js";
 import { haMandatoPiattaforma } from "../../lib/scope/mandati.js";
@@ -293,10 +296,15 @@ export const approvalService = {
       if (!nelMioAmbito && !decidoIo) throw new NotFoundError("Approval request");
     }
 
+    const senzaEffetto = decisioneSenzaEffetto(detail.request.metadata);
     return {
       ...toRequest(detail.request),
       createdByEmail: detail.createdByEmail,
       steps: detail.steps.map(toStepDetail),
+      notApplied: senzaEffetto && {
+        text: senzaEffetto.motivo,
+        message: messaggioDellAvviso("SYSTEM", senzaEffetto.oggetto, senzaEffetto.motivo),
+      },
     };
   },
 
@@ -423,7 +431,7 @@ export const approvalService = {
       const handler = getApplyEffect(row.resourceType);
       if (handler) {
         try {
-          await handler(client, row);
+          if ((await handler(client, row)) === "CHIUSA") return repo.chiudiSenzaEffetto(client, id);
         } catch (err) {
           // Typed errors (e.g. APPLY_EFFECT_FAILED) propagate as-is; any other throw is
           // wrapped so the client gets a stable 409 instead of a leaked 500.

@@ -13,7 +13,7 @@ import {
   testoScadenzaApprovazione,
   testoSegnalazioneAmpiezza,
   testoSegnalazioneBuco,
-  testoAssegnazioneAnnullata,
+  testoAnnullamentoTardivo, testoAssegnazioneAnnullata, testoChiusuraAnnullata,
   testoTrasferimentoAnnullato,
   testoSegnalazioneInAttesa,
   testoSegnalazioneNonRilevate,
@@ -110,7 +110,7 @@ describe("messaggio strutturato degli avvisi", () => {
   });
 
   it("un trasferimento annullato si riconosce con la sua causa", () => {
-    for (const causa of ["PERSONA", "POSIZIONE", "CHIUSURA"] as const) {
+    for (const causa of ["PERSONA", "POSIZIONE", "CHIUSURA", "FINITO", "DATA", "ANNULLATA"] as const) {
       const t = testoTrasferimentoAnnullato("Rossi, Alice", "Analista Rischio", "2027-02-01", causa);
       expect(messaggioDellAvviso("SYSTEM", t.subject, t.body)).toEqual({
         code: `TRANSFER_CANCELLED_${causa}`, params: { person: "Rossi, Alice", position: "Analista Rischio", from: "2027-02-01" },
@@ -120,13 +120,25 @@ describe("messaggio strutturato degli avvisi", () => {
   });
 
   it("un'assegnazione annullata si riconosce con la sua causa", () => {
-    for (const causa of ["PERSONA", "POSIZIONE", "INCARICO"] as const) {
+    for (const causa of ["PERSONA", "POSIZIONE", "INCARICO", "SOVRAPPOSTO", "ANNULLATA"] as const) {
       const t = testoAssegnazioneAnnullata("Rossi, Alice", "Analista Rischio", "2027-02-01", causa);
       expect(messaggioDellAvviso("SYSTEM", t.subject, t.body)).toEqual({
         code: `ASSIGNMENT_CANCELLED_${causa}`, params: { person: "Rossi, Alice", position: "Analista Rischio", from: "2027-02-01" },
       });
       expect(messaggioDellAvviso("SYSTEM", t.subject, `${t.body} aggiunta a mano`)).toBeNull();
     }
+  });
+
+  it("una chiusura annullata si riconosce con la sua causa, e un annullamento arrivato tardi anche", () => {
+    for (const causa of ["FINITO", "SUPERATA", "DATA", "ANNULLATA"] as const) {
+      const t = testoChiusuraAnnullata("Rossi, Alice", "Analista Rischio", "2027-02-01", causa);
+      expect(messaggioDellAvviso("SYSTEM", t.subject, t.body)).toEqual({
+        code: `TERMINATION_CANCELLED_${causa}`, params: { person: "Rossi, Alice", position: "Analista Rischio", from: "2027-02-01" },
+      });
+      expect(messaggioDellAvviso("SYSTEM", t.subject, `${t.body} aggiunta a mano`)).toBeNull();
+    }
+    const tardi = testoAnnullamentoTardivo("Rossi, Alice");
+    expect(messaggioDellAvviso("SYSTEM", tardi.subject, tardi.body)).toEqual({ code: "CANCELLATION_TOO_LATE", params: { person: "Rossi, Alice" } });
   });
 
   it("un avviso di un altro tipo, o con un testo che non e' quello atteso, resta com'e' (null)", () => {

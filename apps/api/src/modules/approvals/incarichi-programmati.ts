@@ -18,8 +18,8 @@ import type { CausaAssegnazioneAnnullata } from "../../lib/notifications/messagg
 import { OGGI_A_ROMA_SQL } from "../../lib/date-only.js";
 import { personaInForza } from "../../lib/scope/persone.js";
 import {
-  applicaAdesso, avvisaAssegnazioneAnnullata, avvisaTrasferimentoAnnullato, concludiAssegnazione, parseMeta, rinunciaAlTrasferimento,
-  PRIMARY_GIA_ATTIVO, USER_POSITION_ASSIGNMENT,
+  applicaAdesso, avvisaAssegnazioneAnnullata, avvisaTrasferimentoAnnullato, concludiDecisione, parseMeta, rinunciaAllaDecisione,
+  PRIMARY_GIA_ATTIVO, PRINCIPALE_SOVRAPPOSTO, USER_POSITION_ASSIGNMENT,
 } from "./effects/position-assignment.js";
 
 export interface EsitoProgrammati { trovati: number; applicati: number; falliti: number }
@@ -28,8 +28,7 @@ const DISATTIVATA = `EXISTS (SELECT 1 FROM sys.sys_users d
                            WHERE d.user_id = a.user_position_assignment_user_id AND d.user_status = 'DEACTIVATED')`;
 
 /** `$1` è il giorno da considerare oggi, o null. In tutti e due i casi `end_date` è l'ultimo giorno
- *  sulla riga vecchia, compreso: quello scelto per una chiusura, la vigilia per un trasferimento
- *  (o il giorno stesso, per chi ha cominciato proprio quel giorno). Un'utenza disattivata non tiene
+ *  sulla riga vecchia, compreso: quello scelto per una chiusura, la vigilia per un trasferimento. Un'utenza disattivata non tiene
  *  incarichi attivi (000188, `v_deactivated_user_active_assignment`): la riga non aspetta. */
 const DOVUTE = `a.user_position_assignment_status = 'ACTIVE'
   AND CASE a.user_position_assignment_metadata #>> '{programmato,action}'
@@ -37,8 +36,7 @@ const DOVUTE = `a.user_position_assignment_status = 'ACTIVE'
           a.user_position_assignment_end_date = (a.user_position_assignment_metadata #>> '{programmato,endDate}')::date
           AND (a.user_position_assignment_end_date < coalesce($1::date, ${OGGI_A_ROMA_SQL}) OR ${DISATTIVATA})
         WHEN 'TRANSFER' THEN
-          a.user_position_assignment_end_date = greatest(a.user_position_assignment_start_date,
-            (a.user_position_assignment_metadata #>> '{programmato,startDate}')::date - 1)
+          a.user_position_assignment_end_date = (a.user_position_assignment_metadata #>> '{programmato,startDate}')::date - 1
           AND ((a.user_position_assignment_metadata #>> '{programmato,startDate}')::date <= coalesce($1::date, ${OGGI_A_ROMA_SQL})
                OR ${DISATTIVATA})
         ELSE false
@@ -73,7 +71,7 @@ async function applica(id: string, oggi: string | null): Promise<Esito> {
       if (!riga.in_forza || attiva.rowCount !== 1) {
         // Una volta sola, non a ogni ora: un trasferimento fallito a febbraio non deve riuscire a maggio.
         const motivo = await avvisaTrasferimentoAnnullato(client, riga.tenant_id, riga.programmato, riga.in_forza ? "POSIZIONE" : "PERSONA");
-        await rinunciaAlTrasferimento(client, riga.tenant_id, id, motivo, riga.in_forza ? null : riga.ultimo);
+        await rinunciaAllaDecisione(client, riga.tenant_id, id, motivo, riga.in_forza ? null : riga.ultimo);
         console.error(`incarico programmato ${id}: trasferimento annullato, ${riga.in_forza ? "posizione non attiva" : "persona non in forza"}`);
         return "rinunciato";
       }
@@ -120,8 +118,7 @@ async function applicaAssegnazione(richiesta: string, oggi: string | null): Prom
     const meta = parseMeta(riga.programmata);
     if (meta.action !== "ASSIGN") throw new Error("la decisione in attesa non è un'assegnazione");
     const rinuncia = async (causa: CausaAssegnazioneAnnullata): Promise<Esito> => {
-      const motivo = await avvisaAssegnazioneAnnullata(client, riga.tenant_id, meta, richiesta, causa);
-      await concludiAssegnazione(client, richiesta, { esito: "ANNULLATA", motivo });
+      await avvisaAssegnazioneAnnullata(client, riga.tenant_id, meta, richiesta, causa);
       console.error(`assegnazione programmata ${richiesta}: annullata, causa ${causa}`);
       return "rinunciato";
     };
@@ -132,9 +129,10 @@ async function applicaAssegnazione(richiesta: string, oggi: string | null): Prom
     } catch (err) {
       // Il controllo precede ogni scrittura: la transazione è ancora buona. Gli altri rifiuti si riprovano.
       if (err instanceof ConflictError && err.code === PRIMARY_GIA_ATTIVO) return rinuncia("INCARICO");
+      if (err instanceof ConflictError && err.code === PRINCIPALE_SOVRAPPOSTO) return rinuncia("SOVRAPPOSTO");
       throw err;
     }
-    await concludiAssegnazione(client, richiesta, { esito: "APPLICATA" });
+    await concludiDecisione(client, richiesta, { esito: "APPLICATA" });
     return "applicato";
   });
 }

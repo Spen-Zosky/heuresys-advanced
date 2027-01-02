@@ -550,6 +550,18 @@ export async function markApplied(client: PoolClient, requestId: string): Promis
   return res.rows[0] ? mapRequest(res.rows[0]) : null;
 }
 
+/** L'effetto non si può più fare: la richiesta appena segnata APPLIED si chiude REJECTED, con ciò che l'effetto ci ha scritto. */
+export async function chiudiSenzaEffetto(client: PoolClient, requestId: string): Promise<ApprovalRequestRow> {
+  const res = await client.query(
+    `UPDATE sys.sys_approval_requests
+        SET approval_request_status = 'REJECTED', approval_request_applied_at = NULL, approval_request_resolved_at = now()
+      WHERE approval_request_id = $1
+      RETURNING ${REQ_COLS}`,
+    [requestId],
+  );
+  return mapRequest(res.rows[0]!);
+}
+
 /** Mark the approver's inbox task READ once their step is decided. */
 export async function markInboxReadForStep(client: PoolClient, stepId: string, userId: string): Promise<void> {
   await client.query(

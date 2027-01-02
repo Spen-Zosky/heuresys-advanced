@@ -429,7 +429,7 @@ describe("assegnare una posizione vale dalla data scelta", () => {
     expect(await righe(chi.userId), "nessuna riga prima del tempo").toEqual(prima);
     expect(await diCatena(), "gli accessi il giorno della firma").toBeNull();
     expect((await attesa(id)).programmata).toMatchObject({ startDate: g(10) });
-    expect(await decisioniInAttesa(pool, tenantId, conAccessi)).toMatchObject([
+    expect(await decisioniInAttesa(pool, tenantId, { positionId: conAccessi })).toMatchObject([
       { approvalRequestId: id, action: "ASSIGN", userId: chi.userId, positionId: conAccessi, date: g(10) }]);
 
     expect(await applicaIncarichiProgrammati(g(9))).toEqual({ trovati: 0, applicati: 0, falliti: 0 });
@@ -455,7 +455,7 @@ describe("assegnare una posizione vale dalla data scelta", () => {
     const p = persone[10]!;
     await termina(p, g(10));
     const id = await assegna(p, libere[0]!, g(11), "PRIMARY");
-    await expect(termina(p, g(20)), "la fine non scavalca il nuovo").rejects.toMatchObject({ code: "POSITION_ASSIGNMENT_SCHEDULED" });
+    await expect(termina(p, g(20)), "la fine non scavalca il nuovo").rejects.toMatchObject({ code: "POSITION_ASSIGNMENT_NEXT_SCHEDULED" });
     expect(await applicaIncarichiProgrammati(g(11))).toEqual({ trovati: 2, applicati: 2, falliti: 0 });
     expect(await righe(p.userId)).toMatchObject([{ stato: "ENDED", al: g(10) }, { stato: "ACTIVE", posizione: libere[0], dal: g(11) }]);
     expect((await attesa(id)).programmata).toBeUndefined();
@@ -480,7 +480,7 @@ describe("assegnare una posizione vale dalla data scelta", () => {
   it("se quel giorno la persona ha già un altro incarico principale, non si riprova per sempre: lo si dice", async () => {
     const p = persone[2]!;
     await pool.query(`UPDATE sys.sys_user_position_assignments SET user_position_assignment_status = 'ENDED',
-        user_position_assignment_end_date = greatest(user_position_assignment_start_date, $2::date)
+        user_position_assignment_start_date = least(user_position_assignment_start_date, $2::date), user_position_assignment_end_date = $2::date
       WHERE user_position_assignment_user_id = $1 AND user_position_assignment_status = 'ACTIVE'`, [p.userId, g(0)]);
     const id = await assegna(p, libere[0]!, g(10), "PRIMARY");
     await pool.query( // arrivato da un'altra strada, per esempio un'importazione

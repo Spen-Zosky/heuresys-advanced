@@ -2209,6 +2209,12 @@
     "metodo": "POST",
     "percorso": "/:id/transfer",
     "ragione": "assegnazione, trasferimento o cessazione di una persona su una posizione"
+   },
+   "post_scheduled_by_id_cancel": {
+    "classe": "C",
+    "metodo": "POST",
+    "percorso": "/scheduled/:id/cancel",
+    "ragione": "assegnazione, trasferimento o cessazione di una persona su una posizione"
    }
   },
   "user-target-positions": {
